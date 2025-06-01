@@ -6,10 +6,10 @@ import ErrorBoundary from '../components/ErrorBoundary';
 const ThreeJSClient = dynamic(() => import('../components/ThreeJSClient'), {
   ssr: false,
   loading: () => (
-    <div className="relative w-full h-screen overflow-hidden bg-gradient-to-b from-gray-900 to-black">
-      <div className="loading-screen">
-        <div className="spinner"></div>
-        <p className="mt-4 text-white text-sm">Loading Three Graces...</p>
+    <div className="flex items-center justify-center w-full h-screen bg-gradient-to-b from-gray-900 to-black">
+      <div className="text-center">
+        <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-white mb-4"></div>
+        <div className="text-white text-sm">Loading Three Graces...</div>
       </div>
     </div>
   ),
