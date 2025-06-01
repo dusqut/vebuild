@@ -2,8 +2,8 @@
 
 import React, { Suspense, useState, useEffect, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { OrbitControls, useGLTF, Environment, ContactShadows, PerspectiveCamera } from '@react-three/drei';
-import { Group, Vector3 } from 'three';
+import { OrbitControls, useGLTF, ContactShadows, PerspectiveCamera } from '@react-three/drei';
+import { Group, Vector3, Color } from 'three';
 import * as TWEEN from '@tweenjs/tween.js';
 
 // Initialize Draco decoder path
@@ -115,8 +115,13 @@ function AnimatedLights() {
       const parallaxX = cursor.x;
       const parallaxY = cursor.y;
       
-      lightRef.current.position.y -= (parallaxY * 9 + lightRef.current.position.y - 2) * delta;
-      lightRef.current.position.x += (parallaxX * 8 - lightRef.current.position.x) * 2 * delta;
+      // More dramatic lighting movement to match original - increased sensitivity
+      lightRef.current.position.y -= (parallaxY * 12 + lightRef.current.position.y - 2) * delta;
+      lightRef.current.position.x += (parallaxX * 12 - lightRef.current.position.x) * 3 * delta;
+      
+      // Also adjust the intensity based on mouse movement for more dramatic effect
+      const mouseMagnitude = Math.sqrt(parallaxX * parallaxX + parallaxY * parallaxY);
+      lightRef.current.intensity = 2.7 + mouseMagnitude * 2;
     }
   });
 
@@ -130,11 +135,9 @@ function AnimatedLights() {
 
     document.addEventListener('mousemove', handleMouseMove);
     return () => document.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  return (
+  }, []);  return (
     <>
-      <ambientLight intensity={0.3} />
+      {/* Removed ambient light to match original - only directional and point lights */}
       <directionalLight 
         position={[-100, 0, -100]} 
         intensity={0.08} 
@@ -167,15 +170,13 @@ function Scene({ selectedGrace, onIntroComplete }: { selectedGrace: string | nul
     <>
       <AnimatedLights />
       <CameraController selectedGrace={selectedGrace} onIntroComplete={onIntroComplete} />
-      
-      <Suspense fallback={<LoadingFallback />}>
-        <GracesModel />
-        <Environment preset="studio" />
-        <ContactShadows 
+        <Suspense fallback={<LoadingFallback />}>
+        <GracesModel />        <ContactShadows 
           position={[0, -1, 0]} 
-          opacity={0.4} 
+          opacity={0.8} 
           scale={10} 
-          blur={2} 
+          blur={2}
+          color="#000000"
         />
       </Suspense>
       
@@ -215,11 +216,15 @@ export default function ThreeJSClient() {
   ];
 
   return (
-    <div className="relative w-full h-screen bg-gradient-to-b from-gray-900 to-black">
-      <Canvas 
+    <div className="relative w-full h-screen bg-gradient-to-b from-gray-900 to-black">      <Canvas 
         camera={{ position: [0, 2, 5], fov: 50 }}
         shadows
-        gl={{ antialias: true }}      >
+        gl={{ 
+          antialias: true,
+          alpha: true,
+          preserveDrawingBuffer: true
+        }}
+      >
         <Scene selectedGrace={selectedGrace} onIntroComplete={() => setIntroComplete(true)} />
       </Canvas>
         <div className="absolute top-0 left-0 w-full h-full pointer-events-none">        <header className={`relative z-10 p-6 transition-all duration-1000 ${introComplete ? 'opacity-100 header-fade-in' : 'opacity-0'}`}>
