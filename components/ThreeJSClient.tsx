@@ -3,7 +3,7 @@
 import React, { Suspense, useState, useEffect, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, useGLTF, ContactShadows, PerspectiveCamera } from '@react-three/drei';
-import { Group, Vector3, Color } from 'three';
+import { Group, Vector3, Color, MeshPhongMaterial } from 'three';
 import * as TWEEN from '@tweenjs/tween.js';
 
 // Initialize Draco decoder path
@@ -13,12 +13,24 @@ if (typeof window !== 'undefined') {
 
 function GracesModel() {
   const { scene } = useGLTF('/models/gltf/graces-draco2.glb');
-  
   useEffect(() => {
-    // Apply material modifications similar to original
+    // Apply material modifications exactly like original - replace with MeshPhongMaterial
     scene.traverse((obj: any) => {
       if (obj.isMesh) {
-        obj.material.shininess = 45;
+        const oldMaterial = obj.material;
+        // Create new MeshPhongMaterial with same properties but lower shininess
+        obj.material = new MeshPhongMaterial({
+          shininess: 45,
+          color: oldMaterial.color || 0xffffff,
+          map: oldMaterial.map || null,
+          normalMap: oldMaterial.normalMap || null,
+          transparent: oldMaterial.transparent || false,
+          opacity: oldMaterial.opacity || 1
+        });
+        // Dispose old material to prevent memory leaks
+        if (oldMaterial.dispose) {
+          oldMaterial.dispose();
+        }
       }
     });
   }, [scene]);
@@ -38,18 +50,19 @@ function CameraController({ selectedGrace, onIntroComplete }: { selectedGrace: s
     thalia: { position: new Vector3(-0.9, 3.1, 2.6), rotation: { y: -0.1 } },
     euphrosyne: { position: new Vector3(-0.4, 2.7, 1.9), rotation: { y: -0.6 } }
   };
-
   useFrame((state, delta) => {
     // Update TWEEN animations
     TWEEN.update();
 
-    // Parallax effect
+    // Camera parallax matching original:
+    // cameraGroup.position.z -= (parallaxY/3 + cameraGroup.position.z) * 2 * deltaTime
+    // cameraGroup.position.x += (parallaxX/3 - cameraGroup.position.x) * 2 * deltaTime
     if (cameraGroupRef.current) {
       const parallaxX = cursor.x;
       const parallaxY = cursor.y;
       
-      cameraGroupRef.current.position.x += (parallaxX / 3 - cameraGroupRef.current.position.x) * 2 * delta;
       cameraGroupRef.current.position.z -= (parallaxY / 3 + cameraGroupRef.current.position.z) * 2 * delta;
+      cameraGroupRef.current.position.x += (parallaxX / 3 - cameraGroupRef.current.position.x) * 2 * delta;
     }
   });
 
@@ -109,19 +122,19 @@ function CameraController({ selectedGrace, onIntroComplete }: { selectedGrace: s
 function AnimatedLights() {
   const lightRef = useRef<any>(null);
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
-
   useFrame((state, delta) => {
     if (lightRef.current) {
       const parallaxX = cursor.x;
       const parallaxY = cursor.y;
       
-      // More dramatic lighting movement to match original - increased sensitivity
-      lightRef.current.position.y -= (parallaxY * 12 + lightRef.current.position.y - 2) * delta;
-      lightRef.current.position.x += (parallaxX * 12 - lightRef.current.position.x) * 3 * delta;
+      // Match original parallax calculations exactly:
+      // fillLight.position.y -= ( parallaxY *9 + fillLight.position.y -2) * deltaTime
+      // fillLight.position.x += (parallaxX *8 - fillLight.position.x) * 2 * deltaTime
+      lightRef.current.position.y -= (parallaxY * 9 + lightRef.current.position.y - 2) * delta;
+      lightRef.current.position.x += (parallaxX * 8 - lightRef.current.position.x) * 2 * delta;
       
-      // Also adjust the intensity based on mouse movement for more dramatic effect
-      const mouseMagnitude = Math.sqrt(parallaxX * parallaxX + parallaxY * parallaxY);
-      lightRef.current.intensity = 2.7 + mouseMagnitude * 2;
+      // Original doesn't have dynamic intensity - keep it constant at 2.7
+      lightRef.current.intensity = 2.7;
     }
   });
 
@@ -214,15 +227,19 @@ export default function ThreeJSClient() {
       description: 'Euphrosyne is a Goddess of Good Cheer, Joy and Mirth. Her name is the female version of a Greek word euphrosynos, which means "merriment". The Greek poet Pindar states that these goddesses were created to fill the world with pleasant moments and good will. Usually the Charites attended the goddess of beauty Aphrodite.' 
     }
   ];
-
   return (
-    <div className="relative w-full h-screen bg-gradient-to-b from-gray-900 to-black">      <Canvas 
-        camera={{ position: [0, 2, 5], fov: 50 }}
+    <div className="relative w-full h-screen" style={{ 
+      background: 'radial-gradient(circle at center center, #171717 0%, #050505 58%)'
+    }}>
+      <Canvas 
+        camera={{ position: [0, 2, 5], fov: 35 }}
         shadows
         gl={{ 
           antialias: true,
           alpha: true,
-          preserveDrawingBuffer: true
+          preserveDrawingBuffer: true,
+          outputColorSpace: 'srgb',
+          powerPreference: 'high-performance'
         }}
       >
         <Scene selectedGrace={selectedGrace} onIntroComplete={() => setIntroComplete(true)} />
