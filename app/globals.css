@@ -220,12 +220,20 @@ body {
 }
 
 .third-container {
-  max-width: 800px;
-  text-align: center;
+  max-width: 1200px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
   z-index: 10;
 }
 
-.third h1 {
+.third-content {
+  text-align: left;
+}
+
+.third-content h1 {
   font-family: 'DM Serif Display', serif;
   font-size: 3.5rem;
   margin-bottom: 2rem;
@@ -234,12 +242,18 @@ body {
   color: #fff;
 }
 
-.third p {
+.third-content p {
   font-size: 1.2rem;
   line-height: 1.8;
   margin-bottom: 2rem;
   opacity: 0.9;
   color: rgba(255, 255, 255, 0.9);
+}
+
+.third-statue {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .footer {
@@ -462,8 +476,61 @@ header.show {
 }
 
 /**
- * Mobile responsive
+ * Interactive Statue Styles
  */
+.interactive-statue-container {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.interactive-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%) !important;
+}
+
+.interactive-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+  color: white;
+  z-index: 100;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid #fff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.interactive-controls {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.7);
+  padding: 8px 16px;
+  border-radius: 20px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive design for interactive section */
 @media (max-width: 768px) {
   header {
     padding: 20px 25px;
@@ -513,5 +580,23 @@ header.show {
   
   .second p, .third p {
     font-size: 1rem;
+  }
+  
+  .third-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+  
+  .third-content {
+    text-align: center;
+  }
+  
+  .third-content h1 {
+    font-size: 2.5rem;
+  }
+  
+  .interactive-statue-container {
+    height: 400px;
   }
 }

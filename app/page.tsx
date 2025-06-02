@@ -7,6 +7,10 @@ const ThreeJSClient = dynamic(() => import('../components/ThreeJSClient'), {
   ssr: false,
 });
 
+const InteractiveStatue = dynamic(() => import('../components/InteractiveStatue'), {
+  ssr: false,
+});
+
 export default function Home() {
   return (
     <ErrorBoundary>
@@ -28,16 +32,24 @@ export default function Home() {
             </p>
           </div>
         </div>
-        
-        <div className="third">
+          <div className="third">
           <div className="third-container">
-            <h1>Interactive Experience</h1>
-            <p>
-              This interactive 3D experience brings classical sculpture into the digital age, allowing you to explore 
-              each grace in detail and learn about their individual characteristics and mythological significance.
-            </p>
-            <div className="footer">
-              <p>Experience the beauty of classical art through modern technology</p>
+            <div className="third-content">
+              <h1>Interactive Experience</h1>
+              <p>
+                This interactive 3D experience brings classical sculpture into the digital age, allowing you to explore 
+                each grace in detail and learn about their individual characteristics and mythological significance.
+              </p>
+              <p>
+                Use your mouse or touch to rotate and zoom the sculpture. Discover the intricate details that make 
+                this masterpiece a timeless work of art.
+              </p>
+              <div className="footer">
+                <p>Experience the beauty of classical art through modern technology</p>
+              </div>
+            </div>
+            <div className="third-statue">
+              <InteractiveStatue />
             </div>
           </div>
         </div>
