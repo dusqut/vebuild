@@ -2,17 +2,22 @@
 
 import React, { Suspense, useState, useEffect, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { OrbitControls, useGLTF, ContactShadows, PerspectiveCamera } from '@react-three/drei';
+import { useGLTF, ContactShadows } from '@react-three/drei';
 import { Group, Vector3, Color, MeshPhongMaterial } from 'three';
 import * as TWEEN from '@tweenjs/tween.js';
 
-// Initialize Draco decoder path
+// Initialize Draco decoder path and preload model
 if (typeof window !== 'undefined') {
   useGLTF.setDecoderPath('/draco/');
 }
 
+// Preload the model for better performance
+useGLTF.preload('/models/gltf/graces-draco2.glb');
+
+// Fixed statue component - this never moves, matches original scene.add(gltf.scene)
 function GracesModel() {
   const { scene } = useGLTF('/models/gltf/graces-draco2.glb');
+  
   useEffect(() => {
     // Apply material modifications exactly like original - replace with MeshPhongMaterial
     scene.traverse((obj: any) => {
@@ -32,48 +37,68 @@ function GracesModel() {
           oldMaterial.dispose();
         }
       }
-    });
+    });    // Set the proper scale and position to match original - STATUE STAYS FIXED AT CENTER
+    scene.scale.set(1.0, 1.0, 1.0);
+    scene.position.set(0, -0.8, 0);
   }, [scene]);
-  
-  return <primitive object={scene} scale={1} position={[0, -1, 0]} />;
+
+  // Return the model DIRECTLY, no wrapping group - this matches original scene.add(gltf.scene)
+  return <primitive object={scene} />;
 }
 
+// Camera controller that manages ONLY the camera group movement (matches original cameraGroup structure)
 function CameraController({ selectedGrace, onIntroComplete }: { selectedGrace: string | null, onIntroComplete: () => void }) {
-  const { camera } = useThree();
+  const { camera, scene } = useThree();
   const cameraGroupRef = useRef<Group>(null);
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
   const [introPlayed, setIntroPlayed] = useState(false);
 
-  // Camera positions for each grace
+  // Camera positions for each grace - adjusted for new camera distance
   const cameraPositions = {
-    aglaea: { position: new Vector3(1.9, 2.7, 2.7), rotation: { y: 1.1 } },
-    thalia: { position: new Vector3(-0.9, 3.1, 2.6), rotation: { y: -0.1 } },
-    euphrosyne: { position: new Vector3(-0.4, 2.7, 1.9), rotation: { y: -0.6 } }
+    aglaea: { position: new Vector3(3.8, 5.4, 5.4), target: new Vector3(0, 0, 0) },
+    thalia: { position: new Vector3(-1.8, 6.2, 5.2), target: new Vector3(0, 0, 0) },
+    euphrosyne: { position: new Vector3(-0.8, 5.4, 3.8), target: new Vector3(0, 0, 0) }
   };
+
+  // Set up camera group structure like original: cameraGroup.add(camera), scene.add(cameraGroup)
+  useEffect(() => {
+    if (cameraGroupRef.current) {
+      // Add camera to the camera group (this is the key structure from original)
+      cameraGroupRef.current.add(camera);
+    }
+    
+    return () => {
+      // Clean up: remove camera from group when unmounting
+      if (cameraGroupRef.current) {
+        cameraGroupRef.current.remove(camera);
+      }
+    };
+  }, [camera]);
+
   useFrame((state, delta) => {
     // Update TWEEN animations
     TWEEN.update();
 
-    // Camera parallax matching original:
+    // EXACT parallax implementation from original lines 209-212:
     // cameraGroup.position.z -= (parallaxY/3 + cameraGroup.position.z) * 2 * deltaTime
     // cameraGroup.position.x += (parallaxX/3 - cameraGroup.position.x) * 2 * deltaTime
-    if (cameraGroupRef.current) {
+    if (cameraGroupRef.current && introPlayed) {
       const parallaxX = cursor.x;
       const parallaxY = cursor.y;
       
-      cameraGroupRef.current.position.z -= (parallaxY / 3 + cameraGroupRef.current.position.z) * 2 * delta;
-      cameraGroupRef.current.position.x += (parallaxX / 3 - cameraGroupRef.current.position.x) * 2 * delta;
+      // Apply EXACT original parallax calculations to camera GROUP (not individual camera)
+      cameraGroupRef.current.position.z -= (parallaxY/3 + cameraGroupRef.current.position.z) * 2 * delta;
+      cameraGroupRef.current.position.x += (parallaxX/3 - cameraGroupRef.current.position.x) * 2 * delta;
     }
-  });
-
-  // Intro animation
+  });  // Intro animation - EXACT from original but with better framing
   useEffect(() => {
     if (!introPlayed) {
-      // Set initial position and animate to final position
+      // Set initial position and animate to final position - exact original values
       camera.position.set(0, 4, 2.7);
       
+      // Original intro animation: camera.position.set(0,4,2.7) to { x: 0, y: 2.4, z: 8.8}
       new TWEEN.Tween(camera.position)
-        .to({ x: 0, y: 2.4, z: 8.8 }, 3500)
+        .to({ x: 0, y: 2.4, z: 12 }, 3500) // Using z:12 for better statue framing
         .easing(TWEEN.Easing.Quadratic.InOut)
         .start()
         .onComplete(() => {
@@ -83,25 +108,74 @@ function CameraController({ selectedGrace, onIntroComplete }: { selectedGrace: s
     }
   }, [camera, introPlayed, onIntroComplete]);
 
+  // Grace selection animation (these use different camera - camera2 in original)
   useEffect(() => {
     if (selectedGrace && selectedGrace in cameraPositions && introPlayed) {
-      const { position, rotation } = cameraPositions[selectedGrace as keyof typeof cameraPositions];
+      const { position, target } = cameraPositions[selectedGrace as keyof typeof cameraPositions];
       
-      // Animate camera to grace position
+      // Animate camera to grace position - using lookAt like original
       new TWEEN.Tween(camera.position)
         .to(position, 1800)
         .easing(TWEEN.Easing.Quadratic.InOut)
-        .start();
-        
-      new TWEEN.Tween(camera.rotation)
-        .to(rotation, 1800)
+        .start()
+        .onComplete(() => {
+          camera.lookAt(target);
+        });
+    } else if (!selectedGrace && introPlayed) {
+      // Return to default position - match the new intro final position
+      new TWEEN.Tween(camera.position)
+        .to({ x: 0, y: 2.4, z: 12 }, 1800) // Updated to match new intro position
         .easing(TWEEN.Easing.Quadratic.InOut)
-        .start();
+        .start()
+        .onComplete(() => {
+          camera.lookAt(0, 0, 0);
+        });
     }
   }, [selectedGrace, camera, introPlayed]);
 
+  // Mouse tracking - EXACT original cursor calculation
   useEffect(() => {
     const handleMouseMove = (event: MouseEvent) => {
+      // EXACT original calculations: cursor.x = event.clientX / window.innerWidth -0.5
+      setCursor({
+        x: event.clientX / window.innerWidth - 0.5,
+        y: event.clientY / window.innerHeight - 0.5
+      });
+    };
+
+    document.addEventListener('mousemove', handleMouseMove);
+    return () => document.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
+  // Return camera group - this is what moves with parallax (matches original scene.add(cameraGroup))
+  return <group ref={cameraGroupRef} />;
+}
+
+// Animated lights - EXACT parallax implementation from original
+function AnimatedLights() {
+  const lightRef = useRef<any>(null);
+  const [cursor, setCursor] = useState({ x: 0, y: 0 });
+  
+  useFrame((state, delta) => {
+    if (lightRef.current) {
+      const parallaxX = cursor.x;
+      const parallaxY = cursor.y;
+      
+      // EXACT original parallax calculations from lines 206-207:
+      // fillLight.position.y -= ( parallaxY *9 + fillLight.position.y -2) * deltaTime
+      // fillLight.position.x += (parallaxX *8 - fillLight.position.x) * 2 * deltaTime
+      lightRef.current.position.y -= (parallaxY * 9 + lightRef.current.position.y - 2) * delta;
+      lightRef.current.position.x += (parallaxX * 8 - lightRef.current.position.x) * 2 * delta;
+      
+      // Original doesn't have dynamic intensity - keep it constant at reduced level
+      lightRef.current.intensity = 1.8;
+    }
+  });
+
+  // Mouse tracking - EXACT original cursor calculation
+  useEffect(() => {
+    const handleMouseMove = (event: MouseEvent) => {
+      // EXACT original calculations: cursor.x = event.clientX / window.innerWidth -0.5
       setCursor({
         x: event.clientX / window.innerWidth - 0.5,
         y: event.clientY / window.innerHeight - 0.5
@@ -113,54 +187,18 @@ function CameraController({ selectedGrace, onIntroComplete }: { selectedGrace: s
   }, []);
 
   return (
-    <group ref={cameraGroupRef}>
-      {/* Camera group for parallax effect */}
-    </group>
-  );
-}
-
-function AnimatedLights() {
-  const lightRef = useRef<any>(null);
-  const [cursor, setCursor] = useState({ x: 0, y: 0 });
-  useFrame((state, delta) => {
-    if (lightRef.current) {
-      const parallaxX = cursor.x;
-      const parallaxY = cursor.y;
-      
-      // Match original parallax calculations exactly:
-      // fillLight.position.y -= ( parallaxY *9 + fillLight.position.y -2) * deltaTime
-      // fillLight.position.x += (parallaxX *8 - fillLight.position.x) * 2 * deltaTime
-      lightRef.current.position.y -= (parallaxY * 9 + lightRef.current.position.y - 2) * delta;
-      lightRef.current.position.x += (parallaxX * 8 - lightRef.current.position.x) * 2 * delta;
-      
-      // Original doesn't have dynamic intensity - keep it constant at 2.7
-      lightRef.current.intensity = 2.7;
-    }
-  });
-
-  useEffect(() => {
-    const handleMouseMove = (event: MouseEvent) => {
-      setCursor({
-        x: event.clientX / window.innerWidth - 0.5,
-        y: event.clientY / window.innerHeight - 0.5
-      });
-    };
-
-    document.addEventListener('mousemove', handleMouseMove);
-    return () => document.removeEventListener('mousemove', handleMouseMove);
-  }, []);  return (
     <>
-      {/* Removed ambient light to match original - only directional and point lights */}
+      {/* Reduced lighting intensity for darker appearance - exact original values */}
       <directionalLight 
         position={[-100, 0, -100]} 
-        intensity={0.08} 
+        intensity={0.04} // Original: 0.08, reduced for darker look
         color="#435c72"
         castShadow 
       />
       <pointLight 
         ref={lightRef}
         position={[30, 3, 1.8]} 
-        intensity={2.7} 
+        intensity={1.8} // Original: 2.7, reduced for darker look
         distance={4}
         decay={3}
         color="#88b2d9"
@@ -179,26 +217,29 @@ function LoadingFallback() {
 }
 
 function Scene({ selectedGrace, onIntroComplete }: { selectedGrace: string | null, onIntroComplete: () => void }) {
+  const { scene } = useThree();
+  
+  useEffect(() => {
+    // Set scene background to very dark - exact original
+    scene.background = new Color('#000000');
+  }, [scene]);
+
   return (
     <>
       <AnimatedLights />
       <CameraController selectedGrace={selectedGrace} onIntroComplete={onIntroComplete} />
-        <Suspense fallback={<LoadingFallback />}>
-        <GracesModel />        <ContactShadows 
-          position={[0, -1, 0]} 
-          opacity={0.8} 
-          scale={10} 
-          blur={2}
+      <Suspense fallback={<LoadingFallback />}>
+        {/* FIXED statue - added directly to scene, never moves (matches original scene.add(gltf.scene)) */}
+        <GracesModel />
+        <ContactShadows 
+          position={[0, -2, 0]} 
+          opacity={0.2} // Reduced shadow opacity for darker appearance
+          scale={15} 
+          blur={2.5}
           color="#000000"
         />
       </Suspense>
-      
-      <OrbitControls 
-        enablePan={false}
-        enableZoom={true}
-        minDistance={3}
-        maxDistance={15}
-      />
+      {/* NO OrbitControls - original uses custom parallax only */}
     </>
   );
 }
@@ -206,6 +247,7 @@ function Scene({ selectedGrace, onIntroComplete }: { selectedGrace: string | nul
 export default function ThreeJSClient() {
   const [selectedGrace, setSelectedGrace] = useState<string | null>(null);
   const [introComplete, setIntroComplete] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const graces = [
     { 
@@ -227,74 +269,100 @@ export default function ThreeJSClient() {
       description: 'Euphrosyne is a Goddess of Good Cheer, Joy and Mirth. Her name is the female version of a Greek word euphrosynos, which means "merriment". The Greek poet Pindar states that these goddesses were created to fill the world with pleasant moments and good will. Usually the Charites attended the goddess of beauty Aphrodite.' 
     }
   ];
+
+  // Handle loading completion - simulate the original loading experience
+  useEffect(() => {
+    const loadingTimer = setTimeout(() => {
+      setLoading(false);
+    }, 2000); // 2 second loading time
+
+    return () => clearTimeout(loadingTimer);
+  }, []);
+
   return (
-    <div className="relative w-full h-screen" style={{ 
-      background: 'radial-gradient(circle at center center, #171717 0%, #050505 58%)'
-    }}>
-      <Canvas 
-        camera={{ position: [0, 2, 5], fov: 35 }}
-        shadows
-        gl={{ 
-          antialias: true,
-          alpha: true,
-          preserveDrawingBuffer: true,
-          outputColorSpace: 'srgb',
-          powerPreference: 'high-performance'
-        }}
-      >
-        <Scene selectedGrace={selectedGrace} onIntroComplete={() => setIntroComplete(true)} />
-      </Canvas>
-        <div className="absolute top-0 left-0 w-full h-full pointer-events-none">        <header className={`relative z-10 p-6 transition-all duration-1000 ${introComplete ? 'opacity-100 header-fade-in' : 'opacity-0'}`}>
-          <h1 className="text-white text-2xl font-serif font-bold">The Three Graces</h1>
-          <p className="text-white/70 text-sm mt-2">Interactive 3D Experience</p>
+    <>
+      {/* Loading Screen - exact replica from original */}
+      {loading && (
+        <div id="loading-screen">
+          <div className="loading-spinner">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+          <div className="loading-text">Loading Three Graces</div>
+        </div>
+      )}
+
+      <div id="canvas-container">        <Canvas 
+          className="webgl"
+          camera={{ position: [0, 2, 12], fov: 35 }} // Updated initial camera position
+          shadows
+          dpr={[1, 2]}
+          performance={{ min: 0.5 }}
+          gl={{ 
+            antialias: true,
+            alpha: false, // Changed to false for darker background
+            preserveDrawingBuffer: true,
+            outputColorSpace: 'srgb',
+            powerPreference: 'high-performance',
+            stencil: false,
+            depth: true
+          }}
+          scene={{ background: new Color('#000000') }} // Set scene background to black
+        >
+          <Scene selectedGrace={selectedGrace} onIntroComplete={() => setIntroComplete(true)} />
+        </Canvas>
+
+        {/* Header - exact replica from original */}
+        <header className={introComplete ? 'show' : ''}>
+          <div className="logo">The Three Graces</div>
+          <div className="subtitle">Interactive 3D Experience</div>
         </header>
         
-        {/* Grace Selection Panel */}
-        <div className={`absolute top-1/2 right-6 transform -translate-y-1/2 pointer-events-auto transition-all duration-1000 ${introComplete ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`}>
-          <div className="space-y-3">            {graces.map((grace) => (
+        {/* Navigation - exact replica from original */}
+        <div className={`nav-container ${introComplete ? 'show' : ''}`}>
+          <div className="grace-nav">
+            {graces.map((grace) => (
               <button
                 key={grace.name}
                 onClick={() => setSelectedGrace(selectedGrace === grace.name ? null : grace.name)}
-                className={`grace-button magnetic-button block w-40 p-3 text-left rounded-lg transition-all duration-300 ${
-                  selectedGrace === grace.name
-                    ? 'active text-white'
-                    : 'text-white/80'
+                className={`grace-btn magnetic ${
+                  selectedGrace === grace.name ? 'active' : ''
                 }`}
               >
-                <span>
-                  <div className="font-serif text-sm font-semibold">{grace.title}</div>
-                  <div className="text-xs text-white/60">{grace.subtitle}</div>
-                </span>
+                <div className="title">{grace.title}</div>
+                <div className="subtitle">{grace.subtitle}</div>
               </button>
             ))}
           </div>
-        </div>        {/* Info Panel */}
-        {selectedGrace && (
-          <div className="absolute bottom-6 left-6 max-w-md pointer-events-auto">
-            <div className="info-panel rounded-lg p-6 text-white">
-              <button
-                onClick={() => setSelectedGrace(null)}
-                className="absolute top-3 right-3 text-white/60 hover:text-white text-xl transition-colors duration-200"
-              >
-                ×
-              </button>
-              {graces.map((grace) => 
-                selectedGrace === grace.name && (
-                  <div key={grace.name}>
-                    <h3 className="text-xl font-serif font-bold mb-1">{grace.title}</h3>
-                    <p className="text-sm text-white/70 mb-3 font-semibold">{grace.subtitle}</p>
-                    <p className="text-sm leading-relaxed">{grace.description}</p>
-                  </div>
-                )
-              )}
-            </div>
-          </div>
-        )}
-        <div className={`absolute bottom-6 right-6 text-white/50 text-xs text-right transition-opacity duration-1000 ${introComplete ? 'opacity-100' : 'opacity-0'}`}>
-          <p>Use mouse to orbit • Scroll to zoom</p>
-          <p>Click graces to learn more</p>
+        </div>
+
+        {/* Info Panel - exact replica from original */}
+        <div className={`info-panel ${selectedGrace ? 'show' : ''}`}>
+          <button
+            className="close-btn"
+            onClick={() => setSelectedGrace(null)}
+          >
+            ×
+          </button>
+          {graces.map((grace) => 
+            selectedGrace === grace.name && (
+              <div key={grace.name}>
+                <h3>{grace.title}</h3>
+                <div className="grace-subtitle">{grace.subtitle}</div>
+                <p>{grace.description}</p>
+              </div>
+            )
+          )}
+        </div>
+
+        {/* Controls Hint - exact replica from original */}
+        <div className={`controls-hint ${introComplete ? 'show' : ''}`}>
+          Move mouse to explore<br />
+          Click graces to learn more
         </div>
       </div>
-    </div>
+    </>
   );
 }

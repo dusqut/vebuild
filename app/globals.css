@@ -1,180 +1,505 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Nanum+Myeongjo:wght@400;700;800&display=swap');
 
-:root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  padding: 0;
-  background: #0a0a0a;
-  color: #ededed;
-  font-family: 'Playfair Display', serif;
-  overflow: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: "Josefin Sans", sans-serif;
+  background: #000;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
-.ui-overlay {
+/* Canvas Container */
+#canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 1;
+  background: #000000; /* Ensure dark background */
+}
+
+.webgl {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  pointer-events: none;
-  z-index: 1000;
+  outline: none;
+  background: #000000; /* Dark canvas background */
 }
 
-.ui-element {
-  pointer-events: auto;
+.webgl {
+  position: fixed;
+  top: 0;
+  left: 0;
+  outline: none;
 }
 
-canvas {
-  display: block;
-  touch-action: manipulation;
-}
-
-/* Improve touch targets for mobile */
-@media (max-width: 768px) {
-  button, .cursor-pointer {
-    min-height: 44px;
-    min-width: 44px;
-  }
-  
-  .ui-overlay {
-    overflow-y: auto;
-  }
-}
-
-/* Loading screen styles */
-.loading-screen {
+/**
+ * Loading
+ */
+#loading-screen {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(45deg, #0a0a0a, #1a1a1a);
+  z-index: 9999;
+  background: radial-gradient(circle at center center, #171717 0%, #050505 58%);
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-  z-index: 9999;
+  flex-direction: column;
+  gap: 20px;
+  color: white;
+  opacity: 1;
+  transition: opacity 0.5s ease;
 }
 
-.spinner {
+.loading-spinner {
+  position: relative;
   width: 50px;
   height: 50px;
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  border-left: 2px solid #ffffff;
+}
+
+.loading-spinner > div {
+  position: absolute;
+  top: 27px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
-  animation: spin 1s linear infinite;
+  background: #fff;
+  animation-timing-function: cubic-bezier(0, 1, 1, 0);
 }
 
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+.loading-spinner > div:nth-child(1) {
+  left: 8px;
+  animation: lds-ellipsis1 0.6s infinite;
 }
 
-/* Custom cursor and magnetic effects */
-.magnetic-button {
-  transform-style: preserve-3d;
-  transition: transform 0.3s ease;
+.loading-spinner > div:nth-child(2) {
+  left: 8px;
+  animation: lds-ellipsis2 0.6s infinite;
 }
 
-.magnetic-button:hover {
-  transform: scale(1.05);
+.loading-spinner > div:nth-child(3) {
+  left: 32px;
+  animation: lds-ellipsis2 0.6s infinite;
 }
 
-.magnetic-button span {
-  display: block;
-  transition: transform 0.3s ease;
+.loading-spinner > div:nth-child(4) {
+  left: 56px;
+  animation: lds-ellipsis3 0.6s infinite;
 }
 
-/* Grace selection buttons */
-.grace-button {
+@keyframes lds-ellipsis1 {
+  0% {
+    transform: scale(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes lds-ellipsis3 {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0);
+  }
+}
+
+@keyframes lds-ellipsis2 {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(24px, 0);
+  }
+}
+
+.loading-text {
+  font-family: "DM Serif Display", serif;
+  font-size: 18px;
+  letter-spacing: 2px;
+  opacity: 0.8;
+}
+
+/**
+ * Main sections
+ */
+.page {
+  position: relative;
+  min-height: 100vh;
+}
+
+.page.intro-section {
+  background: radial-gradient(circle at center center, #171717 0%, #050505 58%);
+}
+
+.page.graces-section {
+  background: linear-gradient(180deg, #050505 0%, #0a0a0a 50%, #1a1a1a 100%);
+}
+
+.page.making-section {
+  background: linear-gradient(180deg, #1a1a1a 0%, #2a2a2a 50%, #3a3a3a 100%);
+}
+
+/* Multi-section layout matching original */
+.first {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: #000000; /* Changed to pure black for darker appearance */
+  overflow: hidden;
+}
+
+.second {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #232526 0%, #414345 100%);
+  padding: 80px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.second-container {
+  max-width: 800px;
+  text-align: center;
+  z-index: 10;
+}
+
+.second h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 3.5rem;
+  margin-bottom: 2rem;
+  font-weight: 400;
+  letter-spacing: -1px;
+  color: #fff;
+}
+
+.second p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.third {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+  padding: 80px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.third-container {
+  max-width: 800px;
+  text-align: center;
+  z-index: 10;
+}
+
+.third h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 3.5rem;
+  margin-bottom: 2rem;
+  font-weight: 400;
+  letter-spacing: -1px;
+  color: #fff;
+}
+
+.third p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.footer {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer p {
+  font-size: 1rem;
+  opacity: 0.7;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/**
+ * Header
+ */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 30px 50px;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.8s ease;
+}
+
+header.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.logo {
+  font-family: "DM Serif Display", serif;
+  font-size: 28px;
+  color: white;
+  text-decoration: none;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/**
+ * Navigation
+ */
+.nav-container {
+  position: fixed;
+  top: 50%;
+  right: 50px;
+  transform: translateY(-50%);
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(-50%) translateX(20px);
+  transition: all 0.8s ease 0.5s;
+}
+
+.nav-container.show {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.grace-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.grace-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 20px 25px;
+  width: 200px;
+  text-align: left;
+  cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transform-style: preserve-3d;
 }
 
-.grace-button:hover {
+.grace-btn:hover {
   background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.4);
+  border-color: rgba(255, 255, 255, 0.3);
   transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
-.grace-button.active {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.5);
-  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
+.grace-btn.active {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
 }
 
-/* Info panel styling */
+.grace-btn .title {
+  font-family: "DM Serif Display", serif;
+  font-size: 16px;
+  color: white;
+  margin-bottom: 5px;
+  font-weight: 400;
+}
+
+.grace-btn .subtitle {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+/**
+ * Info panel
+ */
 .info-panel {
+  position: fixed;
+  bottom: 50px;
+  left: 50px;
+  max-width: 400px;
+  background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  background: rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-  animation: slideInFromBottom 0.5s ease-out;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 30px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.4s ease;
+  pointer-events: none;
 }
 
-@keyframes slideInFromBottom {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.info-panel.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
-/* Header animation */
-.header-fade-in {
-  animation: fadeInDown 1s ease-out 0.5s both;
+.info-panel .close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.3s ease;
 }
 
-@keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.info-panel .close-btn:hover {
+  color: white;
 }
 
-/* Smooth scroll for mobile */
-html {
-  scroll-behavior: smooth;
+.info-panel h3 {
+  font-family: "DM Serif Display", serif;
+  font-size: 24px;
+  color: white;
+  margin-bottom: 5px;
+  font-weight: 400;
 }
 
-/* Enhanced mobile responsiveness */
+.info-panel .grace-subtitle {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.info-panel p {
+  font-family: "Nanum Myeongjo", serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 400;
+}
+
+/**
+ * Controls hint
+ */
+.controls-hint {
+  position: fixed;
+  bottom: 50px;
+  right: 50px;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  text-align: right;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  opacity: 0;
+  transition: opacity 0.8s ease 1s;
+}
+
+.controls-hint.show {
+  opacity: 1;
+}
+
+/**
+ * Magnetic cursor effect
+ */
+.magnetic {
+  position: relative;
+  cursor: pointer;
+}
+
+.magnetic:hover {
+  transform: scale(1.02);
+}
+
+/**
+ * Mobile responsive
+ */
 @media (max-width: 768px) {
-  .grace-button {
-    width: 35vw;
-    min-width: 140px;
+  header {
+    padding: 20px 25px;
+  }
+  
+  .logo {
+    font-size: 24px;
+  }
+  
+  .nav-container {
+    right: 25px;
+  }
+  
+  .grace-btn {
+    width: 160px;
+    padding: 15px 20px;
+  }
+  
+  .grace-btn .title {
+    font-size: 14px;
+  }
+  
+  .grace-btn .subtitle {
+    font-size: 10px;
   }
   
   .info-panel {
-    left: 1rem;
-    right: 1rem;
-    bottom: 1rem;
+    left: 25px;
+    right: 25px;
     max-width: none;
+    bottom: 25px;
+    padding: 25px;
   }
   
-  header h1 {
-    font-size: 1.5rem;
+  .controls-hint {
+    right: 25px;
+    bottom: 25px;
   }
   
-  header p {
-    font-size: 0.75rem;
+  .second, .third {
+    padding: 60px 25px;
+  }
+  
+  .second h1, .third h1 {
+    font-size: 2.5rem;
+  }
+  
+  .second p, .third p {
+    font-size: 1rem;
   }
 }
