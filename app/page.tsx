@@ -14,15 +14,15 @@ const InteractiveStatue = dynamic(() => import('../components/InteractiveStatue'
   ssr: false,
 });
 
-// Goddess data for the second section
-const goddessData = {
-  aglaea: "She was venerated as the goddess of beauty, splendor, glory, magnificence, and adornment. She is the youngest of the Charites according to Hesiod. Aglaea is one of three daughters of Zeus and either the Oceanid Eurynome, or of Eunomia, the goddess of good order and lawful conduct.",
-  thalia: "Thalia, whose name means 'to flourish,' was the goddess of festivity and rich banquets. She represented the abundance of life and the joy found in celebration. Often depicted with a cornucopia, she embodies the prosperity that comes from community and shared happiness.",
-  euphre: "Euphrosyne, meaning 'mirth,' was the goddess of joy and happiness. She brought laughter and delight to both mortals and immortals. Her presence was said to lighten hearts and bring hope during the darkest times, representing the power of positive emotion."
+// Web development pillars data for the second section
+const serviceData = {
+  design: "We create stunning, user-centered designs that captivate and engage. Our design philosophy focuses on creating beautiful, intuitive interfaces that not only look exceptional but also provide seamless user experiences. From concept to pixel-perfect execution, we ensure every element serves both form and function.",
+  development: "Our development expertise brings designs to life with robust, scalable solutions. We leverage cutting-edge technologies and best practices to build fast, secure, and maintainable applications. From responsive websites to complex web applications, we deliver code that performs flawlessly across all platforms.",
+  innovation: "We push boundaries with emerging technologies and creative solutions. Our innovation-driven approach ensures your project stays ahead of the curve, incorporating the latest trends in web development, AI integration, and interactive experiences that set your brand apart from the competition."
 };
 
 export default function Home() {
-  const [selectedGoddess, setSelectedGoddess] = useState<'aglaea' | 'thalia' | 'euphre'>('aglaea');
+  const [selectedService, setSelectedService] = useState<'design' | 'development' | 'innovation'>('design');
   return (
     <ErrorBoundary>
       <div className="page">
@@ -36,33 +36,32 @@ export default function Home() {
             </div>
           </div>
         </div>        <div className="second">
-          <div className="second-container">
-            <ul>
+          <div className="second-container">            <ul>
               <li 
-                id="aglaea" 
-                className={selectedGoddess === 'aglaea' ? 'active' : ''}
-                onClick={() => setSelectedGoddess('aglaea')}
+                id="design" 
+                className={selectedService === 'design' ? 'active' : ''}
+                onClick={() => setSelectedService('design')}
               >
-                Aglaea
+                Design
               </li>
               <li 
-                id="thalia" 
-                className={selectedGoddess === 'thalia' ? 'active' : ''}
-                onClick={() => setSelectedGoddess('thalia')}
+                id="development" 
+                className={selectedService === 'development' ? 'active' : ''}
+                onClick={() => setSelectedService('development')}
               >
-                Thalia
+                Development
               </li>
               <li 
-                id="euphre" 
-                className={selectedGoddess === 'euphre' ? 'active' : ''}
-                onClick={() => setSelectedGoddess('euphre')}
+                id="innovation" 
+                className={selectedService === 'innovation' ? 'active' : ''}
+                onClick={() => setSelectedService('innovation')}
               >
-                Euphre
+                Innovation
               </li>
             </ul>
-            <p id="content">{goddessData[selectedGoddess]}</p>
+            <p id="content">{serviceData[selectedService]}</p>
           </div>          <div id="canvas-container-details">
-            <InteractiveStatue key="interactive-statue" selectedGoddess={selectedGoddess} />
+            <InteractiveStatue key="interactive-statue" selectedService={selectedService} />
           </div>
         </div>
         <div className="third">

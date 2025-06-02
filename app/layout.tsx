@@ -10,13 +10,13 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "The Three Graces | Interactive 3D Experience",
-  description: "An interactive 3D experience featuring Antonio Canova's classical sculpture of the Three Graces. Explore the mythological Charites - Aglaea, Thalia, and Euphrosyne - in an immersive web experience.",
-  keywords: "three graces, antonio canova, 3d art, interactive sculpture, three.js, webgl, classical art",
-  authors: [{ name: "Anderson Mancini" }],
+  title: "VeBuild | Premium Web Development Solutions",
+  description: "Transform your digital presence with VeBuild's cutting-edge web development services. We specialize in innovative design, robust development, and breakthrough solutions that set your business apart.",
+  keywords: "web development, web design, innovation, responsive design, three.js, webgl, interactive websites, modern web solutions",
+  authors: [{ name: "VeBuild Team" }],
   openGraph: {
-    title: "The Three Graces | Interactive 3D Experience",
-    description: "An interactive 3D experience featuring Antonio Canova's classical sculpture of the Three Graces.",
+    title: "VeBuild | Premium Web Development Solutions",
+    description: "Transform your digital presence with cutting-edge web development, stunning design, and innovative solutions.",
     type: "website",
   },
 };

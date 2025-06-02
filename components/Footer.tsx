@@ -49,11 +49,11 @@ export default function Footer() {
             <div className="footer-contact">
               <p>
                 <span className="contact-label">Email:</span>
-                <a href="mailto:hello@vebuild.com">hello@vebuild.com</a>
+                <a href="mailto:hello@vebuild.com">inquiry@vebuild.com</a>
               </p>
               <p>
-                <span className="contact-label">Phone:</span>
-                <a href="tel:+1234567890">+1 (234) 567-890</a>
+                <span className="contact-label">WhatsApp:</span>
+                <a href="https://wa.me/31687269540">+31 (6) 872-69-540</a>
               </p>
               <div className="social-links">
                 <a href="#" aria-label="LinkedIn" className="social-link">

@@ -63,17 +63,16 @@ function GracesModel() {
 }
 
 // Camera controller that manages ONLY the camera group movement (matches original cameraGroup structure)
-function CameraController({ selectedGrace, onIntroComplete }: { selectedGrace: string | null, onIntroComplete: () => void }) {
+function CameraController({ selectedService, onIntroComplete }: { selectedService: string | null, onIntroComplete: () => void }) {
   const { camera, scene } = useThree();
   const cameraGroupRef = useRef<Group>(null);
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
   const [introPlayed, setIntroPlayed] = useState(false);
-
-  // Camera positions for each grace - adjusted for new camera distance
+  // Camera positions for each service - adjusted for new camera distance
   const cameraPositions = {
-    aglaea: { position: new Vector3(3.8, 5.4, 5.4), target: new Vector3(0, 0, 0) },
-    thalia: { position: new Vector3(-1.8, 6.2, 5.2), target: new Vector3(0, 0, 0) },
-    euphrosyne: { position: new Vector3(-0.8, 5.4, 3.8), target: new Vector3(0, 0, 0) }
+    design: { position: new Vector3(3.8, 5.4, 5.4), target: new Vector3(0, 0, 0) },
+    development: { position: new Vector3(-1.8, 6.2, 5.2), target: new Vector3(0, 0, 0) },
+    innovation: { position: new Vector3(-0.8, 5.4, 3.8), target: new Vector3(0, 0, 0) }
   };
 
   // Set up camera group structure like original: cameraGroup.add(camera), scene.add(cameraGroup)
@@ -123,13 +122,12 @@ function CameraController({ selectedGrace, onIntroComplete }: { selectedGrace: s
         });
     }
   }, [camera, introPlayed, onIntroComplete]);
-
-  // Grace selection animation (these use different camera - camera2 in original)
+  // Service selection animation (these use different camera - camera2 in original)
   useEffect(() => {
-    if (selectedGrace && selectedGrace in cameraPositions && introPlayed) {
-      const { position, target } = cameraPositions[selectedGrace as keyof typeof cameraPositions];
+    if (selectedService && selectedService in cameraPositions && introPlayed) {
+      const { position, target } = cameraPositions[selectedService as keyof typeof cameraPositions];
       
-      // Animate camera to grace position - using lookAt like original
+      // Animate camera to service position - using lookAt like original
       new TWEEN.Tween(camera.position)
         .to(position, 1800)
         .easing(TWEEN.Easing.Quadratic.InOut)
@@ -137,17 +135,16 @@ function CameraController({ selectedGrace, onIntroComplete }: { selectedGrace: s
         .onComplete(() => {
           camera.lookAt(target);
         });
-    } else if (!selectedGrace && introPlayed) {
+    } else if (!selectedService && introPlayed) {
       // Return to default position - match the new intro final position
       new TWEEN.Tween(camera.position)
         .to({ x: 0, y: 2.4, z: 12 }, 1800) // Updated to match new intro position
         .easing(TWEEN.Easing.Quadratic.InOut)
         .start()
         .onComplete(() => {
-          camera.lookAt(0, 0, 0);
-        });
+          camera.lookAt(0, 0, 0);        });
     }
-  }, [selectedGrace, camera, introPlayed]);
+  }, [selectedService, camera, introPlayed]);
 
   // Mouse tracking - EXACT original cursor calculation
   useEffect(() => {
@@ -229,7 +226,7 @@ function LoadingFallback() {
   );
 }
 
-function Scene({ selectedGrace, onIntroComplete }: { selectedGrace: string | null, onIntroComplete: () => void }) {
+function Scene({ selectedService, onIntroComplete }: { selectedService: string | null, onIntroComplete: () => void }) {
   const { scene } = useThree();
   
   useEffect(() => {
@@ -240,7 +237,7 @@ function Scene({ selectedGrace, onIntroComplete }: { selectedGrace: string | nul
   return (
     <>
       <AnimatedLights />
-      <CameraController selectedGrace={selectedGrace} onIntroComplete={onIntroComplete} />
+      <CameraController selectedService={selectedService} onIntroComplete={onIntroComplete} />
       <Suspense fallback={<LoadingFallback />}>
         {/* FIXED statue - added directly to scene, never moves (matches original scene.add(gltf.scene)) */}
         <GracesModel />
@@ -258,28 +255,29 @@ function Scene({ selectedGrace, onIntroComplete }: { selectedGrace: string | nul
 }
 
 export default function ThreeJSClient() {
-  const [selectedGrace, setSelectedGrace] = useState<string | null>(null);
+  const [selectedService, setSelectedService] = useState<string | null>(null);
   const [introComplete, setIntroComplete] = useState(false);
   const [loading, setLoading] = useState(true);
   const [isVisible, setIsVisible] = useState(true);
 
-  const graces = [
+  const services = [
     { 
-      name: 'aglaea', 
-      title: 'Aglaea', 
-      subtitle: 'Grace of Beauty', 
-      description: 'She was venerated as the goddess of beauty, splendor, glory, magnificence, and adornment. She is the youngest of the Charites according to Hesiod. Aglaea is one of three daughters of Zeus and either the Oceanid Eurynome, or of Eunomia, the goddess of good order and lawful conduct.' 
+      name: 'design', 
+      title: 'Design', 
+      subtitle: 'User-Centered Excellence', 
+      description: 'We create stunning, user-centered designs that captivate and engage. Our design philosophy focuses on creating beautiful, intuitive interfaces that not only look exceptional but also provide seamless user experiences.' 
     },
     { 
-      name: 'thalia', 
-      title: 'Thalia', 
-      subtitle: 'Grace of Good Cheer', 
-      description: 'Thalia, in Greek religion, one of the nine Muses, patron of comedy; also, according to the Greek poet Hesiod, a Grace (one of a group of goddesses of fertility). She is the mother of the Corybantes, celebrants of the Great Mother of the Gods, Cybele, the father being Apollo, a god related to music and dance. In her hands she carried the comic mask and the shepherd\'s staff.' 
-    },    { 
-      name: 'euphrosyne', 
-      title: 'Euphrosyne', 
-      subtitle: 'Grace of Mirth', 
-      description: 'Euphrosyne is a Goddess of Good Cheer, Joy and Mirth. Her name is the female version of a Greek word euphrosynos, which means "merriment". The Greek poet Pindar states that these goddesses were created to fill the world with pleasant moments and good will. Usually the Charites attended the goddess of beauty Aphrodite.' 
+      name: 'development', 
+      title: 'Development', 
+      subtitle: 'Robust Solutions', 
+      description: 'Our development expertise brings designs to life with robust, scalable solutions. We leverage cutting-edge technologies and best practices to build fast, secure, and maintainable applications that perform flawlessly across all platforms.' 
+    },
+    { 
+      name: 'innovation', 
+      title: 'Innovation', 
+      subtitle: 'Future-Forward Technology', 
+      description: 'We push boundaries with emerging technologies and creative solutions. Our innovation-driven approach ensures your project stays ahead of the curve, incorporating the latest trends in web development and AI integration.' 
     }
   ];
   // Handle loading completion - simulate the original loading experience
@@ -320,7 +318,7 @@ export default function ThreeJSClient() {
             <div></div>
             <div></div>
           </div>
-          <div className="loading-text">Loading Three Graces</div>
+          <div className="loading-text">Loading VeBuild</div>
         </div>
       )}      {/* FIXED 3D CANVAS - positioned like a picture, never moves with scroll */}      <div id="canvas-container" style={{ 
         position: 'fixed', 
@@ -346,53 +344,53 @@ export default function ThreeJSClient() {
           }}
           scene={{ background: new Color('#000000') }} // Set scene background to black
         >
-          <Scene selectedGrace={selectedGrace} onIntroComplete={() => setIntroComplete(true)} />
-        </Canvas>        {/* Header - exact replica from original */}
+          <Scene selectedService={selectedService} onIntroComplete={() => setIntroComplete(true)} />
+        </Canvas>        {/* Header - updated for web development */}
         <header className={introComplete ? 'show' : ''}>
-          <div className="subtitle">Dreams become reality</div>
+          <div className="subtitle">Innovation through code</div>
         </header>
         
-        {/* Navigation - exact replica from original */}
+        {/* Navigation - updated for services */}
         <div className={`nav-container ${introComplete ? 'show' : ''}`}>
           <div className="grace-nav">
-            {graces.map((grace) => (
+            {services.map((service) => (
               <button
-                key={grace.name}
-                onClick={() => setSelectedGrace(selectedGrace === grace.name ? null : grace.name)}
+                key={service.name}
+                onClick={() => setSelectedService(selectedService === service.name ? null : service.name)}
                 className={`grace-btn magnetic ${
-                  selectedGrace === grace.name ? 'active' : ''
+                  selectedService === service.name ? 'active' : ''
                 }`}
               >
-                <div className="title">{grace.title}</div>
-                <div className="subtitle">{grace.subtitle}</div>
+                <div className="title">{service.title}</div>
+                <div className="subtitle">{service.subtitle}</div>
               </button>
             ))}
           </div>
         </div>
 
-        {/* Info Panel - exact replica from original */}
-        <div className={`info-panel ${selectedGrace ? 'show' : ''}`}>
+        {/* Info Panel - updated for services */}
+        <div className={`info-panel ${selectedService ? 'show' : ''}`}>
           <button
             className="close-btn"
-            onClick={() => setSelectedGrace(null)}
+            onClick={() => setSelectedService(null)}
           >
             ×
           </button>
-          {graces.map((grace) => 
-            selectedGrace === grace.name && (
-              <div key={grace.name}>
-                <h3>{grace.title}</h3>
-                <div className="grace-subtitle">{grace.subtitle}</div>
-                <p>{grace.description}</p>
+          {services.map((service) => 
+            selectedService === service.name && (
+              <div key={service.name}>
+                <h3>{service.title}</h3>
+                <div className="grace-subtitle">{service.subtitle}</div>
+                <p>{service.description}</p>
               </div>
             )
           )}
         </div>
 
-        {/* Controls Hint - exact replica from original */}
+        {/* Controls Hint - updated text */}
         <div className={`controls-hint ${introComplete ? 'show' : ''}`}>
           Move mouse to explore<br />
-          Click graces to learn more
+          Click services to learn more
         </div>
       </div>
     </>

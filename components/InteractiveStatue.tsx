@@ -144,7 +144,7 @@ function AnimatedLights() {
   );
 }
 
-export default function InteractiveStatue({ selectedGoddess }: { selectedGoddess: 'aglaea' | 'thalia' | 'euphre' }) {
+export default function InteractiveStatue({ selectedService }: { selectedService: 'design' | 'development' | 'innovation' }) {
   const [isLoading, setIsLoading] = useState(true);
   const [cameraPosition, setCameraPosition] = useState<[number, number, number]>([1.9, 2.7, 2.7]);
   const [cameraRotation, setCameraRotation] = useState<[number, number, number]>([0, 1.1, 0]);
@@ -152,8 +152,8 @@ export default function InteractiveStatue({ selectedGoddess }: { selectedGoddess
   
   // Debug log to ensure component is rendering
   useEffect(() => {
-    console.log('InteractiveStatue component mounted with goddess:', selectedGoddess);
-  }, [selectedGoddess]);
+    console.log('InteractiveStatue component mounted with service:', selectedService);
+  }, [selectedService]);
 
   // Check if second statue should be visible based on scroll position
   useEffect(() => {
@@ -174,24 +174,23 @@ export default function InteractiveStatue({ selectedGoddess }: { selectedGoddess
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Handle goddess selection - match original implementation exactly
+  // Handle service selection - match original implementation exactly
   useEffect(() => {
-    console.log('Switching to goddess:', selectedGoddess);
+    console.log('Switching to service:', selectedService);
     let position: [number, number, number];
     let rotation: [number, number, number];
-    
-    switch (selectedGoddess) {
-      case 'aglaea':
+      switch (selectedService) {
+      case 'design':
         // Right Grace - EXACT original values
         position = [1.9, 2.7, 2.7];
         rotation = [0, 1.1, 0];
         break;
-      case 'thalia':
+      case 'development':
         // Center Grace - EXACT original values  
         position = [0.95, 3.4, 3.4];
         rotation = [0, 0.1, 0];
         break;
-      case 'euphre':
+      case 'innovation':
         // Left Grace - EXACT original values
         position = [-0.95, 2.7, 3.4];
         rotation = [0, -0.5, 0];
@@ -202,7 +201,7 @@ export default function InteractiveStatue({ selectedGoddess }: { selectedGoddess
     }
     
     setCameraPosition(position);
-    setCameraRotation(rotation);  }, [selectedGoddess]);
+    setCameraRotation(rotation);  }, [selectedService]);
 
   // Only render when visible
   if (!shouldBeVisible) {
