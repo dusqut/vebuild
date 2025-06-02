@@ -4,7 +4,7 @@ import React, { Suspense, useState, useRef, useEffect } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useGLTF, ContactShadows } from '@react-three/drei';
 import { MeshPhongMaterial, Vector3 } from 'three';
- import { Tween, Easing, update } from 'three/examples/jsm/libs/tween.module.js';
+import * as TWEEN from '@tweenjs/tween.js';
 
 // Camera Animation Hook
 function CameraAnimator({ targetPosition, targetRotation }: { 
@@ -12,20 +12,19 @@ function CameraAnimator({ targetPosition, targetRotation }: {
   targetRotation: [number, number, number] 
 }) {
   const { camera } = useThree();
-
   useEffect(() => {    // Animate camera position
-    new Tween(camera.position)
+    new TWEEN.Tween(camera.position)
       .to(new Vector3(...targetPosition), 1800)
-      .easing(Easing.Quadratic.InOut)
+      .easing(TWEEN.Easing.Quadratic.InOut)
       .start();
 
     // Animate camera rotation
-    new Tween(camera.rotation)
+    new TWEEN.Tween(camera.rotation)
       .to({ x: targetRotation[0], y: targetRotation[1], z: targetRotation[2] }, 1800)
-      .easing(Easing.Quadratic.InOut)
+      .easing(TWEEN.Easing.Quadratic.InOut)
       .start();
   }, [targetPosition, targetRotation, camera]);  useFrame(() => {
-    update();
+    TWEEN.update();
   });
 
   return null;
@@ -37,10 +36,15 @@ function CameraAnimator({ targetPosition, targetRotation }: {
 // Interactive statue model - matches original implementation exactly
 function InteractiveGracesModel() {
   const { scene } = useGLTF('/models/gltf/graces-draco2.glb');
+  const clonedSceneRef = useRef<any>(null);
   
   useEffect(() => {
+    // Clone the scene to avoid conflicts with ThreeJSClient component
+    const clonedScene = scene.clone();
+    clonedSceneRef.current = clonedScene;
+    
     // Apply material modifications exactly like original - replace with MeshPhongMaterial
-    scene.traverse((obj: any) => {
+    clonedScene.traverse((obj: any) => {
       if (obj.isMesh) {
         const oldMaterial = obj.material;
         // Create new MeshPhongMaterial with same properties but lower shininess
@@ -56,12 +60,24 @@ function InteractiveGracesModel() {
     });
 
     // Set the proper scale and position to match original - no rotation animation
-    scene.scale.set(1.3, 1.3, 1.3);
-    scene.position.set(0, -1.8, 0);
+    clonedScene.scale.set(1.3, 1.3, 1.3);
+    clonedScene.position.set(0, -1.8, 0);
+    
+    return () => {
+      // Cleanup cloned scene
+      if (clonedSceneRef.current) {
+        clonedSceneRef.current.traverse((obj: any) => {
+          if (obj.isMesh) {
+            if (obj.material.dispose) obj.material.dispose();
+            if (obj.geometry.dispose) obj.geometry.dispose();
+          }
+        });
+      }
+    };
   }, [scene]);
 
-  // Return the model DIRECTLY, no wrapping group - this matches original scene.add(gltf.scene)
-  return <primitive object={scene} />;
+  // Return the cloned model
+  return clonedSceneRef.current ? <primitive object={clonedSceneRef.current} /> : null;
 }
 
 // Animated lights with mouse tracking - exact same as main statue
@@ -116,12 +132,40 @@ function AnimatedLights() {
   );
 }
 
-export default function InteractiveStatue() {
+export default function InteractiveStatue({ selectedGoddess }: { selectedGoddess: 'aglaea' | 'thalia' | 'euphre' }) {
   const [isLoading, setIsLoading] = useState(true);
   const [cameraPosition, setCameraPosition] = useState<[number, number, number]>([1.9, 2.7, 2.7]);
   const [cameraRotation, setCameraRotation] = useState<[number, number, number]>([0, 1.1, 0]);
 
   // Handle goddess selection - match original implementation exactly
+  useEffect(() => {
+    let position: [number, number, number];
+    let rotation: [number, number, number];
+    
+    switch (selectedGoddess) {
+      case 'aglaea':
+        // Right Grace - EXACT original values
+        position = [1.9, 2.7, 2.7];
+        rotation = [0, 1.1, 0];
+        break;
+      case 'thalia':
+        // Center Grace - EXACT original values  
+        position = [0.95, 3.4, 3.4];
+        rotation = [0, 0.1, 0];
+        break;
+      case 'euphre':
+        // Left Grace - EXACT original values
+        position = [-0.95, 2.7, 3.4];
+        rotation = [0, -0.5, 0];
+        break;
+      default:
+        position = [1.9, 2.7, 2.7];
+        rotation = [0, 1.1, 0];
+    }
+    
+    setCameraPosition(position);
+    setCameraRotation(rotation);
+  }, [selectedGoddess]);
   useEffect(() => {
     const handleGoddessClick = (goddessId: string, content: string, position: [number, number, number], rotation: [number, number, number]) => {
       // Update content - using 'content' id like original

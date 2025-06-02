@@ -17,10 +17,15 @@ useGLTF.preload('/models/gltf/graces-draco2.glb');
 // Fixed statue component - this never moves, matches original scene.add(gltf.scene)
 function GracesModel() {
   const { scene } = useGLTF('/models/gltf/graces-draco2.glb');
+  const clonedSceneRef = useRef<any>(null);
   
   useEffect(() => {
+    // Clone the scene to avoid conflicts with InteractiveStatue component
+    const clonedScene = scene.clone();
+    clonedSceneRef.current = clonedScene;
+    
     // Apply material modifications exactly like original - replace with MeshPhongMaterial
-    scene.traverse((obj: any) => {
+    clonedScene.traverse((obj: any) => {
       if (obj.isMesh) {
         const oldMaterial = obj.material;
         // Create new MeshPhongMaterial with same properties but lower shininess
@@ -37,12 +42,24 @@ function GracesModel() {
           oldMaterial.dispose();
         }
       }    });    // Set the proper scale and position to match original - STATUE STAYS FIXED AT CENTER
-    scene.scale.set(1.3, 1.3, 1.3);
-    scene.position.set(0, -1.8, 0);
+    clonedScene.scale.set(1.3, 1.3, 1.3);
+    clonedScene.position.set(0, -1.8, 0);
+    
+    return () => {
+      // Cleanup cloned scene
+      if (clonedSceneRef.current) {
+        clonedSceneRef.current.traverse((obj: any) => {
+          if (obj.isMesh) {
+            if (obj.material.dispose) obj.material.dispose();
+            if (obj.geometry.dispose) obj.geometry.dispose();
+          }
+        });
+      }
+    };
   }, [scene]);
 
-  // Return the model DIRECTLY, no wrapping group - this matches original scene.add(gltf.scene)
-  return <primitive object={scene} />;
+  // Return the cloned model
+  return clonedSceneRef.current ? <primitive object={clonedSceneRef.current} /> : null;
 }
 
 // Camera controller that manages ONLY the camera group movement (matches original cameraGroup structure)
@@ -276,12 +293,18 @@ export default function ThreeJSClient() {
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
-      const firstSectionHeight = window.innerHeight; // Approximate height of first section
+      // First section height = calc(100vh - 80px) + 100px margin = 100vh + 20px
+      const firstSectionHeight = window.innerHeight + 20;
       
-      // Hide the first statue when scrolled past the first section
-      setIsVisible(scrollY < firstSectionHeight * 0.8);
+      // Hide the first statue when scrolled past 80% of the first section
+      const shouldBeVisible = scrollY < firstSectionHeight * 0.8;
+      console.log('First statue visibility:', { scrollY, firstSectionHeight, shouldBeVisible });
+      setIsVisible(shouldBeVisible);
     };
 
+    // Initial check
+    handleScroll();
+    
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
