@@ -17,9 +17,19 @@ export default function Home() {
   return (
     <ErrorBoundary>
       <div className="page">
-        <Navbar />
-        <div className="first">
+        <Navbar />        <div className="first">
           <ThreeJSClient />
+          <div className="hero-title-section">
+            <div className="hero-title-container">
+              <h1 className="hero-main-title">Building Tomorrow, Today</h1>
+              <p className="hero-subtitle">Where Innovation Meets Artistry</p>
+              <div className="hero-divider"></div>
+              <p className="hero-description">
+                Transform your vision into stunning digital reality with VeBuild's 
+                expert web development services
+              </p>
+            </div>
+          </div>
         </div>
         <div className="second">
           <div className="second-container">

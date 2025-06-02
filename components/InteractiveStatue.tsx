@@ -51,9 +51,13 @@ function InteractiveGracesModel() {
       </mesh>
     );
   }
-
   return (
-    <group ref={groupRef} scale={[1.2, 1.2, 1.2]} position={[1.1, -2, 0.2]}>
+    <group 
+      ref={groupRef} 
+      scale={[2,2,2]} 
+      position={[1.5, -3.2, 0.5]}
+      rotation={[-Math.PI / 8, Math.PI / 4, 0]} // [x, y, z] rotation in radians
+    >
       <primitive object={clonedScene} />
     </group>
   );
