@@ -7,12 +7,28 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch; /* Enable momentum scrolling on iOS */
+  overflow-x: hidden;
+  /* Additional mobile optimizations */
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  touch-action: pan-y; /* Allow vertical scrolling, prevent horizontal */
+}
+
 body {
   font-family: "Josefin Sans", sans-serif;
   background: #000;
   overflow-x: hidden;
   overflow-y: auto;
   position: relative; /* Ensure body positioning is correct */
+  -webkit-overflow-scrolling: touch; /* Enable momentum scrolling on iOS */
+  overscroll-behavior: none; /* Prevent pull-to-refresh on mobile */
+  /* Additional mobile performance optimizations */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  will-change: scroll-position; /* Hint for GPU acceleration */
 }
 
 /* Canvas Container - FIXED positioning for first statue */
@@ -24,6 +40,10 @@ body {
   height: calc(100vh - 100px); /* Subtract increased navbar gap */
   background: #000000; /* Ensure dark background */
   pointer-events: auto; /* Allow interaction with statue */
+  /* Performance optimizations */
+  transform: translateZ(0); /* Force hardware acceleration */
+  -webkit-transform: translateZ(0);
+  will-change: transform; /* Hint for GPU acceleration */
 }
 
 .webgl {
@@ -34,6 +54,10 @@ body {
   height: calc(100vh - 100px); /* Subtract increased navbar gap */
   outline: none;
   background: #000000; /* Dark canvas background */
+  /* Performance optimizations */
+  transform: translateZ(0); /* Force hardware acceleration */
+  -webkit-transform: translateZ(0);
+  will-change: transform; /* Hint for GPU acceleration */
 }
 
 /**
@@ -244,6 +268,10 @@ body {
   padding: 0;
   pointer-events: none; /* Allow clicks to pass through to text content */
   overflow: hidden;
+  /* Performance optimizations */
+  transform: translateZ(0); /* Force hardware acceleration */
+  -webkit-transform: translateZ(0);
+  will-change: transform; /* Hint for GPU acceleration */
 }
 
 .third {
@@ -1508,5 +1536,151 @@ body {
   .hero-description {
     font-size: 0.9rem;
     line-height: 1.5;
+  }
+}
+
+/* Mobile Optimization and Smooth Scrolling */
+@media (max-width: 768px) {
+  /* Enhanced mobile scrolling */
+  html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y; /* Allow vertical scrolling, prevent horizontal */
+    /* Prevent zoom on input focus */
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+  
+  body {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain; /* Prevent bounce on iOS */
+    touch-action: pan-y;
+    /* Improve scroll performance */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Optimize fixed elements for mobile */
+  #canvas-container {
+    position: fixed;
+    top: 80px; /* Reduced for mobile */
+    height: calc(100vh - 80px);
+    -webkit-transform: translateZ(0); /* Hardware acceleration */
+    transform: translateZ(0);
+  }
+  
+  .webgl {
+    position: fixed !important;
+    top: 80px; /* Reduced for mobile */
+    height: calc(100vh - 80px);
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+    /* Mobile section optimization */
+  .first {
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height for mobile */
+    margin-top: 80px;
+    -webkit-overflow-scrolling: touch;
+    /* Fix iOS Safari viewport issues */
+    height: -webkit-fill-available;
+  }
+  
+  .second {
+    min-height: 100vh;
+    min-height: 100dvh;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    /* Fix iOS Safari viewport issues */
+    height: -webkit-fill-available;
+  }
+  
+  .second-container {
+    height: 100vh;
+    height: 100dvh;
+    padding: 0 5%; /* Reduced padding for mobile */
+    -webkit-overflow-scrolling: touch;
+    /* Improve touch responsiveness */
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .third {
+    min-height: 100vh;
+    min-height: 100dvh;
+    -webkit-overflow-scrolling: touch;
+    /* Fix iOS Safari viewport issues */
+    height: -webkit-fill-available;
+  }
+  
+  /* Interactive statue mobile optimization */
+  #canvas-container-details {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Text content mobile optimization */
+  .second-container > ul {
+    margin: 0px 0px 30px 20px; /* Reduced margin for mobile */
+  }
+  
+  .second-container > ul > li {
+    font-size: 1.8rem; /* Slightly smaller for mobile */
+    margin-bottom: 15px;
+  }
+  
+  .second-container > p {
+    font-size: 0.9rem; /* Adjusted for mobile readability */
+    line-height: 1.6;
+    max-width: 90%; /* Ensure text doesn't go edge to edge */
+  }
+}
+
+@media (max-width: 480px) {
+  /* Extra small mobile devices */
+  .second-container > ul > li {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+  }
+  
+  .second-container > p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  
+  .second-container {
+    padding: 0 3%;
+  }
+}
+
+/* Touch optimization for all interactive elements */
+@media (hover: none) and (pointer: coarse) {
+  /* This targets touch devices */
+  .second-container > ul > li {
+    cursor: pointer;
+    -webkit-tap-highlight-color: rgba(255, 255, 255, 0.1);
+    touch-action: manipulation;
+    /* Improve touch responsiveness */
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+  }
+  
+  .second-container > ul > li:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+  }
+  
+  /* Optimize all interactive elements for touch */
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+  
+  /* Improve scroll momentum on touch devices */
+  .page {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
   }
 }
