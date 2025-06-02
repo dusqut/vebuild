@@ -22,7 +22,6 @@ body {
   left: 0;
   width: 100%;
   height: calc(100vh - 100px); /* Subtract increased navbar gap */
-  z-index: 1;
   background: #000000; /* Ensure dark background */
   pointer-events: auto; /* Allow interaction with statue */
 }
@@ -35,7 +34,6 @@ body {
   height: calc(100vh - 100px); /* Subtract increased navbar gap */
   outline: none;
   background: #000000; /* Dark canvas background */
-  z-index: 1;
 }
 
 /**
@@ -154,9 +152,9 @@ body {
   position: relative;
   width: 100%;
   height: calc(100vh - 80px); /* Subtract navbar height */
-  background: #000000; /* Changed to pure black for darker appearance */
+  background: transparent; /* Completely transparent to let canvas show through */
   overflow: hidden;
-  z-index: 2; /* Ensure content is above the fixed canvas */
+  z-index: 0; /* Below canvas */
   margin-top: 100px; /* Increased margin to create more gap */
 }
 
@@ -239,7 +237,7 @@ body {
   top: 0;
   left: 0;
   outline: none;
-  z-index: 0;
+  z-index: 3; /* Between first statue (z:1 when hidden) and first statue (z:5 when visible) */
   height: 100%;
   width: 100%;
   margin: 0;

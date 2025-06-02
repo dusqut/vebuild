@@ -302,7 +302,7 @@ export default function ThreeJSClient() {
       )}      {/* FIXED 3D CANVAS - positioned like a picture, never moves with scroll */}
       <div id="canvas-container" style={{ 
         position: 'fixed', 
-        zIndex: 1,
+        zIndex: isVisible ? 5 : 1, // Higher when visible, lower when not
         opacity: isVisible ? 1 : 0,
         pointerEvents: isVisible ? 'auto' : 'none',
         transition: 'opacity 0.5s ease'

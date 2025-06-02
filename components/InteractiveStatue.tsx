@@ -174,10 +174,8 @@ export default function InteractiveStatue() {
       thaliaElement?.removeEventListener('click', thaliaHandler);
       euphreElement?.removeEventListener('click', euphreHandler);
     };
-  }, []);
-
-  return (
-    <div className="interactive-statue-container">
+  }, []);  return (
+    <>
       <Canvas
         camera={{ 
           position: cameraPosition, 
@@ -207,8 +205,7 @@ export default function InteractiveStatue() {
             scale={10} 
             blur={2.0}
             color="#000000"
-          />
-        </Suspense>
+          />        </Suspense>
       </Canvas>
       
       {isLoading && (
@@ -217,6 +214,6 @@ export default function InteractiveStatue() {
           <p>Loading Interactive Statue...</p>
         </div>
       )}
-    </div>
+    </>
   );
 }
