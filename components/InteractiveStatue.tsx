@@ -44,7 +44,7 @@ function InteractiveGracesModel() {
   );
 }
 
-// Animated lights with mouse tracking - same as main statue
+// Animated lights with mouse tracking - exact same as main statue
 function AnimatedLights() {
   const lightRef = useRef<any>(null);
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
@@ -54,30 +54,21 @@ function AnimatedLights() {
       const parallaxX = cursor.x;
       const parallaxY = cursor.y;
       
-      // Same parallax calculations as main statue
+      // EXACT original parallax calculations from main statue
       lightRef.current.position.y -= (parallaxY * 9 + lightRef.current.position.y - 2) * delta;
       lightRef.current.position.x += (parallaxX * 8 - lightRef.current.position.x) * 2 * delta;
       lightRef.current.intensity = 2.7;
     }
   });
 
-  // Mouse tracking - responds to mouse position over the interactive statue area
+  // Mouse tracking - EXACT original cursor calculation (global window tracking)
   useEffect(() => {
     const handleMouseMove = (event: MouseEvent) => {
-      // Get the interactive statue container bounds
-      const container = document.querySelector('.interactive-statue-container');
-      if (container) {
-        const rect = container.getBoundingClientRect();
-        // Check if mouse is within the interactive statue area
-        if (event.clientX >= rect.left && event.clientX <= rect.right &&
-            event.clientY >= rect.top && event.clientY <= rect.bottom) {
-          // Calculate relative position within the statue container
-          setCursor({
-            x: (event.clientX - rect.left) / rect.width - 0.5,
-            y: (event.clientY - rect.top) / rect.height - 0.5
-          });
-        }
-      }
+      // EXACT original calculations: cursor.x = event.clientX / window.innerWidth -0.5
+      setCursor({
+        x: event.clientX / window.innerWidth - 0.5,
+        y: event.clientY / window.innerHeight - 0.5
+      });
     };
 
     document.addEventListener('mousemove', handleMouseMove);
@@ -86,7 +77,7 @@ function AnimatedLights() {
 
   return (
     <>
-      <ambientLight intensity={0.08} />
+      {/* Original lighting intensity - exact original values */}
       <directionalLight 
         position={[-100, 0, -100]} 
         intensity={0.08}

@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import ErrorBoundary from '../components/ErrorBoundary';
 import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 
 const ThreeJSClient = dynamic(() => import('../components/ThreeJSClient'), {
   ssr: false,
@@ -48,12 +49,12 @@ export default function Home() {
               <div className="footer">
                 <p>Empowering businesses with innovative web solutions</p>
               </div>
-            </div>
-            <div className="third-statue">
+            </div>            <div className="third-statue">
               <InteractiveStatue />
             </div>
           </div>
         </div>
+        <Footer />
       </div>
     </ErrorBoundary>
   );
