@@ -26,10 +26,9 @@ export default function Home() {
   return (
     <ErrorBoundary>
       <div className="page">
-        <Navbar />
-        <div className="first">
-          <ThreeJSClient />
-          <div className="hero-title-section">            
+        <Navbar />        <div className="first">
+          <ThreeJSClient key="main-statue" />
+          <div className="hero-title-section">
             <div className="hero-title-container">
               <h1 className="hero-main-title">Building Tomorrow, Today</h1>
               <p className="hero-subtitle">Where Innovation Meets Artistry</p>
@@ -62,9 +61,8 @@ export default function Home() {
               </li>
             </ul>
             <p id="content">{goddessData[selectedGoddess]}</p>
-          </div>
-          <div id="canvas-container-details">
-            <InteractiveStatue selectedGoddess={selectedGoddess} />
+          </div>          <div id="canvas-container-details">
+            <InteractiveStatue key="interactive-statue" selectedGoddess={selectedGoddess} />
           </div>
         </div>
         <div className="third">

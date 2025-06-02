@@ -180,7 +180,8 @@ body {
   padding: 0 10%;
   flex-direction: column;
   justify-content: center;
-  z-index: 2;
+  z-index: 5; /* Higher than statue (z-index: 1) */
+  position: relative; /* Ensure z-index takes effect */
   background: radial-gradient(circle at 90% center, rgba(5,5,5,0) 30%, #141414 70%);
 }
 
@@ -232,17 +233,16 @@ body {
 }
 
 #canvas-container-details {
-  pointer-events: none;
   position: absolute;
   top: 0;
   left: 0;
   outline: none;
-  z-index: 3; /* Between first statue (z:1 when hidden) and first statue (z:5 when visible) */
+  z-index: 1; /* Behind the text content which has z-index: 2 */
   height: 100%;
   width: 100%;
   margin: 0;
   padding: 0;
-  pointer-events: all;
+  pointer-events: none; /* Allow clicks to pass through to text content */
   overflow: hidden;
 }
 

@@ -18,10 +18,10 @@ useGLTF.preload('/models/gltf/graces-draco2.glb');
 function GracesModel() {
   const { scene } = useGLTF('/models/gltf/graces-draco2.glb');
   const clonedSceneRef = useRef<any>(null);
-  
-  useEffect(() => {
+    useEffect(() => {
     // Clone the scene to avoid conflicts with InteractiveStatue component
     const clonedScene = scene.clone();
+    clonedScene.name = 'MainStatueScene'; // Add unique name
     clonedSceneRef.current = clonedScene;
     
     // Apply material modifications exactly like original - replace with MeshPhongMaterial
@@ -296,8 +296,8 @@ export default function ThreeJSClient() {
       // First section height = calc(100vh - 80px) + 100px margin = 100vh + 20px
       const firstSectionHeight = window.innerHeight + 20;
       
-      // Hide the first statue when scrolled past 80% of the first section
-      const shouldBeVisible = scrollY < firstSectionHeight * 0.8;
+      // Hide the first statue when scrolled past 50% of the first section for cleaner transition
+      const shouldBeVisible = scrollY < firstSectionHeight * 0.5;
       console.log('First statue visibility:', { scrollY, firstSectionHeight, shouldBeVisible });
       setIsVisible(shouldBeVisible);
     };
@@ -322,10 +322,9 @@ export default function ThreeJSClient() {
           </div>
           <div className="loading-text">Loading Three Graces</div>
         </div>
-      )}      {/* FIXED 3D CANVAS - positioned like a picture, never moves with scroll */}
-      <div id="canvas-container" style={{ 
+      )}      {/* FIXED 3D CANVAS - positioned like a picture, never moves with scroll */}      <div id="canvas-container" style={{ 
         position: 'fixed', 
-        zIndex: isVisible ? 5 : 1, // Higher when visible, lower when not
+        zIndex: isVisible ? 5 : -1, // Negative z-index when hidden to ensure it's behind everything
         opacity: isVisible ? 1 : 0,
         pointerEvents: isVisible ? 'auto' : 'none',
         transition: 'opacity 0.5s ease'

@@ -3,7 +3,7 @@
 import React, { Suspense, useState, useRef, useEffect } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useGLTF, ContactShadows } from '@react-three/drei';
-import { MeshPhongMaterial, Vector3 } from 'three';
+import { MeshPhongMaterial, Vector3, Color } from 'three';
 import * as TWEEN from '@tweenjs/tween.js';
 
 // Camera Animation Hook
@@ -37,31 +37,44 @@ function CameraAnimator({ targetPosition, targetRotation }: {
 function InteractiveGracesModel() {
   const { scene } = useGLTF('/models/gltf/graces-draco2.glb');
   const clonedSceneRef = useRef<any>(null);
-  
-  useEffect(() => {
-    // Clone the scene to avoid conflicts with ThreeJSClient component
-    const clonedScene = scene.clone();
-    clonedSceneRef.current = clonedScene;
+  const [isReady, setIsReady] = useState(false);
+    useEffect(() => {
+    if (!scene) {
+      console.log('InteractiveGracesModel: Scene not yet loaded');
+      return;
+    }
     
-    // Apply material modifications exactly like original - replace with MeshPhongMaterial
-    clonedScene.traverse((obj: any) => {
-      if (obj.isMesh) {
-        const oldMaterial = obj.material;
-        // Create new MeshPhongMaterial with same properties but lower shininess
-        obj.material = new MeshPhongMaterial({
-          shininess: 45,
-          color: oldMaterial.color || 0xffffff,
-          map: oldMaterial.map || null,
-          normalMap: oldMaterial.normalMap || null,
-          transparent: oldMaterial.transparent || false,
-          opacity: oldMaterial.opacity || 1
-        });
-      }
-    });
+    console.log('InteractiveGracesModel: Starting to load...');
+    try {
+      // Clone the scene to avoid conflicts with ThreeJSClient component
+      const clonedScene = scene.clone();
+      clonedScene.name = 'InteractiveStatueScene'; // Add unique name
+      clonedSceneRef.current = clonedScene;
+      
+      // Apply material modifications exactly like original - replace with MeshPhongMaterial
+      clonedScene.traverse((obj: any) => {
+        if (obj.isMesh) {
+          const oldMaterial = obj.material;
+          // Create new MeshPhongMaterial with same properties but lower shininess
+          obj.material = new MeshPhongMaterial({
+            shininess: 45,
+            color: oldMaterial.color || 0xffffff,
+            map: oldMaterial.map || null,
+            normalMap: oldMaterial.normalMap || null,
+            transparent: oldMaterial.transparent || false,
+            opacity: oldMaterial.opacity || 1
+          });
+        }
+      });
 
-    // Set the proper scale and position to match original - no rotation animation
-    clonedScene.scale.set(1.3, 1.3, 1.3);
-    clonedScene.position.set(0, -1.8, 0);
+      // Set the proper scale and position to match original - no rotation animation
+      clonedScene.scale.set(1.3, 1.3, 1.3);
+      clonedScene.position.set(0, -1.8, 0);
+        console.log('InteractiveGracesModel: Model loaded and positioned successfully');
+      setIsReady(true);
+    } catch (err) {
+      console.error('InteractiveGracesModel: Error processing model:', err);
+    }
     
     return () => {
       // Cleanup cloned scene
@@ -70,14 +83,13 @@ function InteractiveGracesModel() {
           if (obj.isMesh) {
             if (obj.material.dispose) obj.material.dispose();
             if (obj.geometry.dispose) obj.geometry.dispose();
-          }
-        });
+          }        });
       }
     };
   }, [scene]);
 
-  // Return the cloned model
-  return clonedSceneRef.current ? <primitive object={clonedSceneRef.current} /> : null;
+  // Return the cloned model only when ready
+  return isReady && clonedSceneRef.current ? <primitive object={clonedSceneRef.current} /> : null;
 }
 
 // Animated lights with mouse tracking - exact same as main statue
@@ -136,9 +148,35 @@ export default function InteractiveStatue({ selectedGoddess }: { selectedGoddess
   const [isLoading, setIsLoading] = useState(true);
   const [cameraPosition, setCameraPosition] = useState<[number, number, number]>([1.9, 2.7, 2.7]);
   const [cameraRotation, setCameraRotation] = useState<[number, number, number]>([0, 1.1, 0]);
+  const [shouldBeVisible, setShouldBeVisible] = useState(false);
+  
+  // Debug log to ensure component is rendering
+  useEffect(() => {
+    console.log('InteractiveStatue component mounted with goddess:', selectedGoddess);
+  }, [selectedGoddess]);
+
+  // Check if second statue should be visible based on scroll position
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      const firstSectionHeight = window.innerHeight + 20;
+      
+      // Show second statue when scrolled past 50% of first section
+      const visible = scrollY >= firstSectionHeight * 0.5;
+      console.log('Second statue visibility:', { scrollY, firstSectionHeight, visible });
+      setShouldBeVisible(visible);
+    };
+
+    // Initial check
+    handleScroll();
+    
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   // Handle goddess selection - match original implementation exactly
   useEffect(() => {
+    console.log('Switching to goddess:', selectedGoddess);
     let position: [number, number, number];
     let rotation: [number, number, number];
     
@@ -164,62 +202,21 @@ export default function InteractiveStatue({ selectedGoddess }: { selectedGoddess
     }
     
     setCameraPosition(position);
-    setCameraRotation(rotation);
-  }, [selectedGoddess]);
-  useEffect(() => {
-    const handleGoddessClick = (goddessId: string, content: string, position: [number, number, number], rotation: [number, number, number]) => {
-      // Update content - using 'content' id like original
-      const contentElement = document.getElementById('content');
-      if (contentElement) {
-        contentElement.textContent = content;
-      }
+    setCameraRotation(rotation);  }, [selectedGoddess]);
 
-      // Update active state - remove goddess-item class names
-      document.querySelectorAll('.second-container > ul > li').forEach(item => item.classList.remove('active'));
-      document.getElementById(goddessId)?.classList.add('active');
-
-      // Update camera
-      setCameraPosition(position);
-      setCameraRotation(rotation);
-    };
-
-    // Add event listeners - match original exactly
-    const aglaeaElement = document.getElementById('aglaea');
-    const thaliaElement = document.getElementById('thalia');
-    const euphreElement = document.getElementById('euphre');
-
-    const aglaeaHandler = () => handleGoddessClick(
-      'aglaea',
-      'She was venerated as the goddess of beauty, splendor, glory, magnificence, and adornment. She is the youngest of the Charites according to Hesiod. Aglaea is one of three daughters of Zeus and either the Oceanid Eurynome, or of Eunomia, the goddess of good order and lawful conduct.',
-      [1.9, 2.7, 2.7],
-      [0, 1.1, 0]
-    );
-
-    const thaliaHandler = () => handleGoddessClick(
-      'thalia',
-      'Thalia, in Greek religion, one of the nine Muses, patron of comedy; also, according to the Greek poet Hesiod, a Grace (one of a group of goddesses of fertility). She is the mother of the Corybantes, celebrants of the Great Mother of the Gods, Cybele, the father being Apollo, a god related to music and dance. In her hands she carried the comic mask and the shepherd\'s staff.',
-      [-0.9, 3.1, 2.6],
-      [0, -0.1, 0]
-    );
-
-    const euphreHandler = () => handleGoddessClick(
-      'euphre',
-      'Euphrosyne is a Goddess of Good Cheer, Joy and Mirth. Her name is the female version of a Greek word euphrosynos, which means "merriment". The Greek poet Pindar states that these goddesses were created to fill the world with pleasant moments and good will. Usually the Charites attended the goddess of beauty Aphrodite.',
-      [-0.4, 2.7, 1.9],
-      [0, -0.6, 0]
-    );
-
-    aglaeaElement?.addEventListener('click', aglaeaHandler);
-    thaliaElement?.addEventListener('click', thaliaHandler);
-    euphreElement?.addEventListener('click', euphreHandler);
-
-    return () => {
-      aglaeaElement?.removeEventListener('click', aglaeaHandler);
-      thaliaElement?.removeEventListener('click', thaliaHandler);
-      euphreElement?.removeEventListener('click', euphreHandler);
-    };
-  }, []);  return (
-    <>
+  // Only render when visible
+  if (!shouldBeVisible) {
+    return null;
+  }  return (
+    <div style={{ 
+      position: 'absolute', 
+      top: 0, 
+      left: 0, 
+      width: '100%', 
+      height: '100%',
+      zIndex: 1 // Behind the text content (z-index: 2)
+    }}>
+      
       <Canvas
         camera={{ 
           position: cameraPosition, 
@@ -227,20 +224,32 @@ export default function InteractiveStatue({ selectedGoddess }: { selectedGoddess
           near: 0.1,
           far: 1000 
         }}
-        className="interactive-canvas"
-        style={{ width: '100%', height: '100%', display: 'block' }}
+        className="interactive-canvas"        style={{ 
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%', 
+          height: '100%', 
+          display: 'block',
+          pointerEvents: 'auto' // Allow interaction with the statue
+        }}
         gl={{ 
           antialias: true, 
-          alpha: true,
-          preserveDrawingBuffer: true 
-        }}
-        onCreated={(state) => {
+          alpha: false,
+          preserveDrawingBuffer: true,
+          outputColorSpace: 'srgb',
+          powerPreference: 'high-performance'
+        }}        onCreated={(state) => {
+          console.log('InteractiveStatue Canvas created successfully');
+          console.log('Canvas state:', state);
           setIsLoading(false);
+          state.scene.background = new Color('#141414');
           state.camera.rotation.set(...cameraRotation);
+          console.log('Camera set to:', cameraPosition, cameraRotation);
         }}
-      >
-        <CameraAnimator targetPosition={cameraPosition} targetRotation={cameraRotation} />
+      >        <CameraAnimator targetPosition={cameraPosition} targetRotation={cameraRotation} />
         <AnimatedLights />
+        
         <Suspense fallback={null}>
           <InteractiveGracesModel />
           <ContactShadows 
@@ -253,11 +262,21 @@ export default function InteractiveStatue({ selectedGoddess }: { selectedGoddess
       </Canvas>
       
       {isLoading && (
-        <div className="interactive-loading">
+        <div style={{
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          background: 'rgba(0,0,0,0.8)',
+          color: 'white',
+          padding: '20px',
+          borderRadius: '10px',
+          zIndex: 10
+        }}>
           <div className="loading-spinner"></div>
           <p>Loading Interactive Statue...</p>
         </div>
       )}
-    </>
+    </div>
   );
 }
