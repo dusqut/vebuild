@@ -17,25 +17,22 @@ export default function Footer() {
               Empowering businesses with innovative web solutions. We create stunning, 
               high-performance websites tailored to your unique needs.
             </p>
-          </div>
-
-          {/* Services */}
+          </div>          {/* Services */}
           <div className="footer-section">
             <h3 className="footer-title">Services</h3>
             <ul className="footer-links">
-              <li><a href="#web-development">Web Development</a></li>
-              <li><a href="#ui-ux-design">UI/UX Design</a></li>
-              <li><a href="#e-commerce">E-commerce Solutions</a></li>
-              <li><a href="#maintenance">Website Maintenance</a></li>
-              <li><a href="#consulting">Technical Consulting</a></li>
+              <li><a href="/services#web-development">Web Development</a></li>
+              <li><a href="/services#ui-ux-design">UI/UX Design</a></li>
+              <li><a href="/services#e-commerce">E-commerce Solutions</a></li>
+              <li><a href="/services#maintenance">Website Maintenance</a></li>
+              <li><a href="/services#consulting">Technical Consulting</a></li>
             </ul>
-          </div>
-
-          {/* Quick Links */}
+          </div>{/* Quick Links */}
           <div className="footer-section">
             <h3 className="footer-title">Quick Links</h3>
             <ul className="footer-links">
-              <li><a href="#about">About Us</a></li>
+              <li><a href="/about">About Us</a></li>
+              <li><a href="/services">Services</a></li>
               <li><a href="#projects">Portfolio</a></li>
               <li><a href="#process">Our Process</a></li>
               <li><a href="#testimonials">Testimonials</a></li>
@@ -49,11 +46,15 @@ export default function Footer() {
             <div className="footer-contact">
               <p>
                 <span className="contact-label">Email:</span>
-                <a href="mailto:hello@vebuild.com">inquiry@vebuild.com</a>
+                <a href="mailto:inquiry@vebuild.com">inquiry@vebuild.com</a>
               </p>
               <p>
                 <span className="contact-label">WhatsApp:</span>
                 <a href="https://wa.me/31687269540">+31 (6) 872-69-540</a>
+              </p>
+              <p>
+                <span className="contact-label">Phone:</span>
+                <a href="tel:+94702047140">+94 (70) 20-47-140</a>
               </p>
               <div className="social-links">
                 <a href="#" aria-label="LinkedIn" className="social-link">
@@ -77,8 +78,8 @@ export default function Footer() {
               © {currentYear} VeBuild. All rights reserved.
             </p>
             <div className="footer-bottom-links">
-              <a href="#privacy">Privacy Policy</a>
-              <a href="#terms">Terms of Service</a>
+              <a href="/privacy">Privacy Policy</a>
+              <a href="/terms">Terms of Service</a>
             </div>
           </div>
         </div>

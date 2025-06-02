@@ -1,0 +1,606 @@
+'use client';
+
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import Navbar from '../../components/Navbar';
+import Footer from '../../components/Footer';
+
+export default function AboutPageClient() {
+  const [selectedTeamMember, setSelectedTeamMember] = useState<number | null>(null);
+
+  const teamMembers = [
+    {
+      name: "Alex Chen",
+      role: "Lead Full-Stack Developer",
+      bio: "Specializes in React, Node.js, and cloud architecture. 8+ years of experience building scalable web applications.",
+      image: "/team/alex.jpg",
+      skills: ["React", "Node.js", "AWS", "TypeScript"]
+    },
+    {
+      name: "Sarah Martinez",
+      role: "UI/UX Design Director",
+      bio: "Creative visionary with expertise in user-centered design and modern web interfaces. Award-winning designer with 10+ years experience.",
+      image: "/team/sarah.jpg",
+      skills: ["Figma", "Sketch", "Prototyping", "User Research"]
+    },
+    {
+      name: "Marcus Thompson",
+      role: "Senior DevOps Engineer",
+      bio: "Infrastructure specialist ensuring optimal performance and security. Expert in CI/CD pipelines and cloud deployment.",
+      image: "/team/marcus.jpg",
+      skills: ["Docker", "Kubernetes", "Jenkins", "Security"]
+    },
+    {
+      name: "Emma Wilson",
+      role: "Project Manager",
+      bio: "Ensures smooth project delivery and client communication. Agile certified with experience managing complex web projects.",
+      image: "/team/emma.jpg",
+      skills: ["Agile", "Project Management", "Client Relations", "Strategy"]
+    }
+  ];
+
+  const digitalSolutions = [
+    {
+      icon: "🌐",
+      title: "Custom Web Development",
+      description: "Tailored websites and web applications built with modern frameworks and best practices."
+    },
+    {
+      icon: "📱",
+      title: "Mobile-First Design",
+      description: "Responsive designs that look and perform perfectly on all devices and screen sizes."
+    },
+    {
+      icon: "🛒",
+      title: "E-commerce Solutions",
+      description: "Complete online stores with secure payment processing and inventory management."
+    },
+    {
+      icon: "⚡",
+      title: "Performance Optimization",
+      description: "Speed optimization and SEO enhancement to improve user experience and search rankings."
+    },
+    {
+      icon: "🔧",
+      title: "Maintenance & Support",
+      description: "Ongoing technical support, updates, and maintenance to keep your website running smoothly."
+    },
+    {
+      icon: "☁️",
+      title: "Cloud Integration",
+      description: "Modern cloud solutions for scalability, security, and optimal performance worldwide."
+    }
+  ];
+
+  return (
+    <div className="about-page">
+      <Navbar />
+      
+      {/* Hero Section */}
+      <section className="about-hero">
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="hero-content"
+          >
+            <h1 className="hero-title">About VeBuild</h1>
+            <p className="hero-subtitle">
+              Transforming ideas into exceptional digital experiences since 2019
+            </p>
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="about-hero-stats"
+          >
+            <div className="stat">
+              <div className="stat-number">100+</div>
+              <div className="stat-label">Projects Completed</div>
+            </div>
+            <div className="stat">
+              <div className="stat-number">5+</div>
+              <div className="stat-label">Years Experience</div>
+            </div>
+            <div className="stat">
+              <div className="stat-number">98%</div>
+              <div className="stat-label">Client Satisfaction</div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Our Story Section */}
+      <section className="our-story">
+        <div className="container">
+          <div className="section-grid">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              className="story-content"
+            >
+              <h2 className="section-title">Our Story</h2>
+              <p className="story-text">
+                Founded in 2019, VeBuild emerged from a simple belief: every business deserves 
+                a powerful digital presence that drives real results. What started as a small team 
+                of passionate developers has grown into a full-service web development agency 
+                trusted by businesses worldwide.
+              </p>
+              <p className="story-text">
+                We've successfully delivered over 100 projects, ranging from simple business 
+                websites to complex e-commerce platforms and custom web applications. Our commitment 
+                to quality, innovation, and client success has made us a preferred partner for 
+                businesses looking to establish or enhance their online presence.
+              </p>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="story-image"
+            >
+              <div className="story-image-placeholder">
+                <span>🚀</span>
+                <p>Building the future of web development</p>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Values Section */}
+      <section className="our-values">
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="section-header"
+          >
+            <h2 className="section-title">Our Values</h2>
+            <p className="section-subtitle">
+              The principles that guide everything we do
+            </p>
+          </motion.div>
+          
+          <div className="values-grid">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="value-card"
+            >
+              <div className="value-icon">💡</div>
+              <h3 className="value-title">Innovation</h3>
+              <p className="value-description">
+                We stay ahead of technology trends to deliver cutting-edge solutions
+              </p>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="value-card"
+            >
+              <div className="value-icon">🎯</div>
+              <h3 className="value-title">Quality</h3>
+              <p className="value-description">
+                Every project receives our meticulous attention to detail and quality assurance
+              </p>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="value-card"
+            >
+              <div className="value-icon">🤝</div>
+              <h3 className="value-title">Partnership</h3>
+              <p className="value-description">
+                We work as an extension of your team, committed to your success
+              </p>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="value-card"
+            >
+              <div className="value-icon">⚡</div>
+              <h3 className="value-title">Excellence</h3>
+              <p className="value-description">
+                We strive for excellence in every aspect of our work and client relationships
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us Section */}
+      <section className="why-choose-us">
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="section-header"
+          >
+            <h2 className="section-title">Why Choose VeBuild?</h2>
+            <p className="section-subtitle">
+              Discover what sets us apart in the web development industry
+            </p>
+          </motion.div>
+          
+          <div className="features-grid">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6 }}
+              whileHover={{ y: -5 }}
+              className="feature-card"
+            >
+              <div className="feature-icon">🏆</div>
+              <h3 className="feature-title">Proven Track Record</h3>
+              <p className="feature-description">
+                Over 100 successful projects with a 98% client satisfaction rate
+              </p>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              whileHover={{ y: -5 }}
+              className="feature-card"
+            >
+              <div className="feature-icon">⚡</div>
+              <h3 className="feature-title">Fast Delivery</h3>
+              <p className="feature-description">
+                Efficient development process with typical project completion in 2-6 weeks
+              </p>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              whileHover={{ y: -5 }}
+              className="feature-card"
+            >
+              <div className="feature-icon">💻</div>
+              <h3 className="feature-title">Modern Technology</h3>
+              <p className="feature-description">
+                Latest frameworks and tools ensuring future-proof, scalable solutions
+              </p>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              whileHover={{ y: -5 }}
+              className="feature-card"
+            >
+              <div className="feature-icon">🛡️</div>
+              <h3 className="feature-title">Security First</h3>
+              <p className="feature-description">
+                Built-in security measures and best practices to protect your business
+              </p>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              whileHover={{ y: -5 }}
+              className="feature-card"
+            >
+              <div className="feature-icon">📱</div>
+              <h3 className="feature-title">Mobile-First Design</h3>
+              <p className="feature-description">
+                Responsive designs that work perfectly on all devices and screen sizes
+              </p>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              whileHover={{ y: -5 }}
+              className="feature-card"
+            >
+              <div className="feature-icon">🎯</div>
+              <h3 className="feature-title">SEO Optimized</h3>
+              <p className="feature-description">
+                Built with SEO best practices to help your business rank higher in search results
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Digital Solutions Section */}
+      <section className="digital-solutions">
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="section-header"
+          >
+            <h2 className="section-title">Our Digital Solutions</h2>
+            <p className="section-subtitle">
+              Comprehensive services to meet all your web development needs
+            </p>
+          </motion.div>
+          
+          <div className="solutions-grid">
+            {digitalSolutions.map((solution, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                whileHover={{ y: -5 }}
+                className="solution-card"
+              >
+                <div className="solution-icon">{solution.icon}</div>
+                <h3 className="solution-title">{solution.title}</h3>
+                <p className="solution-description">{solution.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Team Section */}
+      <section className="our-team">
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="section-header"
+          >
+            <h2 className="section-title">Our Team</h2>
+            <p className="section-subtitle">
+              Meet the talented professionals behind VeBuild's success
+            </p>
+          </motion.div>
+          
+          <div className="team-grid">
+            {teamMembers.map((member, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                className="team-card"
+                onClick={() => setSelectedTeamMember(selectedTeamMember === index ? null : index)}
+              >
+                <div className="team-image">
+                  <div className="team-image-placeholder">
+                    {member.name.split(' ').map(n => n[0]).join('')}
+                  </div>
+                </div>
+                <div className="team-info">
+                  <h3 className="team-name">{member.name}</h3>
+                  <p className="team-role">{member.role}</p>
+                  {selectedTeamMember === index && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      className="team-details"
+                    >
+                      <p className="team-bio">{member.bio}</p>
+                      <div className="team-skills">
+                        {member.skills.map((skill, skillIndex) => (
+                          <span key={skillIndex} className="skill-tag">{skill}</span>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+          </div>        </div>
+      </section>
+
+      {/* Our Process Section */}
+      <section className="our-process">
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="section-header"
+          >
+            <h2 className="section-title">Our Process</h2>
+            <p className="section-subtitle">
+              A proven methodology that ensures successful project delivery
+            </p>
+          </motion.div>
+          
+          <div className="process-timeline">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+              className="process-step"
+            >
+              <div className="process-number">01</div>
+              <div className="process-content">
+                <h3 className="process-title">Discovery & Planning</h3>
+                <p className="process-description">
+                  We start by understanding your business goals, target audience, and project requirements 
+                  through detailed consultations and research.
+                </p>
+              </div>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="process-step reverse"
+            >
+              <div className="process-number">02</div>
+              <div className="process-content">
+                <h3 className="process-title">Design & Prototyping</h3>
+                <p className="process-description">
+                  Our design team creates wireframes, mockups, and interactive prototypes to visualize 
+                  your project before development begins.
+                </p>
+              </div>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="process-step"
+            >
+              <div className="process-number">03</div>
+              <div className="process-content">
+                <h3 className="process-title">Development & Testing</h3>
+                <p className="process-description">
+                  We build your solution using the latest technologies, with continuous testing and 
+                  quality assurance throughout the development cycle.
+                </p>
+              </div>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="process-step reverse"
+            >
+              <div className="process-number">04</div>
+              <div className="process-content">
+                <h3 className="process-title">Launch & Support</h3>
+                <p className="process-description">
+                  After thorough testing and your approval, we launch your project and provide ongoing 
+                  support and maintenance to ensure optimal performance.
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Customer Service Section */}
+      <section className="customer-service">
+        <div className="container">
+          <div className="service-grid">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              className="service-content"
+            >
+              <h2 className="section-title">Customer Service Excellence</h2>
+              <p className="service-text">
+                At VeBuild, exceptional customer service isn't just a promise—it's our commitment. 
+                We believe that great projects are built on great relationships, and we're dedicated 
+                to providing support that exceeds your expectations.
+              </p>
+              
+              <div className="service-features">
+                <div className="service-feature">
+                  <span className="feature-icon">🕐</span>
+                  <div>
+                    <h4>24/7 Support</h4>
+                    <p>Round-the-clock assistance for critical issues</p>
+                  </div>
+                </div>
+                <div className="service-feature">
+                  <span className="feature-icon">⚡</span>
+                  <div>
+                    <h4>Rapid Response</h4>
+                    <p>Average response time of &lt; 2h during business hours</p>
+                  </div>
+                </div>
+                <div className="service-feature">
+                  <span className="feature-icon">👥</span>
+                  <div>
+                    <h4>Dedicated Team</h4>
+                    <p>Assigned project manager for personalized service</p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="service-stats"
+            >
+              <div className="service-stat">
+                <div className="stat-number">98%</div>
+                <div className="stat-label">Client Satisfaction Rate</div>
+              </div>
+              <div className="service-stat">
+                <div className="stat-number">&lt; 2h</div>
+                <div className="stat-label">Average Response Time</div>
+              </div>
+              <div className="service-stat">
+                <div className="stat-number">24/7</div>
+                <div className="stat-label">Support Availability</div>
+              </div>
+              <div className="service-stat">
+                <div className="stat-number">100%</div>
+                <div className="stat-label">Project Completion Rate</div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Call to Action Section */}
+      <section className="about-cta">
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="cta-content"
+          >
+            <h2 className="cta-title">Ready to Build Something Amazing?</h2>
+            <p className="cta-subtitle">
+              Let's discuss your project and create a digital solution that drives results for your business.
+            </p>
+            <div className="cta-buttons">
+              <motion.a
+                href="/contact"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="btn-primary"
+              >
+                Start Your Project
+              </motion.a>
+              <motion.a
+                href="/contact"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="btn-secondary"
+              >
+                Get Free Quote
+              </motion.a>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}

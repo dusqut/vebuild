@@ -7,10 +7,9 @@ export default function Navbar() {
         <a href="/" className="navbar-logo">
           <span className="logo-text">VeBuild</span>
           <span className="logo-tagline">Web Development Services</span>
-        </a>
-        <ul className="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#services">Services</a></li>
+        </a>        <ul className="nav-links">
+          <li><a href="/about">About</a></li>
+          <li><a href="/services">Services</a></li>
           <li><a href="/contact" className="contact-btn">Contact Us</a></li>
         </ul>
       </div>
