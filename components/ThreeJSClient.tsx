@@ -36,10 +36,9 @@ function GracesModel() {
         if (oldMaterial.dispose) {
           oldMaterial.dispose();
         }
-      }
-    });    // Set the proper scale and position to match original - STATUE STAYS FIXED AT CENTER
-    scene.scale.set(1.0, 1.0, 1.0);
-    scene.position.set(0, -0.8, 0);
+      }    });    // Set the proper scale and position to match original - STATUE STAYS FIXED AT CENTER
+    scene.scale.set(1.3, 1.3, 1.3);
+    scene.position.set(0, -1.8, 0);
   }, [scene]);
 
   // Return the model DIRECTLY, no wrapping group - this matches original scene.add(gltf.scene)
@@ -166,9 +165,8 @@ function AnimatedLights() {
       // fillLight.position.x += (parallaxX *8 - fillLight.position.x) * 2 * deltaTime
       lightRef.current.position.y -= (parallaxY * 9 + lightRef.current.position.y - 2) * delta;
       lightRef.current.position.x += (parallaxX * 8 - lightRef.current.position.x) * 2 * delta;
-      
-      // Original doesn't have dynamic intensity - keep it constant at reduced level
-      lightRef.current.intensity = 1.8;
+        // Original doesn't have dynamic intensity - keep it constant at original level
+      lightRef.current.intensity = 2.7;
     }
   });
 
@@ -187,20 +185,18 @@ function AnimatedLights() {
   }, []);
 
   return (
-    <>
-      {/* Reduced lighting intensity for darker appearance - exact original values */}
+    <>      {/* Original lighting intensity - exact original values */}
       <directionalLight 
         position={[-100, 0, -100]} 
-        intensity={0.04} // Original: 0.08, reduced for darker look
+        intensity={0.08} // Restored to original value
         color="#435c72"
         castShadow 
-      />
-      <pointLight 
+      />      <pointLight 
         ref={lightRef}
         position={[30, 3, 1.8]} 
-        intensity={1.8} // Original: 2.7, reduced for darker look
-        distance={4}
-        decay={3}
+        intensity={2.7} // Restored to original value
+        distance={6} // Increased coverage area
+        decay={2} // Reduced decay for better spread
         color="#88b2d9"
       />
     </>
@@ -261,8 +257,7 @@ export default function ThreeJSClient() {
       title: 'Thalia', 
       subtitle: 'Grace of Good Cheer', 
       description: 'Thalia, in Greek religion, one of the nine Muses, patron of comedy; also, according to the Greek poet Hesiod, a Grace (one of a group of goddesses of fertility). She is the mother of the Corybantes, celebrants of the Great Mother of the Gods, Cybele, the father being Apollo, a god related to music and dance. In her hands she carried the comic mask and the shepherd\'s staff.' 
-    },
-    { 
+    },    { 
       name: 'euphrosyne', 
       title: 'Euphrosyne', 
       subtitle: 'Grace of Mirth', 
@@ -294,7 +289,9 @@ export default function ThreeJSClient() {
         </div>
       )}
 
-      <div id="canvas-container">        <Canvas 
+      {/* FIXED 3D CANVAS - positioned like a picture, never moves with scroll */}
+      <div id="canvas-container" style={{ position: 'fixed', zIndex: 1 }}>
+        <Canvas 
           className="webgl"
           camera={{ position: [0, 2, 12], fov: 35 }} // Updated initial camera position
           shadows
