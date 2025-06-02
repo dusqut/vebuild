@@ -329,8 +329,7 @@ export default function ThreeJSClient() {
           <Scene selectedGrace={selectedGrace} onIntroComplete={() => setIntroComplete(true)} />
         </Canvas>        {/* Header - exact replica from original */}
         <header className={introComplete ? 'show' : ''}>
-          <div className="logo">VeBuild</div>
-          <div className="subtitle">Web Development Studio</div>
+          <div className="subtitle">Dreams become reality</div>
         </header>
         
         {/* Navigation - exact replica from original */}

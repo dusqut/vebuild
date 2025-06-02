@@ -1,0 +1,283 @@
+'use client';
+
+import React, { useState } from 'react';
+import Navbar from '../../components/Navbar';
+import Footer from '../../components/Footer';
+
+export default function ContactPage() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    company: '',
+    phone: '',
+    service: '',
+    message: '',
+    budget: ''
+  });
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    // Simulate form submission (replace with actual API call)
+    try {
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      setSubmitStatus('success');
+      setFormData({
+        name: '',
+        email: '',
+        company: '',
+        phone: '',
+        service: '',
+        message: '',
+        budget: ''
+      });
+    } catch (error) {
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="contact-page">
+      <Navbar />
+      
+      <main className="contact-main">
+        {/* Hero Section */}
+        <section className="contact-hero">
+          <div className="container">
+            <div className="contact-hero-content">
+              <h1>Let's Build Something Amazing Together</h1>
+              <p>Ready to transform your digital presence? Get in touch with our expert team and let's discuss how VeBuild can bring your vision to life.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact Form Section */}
+        <section className="contact-form-section">
+          <div className="container">
+            <div className="contact-grid">
+              {/* Contact Form */}
+              <div className="contact-form-container">
+                <h2>Start Your Project</h2>
+                <p>Fill out the form below and we'll get back to you within 24 hours.</p>
+                
+                <form onSubmit={handleSubmit} className="contact-form">
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="name">Full Name *</label>
+                      <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        required
+                        placeholder="John Doe"
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label htmlFor="email">Email Address *</label>
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        required
+                        placeholder="john@company.com"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="company">Company Name</label>
+                      <input
+                        type="text"
+                        id="company"
+                        name="company"
+                        value={formData.company}
+                        onChange={handleInputChange}
+                        placeholder="Your Company"
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label htmlFor="phone">Phone Number</label>
+                      <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleInputChange}
+                        placeholder="+1 (555) 123-4567"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="service">Service Interest *</label>
+                      <select
+                        id="service"
+                        name="service"
+                        value={formData.service}
+                        onChange={handleInputChange}
+                        required
+                      >
+                        <option value="">Select a service</option>
+                        <option value="web-development">Web Development</option>
+                        <option value="ui-ux-design">UI/UX Design</option>
+                        <option value="e-commerce">E-commerce Solutions</option>
+                        <option value="mobile-app">Mobile App Development</option>
+                        <option value="seo-optimization">SEO Optimization</option>
+                        <option value="consulting">Consulting</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </div>
+                    <div className="form-group">
+                      <label htmlFor="budget">Project Budget</label>
+                      <select
+                        id="budget"
+                        name="budget"
+                        value={formData.budget}
+                        onChange={handleInputChange}
+                      >
+                        <option value="">Select budget range</option>
+                        <option value="under-5k">Under $5,000</option>
+                        <option value="5k-15k">$5,000 - $15,000</option>
+                        <option value="15k-30k">$15,000 - $30,000</option>
+                        <option value="30k-50k">$30,000 - $50,000</option>
+                        <option value="over-50k">$50,000+</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="message">Project Details *</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleInputChange}
+                      required
+                      rows={6}
+                      placeholder="Tell us about your project, goals, timeline, and any specific requirements..."
+                    />
+                  </div>
+
+                  <button 
+                    type="submit" 
+                    className="submit-btn"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? 'Sending...' : 'Send Message'}
+                  </button>
+
+                  {submitStatus === 'success' && (
+                    <div className="form-message success">
+                      Thank you! Your message has been sent successfully. We'll get back to you within 24 hours.
+                    </div>
+                  )}
+
+                  {submitStatus === 'error' && (
+                    <div className="form-message error">
+                      Sorry, there was an error sending your message. Please try again or contact us directly.
+                    </div>
+                  )}
+                </form>
+              </div>
+
+              {/* Contact Info */}
+              <div className="contact-info">
+                <h3>Get in Touch</h3>
+                <div className="contact-methods">
+                  <div className="contact-method">
+                    <div className="contact-icon">📧</div>
+                    <div>
+                      <h4>Email Us</h4>
+                      <p>hello@vebuild.com</p>
+                      <p>projects@vebuild.com</p>
+                    </div>
+                  </div>
+
+                  <div className="contact-method">
+                    <div className="contact-icon">📞</div>
+                    <div>
+                      <h4>Call Us</h4>
+                      <p>+1 (555) 123-4567</p>
+                      <p>Mon-Fri, 9AM-6PM EST</p>
+                    </div>
+                  </div>
+
+                  <div className="contact-method">
+                    <div className="contact-icon">📍</div>
+                    <div>
+                      <h4>Visit Us</h4>
+                      <p>123 Innovation Drive</p>
+                      <p>Tech City, TC 12345</p>
+                    </div>
+                  </div>
+
+                  <div className="contact-method">
+                    <div className="contact-icon">💬</div>
+                    <div>
+                      <h4>Live Chat</h4>
+                      <p>Available 24/7</p>
+                      <p>Quick response guaranteed</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="contact-cta">
+                  <h4>Ready to Start?</h4>
+                  <p>Book a free 30-minute consultation to discuss your project and explore how we can help bring your vision to life.</p>
+                  <button className="cta-btn">Schedule Consultation</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section className="contact-faq">
+          <div className="container">
+            <h2>Frequently Asked Questions</h2>
+            <div className="faq-grid">
+              <div className="faq-item">
+                <h4>How long does a typical project take?</h4>
+                <p>Project timelines vary based on complexity, but most websites take 4-8 weeks from start to launch.</p>
+              </div>
+              <div className="faq-item">
+                <h4>Do you provide ongoing support?</h4>
+                <p>Yes! We offer maintenance packages and ongoing support to keep your website running smoothly.</p>
+              </div>
+              <div className="faq-item">
+                <h4>What technologies do you use?</h4>
+                <p>We use modern technologies like React, Next.js, Node.js, and more to build fast, scalable solutions.</p>
+              </div>
+              <div className="faq-item">
+                <h4>Can you work with our existing brand?</h4>
+                <p>Absolutely! We'll work with your existing brand guidelines or help develop new branding if needed.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
