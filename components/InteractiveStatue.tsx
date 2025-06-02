@@ -5,41 +5,56 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF, ContactShadows, OrbitControls } from '@react-three/drei';
 import { MeshPhongMaterial } from 'three';
 
-// Preload the model
-useGLTF.preload('/models/gltf/graces-draco2.glb');
+// DO NOT preload the model here to avoid conflicts
+// useGLTF.preload('/models/gltf/graces-draco2.glb');
 
-// Interactive statue model - loads a separate instance
+// Interactive statue model - loads a fresh instance
 function InteractiveGracesModel() {
-  const { scene } = useGLTF('/models/gltf/graces-draco2.glb');
   const groupRef = useRef<any>();
-  
+  const gltf = useGLTF('/models/gltf/graces-draco2.glb');
+  const [clonedScene, setClonedScene] = useState<any>(null);
   React.useEffect(() => {
-    // Apply material modifications to a fresh copy
-    scene.traverse((obj: any) => {
-      if (obj.isMesh) {
-        const oldMaterial = obj.material;
-        // Create new MeshPhongMaterial with same properties
-        obj.material = new MeshPhongMaterial({
-          shininess: 45,
-          color: oldMaterial.color || 0xffffff,
-          map: oldMaterial.map || null,
-          normalMap: oldMaterial.normalMap || null,
-          transparent: oldMaterial.transparent || false,
-          opacity: oldMaterial.opacity || 1
-        });
-      }
-    });
-  }, [scene]);
-
+    if (gltf?.scene) {
+      // Create a deep clone of the scene to avoid conflicts
+      const clone = gltf.scene.clone(true);
+      
+      // Apply materials to the cloned scene
+      clone.traverse((obj: any) => {
+        if (obj.isMesh) {
+          const oldMaterial = obj.material;
+          obj.material = new MeshPhongMaterial({
+            shininess: 45,
+            color: oldMaterial.color || 0xffffff,
+            map: oldMaterial.map || null,
+            normalMap: oldMaterial.normalMap || null,
+            transparent: oldMaterial.transparent || false,
+            opacity: oldMaterial.opacity || 1
+          });
+        }
+      });
+      
+      setClonedScene(clone);
+    }
+  }, [gltf.scene]);
   // Subtle rotation animation
   useFrame((state) => {
     if (groupRef.current) {
       groupRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.1) * 0.1;
     }
   });
+
+  if (!clonedScene) {
+    return (
+      <mesh>
+        <boxGeometry args={[2, 2, 2]} />
+        <meshStandardMaterial color="red" />
+      </mesh>
+    );
+  }
+
   return (
-    <group ref={groupRef} scale={[1.2, 1.2, 1.2]} position={[1.5, -0.8, 0]}>
-      <primitive object={scene} />
+    <group ref={groupRef} scale={[1.2, 1.2, 1.2]} position={[1.1, -2, 0.2]}>
+      <primitive object={clonedScene} />
     </group>
   );
 }
@@ -100,25 +115,22 @@ export default function InteractiveStatue() {
   const [isLoading, setIsLoading] = useState(true);
 
   return (
-    <div className="interactive-statue-container">
-      <Canvas
+    <div className="interactive-statue-container">      <Canvas
         camera={{ 
-          position: [0, 0, 5], 
-          fov: 45,
+          position: [0, 0, 6], 
+          fov: 50,
           near: 0.1,
           far: 1000 
         }}
         className="interactive-canvas"
+        style={{ width: '100%', height: '100%', display: 'block' }}
         gl={{ 
           antialias: true, 
           alpha: true,
           preserveDrawingBuffer: true 
-        }}
-        onCreated={() => setIsLoading(false)}
+        }}        onCreated={() => setIsLoading(false)}
       >
-        <AnimatedLights />
-        
-        <Suspense fallback={null}>
+        <AnimatedLights />        <Suspense fallback={null}>
           <InteractiveGracesModel />
           <ContactShadows 
             position={[0, -1.8, 0]} 

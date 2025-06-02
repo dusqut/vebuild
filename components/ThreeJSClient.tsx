@@ -244,6 +244,7 @@ export default function ThreeJSClient() {
   const [selectedGrace, setSelectedGrace] = useState<string | null>(null);
   const [introComplete, setIntroComplete] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [isVisible, setIsVisible] = useState(true);
 
   const graces = [
     { 
@@ -264,7 +265,6 @@ export default function ThreeJSClient() {
       description: 'Euphrosyne is a Goddess of Good Cheer, Joy and Mirth. Her name is the female version of a Greek word euphrosynos, which means "merriment". The Greek poet Pindar states that these goddesses were created to fill the world with pleasant moments and good will. Usually the Charites attended the goddess of beauty Aphrodite.' 
     }
   ];
-
   // Handle loading completion - simulate the original loading experience
   useEffect(() => {
     const loadingTimer = setTimeout(() => {
@@ -272,6 +272,20 @@ export default function ThreeJSClient() {
     }, 2000); // 2 second loading time
 
     return () => clearTimeout(loadingTimer);
+  }, []);
+
+  // Handle scroll-based visibility
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      const firstSectionHeight = window.innerHeight; // Approximate height of first section
+      
+      // Hide the first statue when scrolled past the first section
+      setIsVisible(scrollY < firstSectionHeight * 0.8);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
@@ -287,10 +301,14 @@ export default function ThreeJSClient() {
           </div>
           <div className="loading-text">Loading Three Graces</div>
         </div>
-      )}
-
-      {/* FIXED 3D CANVAS - positioned like a picture, never moves with scroll */}
-      <div id="canvas-container" style={{ position: 'fixed', zIndex: 1 }}>
+      )}      {/* FIXED 3D CANVAS - positioned like a picture, never moves with scroll */}
+      <div id="canvas-container" style={{ 
+        position: 'fixed', 
+        zIndex: 1,
+        opacity: isVisible ? 1 : 0,
+        pointerEvents: isVisible ? 'auto' : 'none',
+        transition: 'opacity 0.5s ease'
+      }}>
         <Canvas 
           className="webgl"
           camera={{ position: [0, 2, 12], fov: 35 }} // Updated initial camera position
