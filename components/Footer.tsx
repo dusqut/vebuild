@@ -79,7 +79,6 @@ export default function Footer() {
             <div className="footer-bottom-links">
               <a href="#privacy">Privacy Policy</a>
               <a href="#terms">Terms of Service</a>
-              <a href="#cookies">Cookie Policy</a>
             </div>
           </div>
         </div>

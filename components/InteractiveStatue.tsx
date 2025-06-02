@@ -1,66 +1,67 @@
 'use client';
 
 import React, { Suspense, useState, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { useGLTF, ContactShadows, OrbitControls } from '@react-three/drei';
-import { MeshPhongMaterial } from 'three';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { useGLTF, ContactShadows } from '@react-three/drei';
+import { MeshPhongMaterial, Vector3 } from 'three';
+ import { Tween, Easing, update } from 'three/examples/jsm/libs/tween.module.js';
+
+// Camera Animation Hook
+function CameraAnimator({ targetPosition, targetRotation }: { 
+  targetPosition: [number, number, number]; 
+  targetRotation: [number, number, number] 
+}) {
+  const { camera } = useThree();
+
+  useEffect(() => {    // Animate camera position
+    new Tween(camera.position)
+      .to(new Vector3(...targetPosition), 1800)
+      .easing(Easing.Quadratic.InOut)
+      .start();
+
+    // Animate camera rotation
+    new Tween(camera.rotation)
+      .to({ x: targetRotation[0], y: targetRotation[1], z: targetRotation[2] }, 1800)
+      .easing(Easing.Quadratic.InOut)
+      .start();
+  }, [targetPosition, targetRotation, camera]);  useFrame(() => {
+    update();
+  });
+
+  return null;
+}
 
 // DO NOT preload the model here to avoid conflicts
 // useGLTF.preload('/models/gltf/graces-draco2.glb');
 
-// Interactive statue model - loads a fresh instance
+// Interactive statue model - matches original implementation exactly
 function InteractiveGracesModel() {
-  const groupRef = useRef<any>();
-  const gltf = useGLTF('/models/gltf/graces-draco2.glb');
-  const [clonedScene, setClonedScene] = useState<any>(null);
-  React.useEffect(() => {
-    if (gltf?.scene) {
-      // Create a deep clone of the scene to avoid conflicts
-      const clone = gltf.scene.clone(true);
-      
-      // Apply materials to the cloned scene
-      clone.traverse((obj: any) => {
-        if (obj.isMesh) {
-          const oldMaterial = obj.material;
-          obj.material = new MeshPhongMaterial({
-            shininess: 45,
-            color: oldMaterial.color || 0xffffff,
-            map: oldMaterial.map || null,
-            normalMap: oldMaterial.normalMap || null,
-            transparent: oldMaterial.transparent || false,
-            opacity: oldMaterial.opacity || 1
-          });
-        }
-      });
-      
-      setClonedScene(clone);
-    }
-  }, [gltf.scene]);
-  // Subtle rotation animation
-  useFrame((state) => {
-    if (groupRef.current) {
-      groupRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.1) * 0.1;
-    }
-  });
+  const { scene } = useGLTF('/models/gltf/graces-draco2.glb');
+  
+  useEffect(() => {
+    // Apply material modifications exactly like original - replace with MeshPhongMaterial
+    scene.traverse((obj: any) => {
+      if (obj.isMesh) {
+        const oldMaterial = obj.material;
+        // Create new MeshPhongMaterial with same properties but lower shininess
+        obj.material = new MeshPhongMaterial({
+          shininess: 45,
+          color: oldMaterial.color || 0xffffff,
+          map: oldMaterial.map || null,
+          normalMap: oldMaterial.normalMap || null,
+          transparent: oldMaterial.transparent || false,
+          opacity: oldMaterial.opacity || 1
+        });
+      }
+    });
 
-  if (!clonedScene) {
-    return (
-      <mesh>
-        <boxGeometry args={[2, 2, 2]} />
-        <meshStandardMaterial color="red" />
-      </mesh>
-    );
-  }
-  return (
-    <group 
-      ref={groupRef} 
-      scale={[2,2,2]} 
-      position={[1.5, -3.2, 0.5]}
-      rotation={[-Math.PI / 8, Math.PI / 4, 0]} // [x, y, z] rotation in radians
-    >
-      <primitive object={clonedScene} />
-    </group>
-  );
+    // Set the proper scale and position to match original - no rotation animation
+    scene.scale.set(1.3, 1.3, 1.3);
+    scene.position.set(0, -1.8, 0);
+  }, [scene]);
+
+  // Return the model DIRECTLY, no wrapping group - this matches original scene.add(gltf.scene)
+  return <primitive object={scene} />;
 }
 
 // Animated lights with mouse tracking - exact same as main statue
@@ -117,12 +118,70 @@ function AnimatedLights() {
 
 export default function InteractiveStatue() {
   const [isLoading, setIsLoading] = useState(true);
+  const [cameraPosition, setCameraPosition] = useState<[number, number, number]>([1.9, 2.7, 2.7]);
+  const [cameraRotation, setCameraRotation] = useState<[number, number, number]>([0, 1.1, 0]);
+
+  // Handle goddess selection - match original implementation exactly
+  useEffect(() => {
+    const handleGoddessClick = (goddessId: string, content: string, position: [number, number, number], rotation: [number, number, number]) => {
+      // Update content - using 'content' id like original
+      const contentElement = document.getElementById('content');
+      if (contentElement) {
+        contentElement.textContent = content;
+      }
+
+      // Update active state - remove goddess-item class names
+      document.querySelectorAll('.second-container > ul > li').forEach(item => item.classList.remove('active'));
+      document.getElementById(goddessId)?.classList.add('active');
+
+      // Update camera
+      setCameraPosition(position);
+      setCameraRotation(rotation);
+    };
+
+    // Add event listeners - match original exactly
+    const aglaeaElement = document.getElementById('aglaea');
+    const thaliaElement = document.getElementById('thalia');
+    const euphreElement = document.getElementById('euphre');
+
+    const aglaeaHandler = () => handleGoddessClick(
+      'aglaea',
+      'She was venerated as the goddess of beauty, splendor, glory, magnificence, and adornment. She is the youngest of the Charites according to Hesiod. Aglaea is one of three daughters of Zeus and either the Oceanid Eurynome, or of Eunomia, the goddess of good order and lawful conduct.',
+      [1.9, 2.7, 2.7],
+      [0, 1.1, 0]
+    );
+
+    const thaliaHandler = () => handleGoddessClick(
+      'thalia',
+      'Thalia, in Greek religion, one of the nine Muses, patron of comedy; also, according to the Greek poet Hesiod, a Grace (one of a group of goddesses of fertility). She is the mother of the Corybantes, celebrants of the Great Mother of the Gods, Cybele, the father being Apollo, a god related to music and dance. In her hands she carried the comic mask and the shepherd\'s staff.',
+      [-0.9, 3.1, 2.6],
+      [0, -0.1, 0]
+    );
+
+    const euphreHandler = () => handleGoddessClick(
+      'euphre',
+      'Euphrosyne is a Goddess of Good Cheer, Joy and Mirth. Her name is the female version of a Greek word euphrosynos, which means "merriment". The Greek poet Pindar states that these goddesses were created to fill the world with pleasant moments and good will. Usually the Charites attended the goddess of beauty Aphrodite.',
+      [-0.4, 2.7, 1.9],
+      [0, -0.6, 0]
+    );
+
+    aglaeaElement?.addEventListener('click', aglaeaHandler);
+    thaliaElement?.addEventListener('click', thaliaHandler);
+    euphreElement?.addEventListener('click', euphreHandler);
+
+    return () => {
+      aglaeaElement?.removeEventListener('click', aglaeaHandler);
+      thaliaElement?.removeEventListener('click', thaliaHandler);
+      euphreElement?.removeEventListener('click', euphreHandler);
+    };
+  }, []);
 
   return (
-    <div className="interactive-statue-container">      <Canvas
+    <div className="interactive-statue-container">
+      <Canvas
         camera={{ 
-          position: [0, 0, 6], 
-          fov: 50,
+          position: cameraPosition, 
+          fov: 35,
           near: 0.1,
           far: 1000 
         }}
@@ -132,27 +191,24 @@ export default function InteractiveStatue() {
           antialias: true, 
           alpha: true,
           preserveDrawingBuffer: true 
-        }}        onCreated={() => setIsLoading(false)}
+        }}
+        onCreated={(state) => {
+          setIsLoading(false);
+          state.camera.rotation.set(...cameraRotation);
+        }}
       >
-        <AnimatedLights />        <Suspense fallback={null}>
+        <CameraAnimator targetPosition={cameraPosition} targetRotation={cameraRotation} />
+        <AnimatedLights />
+        <Suspense fallback={null}>
           <InteractiveGracesModel />
           <ContactShadows 
             position={[0, -1.8, 0]} 
-            opacity={0.2}
-            scale={15} 
-            blur={2.5}
+            opacity={0.15}
+            scale={10} 
+            blur={2.0}
             color="#000000"
           />
         </Suspense>
-          <OrbitControls 
-          enablePan={false}
-          enableZoom={false}
-          enableRotate={false}
-          minPolarAngle={Math.PI / 6}
-          maxPolarAngle={Math.PI - Math.PI / 6}
-          autoRotate={false}
-          autoRotateSpeed={0.5}
-        />
       </Canvas>
       
       {isLoading && (

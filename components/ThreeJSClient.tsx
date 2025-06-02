@@ -272,9 +272,7 @@ export default function ThreeJSClient() {
     }, 2000); // 2 second loading time
 
     return () => clearTimeout(loadingTimer);
-  }, []);
-
-  // Handle scroll-based visibility
+  }, []);  // Handle scroll-based visibility
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;

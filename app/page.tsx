@@ -17,29 +17,27 @@ export default function Home() {
   return (
     <ErrorBoundary>
       <div className="page">
-        <Navbar />        <div className="first">
+        <Navbar />
+        <div className="first">
           <ThreeJSClient />
-          <div className="hero-title-section">
+          <div className="hero-title-section">            
             <div className="hero-title-container">
               <h1 className="hero-main-title">Building Tomorrow, Today</h1>
               <p className="hero-subtitle">Where Innovation Meets Artistry</p>
               <div className="hero-divider"></div>
-              <p className="hero-description">
-                Transform your vision into stunning digital reality with VeBuild's 
-                expert web development services
-              </p>
             </div>
           </div>
-        </div>
-        <div className="second">
+        </div>        <div className="second">
           <div className="second-container">
-            <h1>Welcome to VeBuild</h1>
-            <p>
-              At VeBuild, we specialize in creating stunning, high-performance websites tailored to your business needs. Our expertise spans across various industries, ensuring a unique and impactful online presence for every client.
-            </p>
-            <p>
-              Explore our portfolio to see how we bring ideas to life with cutting-edge technology and creative design.
-            </p>
+            <ul>
+              <li id="aglaea" className="active">Aglaea</li>
+              <li id="thalia">Thalia</li>
+              <li id="euphre">Euphre</li>
+            </ul>
+            <p id="content">She was venerated as the goddess of beauty, splendor, glory, magnificence, and adornment. She is the youngest of the Charites according to Hesiod. Aglaea is one of three daughters of Zeus and either the Oceanid Eurynome, or of Eunomia, the goddess of good order and lawful conduct.</p>
+          </div>
+          <div id="canvas-container-details">
+            <InteractiveStatue />
           </div>
         </div>
         <div className="third">
@@ -59,9 +57,7 @@ export default function Home() {
               <div className="footer">
                 <p>Empowering businesses with innovative web solutions</p>
               </div>
-            </div>            <div className="third-statue">
-              <InteractiveStatue />
-            </div>
+            </div>            
           </div>
         </div>
         <Footer />
