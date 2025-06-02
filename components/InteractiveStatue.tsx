@@ -140,11 +140,10 @@ export default function InteractiveStatue() {
             color="#000000"
           />
         </Suspense>
-        
-        <OrbitControls 
+          <OrbitControls 
           enablePan={false}
           enableZoom={false}
-          enableRotate={true}
+          enableRotate={false}
           minPolarAngle={Math.PI / 6}
           maxPolarAngle={Math.PI - Math.PI / 6}
           autoRotate={false}
