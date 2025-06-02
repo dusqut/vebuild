@@ -8,19 +8,17 @@ import { MeshPhongMaterial } from 'three';
 // Preload the model
 useGLTF.preload('/models/gltf/graces-draco2.glb');
 
-// Interactive statue model - allows rotation and interaction
+// Interactive statue model - loads a separate instance
 function InteractiveGracesModel() {
   const { scene } = useGLTF('/models/gltf/graces-draco2.glb');
-  const meshRef = useRef<any>();
+  const groupRef = useRef<any>();
   
   React.useEffect(() => {
-    // Clone the scene to avoid conflicts with the main statue
-    const clonedScene = scene.clone();
-    
-    // Apply material modifications
-    clonedScene.traverse((obj: any) => {
+    // Apply material modifications to a fresh copy
+    scene.traverse((obj: any) => {
       if (obj.isMesh) {
         const oldMaterial = obj.material;
+        // Create new MeshPhongMaterial with same properties
         obj.material = new MeshPhongMaterial({
           shininess: 45,
           color: oldMaterial.color || 0xffffff,
@@ -31,25 +29,19 @@ function InteractiveGracesModel() {
         });
       }
     });
-    
-    // Set scale and position for the interactive statue
-    clonedScene.scale.set(0.8, 0.8, 0.8);
-    clonedScene.position.set(0, -1.2, 0);
-    
-    if (meshRef.current) {
-      meshRef.current.clear();
-      meshRef.current.add(clonedScene);
-    }
   }, [scene]);
 
   // Subtle rotation animation
   useFrame((state) => {
-    if (meshRef.current) {
-      meshRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.1) * 0.1;
+    if (groupRef.current) {
+      groupRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.1) * 0.1;
     }
   });
-
-  return <group ref={meshRef} />;
+  return (
+    <group ref={groupRef} scale={[1.2, 1.2, 1.2]} position={[1.5, -0.8, 0]}>
+      <primitive object={scene} />
+    </group>
+  );
 }
 
 // Animated lights with mouse tracking - same as main statue

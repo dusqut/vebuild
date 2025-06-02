@@ -309,12 +309,10 @@ export default function ThreeJSClient() {
           scene={{ background: new Color('#000000') }} // Set scene background to black
         >
           <Scene selectedGrace={selectedGrace} onIntroComplete={() => setIntroComplete(true)} />
-        </Canvas>
-
-        {/* Header - exact replica from original */}
+        </Canvas>        {/* Header - exact replica from original */}
         <header className={introComplete ? 'show' : ''}>
-          <div className="logo">The Three Graces</div>
-          <div className="subtitle">Interactive 3D Experience</div>
+          <div className="logo">VeBuild</div>
+          <div className="subtitle">Web Development Studio</div>
         </header>
         
         {/* Navigation - exact replica from original */}
