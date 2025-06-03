@@ -4,8 +4,55 @@ import { useEffect } from 'react';
 
 export const useWebsitePreview = () => {
   useEffect(() => {
+    // Function to check if the device is mobile
+    const isMobileDevice = () => {
+      return window.innerWidth <= 768 || 
+             /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+             (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+    };
+
+    // Function to handle window resize
+    const handleResize = () => {
+      if (isMobileDevice()) {
+        // Hide all active popups on mobile
+        const activePopups = document.querySelectorAll('.website-preview-popup.active');
+        activePopups.forEach(popup => {
+          popup.classList.remove('active');
+        });
+      }
+    };
+
+    let cleanupFunction: (() => void) | null = null;
+
     // Delay to ensure DOM is ready
     const initializePreview = () => {
+      // If mobile device, don't initialize popup functionality
+      if (isMobileDevice()) {
+        // Hide all popup elements on mobile (don't remove from DOM to avoid layout shift)
+        const popups = document.querySelectorAll('.website-preview-popup');
+        popups.forEach(popup => {
+          (popup as HTMLElement).style.display = 'none';
+        });
+        
+        // Ensure links work normally on mobile by preventing popup event listeners
+        const projectLinks = document.querySelectorAll('.third-content li a');
+        projectLinks.forEach((link) => {
+          // Remove any existing event listeners that might prevent default behavior
+          const newLink = link.cloneNode(true);
+          link.parentNode?.replaceChild(newLink, link);
+        });
+        
+        // Add resize listener
+        window.addEventListener('resize', handleResize);
+        
+        cleanupFunction = () => {
+          window.removeEventListener('resize', handleResize);
+        };
+        
+        return;
+      }
+
+      // Desktop functionality
       const handleIframeLoad = (iframe: HTMLIFrameElement) => {
         const loadingMessage = iframe.parentElement?.querySelector('.loading-message') as HTMLElement;
         if (loadingMessage) {
@@ -128,7 +175,7 @@ export const useWebsitePreview = () => {
       
       document.addEventListener('click', handleBackdropClick);
 
-      return () => {
+      cleanupFunction = () => {
         iframes.forEach((iframe) => {
           const iframeElement = iframe as HTMLIFrameElement;
           iframeElement.removeEventListener('load', () => handleIframeLoad(iframeElement));
@@ -158,6 +205,9 @@ export const useWebsitePreview = () => {
     
     return () => {
       clearTimeout(timer);
+      if (cleanupFunction) {
+        cleanupFunction();
+      }
     };
   }, []);
 };

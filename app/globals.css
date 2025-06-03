@@ -561,54 +561,44 @@ body {
 }
 
 @media (max-width: 768px) {
+  /* Completely hide website preview popups on mobile */
   .website-preview-popup {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90vw;
-    height: 60vh;
-    max-width: 350px;
-    max-height: 250px;
-    right: auto;
-    z-index: 9999; /* Higher z-index for mobile to appear above other elements */
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
   
-  .website-preview-popup.active,
+  /* Remove any hover effects on mobile */
   .third-content li:hover .website-preview-popup {
-    opacity: 1;
-    visibility: visible;
-    right: auto;
-    z-index: 9999; /* Ensure active popup stays on top */
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
   }
+  
+  /* Ensure project links work normally on mobile */
+  .third-content li a {
+    pointer-events: auto !important;
+  }
+}
 
-  /* Add backdrop overlay for mobile popups */
-  .website-preview-popup.active::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.8);
-    z-index: -1;
+/* Also hide popups on touch devices regardless of screen size */
+@media (hover: none) and (pointer: coarse) {
+  .website-preview-popup {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
   
-  /* Enhance close button for better mobile interaction */
-  .website-preview-popup .close-btn {
-    width: 35px;
-    height: 35px;
-    font-size: 20px;
-    top: 10px;
-    right: 10px;
-    background: rgba(255, 0, 0, 0.8);
-    z-index: 10002; /* Even higher z-index for close button */
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  .third-content li:hover .website-preview-popup {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
   }
   
-  .website-preview-popup .close-btn:hover {
-    background: rgba(255, 0, 0, 0.9);
-    transform: scale(1.1);
+  .third-content li a {
+    pointer-events: auto !important;
   }
 }
 
