@@ -54,8 +54,7 @@ export default function ContactPage() {
     <div className="contact-page">
       <Navbar />
       
-      <main className="contact-main">
-        {/* Hero Section */}
+      <main className="contact-main">        {/* Hero Section */}
         <section className="contact-hero">
           <div className="container">
             <div className="contact-hero-content">
@@ -89,8 +88,7 @@ export default function ContactPage() {
                       />
                     </div>
                     <div className="form-group">
-                      <label htmlFor="email">Email Address *</label>
-                      <input
+                      <label htmlFor="email">Email Address *</label>                      <input
                         type="email"
                         id="email"
                         name="email"
@@ -98,6 +96,8 @@ export default function ContactPage() {
                         onChange={handleInputChange}
                         required
                         placeholder="john@company.com"
+                        autoComplete="email"
+                        inputMode="email"
                       />
                     </div>
                   </div>
@@ -115,14 +115,15 @@ export default function ContactPage() {
                       />
                     </div>
                     <div className="form-group">
-                      <label htmlFor="phone">Phone Number</label>
-                      <input
+                      <label htmlFor="phone">Phone Number</label>                      <input
                         type="tel"
                         id="phone"
                         name="phone"
                         value={formData.phone}
                         onChange={handleInputChange}
                         placeholder="+1 (555) 123-4567"
+                        autoComplete="tel"
+                        inputMode="tel"
                       />
                     </div>
                   </div>
