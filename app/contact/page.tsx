@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 
@@ -25,14 +26,32 @@ export default function ContactPage() {
       [name]: value
     }));
   };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate form submission (replace with actual API call)
-    try {
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      try {
+      // EmailJS configuration from environment variables
+      const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+      const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+      const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+      
+      if (!serviceId || !templateId || !publicKey) {
+        throw new Error('EmailJS configuration missing');
+      }
+      
+      const templateParams = {
+        from_name: formData.name,
+        from_email: formData.email,
+        company: formData.company,
+        phone: formData.phone,
+        service: formData.service,
+        message: formData.message,
+        budget: formData.budget,
+        to_email: process.env.NEXT_PUBLIC_EMAILJS_TO_EMAIL
+      };
+
+      await emailjs.send(serviceId, templateId, templateParams, publicKey);
+      
       setSubmitStatus('success');
       setFormData({
         name: '',
@@ -44,6 +63,7 @@ export default function ContactPage() {
         budget: ''
       });
     } catch (error) {
+      console.error('EmailJS Error:', error);
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
