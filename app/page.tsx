@@ -27,15 +27,16 @@ export default function Home() {
   
   // Initialize website preview functionality
   useWebsitePreview();
-  
   return (
     <ErrorBoundary>
       <div className="page">
-        <Navbar />        <div className="first">
+        <Navbar />
+        
+        <div className="first">
           <ThreeJSClient key="main-statue" />
           <div className="hero-title-section">
             <div className="hero-title-container">
-              <h1 className="hero-main-title">Building Tomorrow, Today</h1>
+              <h1 className="hero-main-title">Build Tomorrow, Today</h1>
               <p className="hero-subtitle">Where Innovation Meets Artistry</p>
               <div className="hero-divider"></div>
             </div>
@@ -78,6 +79,7 @@ export default function Home() {
               </p>              <ul>
                 <li>
                   <a href="https://glenfallsrest.com/" target="_blank">Glen Falls Rest</a>                  <div className="website-preview-popup">
+                    <button className="close-btn" title="Close preview">×</button>
                     <div className="preview-header">Glen Falls Rest</div>
                     <div className="preview-content">
                       <div className="loading-message">Loading preview...</div>
@@ -98,6 +100,7 @@ export default function Home() {
                 </li>
                 <li>
                   <a href="https://thepremiumsupport.com/" target="_blank">The Premium Support</a>                  <div className="website-preview-popup">
+                    <button className="close-btn" title="Close preview">×</button>
                     <div className="preview-header">The Premium Support</div>
                     <div className="preview-content">
                       <div className="loading-message">Loading preview...</div>
@@ -115,9 +118,9 @@ export default function Home() {
                       </a>
                     </div>
                   </div>
-                </li>
-                <li>
+                </li>                <li>
                   <a href="https://beurolink.com/" target="_blank">BeuroLink (Ongoing)</a>                  <div className="website-preview-popup">
+                    <button className="close-btn" title="Close preview">×</button>
                     <div className="preview-header">BeuroLink</div>
                     <div className="preview-content">
                       <div className="loading-message">Loading preview...</div>
@@ -136,8 +139,8 @@ export default function Home() {
                     </div>
                   </div>
                 </li>
-                <li>
-                  <a href="https://digimind.pro/" target="_blank">DigiMind</a>                  <div className="website-preview-popup">
+                <li>                  <a href="https://digimind.pro/" target="_blank">DigiMind</a>                  <div className="website-preview-popup">
+                    <button className="close-btn" title="Close preview">×</button>
                     <div className="preview-header">DigiMind</div>
                     <div className="preview-content">
                       <div className="loading-message">Loading preview...</div>
@@ -156,8 +159,8 @@ export default function Home() {
                     </div>
                   </div>
                 </li>
-                <li>
-                  <a href="http://technoblueautomart.top/" target="_blank">TechnoBlue Automart</a>                  <div className="website-preview-popup">
+                <li>                  <a href="http://technoblueautomart.top/" target="_blank">TechnoBlue Automart</a>                  <div className="website-preview-popup">
+                    <button className="close-btn" title="Close preview">×</button>
                     <div className="preview-header">TechnoBlue Automart</div>
                     <div className="preview-content">
                       <div className="loading-message">Loading preview...</div>
