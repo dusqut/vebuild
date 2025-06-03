@@ -34,10 +34,10 @@ body {
 /* Canvas Container - FIXED positioning for first statue */
 #canvas-container {
   position: fixed;
-  top: 100px; /* Increased gap below navbar */
+  top: 80px; /* Proper gap below navbar */
   left: 0;
   width: 100%;
-  height: calc(100vh - 100px); /* Subtract increased navbar gap */
+  height: calc(100vh - 80px); /* Subtract navbar height */
   background: #000000; /* Ensure dark background */
   pointer-events: auto; /* Allow interaction with statue */
   /* Performance optimizations */
@@ -48,10 +48,10 @@ body {
 
 .webgl {
   position: fixed !important; /* Force fixed positioning */
-  top: 100px; /* Increased gap below navbar */
+  top: 80px; /* Proper gap below navbar */
   left: 0;
   width: 100%;
-  height: calc(100vh - 100px); /* Subtract increased navbar gap */
+  height: calc(100vh - 80px); /* Subtract navbar height */
   outline: none;
   background: #000000; /* Dark canvas background */
   /* Performance optimizations */
@@ -179,7 +179,7 @@ body {
   background: transparent; /* Completely transparent to let canvas show through */
   overflow: hidden;
   z-index: 0; /* Below canvas */
-  margin-top: 100px; /* Increased margin to create more gap */
+  margin-top: 80px; /* Proper margin matching navbar height */
 }
 
 .second {
@@ -218,12 +218,14 @@ body {
   color: #ffffff1c;
   z-index: 2;
   font-size: 2rem;
+  position: relative; /* Added for popup positioning */
 }
 
 .second-container > ul > li {
   padding-right: 20px;
   transition: all 0.8s ease-out;
   cursor: pointer;
+  position: relative; /* Added for popup positioning */
 }
 
 .second-container > ul > li:hover {
@@ -324,6 +326,7 @@ body {
   list-style: none;
   padding: 0;
   margin: 2rem 0;
+  position: relative; /* Added for popup positioning */
 }
 
 .third-content li {
@@ -333,11 +336,13 @@ body {
   border-radius: 8px;
   border-left: 3px solid #667eea;
   transition: all 0.3s ease;
+  position: relative; /* Added for popup positioning */
 }
 
 .third-content li:hover {
   background: rgba(255, 255, 255, 0.1);
   transform: translateX(5px);
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
 }
 
 .third-content li a {
@@ -362,11 +367,161 @@ body {
   margin-left: 1rem;
 }
 
-.third-statue {
+/* Website Preview Popup Styles */
+.website-preview-popup {
+  position: absolute;
+  right: -320px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 300px;
+  height: 220px; /* Increased height to accommodate footer */
+  background: #1a1a1a;
+  border: 2px solid #667eea;
+  border-radius: 12px;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
   display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: visible; /* Ensure statue faces are not clipped */
+  flex-direction: column;
+}
+
+.website-preview-popup .preview-content {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+
+.third-content li:hover .website-preview-popup {
+  opacity: 1;
+  visibility: visible;
+  right: -340px;
+}
+
+.website-preview-popup iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  background: #fff;
+  transform: scale(0.35);
+  transform-origin: top left;
+  width: 285%;
+  height: 285%;
+}
+
+.website-preview-popup .preview-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  padding: 0.5rem;
+  font-size: 0.8rem;
+  text-align: center;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.website-preview-popup .preview-footer {
+  background: rgba(0, 0, 0, 0.9);
+  padding: 0.4rem 0.8rem;
+  flex-shrink: 0;
+  border-top: 1px solid rgba(102, 126, 234, 0.3);
+}
+
+.website-preview-popup .visit-site-btn {
+  color: #667eea;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: block;
+  text-align: center;
+}
+
+.website-preview-popup .visit-site-btn:hover {
+  color: #fff;
+  transform: translateX(2px);
+}
+
+.website-preview-popup .loading-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #667eea;
+  font-size: 0.9rem;
+  z-index: 1002;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.website-preview-popup::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -8px;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-right: 8px solid #667eea;
+  z-index: 999;
+}
+
+/* Hover animation enhancement */
+.third-content li {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border-left: 3px solid #667eea;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: visible;
+}
+
+.third-content li:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(5px);
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1400px) {
+  .website-preview-popup {
+    right: -280px;
+    width: 260px;
+    height: 180px;
+  }
+  
+  .third-content li:hover .website-preview-popup {
+    right: -300px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .website-preview-popup {
+    right: -250px;
+    width: 220px;
+    height: 160px;
+  }
+  
+  .third-content li:hover .website-preview-popup {
+    right: -270px;
+  }
+}
+
+@media (max-width: 768px) {
+  .website-preview-popup {
+    display: none; /* Hide popup on mobile for better UX */
+  }
 }
 
 .footer {
@@ -617,7 +772,7 @@ body {
  */
 header {
   position: fixed;
-  top: 100px; /* Position below the navbar */
+  top: 20px; /* Position below the navbar */
   left: 0;
   width: 100%;
   z-index: 1000;
@@ -883,10 +1038,9 @@ header.show {
 }
 
 /* Responsive design for interactive section */
-@media (max-width: 768px) {
-  header {
+@media (max-width: 768px) {  header {
     padding: 20px 25px;
-    top: 140px; /* Position below mobile navbar */
+    top: 120px; /* Position below mobile navbar */
   }
   
   .logo {
@@ -1093,21 +1247,20 @@ body {
   .nav-links li a {
     font-size: 0.9rem;
     padding: 0.4rem 0.8rem;
-  }
-  /* Adjust for taller mobile navbar */
+  }  /* Adjust for taller mobile navbar */
   .first {
-    margin-top: 140px; /* Increased gap for mobile */
-    height: calc(100vh - 140px);
+    margin-top: 120px; /* Proper gap for mobile */
+    height: calc(100vh - 120px);
   }
   
   #canvas-container {
-    top: 140px;
-    height: calc(100vh - 140px);
+    top: 120px;
+    height: calc(100vh - 120px);
   }
   
   .webgl {
-    top: 140px;
-    height: calc(100vh - 140px);
+    top: 120px;
+    height: calc(100vh - 120px);
   }
 }
 
