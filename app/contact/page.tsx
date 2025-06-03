@@ -157,11 +157,11 @@ export default function ContactPage() {
                         onChange={handleInputChange}
                       >
                         <option value="">Select budget range</option>
-                        <option value="under-5k">Under $5,000</option>
-                        <option value="5k-15k">$5,000 - $15,000</option>
-                        <option value="15k-30k">$15,000 - $30,000</option>
-                        <option value="30k-50k">$30,000 - $50,000</option>
-                        <option value="over-50k">$50,000+</option>
+                        <option value="under-5k">Under $200</option>
+                        <option value="5k-15k">$200 - $500</option>
+                        <option value="15k-30k">$500 - $1,000</option>
+                        <option value="30k-50k">$1,000 - $5,000</option>
+                        <option value="over-50k">$5,000+</option>
                       </select>
                     </div>
                   </div>
@@ -209,7 +209,6 @@ export default function ContactPage() {
                     <div className="contact-icon">📧</div>
                     <div>
                       <h4>Email Us</h4>
-                      <p>hello@vebuild.com</p>
                       <p>projects@vebuild.com</p>
                     </div>
                   </div>
@@ -218,7 +217,7 @@ export default function ContactPage() {
                     <div className="contact-icon">📞</div>
                     <div>
                       <h4>Call Us</h4>
-                      <p>+1 (555) 123-4567</p>
+                      <p>+94 (70) 204-7140</p>
                       <p>Mon-Fri, 9AM-6PM EST</p>
                     </div>
                   </div>
@@ -227,8 +226,8 @@ export default function ContactPage() {
                     <div className="contact-icon">📍</div>
                     <div>
                       <h4>Visit Us</h4>
-                      <p>123 Innovation Drive</p>
-                      <p>Tech City, TC 12345</p>
+                      <p>53, Mahabage Road</p>
+                      <p>Ragama, Sri Lanka 11010</p>
                     </div>
                   </div>
 

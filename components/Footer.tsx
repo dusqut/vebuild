@@ -46,7 +46,7 @@ export default function Footer() {
             <div className="footer-contact">
               <p>
                 <span className="contact-label">Email:</span>
-                <a href="mailto:inquiry@vebuild.com">inquiry@vebuild.com</a>
+                <a href="mailto:projects@vebuild.com">projects@vebuild.com</a>
               </p>
               <p>
                 <span className="contact-label">WhatsApp:</span>
