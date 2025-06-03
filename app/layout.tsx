@@ -38,6 +38,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-PMTJ5G5B');`
         }} />
         {/* End Google Tag Manager */}
+        
+        {/* Google tag (gtag.js) */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-71PBC14TNG"></script>
+        <script dangerouslySetInnerHTML={{
+          __html: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-71PBC14TNG');
+          `
+        }} />
+        {/* End Google tag (gtag.js) */}
       </head>
       <body className={`${playfairDisplay.variable} antialiased`}>
         {/* Google Tag Manager (noscript) */}
