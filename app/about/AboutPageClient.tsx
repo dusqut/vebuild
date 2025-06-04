@@ -14,9 +14,23 @@ export default function AboutPageClient() {
       role: "Lead Full-Stack Developer and Sales Manager",
       bio: "Specializes in React, Node.js, and cloud architecture. 8+ years of experience building scalable web applications.",
       image: "/team/ravindu.webp",
-      skills: ["React", "Node.js", "AWS", "TypeScript"]
+      skills: ["React", "Node.js", "AWS", "TypeScript","Client Relations"]
     },
     {
+      name: "Chanaka Karunarathne",
+      role: "Project Manager",
+      bio: "Ensures smooth project delivery and client communication. Agile certified with experience managing complex web projects.",
+      image: "/team/chanaka.webp",
+      skills: ["Agile", "Project Management", "Strategy"]
+    },
+    {
+      name: "Dulaj Jayamanna",
+      role: "Senior DevOps Engineer",
+      bio: "Infrastructure specialist ensuring optimal performance and security. Expert in CI/CD pipelines and cloud deployment.",
+      image: "/team/dulaj.webp",
+      skills: ["Docker", "Kubernetes", "Jenkins", "Security"]
+    },
+        {
       name: "Thilini Galagamage",
       role: "UI/UX Design Director",
       bio: "Creative visionary with expertise in user-centered design and modern web interfaces. Award-winning designer with 10+ years experience.",
@@ -24,18 +38,11 @@ export default function AboutPageClient() {
       skills: ["Figma", "Sketch", "Prototyping", "User Research"]
     },
     {
-      name: "Chanaka Karunarathne",
-      role: "Project Manager",
-      bio: "Ensures smooth project delivery and client communication. Agile certified with experience managing complex web projects.",
-      image: "/team/emma.jpg",
-      skills: ["Agile", "Project Management", "Client Relations", "Strategy"]
-    },
-    {
-      name: "Dulaj Jayamanna",
-      role: "Senior DevOps Engineer",
-      bio: "Infrastructure specialist ensuring optimal performance and security. Expert in CI/CD pipelines and cloud deployment.",
-      image: "/team/marcus.jpg",
-      skills: ["Docker", "Kubernetes", "Jenkins", "Security"]
+      name: "Nuwan Chathuranga",
+      role: "Front End Engineer",
+      bio: "Frontend specialist focused on creating responsive and interactive user interfaces. Expert in modern JavaScript frameworks and mobile-first design.",
+      image: "/team/nuwan.webp",
+      skills: ["React", "TypeScript", "CSS/SCSS", "Responsive Design"]
     },
     
   ];
@@ -132,7 +139,7 @@ export default function AboutPageClient() {
                 trusted by businesses worldwide.
               </p>
               <p className="story-text">
-                We've successfully delivered over 100 projects, ranging from simple business 
+                We've successfully delivered over 10 projects, ranging from simple business 
                 websites to complex e-commerce platforms and custom web applications. Our commitment 
                 to quality, innovation, and client success has made us a preferred partner for 
                 businesses looking to establish or enhance their online presence.
@@ -385,9 +392,18 @@ export default function AboutPageClient() {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="team-card"
                 onClick={() => setSelectedTeamMember(selectedTeamMember === index ? null : index)}
-              >
-                <div className="team-image">
-                  <div className="team-image-placeholder">
+              >                <div className="team-image">
+                  <img 
+                    src={member.image} 
+                    alt={member.name}
+                    className="team-image-photo"
+                    onError={(e) => {
+                      // Fallback to placeholder if image fails to load
+                      e.currentTarget.style.display = 'none';
+                      e.currentTarget.nextElementSibling?.classList.remove('hidden');
+                    }}
+                  />
+                  <div className="team-image-placeholder hidden">
                     {member.name.split(' ').map(n => n[0]).join('')}
                   </div>
                 </div>
@@ -546,7 +562,7 @@ export default function AboutPageClient() {
               className="service-stats"
             >
               <div className="service-stat">
-                <div className="stat-number">98%</div>
+                <div className="stat-number">100%</div>
                 <div className="stat-label">Client Satisfaction Rate</div>
               </div>
               <div className="service-stat">
