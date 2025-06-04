@@ -1945,6 +1945,24 @@ body {
   min-height: 120px;
 }
 
+/* Error Message Styles */
+.error-message {
+  color: #ef4444;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0;
+  font-weight: 500;
+  display: block;
+}
+
+/* Input field with error */
+.form-group input.error,
+.form-group select.error,
+.form-group textarea.error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
 .recaptcha-container {
   display: flex;
   justify-content: center;

@@ -16,28 +16,48 @@ export default function ContactPage() {
     message: '',
     budget: ''
   });
-
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
-  const recaptchaRef = useRef<ReCAPTCHA>(null);
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const [emailError, setEmailError] = useState('');
+  const recaptchaRef = useRef<ReCAPTCHA>(null);  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
       [name]: value
     }));
+
+    // Clear email error when user starts typing (to remove previous errors)
+    if (name === 'email' && emailError) {
+      setEmailError('');
+    }
+  };
+
+  const handleEmailBlur = () => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (formData.email && !emailRegex.test(formData.email)) {
+      setEmailError('Email is invalid');
+    } else {
+      setEmailError('');
+    }
   };
 
   const handleRecaptchaChange = (token: string | null) => {
     setRecaptchaToken(token);
   };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     // Check if reCAPTCHA is completed
     if (!recaptchaToken) {
+      setSubmitStatus('error');
+      return;
+    }
+
+    // Check if email is valid
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (formData.email && !emailRegex.test(formData.email)) {
+      setEmailError('Email is invalid');
       setSubmitStatus('error');
       return;
     }
@@ -62,9 +82,7 @@ export default function ContactPage() {
         message: formData.message,
         budget: formData.budget,
         to_email: process.env.NEXT_PUBLIC_EMAILJS_TO_EMAIL
-      };
-
-      await emailjs.send(serviceId, templateId, templateParams, publicKey);
+      };      await emailjs.send(serviceId, templateId, templateParams, publicKey);
         setSubmitStatus('success');
       setFormData({
         name: '',
@@ -75,6 +93,7 @@ export default function ContactPage() {
         message: '',
         budget: ''
       });
+      setEmailError(''); // Clear email error on successful submission
       setRecaptchaToken(null);
       recaptchaRef.current?.reset();
     } catch (error) {
@@ -121,19 +140,25 @@ export default function ContactPage() {
                         required
                         placeholder="John Doe"
                       />
-                    </div>
-                    <div className="form-group">
+                    </div>                    <div className="form-group">
                       <label htmlFor="email">Email Address *</label>                      <input
                         type="email"
                         id="email"
                         name="email"
                         value={formData.email}
                         onChange={handleInputChange}
+                        onBlur={handleEmailBlur}
                         required
                         placeholder="john@company.com"
                         autoComplete="email"
                         inputMode="email"
+                        className={emailError ? 'error' : ''}
                       />
+                      {emailError && (
+                        <div className="error-message">
+                          {emailError}
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -146,7 +171,7 @@ export default function ContactPage() {
                         name="company"
                         value={formData.company}
                         onChange={handleInputChange}
-                        placeholder="Your Company"
+                        placeholder="if available only"
                       />
                     </div>
                     <div className="form-group">
@@ -192,11 +217,12 @@ export default function ContactPage() {
                         onChange={handleInputChange}
                       >
                         <option value="">Select budget range</option>
-                        <option value="under-5k">Under $200</option>
-                        <option value="5k-15k">$200 - $500</option>
-                        <option value="15k-30k">$500 - $1,000</option>
-                        <option value="30k-50k">$1,000 - $5,000</option>
-                        <option value="over-50k">$5,000+</option>
+                        <option value="under-250">Under $250</option>
+                        <option value="250-500">$250 - $500</option>
+                        <option value="500-1000">$500 - $1,000</option>
+                        <option value="1k-2k">$1,000 - $2,000</option>
+                        <option value="2k-5k">$2,000 - $5,000</option>
+                        <option value="over-5k">$5,000+</option>
                       </select>
                     </div>
                   </div>
