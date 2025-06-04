@@ -1945,6 +1945,23 @@ body {
   min-height: 120px;
 }
 
+.recaptcha-container {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.recaptcha-container .g-recaptcha {
+  transform: scale(0.9);
+  transform-origin: center;
+}
+
+@media (max-width: 640px) {
+  .recaptcha-container .g-recaptcha {
+    transform: scale(0.75);
+  }
+}
+
 .submit-btn {
   background: linear-gradient(135deg, #88b2d9 0%, #a0c4ff 100%);
   color: #000;
@@ -2036,6 +2053,24 @@ body {
 .contact-method p {
   color: #b0b0b0;
   margin-bottom: 0.25rem;
+}
+
+.contact-link {
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.contact-link p {
+  color: #88b2d9;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-link:hover p {
+  color: #a0c4ff;
+  transform: translateX(3px);
 }
 
 .contact-cta {

@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
+import ReCAPTCHA from 'react-google-recaptcha';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 
@@ -18,7 +19,8 @@ export default function ContactPage() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({
@@ -26,8 +28,20 @@ export default function ContactPage() {
       [name]: value
     }));
   };
+
+  const handleRecaptchaChange = (token: string | null) => {
+    setRecaptchaToken(token);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Check if reCAPTCHA is completed
+    if (!recaptchaToken) {
+      setSubmitStatus('error');
+      return;
+    }
+    
     setIsSubmitting(true);
       try {
       // EmailJS configuration from environment variables
@@ -51,8 +65,7 @@ export default function ContactPage() {
       };
 
       await emailjs.send(serviceId, templateId, templateParams, publicKey);
-      
-      setSubmitStatus('success');
+        setSubmitStatus('success');
       setFormData({
         name: '',
         email: '',
@@ -62,6 +75,8 @@ export default function ContactPage() {
         message: '',
         budget: ''
       });
+      setRecaptchaToken(null);
+      recaptchaRef.current?.reset();
     } catch (error) {
       console.error('EmailJS Error:', error);
       setSubmitStatus('error');
@@ -196,13 +211,21 @@ export default function ContactPage() {
                       required
                       rows={6}
                       placeholder="Tell us about your project, goals, timeline, and any specific requirements..."
+                    />                  </div>
+
+                  <div className="form-group recaptcha-container">
+                    <ReCAPTCHA
+                      ref={recaptchaRef}
+                      sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ''}
+                      onChange={handleRecaptchaChange}
+                      theme="dark"
                     />
                   </div>
 
                   <button 
                     type="submit" 
                     className="submit-btn"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || !recaptchaToken}
                   >
                     {isSubmitting ? 'Sending...' : 'Send Message'}
                   </button>
@@ -224,12 +247,13 @@ export default function ContactPage() {
               {/* Contact Info */}
               <div className="contact-info">
                 <h3>Get in Touch</h3>
-                <div className="contact-methods">
-                  <div className="contact-method">
+                <div className="contact-methods">                  <div className="contact-method">
                     <div className="contact-icon">📧</div>
                     <div>
                       <h4>Email Us</h4>
-                      <p>projects@vebuild.com</p>
+                      <a href="mailto:projects@vebuild.com" className="contact-link">
+                        <p>projects@vebuild.com</p>
+                      </a>
                     </div>
                   </div>
 
@@ -237,7 +261,9 @@ export default function ContactPage() {
                     <div className="contact-icon">📞</div>
                     <div>
                       <h4>Call Us</h4>
-                      <p>+94 (70) 204-7140</p>
+                      <a href="tel:+94702047140" className="contact-link">
+                        <p>+94 (70) 204-7140</p>
+                      </a>
                       <p>Mon-Fri, 9AM-6PM EST</p>
                     </div>
                   </div>
