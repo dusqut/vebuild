@@ -1869,7 +1869,7 @@ body {
   }
 
   .contact-hero::after {
-    width: 60%;
+    width: 80%;
     opacity: 0.2;
     background-size: contain;
     background-position: center;
