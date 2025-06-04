@@ -260,12 +260,6 @@ export default function ContactPage() {
                     </div>
                   </div>
                 </div>
-
-                <div className="contact-cta">
-                  <h4>Ready to Start?</h4>
-                  <p>Book a free 30-minute consultation to discuss your project and explore how we can help bring your vision to life.</p>
-                  <button className="cta-btn">Schedule Consultation</button>
-                </div>
               </div>
             </div>
           </div>
