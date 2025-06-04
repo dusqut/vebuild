@@ -10,33 +10,34 @@ export default function AboutPageClient() {
 
   const teamMembers = [
     {
-      name: "Alex Chen",
-      role: "Lead Full-Stack Developer",
+      name: "Ravindu De Zoysa",
+      role: "Lead Full-Stack Developer and Sales Manager",
       bio: "Specializes in React, Node.js, and cloud architecture. 8+ years of experience building scalable web applications.",
-      image: "/team/alex.jpg",
+      image: "/team/ravindu.webp",
       skills: ["React", "Node.js", "AWS", "TypeScript"]
     },
     {
-      name: "Sarah Martinez",
+      name: "Thilini Galagamage",
       role: "UI/UX Design Director",
       bio: "Creative visionary with expertise in user-centered design and modern web interfaces. Award-winning designer with 10+ years experience.",
-      image: "/team/sarah.jpg",
+      image: "/team/thilini.webp",
       skills: ["Figma", "Sketch", "Prototyping", "User Research"]
     },
     {
-      name: "Marcus Thompson",
+      name: "Chanaka Karunarathne",
+      role: "Project Manager",
+      bio: "Ensures smooth project delivery and client communication. Agile certified with experience managing complex web projects.",
+      image: "/team/emma.jpg",
+      skills: ["Agile", "Project Management", "Client Relations", "Strategy"]
+    },
+    {
+      name: "Dulaj Jayamanna",
       role: "Senior DevOps Engineer",
       bio: "Infrastructure specialist ensuring optimal performance and security. Expert in CI/CD pipelines and cloud deployment.",
       image: "/team/marcus.jpg",
       skills: ["Docker", "Kubernetes", "Jenkins", "Security"]
     },
-    {
-      name: "Emma Wilson",
-      role: "Project Manager",
-      bio: "Ensures smooth project delivery and client communication. Agile certified with experience managing complex web projects.",
-      image: "/team/emma.jpg",
-      skills: ["Agile", "Project Management", "Client Relations", "Strategy"]
-    }
+    
   ];
 
   const digitalSolutions = [
@@ -98,15 +99,15 @@ export default function AboutPageClient() {
             className="about-hero-stats"
           >
             <div className="stat">
-              <div className="stat-number">100+</div>
+              <div className="stat-number">10+</div>
               <div className="stat-label">Projects Completed</div>
             </div>
             <div className="stat">
-              <div className="stat-number">5+</div>
+              <div className="stat-number">2+</div>
               <div className="stat-label">Years Experience</div>
             </div>
             <div className="stat">
-              <div className="stat-number">98%</div>
+              <div className="stat-number">100%</div>
               <div className="stat-label">Client Satisfaction</div>
             </div>
           </motion.div>
@@ -125,7 +126,7 @@ export default function AboutPageClient() {
             >
               <h2 className="section-title">Our Story</h2>
               <p className="story-text">
-                Founded in 2019, VeBuild emerged from a simple belief: every business deserves 
+                Founded in 2022, VeBuild emerged from a simple belief: every business deserves 
                 a powerful digital presence that drives real results. What started as a small team 
                 of passionate developers has grown into a full-service web development agency 
                 trusted by businesses worldwide.
@@ -249,7 +250,7 @@ export default function AboutPageClient() {
               <div className="feature-icon">🏆</div>
               <h3 className="feature-title">Proven Track Record</h3>
               <p className="feature-description">
-                Over 100 successful projects with a 98% client satisfaction rate
+                Over 10+ successful projects with a 100% client satisfaction rate
               </p>
             </motion.div>
             

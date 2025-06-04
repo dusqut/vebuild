@@ -215,7 +215,7 @@ const ServicesPageClient = () => {
               <div className="text-blue-200">Happy Clients</div>
             </div>
             <div>
-              <div className="text-3xl font-bold">1+</div>
+              <div className="text-3xl font-bold">2+</div>
               <div className="text-blue-200">Years Experience</div>
             </div>
             <div>
