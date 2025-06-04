@@ -1755,7 +1755,7 @@ body {
 /* Mobile Responsive */
 @media (max-width: 768px) {
   .services-hero {
-    padding: 220px 0 50px; /* Increased top padding to 180px for better navbar clearance */
+    padding: 280px 0 50px; /* Increased top padding to 180px for better navbar clearance */
   }
   
   .services-hero-title {
