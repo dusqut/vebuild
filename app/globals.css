@@ -1755,11 +1755,12 @@ body {
 /* Mobile Responsive */
 @media (max-width: 768px) {
   .services-hero {
-    padding: 160px 0 80px; /* Increased top padding from 120px to 160px for navbar clearance */
+    padding: 180px 0 80px; /* Increased top padding to 180px for better navbar clearance */
   }
   
   .services-hero-title {
     font-size: clamp(2.5rem, 10vw, 4rem);
+    padding-top: 20px; /* Additional padding specifically for the title on mobile */
   }
   
   .services-hero-subtitle {
