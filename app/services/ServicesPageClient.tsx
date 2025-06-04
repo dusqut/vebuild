@@ -30,16 +30,16 @@ const ServicesPageClient = () => {
       title: "Custom Web Development",
       description: "Tailored web solutions built with modern technologies to meet your specific business needs.",
       features: [
-        "Custom PHP & Laravel development",
-        "JavaScript & React applications",
+        "JavaScript & React/NextJS applications",
         "Responsive design implementation",
+        "Custom PHP & Laravel development",
         "API integration & development",
         "Database design & optimization",
         "Performance optimization"
       ],
       technologies: ["React", "Next.js", "Laravel", "PHP", "JavaScript", "MySQL"],
-      pricing: "Starting from $2,500",
-      timeline: "4-8 weeks"
+      pricing: "Starting from $200",
+      timeline: "1-8 weeks"
     },
     {
       id: 2,
@@ -55,7 +55,7 @@ const ServicesPageClient = () => {
         "Multi-vendor marketplace"
       ],
       technologies: ["WooCommerce", "Shopify", "Laravel", "Stripe", "PayPal"],
-      pricing: "Starting from $3,500",
+      pricing: "Starting from $4,500",
       timeline: "6-10 weeks"
     },
     {
@@ -72,7 +72,7 @@ const ServicesPageClient = () => {
         "Push notifications"
       ],
       technologies: ["React Native", "Flutter", "Swift", "Kotlin", "PWA"],
-      pricing: "Starting from $5,000",
+      pricing: "Starting from $6,000",
       timeline: "8-12 weeks"
     },
     {
@@ -89,7 +89,7 @@ const ServicesPageClient = () => {
         "Responsive design"
       ],
       technologies: ["Figma", "Adobe XD", "Sketch", "InVision", "Principle"],
-      pricing: "Starting from $1,500",
+      pricing: "Starting from $1,000",
       timeline: "3-6 weeks"
     },
     {
@@ -215,7 +215,7 @@ const ServicesPageClient = () => {
               <div className="text-blue-200">Happy Clients</div>
             </div>
             <div>
-              <div className="text-3xl font-bold">1+</div>
+              <div className="text-3xl font-bold">2+</div>
               <div className="text-blue-200">Years Experience</div>
             </div>
             <div>
@@ -225,55 +225,78 @@ const ServicesPageClient = () => {
           </motion.div>
         </div>
       </section>
-      
-      {/* Services Grid */}
-      <section className="py-20 bg-black">
+        {/* Services Grid */}
+      <section className="what-we-offer-section">
         <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-white mb-4">What We Offer</h2>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              From concept to deployment, we provide end-to-end digital solutions
-            </p>
+          <div className="text-center mb-20">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <h2 className="what-we-offer-title">What We Offer</h2>
+              <div className="what-we-offer-subtitle-wrapper">
+                <p className="what-we-offer-subtitle">
+                  From concept to deployment, we provide comprehensive digital solutions 
+                  that transform your business and elevate your online presence
+                </p>
+              </div>
+            </motion.div>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="services-grid">
             {services.map((service, index) => (
               <motion.div
                 key={service.id}
-                className="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer border-l-4 border-blue-500"
-                initial={{ opacity: 0, y: 30 }}
+                className="service-card"
+                initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                whileHover={{ y: -5 }}
+                transition={{ duration: 0.8, delay: index * 0.15 }}
+                whileHover={{ 
+                  y: -8,
+                  transition: { duration: 0.3 }
+                }}
                 onClick={() => setActiveService(index)}
               >
-                <div className="mb-6">{service.icon}</div>
-                <h3 className="text-2xl font-bold text-gray-800 mb-4">{service.title}</h3>
-                <p className="text-gray-600 mb-6">{service.description}</p>
-                
-                <div className="space-y-3 mb-6">
-                  {service.features.slice(0, 3).map((feature, idx) => (
-                    <div key={idx} className="flex items-center text-sm text-gray-600">
-                      <FaCheckCircle className="text-green-500 mr-2 flex-shrink-0" />
-                      {feature}
+                <div className="service-card-inner">
+                  <div className="service-icon-wrapper">
+                    <div className="service-icon-bg">
+                      {service.icon}
                     </div>
-                  ))}
-                </div>
-                
-                <div className="border-t pt-4">
-                  <div className="flex justify-between items-center mb-2">
-                    <span className="text-sm text-gray-500">Starting from</span>
-                    <span className="font-bold text-blue-600">{service.pricing}</span>
                   </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-500">Timeline</span>
-                    <span className="font-semibold text-gray-700">{service.timeline}</span>
+                  
+                  <div className="service-content">
+                    <h3 className="service-title">{service.title}</h3>
+                    <p className="service-description">{service.description}</p>
+                    
+                    <div className="service-features">
+                      {service.features.slice(0, 3).map((feature, idx) => (
+                        <div key={idx} className="service-feature-item">
+                          <FaCheckCircle className="feature-check-icon" />
+                          <span className="feature-text">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                  
+                  <div className="service-card-footer">
+                    <div className="service-pricing-info">
+                      <div className="pricing-row">
+                        <span className="pricing-label">Starting from</span>
+                        <span className="pricing-value">{service.pricing}</span>
+                      </div>
+                      <div className="pricing-row">
+                        <span className="pricing-label">Timeline</span>
+                        <span className="timeline-value">{service.timeline}</span>
+                      </div>
+                    </div>
 
-                <button className="w-full mt-6 bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 flex items-center justify-center">
-                  Learn More <FaArrowRight className="ml-2" />
-                </button>
+                    <button className="service-cta-button">
+                      <span>Learn More</span>
+                      <FaArrowRight className="cta-arrow" />
+                    </button>
+                  </div>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -353,20 +376,12 @@ const ServicesPageClient = () => {
                     </div>
                   </div>
                 </div>
-              </div>
-
-              <div className="mt-8 flex gap-4">
+              </div>              <div className="mt-8">
                 <Link 
                   href="/contact"
-                  className="flex-1 bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 px-6 rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 text-center"
+                  className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 px-6 rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 text-center block"
                 >
                   Get Quote
-                </Link>
-                <Link 
-                  href="/portfolio"
-                  className="flex-1 border-2 border-blue-500 text-blue-500 py-3 px-6 rounded-lg hover:bg-blue-500 hover:text-white transition-all duration-300 text-center"
-                >
-                  View Portfolio
                 </Link>
               </div>
             </div>
@@ -469,12 +484,6 @@ const ServicesPageClient = () => {
               className="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-all duration-300 inline-flex items-center justify-center"
             >
               Get Free Quote <FaArrowRight className="ml-2" />
-            </Link>
-            <Link 
-              href="/portfolio"
-              className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-all duration-300 inline-flex items-center justify-center"
-            >
-              View Our Work
             </Link>
           </motion.div>
         </div>

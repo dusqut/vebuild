@@ -366,10 +366,9 @@ export default function AboutPageClient() {
             ))}
           </div>
         </div>
-      </section>
-
+      </section>      
       {/* Our Team Section */}
-      <section className="our-team">
+      <section className="our-team" id="team">
         <div className="container">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -428,10 +427,9 @@ export default function AboutPageClient() {
               </motion.div>
             ))}
           </div>        </div>
-      </section>
-
+      </section>      
       {/* Our Process Section */}
-      <section className="our-process">
+      <section className="our-process" id="process">
         <div className="container">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

@@ -69,8 +69,8 @@ export default function Home() {
           </div>          <div id="canvas-container-details">
             <InteractiveStatue key="interactive-statue" selectedService={selectedService} />
           </div>
-        </div>
-        <div className="third">
+        </div>        
+        <div className="third" id="projects">
           <div className="third-container">
             <div className="third-content">
               <h1>Our Projects</h1>

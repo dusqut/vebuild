@@ -27,16 +27,15 @@ export default function Footer() {
               <li><a href="/services#maintenance">Website Maintenance</a></li>
               <li><a href="/services#consulting">Technical Consulting</a></li>
             </ul>
-          </div>{/* Quick Links */}
+          </div>          {/* Quick Links */}
           <div className="footer-section">
             <h3 className="footer-title">Quick Links</h3>
             <ul className="footer-links">
               <li><a href="/about">About Us</a></li>
               <li><a href="/services">Services</a></li>
-              <li><a href="#projects">Portfolio</a></li>
-              <li><a href="#process">Our Process</a></li>
-              <li><a href="#testimonials">Testimonials</a></li>
-              <li><a href="#blog">Blog</a></li>
+              <li><a href="/about#process">Our Process</a></li>
+              <li><a href="/#projects">Testimonials</a></li>
+              <li><a href="/about#team">Our Team</a></li>
             </ul>
           </div>
 
