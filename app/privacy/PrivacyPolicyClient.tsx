@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { FaShieldAlt, FaUserShield, FaLock, FaEye, FaCookie, FaEnvelope } from 'react-icons/fa';
+import Footer from '@/components/Footer';
 
 const PrivacyPolicyClient = () => {
   const sections = [
@@ -337,30 +338,32 @@ const PrivacyPolicyClient = () => {
               If you have any questions about this Privacy Policy or our data practices, we're here to help.
             </p>
             
-            <div className="grid md:grid-cols-3 gap-6 mb-8 text-left">
+            <div className="grid md:grid-cols-2 gap-6 mb-8 text-center">
               <div className="bg-gray-800 rounded-lg p-6">
                 <h3 className="font-bold mb-2 text-white">Email Us</h3>
-                <p className="text-gray-300">privacy@vebuild.com</p>
-              </div>
+                <a 
+                  href="mailto:legal@vebuild.com" 
+                  className="text-blue-400 hover:text-blue-300 text-lg font-medium underline decoration-blue-400/50 hover:decoration-blue-300 transition-all duration-200 block"
+                >
+                  projects@vebuild.com
+                </a>
+              </div>              
               <div className="bg-gray-800 rounded-lg p-6">
                 <h3 className="font-bold mb-2 text-white">Call Us</h3>
-                <p className="text-gray-300">+1 (555) 123-4567</p>
+                <a 
+                  href="tel:+94702047140" 
+                  className="text-green-400 hover:text-green-300 text-lg font-medium underline decoration-green-400/50 hover:decoration-green-300 transition-all duration-200 block"
+                >
+                  +94 (70) 204-7140
+                </a>
               </div>
-              <div className="bg-gray-800 rounded-lg p-6">
-                <h3 className="font-bold mb-2 text-white">Mail Us</h3>
-                <p className="text-gray-300">123 Business St<br />City, State 12345</p>
-              </div>
-            </div>
-
-            <Link 
-              href="/contact"
-              className="inline-flex items-center bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition-all duration-300"
-            >
-              Contact Our Privacy Team
-            </Link>
+            </div>            
           </motion.div>
         </div>
       </section>
+
+      {/* Footer */}
+      <Footer />
     </div>
   );
 };
