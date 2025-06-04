@@ -192,7 +192,7 @@ const ServicesPageClient = () => {
             transition={{ duration: 0.8 }}
           >
             <h1 className="services-hero-title">
-              Our Services
+              What We Build
             </h1>
             <p className="services-hero-subtitle">
               From concept to deployment, we deliver comprehensive digital solutions 
