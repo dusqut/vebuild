@@ -1,58 +1,59 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useCallback, useState, useRef } from 'react';
 
 export const useWebsitePreview = () => {
+  const [isMobile, setIsMobile] = useState(false);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Enhanced mobile detection specifically for "Our Projects" section
+  const detectMobile = useCallback(() => {
+    const screenCheck = window.innerWidth <= 768;
+    const userAgentCheck = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    const touchCheck = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    
+    // Additional check for hover capability
+    const hoverCheck = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    
+    return screenCheck || userAgentCheck || (touchCheck && hoverCheck);
+  }, []);
+
   useEffect(() => {
-    // Function to check if the device is mobile
-    const isMobileDevice = () => {
-      return window.innerWidth <= 768 || 
-             /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
-             (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
-    };
-
-    // Function to handle window resize
-    const handleResize = () => {
-      if (isMobileDevice()) {
-        // Hide all active popups on mobile
-        const activePopups = document.querySelectorAll('.website-preview-popup.active');
-        activePopups.forEach(popup => {
-          popup.classList.remove('active');
-        });
-      }
-    };
-
-    let cleanupFunction: (() => void) | null = null;
-
-    // Delay to ensure DOM is ready
+    // Enhanced mobile detection and initialization
     const initializePreview = () => {
-      // If mobile device, don't initialize popup functionality
-      if (isMobileDevice()) {
-        // Hide all popup elements on mobile (don't remove from DOM to avoid layout shift)
-        const popups = document.querySelectorAll('.website-preview-popup');
+      const mobileDetected = detectMobile();
+      setIsMobile(mobileDetected);
+
+      if (mobileDetected) {
+        // Mobile-specific initialization
+        // Hide all popup elements using CSS display: none
+        const popups = document.querySelectorAll('.third .website-preview-popup, .third-content .website-preview-popup');
         popups.forEach(popup => {
           (popup as HTMLElement).style.display = 'none';
         });
         
-        // Ensure links work normally on mobile by preventing popup event listeners
+        // Ensure project links work normally on mobile
         const projectLinks = document.querySelectorAll('.third-content li a');
         projectLinks.forEach((link) => {
           // Remove any existing event listeners that might prevent default behavior
           const newLink = link.cloneNode(true);
           link.parentNode?.replaceChild(newLink, link);
+          
+          // Add mobile-specific click handler
+          (newLink as HTMLElement).addEventListener('click', (e) => {
+            e.preventDefault();
+            const href = (newLink as HTMLAnchorElement).href;
+            // Add small delay for touch feedback
+            setTimeout(() => {
+              window.open(href, '_blank', 'noopener,noreferrer');
+            }, 150);
+          });
         });
-        
-        // Add resize listener
-        window.addEventListener('resize', handleResize);
-        
-        cleanupFunction = () => {
-          window.removeEventListener('resize', handleResize);
-        };
         
         return;
       }
 
-      // Desktop functionality
+      // Desktop functionality - enhanced popup handling
       const handleIframeLoad = (iframe: HTMLIFrameElement) => {
         const loadingMessage = iframe.parentElement?.querySelector('.loading-message') as HTMLElement;
         if (loadingMessage) {
@@ -60,7 +61,7 @@ export const useWebsitePreview = () => {
         }
       };
 
-      const iframes = document.querySelectorAll('.website-preview-popup iframe');
+      const iframes = document.querySelectorAll('.third .website-preview-popup iframe, .third-content .website-preview-popup iframe');
       
       iframes.forEach((iframe) => {
         const iframeElement = iframe as HTMLIFrameElement;
@@ -70,7 +71,7 @@ export const useWebsitePreview = () => {
           setTimeout(() => handleIframeLoad(iframeElement), 1000);
         });
         
-        // Fallback timeout to hide loading message regardless of load status
+        // Fallback timeout to hide loading message
         setTimeout(() => {
           const loadingMessage = iframeElement.parentElement?.querySelector('.loading-message') as HTMLElement;
           if (loadingMessage && loadingMessage.style.display !== 'none') {
@@ -79,7 +80,7 @@ export const useWebsitePreview = () => {
         }, 5000);
       });
 
-      // Handle click events to toggle popups (keep them open when clicked)
+      // Enhanced hover and click handling for desktop
       const handleProjectClick = (event: Event) => {
         event.preventDefault();
         event.stopPropagation();
@@ -93,7 +94,7 @@ export const useWebsitePreview = () => {
             popup.classList.remove('active');
           } else {
             // Close any other open popups first
-            document.querySelectorAll('.website-preview-popup.active').forEach((activePopup) => {
+            document.querySelectorAll('.third .website-preview-popup.active, .third-content .website-preview-popup.active').forEach((activePopup) => {
               activePopup.classList.remove('active');
             });
             // Show current popup
@@ -112,52 +113,22 @@ export const useWebsitePreview = () => {
         }
       };
 
-      // Add hover functionality for list items
-      const handleMouseEnter = (event: Event) => {
-        const listItem = event.currentTarget as HTMLElement;
-        const popup = listItem.querySelector('.website-preview-popup') as HTMLElement;
-        if (popup && !popup.classList.contains('active')) {
-          // Hover effect is handled by CSS
-        }
-      };
-
-      const handleMouseLeave = (event: Event) => {
-        const listItem = event.currentTarget as HTMLElement;
-        const popup = listItem.querySelector('.website-preview-popup') as HTMLElement;
-        if (popup && !popup.classList.contains('active')) {
-          // Hover effect is handled by CSS
-        }
-      };
-
-      // Add click listeners to project links
+      // Add click listeners to project links (desktop only)
       const projectLinks = document.querySelectorAll('.third-content li a');
       projectLinks.forEach((link) => {
         link.addEventListener('click', handleProjectClick);
       });
 
-      // Add hover listeners to list items (for desktop)
-      const projectItems = document.querySelectorAll('.third-content li');
-      projectItems.forEach((item) => {
-        item.addEventListener('mouseenter', handleMouseEnter);
-        item.addEventListener('mouseleave', handleMouseLeave);
-      });
-
-      // Add close button listeners with better event handling
-      const closeButtons = document.querySelectorAll('.website-preview-popup .close-btn');
+      // Add close button listeners
+      const closeButtons = document.querySelectorAll('.third .website-preview-popup .close-btn, .third-content .website-preview-popup .close-btn');
       closeButtons.forEach((btn) => {
-        // Remove any existing listeners to prevent duplicates
-        btn.removeEventListener('click', handleClosePopup);
-        // Add new listener
         btn.addEventListener('click', handleClosePopup);
-        
-        // Also add touch event for mobile
-        btn.addEventListener('touchstart', handleClosePopup);
       });
 
       // Close popup with Escape key
       const handleKeyDown = (event: KeyboardEvent) => {
         if (event.key === 'Escape') {
-          document.querySelectorAll('.website-preview-popup.active').forEach((popup) => {
+          document.querySelectorAll('.third .website-preview-popup.active, .third-content .website-preview-popup.active').forEach((popup) => {
             popup.classList.remove('active');
           });
         }
@@ -165,7 +136,7 @@ export const useWebsitePreview = () => {
       
       document.addEventListener('keydown', handleKeyDown);
 
-      // Close popup when clicking outside (mobile backdrop)
+      // Close popup when clicking outside
       const handleBackdropClick = (event: Event) => {
         const target = event.target as HTMLElement;
         if (target.classList.contains('website-preview-popup') && target.classList.contains('active')) {
@@ -175,24 +146,14 @@ export const useWebsitePreview = () => {
       
       document.addEventListener('click', handleBackdropClick);
 
-      cleanupFunction = () => {
-        iframes.forEach((iframe) => {
-          const iframeElement = iframe as HTMLIFrameElement;
-          iframeElement.removeEventListener('load', () => handleIframeLoad(iframeElement));
-        });
-        
+      // Cleanup function
+      return () => {
         projectLinks.forEach((link) => {
           link.removeEventListener('click', handleProjectClick);
         });
         
-        projectItems.forEach((item) => {
-          item.removeEventListener('mouseenter', handleMouseEnter);
-          item.removeEventListener('mouseleave', handleMouseLeave);
-        });
-        
         closeButtons.forEach((btn) => {
           btn.removeEventListener('click', handleClosePopup);
-          btn.removeEventListener('touchstart', handleClosePopup);
         });
         
         document.removeEventListener('keydown', handleKeyDown);
@@ -200,14 +161,43 @@ export const useWebsitePreview = () => {
       };
     };
 
+    // Handle window resize with debouncing
+    const handleResize = () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+      
+      timeoutRef.current = setTimeout(() => {
+        const newIsMobile = detectMobile();
+        setIsMobile(newIsMobile);
+        
+        if (newIsMobile) {
+          // Hide all active popups when switching to mobile
+          const activePopups = document.querySelectorAll('.third .website-preview-popup.active, .third-content .website-preview-popup.active');
+          activePopups.forEach(popup => {
+            popup.classList.remove('active');
+            (popup as HTMLElement).style.display = 'none';
+          });
+        }
+      }, 250);
+    };
+
     // Initialize with a small delay to ensure DOM is ready
-    const timer = setTimeout(initializePreview, 100);
+    const initTimer = setTimeout(initializePreview, 100);
+    
+    // Add resize listener
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('orientationchange', handleResize);
     
     return () => {
-      clearTimeout(timer);
-      if (cleanupFunction) {
-        cleanupFunction();
+      clearTimeout(initTimer);
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
       }
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('orientationchange', handleResize);
     };
-  }, []);
+  }, [detectMobile]);
+
+  return { isMobile };
 };

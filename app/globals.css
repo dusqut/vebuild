@@ -561,45 +561,141 @@ body {
 }
 
 @media (max-width: 768px) {
-  /* Completely hide website preview popups on mobile */
-  .website-preview-popup {
+  /* Completely hide website preview popups on mobile - SPECIFIC TO THIRD SECTION ONLY */
+  .third .website-preview-popup,
+  .third-content .website-preview-popup {
     display: none !important;
     visibility: hidden !important;
     opacity: 0 !important;
     pointer-events: none !important;
   }
   
-  /* Remove any hover effects on mobile */
+  /* Remove any hover effects on mobile - SPECIFIC TO THIRD SECTION ONLY */
   .third-content li:hover .website-preview-popup {
     display: none !important;
     opacity: 0 !important;
     visibility: hidden !important;
   }
   
-  /* Ensure project links work normally on mobile */
+  /* Ensure project links work normally on mobile - SPECIFIC TO THIRD SECTION ONLY */
   .third-content li a {
     pointer-events: auto !important;
+  }
+  
+  /* Enhanced touch interaction for project items only */
+  .third-content li {
+    -webkit-tap-highlight-color: rgba(102, 126, 234, 0.2);
+    touch-action: manipulation;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+  }
+  
+  /* Active state for better touch feedback on project items */
+  .third-content li:active {
+    transform: translateX(2px) scale(0.98);
+    background: rgba(102, 126, 234, 0.15);
+    transition: all 0.1s ease;
+  }
+  
+  /* Add ripple effect for better touch feedback */
+  .third-content li::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(102, 126, 234, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  .third-content li:active::before {
+    width: 100%;
+    height: 100%;
+  }
+  
+  /* Ensure project links are fully clickable on mobile */
+  .third-content li a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 1rem;
+    margin: -1rem;
+    min-height: 44px; /* Minimum touch target size */
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;  }
+}
+
+/* Also hide popups on touch devices regardless of screen size - SPECIFIC TO THIRD SECTION ONLY */
+@media (hover: none) and (pointer: coarse) {
+  .third .website-preview-popup,
+  .third-content .website-preview-popup {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  
+  .third-content li:hover .website-preview-popup {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+  
+  .third-content li a {
+    pointer-events: auto !important;
+  }
+  
+  /* Enhanced touch interaction for project items on touch devices */
+  .third-content li {
+    -webkit-tap-highlight-color: rgba(102, 126, 234, 0.3);
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+  
+  /* Better touch feedback */
+  .third-content li:active {
+    transform: translateX(3px) scale(0.97);
+    background: rgba(102, 126, 234, 0.2);
+    transition: all 0.15s ease;
   }
 }
 
-/* Also hide popups on touch devices regardless of screen size */
-@media (hover: none) and (pointer: coarse) {
-  .website-preview-popup {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-  
-  .third-content li:hover .website-preview-popup {
-    display: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-  }
-  
-  .third-content li a {
-    pointer-events: auto !important;
-  }
+/* Ensure canvas and interactive elements are NOT affected by mobile touch changes */
+#canvas-container,
+.webgl,
+#canvas-container-details,
+.interactive-statue-container,
+.interactive-canvas {
+  /* Preserve original touch behavior for canvas elements */
+  touch-action: auto !important;
+  -webkit-tap-highlight-color: transparent !important;
+  user-select: auto !important;
+  -webkit-user-select: auto !important;
+  -moz-user-select: auto !important;
+  -ms-user-select: auto !important;
+}
+
+/* Ensure second section (graces section) is also unaffected */
+.second-container > ul > li {
+  /* Preserve original touch behavior for grace selection */
+  touch-action: auto !important;
+  -webkit-tap-highlight-color: rgba(255, 255, 255, 0.1) !important;
 }
 
 .footer {
@@ -1450,7 +1546,7 @@ body {
 
 /* Contact Page Styles */
 .contact-page {
-  background: #000;
+  background: #000000;
   color: #fff;
   min-height: 100vh;
 }
@@ -1464,6 +1560,28 @@ body {
   background: #000;
   padding: 120px 0 80px;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  background-image: url('/im.webp');
+  background-size: cover;
+  background-position: center left;
+  background-repeat: no-repeat;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+.contact-hero-content {
+  position: relative;
+  z-index: 2;
 }
 
 .contact-hero-content h1 {
@@ -1746,9 +1864,15 @@ body {
   .contact-main {
     padding-top: 60px;
   }
-
   .contact-hero {
     padding: 80px 0 60px;
+  }
+
+  .contact-hero::after {
+    width: 60%;
+    opacity: 0.2;
+    background-size: contain;
+    background-position: center;
   }
 
   .contact-hero-content h1 {
@@ -1875,6 +1999,11 @@ body {
 
 /* Extra small devices (phones in portrait) */
 @media (max-width: 480px) {
+  .contact-hero::after {
+    width: 35%;
+    opacity: 0.15;
+  }
+
   .contact-hero-content h1 {
     font-size: 2rem;
   }
