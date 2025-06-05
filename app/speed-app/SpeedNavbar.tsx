@@ -9,7 +9,7 @@ export default function SpeedNavbar() {  return (
         <div className="flex items-center justify-between">
           {/* Logo Section - with spacer to push it right */}
           <div className="flex items-center">
-            <div className="hidden md:block w-32 h-14"></div> {/* Spacer - hidden on mobile */}
+            <div className="w-32 h-14"></div> {/* Spacer - hidden on mobile */}
             <a href="https://vebuild.com" className="flex items-center text-white hover:text-blue-400 transition-colors">
               <div className="flex items-center gap-x-4">
                 <span className="text-xl font-bold text-blue-400">VeBuild</span>
