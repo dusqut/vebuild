@@ -247,24 +247,27 @@ export default function InternetSpeedSection({
     return { grade: 'F', color: 'text-red-500' };  };  return (
     <div className="bg-black min-h-screen flex flex-col">
       {/* Navbar Spacer */}
-      <div className="h-28"></div>
-      <div className="pt-16 pb-12 flex-1 flex justify-center">
-        <div className="w-full max-w-4xl px-8 flex flex-col items-center">          {/* Header Section */}
-          <div className="text-center mb-12 w-full">
-            <h1 className="text-3xl md:text-4xl font-semibold text-white mb-2">
+      <div className="h-20 sm:h-24 md:h-28"></div>
+      
+      {/* Main Content Container with More Generous Spacing */}
+      <div className="pt-12 sm:pt-16 md:pt-20 lg:pt-24 pb-16 sm:pb-20 md:pb-24 lg:pb-28 flex-1 flex justify-center">
+        <div className="w-full max-w-7xl px-6 sm:px-8 md:px-12 lg:px-16 flex flex-col items-center">
+            {/* Header Section */}
+          <div className="text-center mb-12 sm:mb-16 md:mb-20 lg:mb-24 w-full">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-4 sm:mb-6">
               Your Internet Speed
             </h1>
             {!currentResult && !isTestRunning && (
-              <div className="mt-4 p-3 bg-blue-900/50 border border-blue-500/50 rounded-lg text-blue-300 text-sm max-w-2xl mx-auto">
+              <div className="mt-6 sm:mt-8 p-4 sm:p-6 bg-blue-900/50 border border-blue-500/50 rounded-lg text-blue-300 text-base sm:text-lg max-w-2xl sm:max-w-3xl mx-auto">
                 Speed test will start automatically...
               </div>
             )}
           </div>          {/* Progress Indicator */}
           {isTestRunning && (
-            <div className="text-center mb-8 w-full">
+            <div className="text-center mb-12 sm:mb-16 md:mb-20 w-full">
               {/* Overall Progress Bar */}
-              <div className="mb-4">
-                <div className="flex justify-between text-sm text-gray-400 mb-2">
+              <div className="mb-6 sm:mb-8">
+                <div className="flex justify-between text-sm sm:text-base text-gray-400 mb-3 sm:mb-4">
                   <span>Test Progress</span>
                   <span>{Math.round(
                     testProgress.phase === 'ping' ? testProgress.progress * 0.2 :
@@ -273,9 +276,9 @@ export default function InternetSpeedSection({
                     100
                   )}%</span>
                 </div>
-                <div className="w-full bg-gray-700 rounded-full h-2">
+                <div className="w-full bg-gray-700 rounded-full h-3 sm:h-4">
                   <div 
-                    className="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full transition-all duration-300"
+                    className="bg-gradient-to-r from-blue-500 to-purple-500 h-3 sm:h-4 rounded-full transition-all duration-300"
                     style={{ 
                       width: `${Math.round(
                         testProgress.phase === 'ping' ? testProgress.progress * 0.2 :
@@ -286,10 +289,9 @@ export default function InternetSpeedSection({
                     }}
                   ></div>
                 </div>
-              </div>
-                {/* Phase Indicators */}
-              <div className="flex items-center justify-center gap-4 mb-4">
-                <div className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm transition-all ${
+              </div>                {/* Phase Indicators */}
+              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 md:gap-6 mb-6 sm:mb-8">
+                <div className={`flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full text-sm sm:text-base transition-all ${
                   testProgress.phase === 'server-selection' 
                     ? 'bg-teal-500 text-white shadow-lg' 
                     : testProgress.phase === 'idle' 
@@ -298,46 +300,47 @@ export default function InternetSpeedSection({
                         ? 'bg-green-500 text-white'
                         : 'bg-gray-600 text-gray-300'
                 }`}>
-                  <span className={`w-2 h-2 rounded-full bg-current ${testProgress.phase === 'server-selection' ? 'animate-pulse' : ''}`}></span>
-                  Server
+                  <span className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-current ${testProgress.phase === 'server-selection' ? 'animate-pulse' : ''}`}></span>
+                  <span className="hidden sm:inline">Server</span>
+                  <span className="sm:hidden">S</span>
                   {testProgress.phase === 'server-selection' && (
                     <span className="text-xs opacity-75">({testProgress.progress.toFixed(0)}%)</span>
                   )}
                 </div>
-                <div className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm transition-all ${
+                <div className={`flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full text-sm sm:text-base transition-all ${
                   testProgress.phase === 'ping' 
                     ? 'bg-blue-500 text-white shadow-lg' 
                     : testProgress.phase === 'idle' || testProgress.phase === 'server-selection'
                       ? 'bg-gray-600 text-gray-300' 
                       : 'bg-green-500 text-white'
                 }`}>
-                  <span className={`w-2 h-2 rounded-full bg-current ${testProgress.phase === 'ping' ? 'animate-pulse' : ''}`}></span>
+                  <span className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-current ${testProgress.phase === 'ping' ? 'animate-pulse' : ''}`}></span>
                   Ping
                   {testProgress.phase === 'ping' && (
                     <span className="text-xs opacity-75">({testProgress.progress.toFixed(0)}%)</span>
                   )}
                 </div>
-                <div className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm transition-all ${
+                <div className={`flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full text-sm sm:text-base transition-all ${
                   testProgress.phase === 'download' 
                     ? 'bg-orange-500 text-white shadow-lg' 
                     : ['ping', 'idle'].includes(testProgress.phase)
                       ? 'bg-gray-600 text-gray-300' 
                       : 'bg-green-500 text-white'
                 }`}>
-                  <span className={`w-2 h-2 rounded-full bg-current ${testProgress.phase === 'download' ? 'animate-pulse' : ''}`}></span>
+                  <span className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-current ${testProgress.phase === 'download' ? 'animate-pulse' : ''}`}></span>
                   Download
                   {testProgress.phase === 'download' && (
                     <span className="text-xs opacity-75">({testProgress.progress.toFixed(0)}%)</span>
                   )}
                 </div>
-                <div className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm transition-all ${
+                <div className={`flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full text-sm sm:text-base transition-all ${
                   testProgress.phase === 'upload' 
                     ? 'bg-purple-500 text-white shadow-lg' 
                     : testProgress.phase === 'complete'
                       ? 'bg-green-500 text-white'
                       : 'bg-gray-600 text-gray-300'
                 }`}>
-                  <span className={`w-2 h-2 rounded-full bg-current ${testProgress.phase === 'upload' ? 'animate-pulse' : ''}`}></span>
+                  <span className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-current ${testProgress.phase === 'upload' ? 'animate-pulse' : ''}`}></span>
                   Upload
                   {testProgress.phase === 'upload' && (
                     <span className="text-xs opacity-75">({testProgress.progress.toFixed(0)}%)</span>
@@ -345,7 +348,7 @@ export default function InternetSpeedSection({
                 </div>
               </div>
                 {/* Status Text */}
-              <div className="text-gray-300 text-sm">
+              <div className="text-gray-300 text-sm sm:text-base">
                 {testProgress.phase === 'server-selection' && (
                   <div className="flex items-center justify-center gap-2">
                     <div className="w-2 h-2 bg-teal-400 rounded-full animate-bounce"></div>
@@ -378,26 +381,24 @@ export default function InternetSpeedSection({
                 )}
               </div>
             </div>
-          )}          {/* Main Speed Results Grid - Cloudflare Style */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 justify-items-center w-full max-w-4xl">            {/* Download Speed */}
-            <div className="text-center w-full max-w-sm mx-auto">
-              <div className="flex items-center justify-center gap-2 mb-3">
-                <FaDownload className="text-orange-400" />
-                <span className="text-white text-xl font-medium">Download</span>
+          )}          {/* Main Speed Results Grid - Cloudflare Style with Enhanced Mobile Spacing */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 sm:gap-16 md:gap-20 mb-12 sm:mb-16 md:mb-20 justify-items-center w-full max-w-5xl">            {/* Download Speed */}
+            <div className="text-center w-full max-w-xs mx-auto py-6 sm:py-8">
+              <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6">
+                <FaDownload className="text-orange-400 text-xl sm:text-2xl" />
+                <span className="text-white text-xl sm:text-2xl font-medium">Download</span>
               </div>              
-              <div className="text-7xl font-light text-white mb-3">
+              <div className="text-6xl sm:text-7xl md:text-8xl font-light text-white mb-4 sm:mb-6">
                 {persistentDownload !== null 
                   ? formatSpeed(persistentDownload).value 
                   : '—'
                 }
               </div>
-              <div className="text-gray-300 text-xl mb-4">
+              <div className="text-gray-300 text-xl sm:text-2xl mb-6 sm:mb-8">
                 {persistentDownload !== null ? formatSpeed(persistentDownload).unit : ''}
-              </div>
-
-              {/* Max speed indicator */}
+              </div>              {/* Max speed indicator */}
               {isTestRunning && testProgress.phase === 'download' && maxDownloadSpeed > 0 && (
-                <div className="text-sm text-orange-400 mb-3">
+                <div className="text-sm sm:text-base text-orange-400 mb-4 sm:mb-6">
                   Peak: {formatSpeedString(maxDownloadSpeed)}
                 </div>
               )}
@@ -410,10 +411,10 @@ export default function InternetSpeedSection({
                   isActive={isTestRunning && testProgress.phase === 'download'}
                 />
               ) : (
-                <div className="h-20 bg-gradient-to-r from-orange-400 to-orange-600 rounded-lg opacity-30 mx-auto"></div>
+                <div className="h-20 sm:h-24 bg-gradient-to-r from-orange-400 to-orange-600 rounded-lg opacity-30 mx-auto"></div>
               )}
               
-              <div className="text-xs text-gray-500 mt-2">
+              <div className="text-xs sm:text-sm text-gray-500 mt-3 sm:mt-4">
                 {isTestRunning && testProgress.phase === 'download' 
                   ? `${testProgress.progress.toFixed(0)}% complete` 
                   : 'Download speed measurement'
@@ -422,24 +423,22 @@ export default function InternetSpeedSection({
             </div>
 
             {/* Upload Speed */}
-            <div className="text-center w-full max-w-sm mx-auto">
-              <div className="flex items-center justify-center gap-2 mb-3">
-                <FaUpload className="text-purple-400" />
-                <span className="text-white text-xl font-medium">Upload</span>
+            <div className="text-center w-full max-w-xs mx-auto py-6 sm:py-8">
+              <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6">
+                <FaUpload className="text-purple-400 text-xl sm:text-2xl" />
+                <span className="text-white text-xl sm:text-2xl font-medium">Upload</span>
               </div>              
-              <div className="text-7xl font-light text-white mb-3">
+              <div className="text-6xl sm:text-7xl md:text-8xl font-light text-white mb-4 sm:mb-6">
                 {persistentUpload !== null 
                   ? formatSpeed(persistentUpload).value 
                   : '—'
                 }
               </div>
-              <div className="text-gray-300 text-xl mb-4">
+              <div className="text-gray-300 text-xl sm:text-2xl mb-6 sm:mb-8">
                 {persistentUpload !== null ? formatSpeed(persistentUpload).unit : ''}
-              </div>
-
-              {/* Max speed indicator */}
+              </div>              {/* Max speed indicator */}
               {isTestRunning && testProgress.phase === 'upload' && maxUploadSpeed > 0 && (
-                <div className="text-sm text-purple-400 mb-3">
+                <div className="text-sm sm:text-base text-purple-400 mb-4 sm:mb-6">
                   Peak: {formatSpeedString(maxUploadSpeed)}
                 </div>
               )}
@@ -452,10 +451,10 @@ export default function InternetSpeedSection({
                   isActive={isTestRunning && testProgress.phase === 'upload'}
                 />
               ) : (
-                <div className="h-20 bg-gradient-to-r from-purple-400 to-purple-600 rounded-lg opacity-30 mx-auto"></div>
+                <div className="h-20 sm:h-24 bg-gradient-to-r from-purple-400 to-purple-600 rounded-lg opacity-30 mx-auto"></div>
               )}
               
-              <div className="text-xs text-gray-500 mt-2">
+              <div className="text-xs sm:text-sm text-gray-500 mt-3 sm:mt-4">
                 {isTestRunning && testProgress.phase === 'upload' 
                   ? `${testProgress.progress.toFixed(0)}% complete` 
                   : 'Upload speed measurement'
@@ -464,45 +463,42 @@ export default function InternetSpeedSection({
             </div>
 
             {/* Latency (Ping) */}
-            <div className="text-center w-full max-w-sm mx-auto">
-              <div className="flex items-center justify-center gap-2 mb-3">
-                <FaWifi className="text-blue-400" />
-                <span className="text-white text-xl font-medium">Latency</span>
+            <div className="text-center w-full max-w-xs mx-auto py-6 sm:py-8">
+              <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6">
+                <FaWifi className="text-blue-400 text-xl sm:text-2xl" />
+                <span className="text-white text-xl sm:text-2xl font-medium">Latency</span>
               </div>
               
-              <div className="text-7xl font-light text-white mb-3">
+              <div className="text-6xl sm:text-7xl md:text-8xl font-light text-white mb-4 sm:mb-6">
                 {persistentPing !== null 
                   ? `${persistentPing.toFixed(0)}` 
                   : '—'
                 }
               </div>
-              <div className="text-gray-300 text-xl mb-4">ms</div>
+              <div className="text-gray-300 text-xl sm:text-2xl mb-6 sm:mb-8">ms</div>
               
-              <div className="h-20 bg-gradient-to-r from-blue-400 to-blue-600 rounded-lg opacity-30 mx-auto mb-2"></div>
+              <div className="h-20 sm:h-24 bg-gradient-to-r from-blue-400 to-blue-600 rounded-lg opacity-30 mx-auto mb-3 sm:mb-4"></div>
               
-              <div className="text-xs text-gray-500">
+              <div className="text-xs sm:text-sm text-gray-500">
                 {isTestRunning && testProgress.phase === 'ping' 
                   ? 'Measuring latency...' 
                   : 'Round-trip time'
                 }
               </div>
             </div>
-          </div>
-
-          {/* Secondary Metrics - Cloudflare Style */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 w-full max-w-4xl">
+          </div>          {/* Secondary Metrics - Cloudflare Style with Enhanced Mobile Spacing */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 md:gap-12 mb-16 sm:mb-20 md:mb-24 w-full max-w-5xl">
             {/* Jitter */}
-            <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50 text-center">
-              <div className="text-gray-400 text-sm mb-2">Jitter</div>
-              <div className="text-3xl font-bold text-white mb-2">
-                {currentResult?.jitter !== undefined 
+            <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 sm:p-8 border border-gray-700/50 text-center">
+              <div className="text-gray-400 text-sm sm:text-base mb-3 sm:mb-4">Jitter</div>
+              <div className="text-3xl sm:text-4xl font-bold text-white mb-3 sm:mb-4">                {currentResult?.jitter !== undefined 
                   ? `${currentResult.jitter.toFixed(1)} ms` 
                   : isTestRunning && testProgress.phase === 'ping' 
                     ? 'Testing...' 
                     : '—'
                 }
               </div>
-              <div className={`text-xs px-3 py-1 rounded-full ${
+              <div className={`text-xs sm:text-sm px-4 py-2 rounded-full ${
                 currentResult?.jitter !== undefined 
                   ? currentResult.jitter <= 5 
                     ? 'bg-green-500/20 text-green-400' 
@@ -523,9 +519,9 @@ export default function InternetSpeedSection({
             </div>
 
             {/* Packet Loss */}
-            <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50 text-center">
-              <div className="text-gray-400 text-sm mb-2">Packet Loss</div>
-              <div className="text-3xl font-bold text-white mb-2">
+            <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 sm:p-8 border border-gray-700/50 text-center">
+              <div className="text-gray-400 text-sm sm:text-base mb-3 sm:mb-4">Packet Loss</div>
+              <div className="text-3xl sm:text-4xl font-bold text-white mb-3 sm:mb-4">
                 {currentResult?.packetLoss !== undefined 
                   ? `${currentResult.packetLoss.toFixed(1)}%` 
                   : isTestRunning && testProgress.phase === 'ping' 
@@ -533,7 +529,7 @@ export default function InternetSpeedSection({
                     : '—'
                 }
               </div>
-              <div className={`text-xs px-3 py-1 rounded-full ${
+              <div className={`text-xs sm:text-sm px-4 py-2 rounded-full ${
                 currentResult?.packetLoss !== undefined 
                   ? currentResult.packetLoss === 0 
                     ? 'bg-green-500/20 text-green-400' 
@@ -558,9 +554,9 @@ export default function InternetSpeedSection({
             </div>
 
             {/* Connection Grade */}
-            <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50 text-center">
-              <div className="text-gray-400 text-sm mb-2">Connection Grade</div>
-              <div className={`text-3xl font-bold mb-2 ${
+            <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 sm:p-8 border border-gray-700/50 text-center">
+              <div className="text-gray-400 text-sm sm:text-base mb-3 sm:mb-4">Connection Grade</div>
+              <div className={`text-3xl sm:text-4xl font-bold mb-3 sm:mb-4 ${
                 currentResult?.grade 
                   ? currentResult.grade === 'A+' || currentResult.grade === 'A' 
                     ? 'text-green-400' 
@@ -573,73 +569,71 @@ export default function InternetSpeedSection({
               }`}>
                 {currentResult?.grade || (isTestRunning ? 'Testing...' : '—')}
               </div>
-              <div className="text-xs text-gray-400">
+              <div className="text-xs sm:text-sm text-gray-400">
                 Overall Performance
               </div>
             </div>
-          </div>{/* Control Buttons - Only show after test completion */}
+          </div>          {/* Control Buttons - Only show after test completion */}
           {currentResult && !isTestRunning && (
-            <div className="flex justify-center gap-4 mb-12 w-full">
+            <div className="flex justify-center gap-6 mb-16 sm:mb-20 w-full">
               <button
                 onClick={onTestStart}
-                className="px-6 py-2 rounded border border-gray-400 hover:bg-gray-800 text-white transition-colors"
+                className="px-8 py-3 sm:px-10 sm:py-4 rounded-lg border border-gray-400 hover:bg-gray-800 text-white transition-colors text-base sm:text-lg"
               >
-                <FaRedo className="inline mr-2" />
+                <FaRedo className="inline mr-2 sm:mr-3" />
                 Test Again
               </button>
             </div>
-          )}          {/* Measured At & Results Summary */}
-          <div className="text-center mb-12 w-full max-w-4xl">
-            <span className="text-gray-400 text-sm">⏱ Measured at {new Date().toLocaleTimeString()}</span>
+          )}          {/* Measured At & Results Summary - Enhanced Mobile Spacing */}
+          <div className="text-center mb-12 sm:mb-16 md:mb-20 w-full max-w-4xl py-6 sm:py-8 md:py-10">
+            <span className="text-gray-400 text-sm sm:text-base">⏱ Measured at {new Date().toLocaleTimeString()}</span>
             
-            {/* Clean Results Summary - Cloudflare Style */}
-            {currentResult && (
-              <div className="mt-8 bg-gray-800/30 backdrop-blur-sm rounded-2xl p-8 border border-gray-700/50">
-                <h3 className="text-xl font-semibold text-white mb-6 flex items-center justify-center gap-2">
+            {/* Clean Results Summary - Cloudflare Style with Enhanced Mobile Spacing */}            {currentResult && (
+              <div className="mt-8 sm:mt-10 md:mt-12 bg-gray-800/30 backdrop-blur-sm rounded-2xl p-6 sm:p-8 md:p-10 border border-gray-700/50">
+                <h3 className="text-lg sm:text-xl font-semibold text-white mb-6 sm:mb-8 flex items-center justify-center gap-2">
                   <span className="text-green-400">✓</span>
                   Test Results Summary
                 </h3>                
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-orange-400 mb-2">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 md:gap-10 mb-6 sm:mb-8">
+                  <div className="text-center py-2 sm:py-3">
+                    <div className="text-2xl sm:text-3xl font-bold text-orange-400 mb-2 sm:mb-3">
                       {formatSpeedString(currentResult.download)}
                     </div>
-                    <div className="text-sm text-gray-300">Download</div>
+                    <div className="text-sm sm:text-base text-gray-300">Download</div>
                   </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-purple-400 mb-2">
+                  <div className="text-center py-2 sm:py-3">
+                    <div className="text-2xl sm:text-3xl font-bold text-purple-400 mb-2 sm:mb-3">
                       {formatSpeedString(currentResult.upload)}
                     </div>
-                    <div className="text-sm text-gray-300">Upload</div>
+                    <div className="text-sm sm:text-base text-gray-300">Upload</div>
                   </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-blue-400 mb-2">
+                  <div className="text-center py-2 sm:py-3">
+                    <div className="text-2xl sm:text-3xl font-bold text-blue-400 mb-2 sm:mb-3">
                       {currentResult.ping.toFixed(0)} ms
                     </div>
-                    <div className="text-sm text-gray-300">Latency</div>
+                    <div className="text-sm sm:text-base text-gray-300">Latency</div>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-gray-600/50">
-                  <div className="text-center">
-                    <div className="text-lg font-semibold text-cyan-400 mb-1">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 pt-6 sm:pt-8 border-t border-gray-600/50">
+                  <div className="text-center py-2 sm:py-3">
+                    <div className="text-base sm:text-lg font-semibold text-cyan-400 mb-1 sm:mb-2">
                       {currentResult.jitter.toFixed(1)} ms
                     </div>
-                    <div className="text-xs text-gray-400">Jitter</div>
-                  </div>
-                  
+                    <div className="text-xs sm:text-sm text-gray-400">Jitter</div>
+                  </div>                  
                   {currentResult.packetLoss !== undefined && (
-                    <div className="text-center">
-                      <div className="text-lg font-semibold text-green-400 mb-1">
+                    <div className="text-center py-2 sm:py-3">
+                      <div className="text-base sm:text-lg font-semibold text-green-400 mb-1 sm:mb-2">
                         {currentResult.packetLoss.toFixed(1)}%
                       </div>
-                      <div className="text-xs text-gray-400">Packet Loss</div>
+                      <div className="text-xs sm:text-sm text-gray-400">Packet Loss</div>
                     </div>
                   )}
                   
                   {currentResult.grade && (
-                    <div className="text-center">
-                      <div className={`text-lg font-semibold mb-1 ${
+                    <div className="text-center py-2 sm:py-3">
+                      <div className={`text-base sm:text-lg font-semibold mb-1 sm:mb-2 ${
                         currentResult.grade === 'A+' || currentResult.grade === 'A' 
                           ? 'text-green-400' 
                           : currentResult.grade === 'B' 
@@ -648,28 +642,27 @@ export default function InternetSpeedSection({
                       }`}>
                         {currentResult.grade}
                       </div>
-                      <div className="text-xs text-gray-400">Grade</div>
+                      <div className="text-xs sm:text-sm text-gray-400">Grade</div>
                     </div>
                   )}
                 </div>
               </div>
             )}
-          </div>{/* Network Quality Score */}
-          <div className="border-t border-gray-800 pt-8 mb-12 w-full max-w-3xl">
-            <div className="flex items-center justify-center gap-2 mb-6">
-              <h2 className="text-2xl font-semibold text-white">Network Quality Score</h2>
+          </div>          {/* Network Quality Score - Enhanced Mobile Spacing */}
+          <div className="border-t border-gray-800 pt-8 sm:pt-12 md:pt-16 mb-12 sm:mb-16 md:mb-20 w-full max-w-3xl py-6 sm:py-8 md:py-10">
+            <div className="flex items-center justify-center gap-2 mb-6 sm:mb-8 md:mb-10">
+              <h2 className="text-xl sm:text-2xl font-semibold text-white">Network Quality Score</h2>
               <div className="w-4 h-4 border border-gray-400 rounded-full flex items-center justify-center">
                 <span className="text-gray-400 text-xs">i</span>
               </div>
               <span className="text-blue-400 text-sm hover:underline cursor-pointer">Learn more</span>
             </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {connectionQuality && connectionQuality.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">              {connectionQuality && connectionQuality.length > 0 ? (
                 connectionQuality.map((quality, index) => (
-                  <div key={index} className="text-center p-4 border border-gray-700 rounded">
-                    <div className="text-sm text-gray-400 mb-1">{quality.type}: </div>
-                    <div className={`font-semibold ${quality.color}`}>{quality.quality}</div>
-                    <div className="text-2xl mt-2">
+                  <div key={index} className="text-center p-4 sm:p-6 border border-gray-700 rounded">
+                    <div className="text-sm sm:text-base text-gray-400 mb-1 sm:mb-2">{quality.type}: </div>
+                    <div className={`font-semibold text-base sm:text-lg ${quality.color}`}>{quality.quality}</div>
+                    <div className="text-2xl mt-2 sm:mt-3">
                       {quality.quality === 'Excellent' ? '🟢' : 
                        quality.quality === 'Good' ? '🟡' : '🔴'}
                     </div>
@@ -677,75 +670,73 @@ export default function InternetSpeedSection({
                 ))
               ) : (
                 <>
-                  <div className="text-center p-4 border border-gray-700 rounded">
-                    <div className="text-sm text-gray-400 mb-1">Video Streaming: </div>
-                    <div className="text-gray-400 font-semibold">Measuring...</div>
-                    <div className="text-2xl mt-2">⏳</div>
+                  <div className="text-center p-4 sm:p-6 border border-gray-700 rounded">
+                    <div className="text-sm sm:text-base text-gray-400 mb-1 sm:mb-2">Video Streaming: </div>
+                    <div className="text-gray-400 font-semibold text-base sm:text-lg">Measuring...</div>
+                    <div className="text-2xl mt-2 sm:mt-3">⏳</div>
                   </div>
-                  <div className="text-center p-4 border border-gray-700 rounded">
-                    <div className="text-sm text-gray-400 mb-1">Online Gaming: </div>
-                    <div className="text-gray-400 font-semibold">Measuring...</div>
-                    <div className="text-2xl mt-2">⏳</div>
+                  <div className="text-center p-4 sm:p-6 border border-gray-700 rounded">
+                    <div className="text-sm sm:text-base text-gray-400 mb-1 sm:mb-2">Online Gaming: </div>
+                    <div className="text-gray-400 font-semibold text-base sm:text-lg">Measuring...</div>
+                    <div className="text-2xl mt-2 sm:mt-3">⏳</div>
                   </div>
-                  <div className="text-center p-4 border border-gray-700 rounded">
-                    <div className="text-sm text-gray-400 mb-1">Video Chatting: </div>
-                    <div className="text-gray-400 font-semibold">Measuring...</div>
-                    <div className="text-2xl mt-2">⏳</div>
+                  <div className="text-center p-4 sm:p-6 border border-gray-700 rounded">
+                    <div className="text-sm sm:text-base text-gray-400 mb-1 sm:mb-2">Video Chatting: </div>
+                    <div className="text-gray-400 font-semibold text-base sm:text-lg">Measuring...</div>
+                    <div className="text-2xl mt-2 sm:mt-3">⏳</div>
                   </div>
                 </>
               )}
             </div>
-          </div>          {/* Server Location and Latency Measurements */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 border-t border-gray-800 pt-8 w-full max-w-4xl">
-            {/* Server Location */}
-            <div>
-              <div className="flex items-center gap-2 mb-6">
-                <h2 className="text-2xl font-semibold text-white">Server Location</h2>
+          </div>          {/* Server Location and Latency Measurements - Enhanced Mobile Container Spacing */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 border-t border-gray-800 pt-8 sm:pt-12 md:pt-16 w-full max-w-4xl py-6 sm:py-8 md:py-10">{/* Server Location - Enhanced Mobile Spacing */}
+            <div className="py-6 sm:py-8 md:py-10">
+              <div className="flex items-center gap-2 mb-6 sm:mb-8">
+                <h2 className="text-xl sm:text-2xl font-semibold text-white">Server Location</h2>
                 <div className="w-4 h-4 border border-gray-400 rounded-full flex items-center justify-center">
                   <span className="text-gray-400 text-xs">i</span>
                 </div>
               </div>
-                
-              {/* Server Info Display - Cloudflare Style */}
+                  {/* Server Info Display - Cloudflare Style with Enhanced Mobile Spacing */}
               {serverInfo && (
-                <div className="bg-gray-800/30 border border-gray-600/50 rounded-lg p-4 mb-4">
-                  <div className="space-y-3 text-sm">
-                    <div className="flex justify-between items-center">
+                <div className="bg-gray-800/30 border border-gray-600/50 rounded-lg p-4 sm:p-6 mb-4 sm:mb-6">
+                  <div className="space-y-3 sm:space-y-4 text-sm sm:text-base">
+                    <div className="flex justify-between items-center py-1 sm:py-2">
                       <span className="text-gray-400">Test Server:</span>
                       <span className="text-white font-medium">{serverInfo.city}, {serverInfo.country}</span>
                     </div>
-                    <div className="flex justify-between items-center">
+                    <div className="flex justify-between items-center py-1 sm:py-2">
                       <span className="text-gray-400">Provider:</span>
                       <span className="text-white">{serverInfo.provider || 'VeBuild CDN'}</span>
                     </div>
-                    <div className="flex justify-between items-center">
+                    <div className="flex justify-between items-center py-1 sm:py-2">
                       <span className="text-gray-400">Data Center:</span>
                       <span className="text-white">{serverInfo.datacenter || serverInfo.colo || 'Edge Location'}</span>
                     </div>
                     {serverInfo.region && (
-                      <div className="flex justify-between items-center">
+                      <div className="flex justify-between items-center py-1 sm:py-2">
                         <span className="text-gray-400">Region:</span>
                         <span className="text-white">{serverInfo.region}</span>
                       </div>
                     )}
                     {serverInfo.clientIP && (
-                      <div className="flex justify-between items-center">
+                      <div className="flex justify-between items-center py-1 sm:py-2">
                         <span className="text-gray-400">Your IP:</span>
-                        <span className="text-white font-mono">{serverInfo.clientIP}</span>
+                        <span className="text-white font-mono text-sm">{serverInfo.clientIP}</span>
                       </div>
                     )}
                     {serverInfo.asn && (
-                      <div className="flex justify-between items-center">
+                      <div className="flex justify-between items-center py-1 sm:py-2">
                         <span className="text-gray-400">ASN:</span>
-                        <span className="text-white font-mono">{serverInfo.asn}</span>
+                        <span className="text-white font-mono text-sm">{serverInfo.asn}</span>
                       </div>
                     )}
                   </div>
                 </div>
               )}
 
-              {/* Interactive Map */}
-              <div className="bg-gray-800 rounded-lg h-64 overflow-hidden mb-4">
+              {/* Interactive Map with Enhanced Mobile Spacing */}
+              <div className="bg-gray-800 rounded-lg h-64 sm:h-72 md:h-80 overflow-hidden mb-6 sm:mb-8">
                 <InteractiveMap
                   userLocation={userLocation ? {
                     lat: userLocation.latitude || 40.7128,
@@ -766,27 +757,25 @@ export default function InternetSpeedSection({
                   }}
                 />
               </div>
-            </div>
-
-            {/* Latency Measurements */}
-            <div>
-              <div className="flex items-center gap-2 mb-6">
-                <h2 className="text-2xl font-semibold text-white">Latency Measurements</h2>
+            </div>            {/* Latency Measurements - Enhanced Mobile Spacing */}
+            <div className="py-6 sm:py-8 md:py-10">
+              <div className="flex items-center gap-2 mb-6 sm:mb-8">
+                <h2 className="text-xl sm:text-2xl font-semibold text-white">Latency Measurements</h2>
                 <div className="w-4 h-4 border border-gray-400 rounded-full flex items-center justify-center">
                   <span className="text-gray-400 text-xs">i</span>
                 </div>
               </div>
               
-              {/* Latency Chart Dropdowns */}
-              <div className="space-y-4">
+              {/* Latency Chart Dropdowns with Enhanced Mobile Spacing */}
+              <div className="space-y-4 sm:space-y-6">
                 <div>
-                  <div className="bg-gray-800 border border-gray-600 rounded px-4 py-3 flex justify-between items-center cursor-pointer">
-                    <span className="text-white">Unloaded latency (20/20)</span>
+                  <div className="bg-gray-800 border border-gray-600 rounded px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center cursor-pointer">
+                    <span className="text-white text-sm sm:text-base">Unloaded latency (20/20)</span>
                     <span className="text-gray-400">▼</span>
                   </div>
                   
-                  {/* Chart placeholder */}
-                  <div className="mt-4 bg-gray-900 rounded p-4 h-32">
+                  {/* Chart placeholder with enhanced mobile spacing */}
+                  <div className="mt-4 sm:mt-6 bg-gray-900 rounded p-4 sm:p-6 h-32 sm:h-40">
                     <div className="flex items-end justify-between h-full">
                       <div className="w-2 bg-blue-400 h-3/4"></div>
                       <div className="w-2 bg-blue-400 h-1/2"></div>
@@ -808,13 +797,13 @@ export default function InternetSpeedSection({
                 </div>
                 
                 <div>
-                  <div className="bg-gray-800 border border-gray-600 rounded px-4 py-3 flex justify-between items-center cursor-pointer">
-                    <span className="text-white">Latency during download (17)</span>
+                  <div className="bg-gray-800 border border-gray-600 rounded px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center cursor-pointer">
+                    <span className="text-white text-sm sm:text-base">Latency during download (17)</span>
                     <span className="text-gray-400">▼</span>
                   </div>
                 </div>
               </div>
-            </div>          </div>        </div>
+            </div></div>        </div>
       </div>
     </div>
   );

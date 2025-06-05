@@ -83,15 +83,24 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({
       <div className="w-full h-64 bg-gray-800/50 rounded-lg flex items-center justify-center">
         <div className="text-gray-400">Loading map...</div>
       </div>
-    );
-  }
+    );  }
 
-  // Default to a world view if no locations provided
-  const defaultCenter: LatLngExpression = userLocation 
-    ? [userLocation.lat, userLocation.lng]
-    : [40.7128, -74.0060]; // New York as default
+  // Calculate center point based on available locations
+  const defaultCenter: LatLngExpression = (() => {
+    if (userLocation && serverLocation) {
+      // Calculate midpoint between user and server locations
+      const midLat = (userLocation.lat + serverLocation.lat) / 2;
+      const midLng = (userLocation.lng + serverLocation.lng) / 2;
+      return [midLat, midLng];
+    } else if (userLocation) {
+      return [userLocation.lat, userLocation.lng];
+    } else {
+      return [40.7128, -74.0060]; // New York as default
+    }
+  })();
 
-  const defaultZoom = userLocation && serverLocation ? 4 : 2;
+  // Increased zoom levels for better detail view - more zoomed in by default
+  const defaultZoom = userLocation && serverLocation ? 8 : userLocation ? 12 : 6;
 
   return (
     <div className="w-full h-64 rounded-lg overflow-hidden border border-gray-700">
