@@ -12,8 +12,6 @@ export default function SpeedNavbar() {  return (
             <div className="w-32 h-14"></div> {/* Spacer - hidden on mobile */}
             <a href="https://vebuild.com" className="flex items-center text-white hover:text-blue-400 transition-colors">
               <div className="flex items-left gap-x-4">
-                <span className="text-xl font-bold text-blue-400">VeBuild</span>
-                <span className="text-gray-400 text-lg">|</span>
                 <span className="text-lg font-medium">Internet Speed Test</span>
               </div>
             </a>
