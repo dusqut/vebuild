@@ -22,6 +22,18 @@ interface SpeedResult {
   isp: string;
   packetLoss?: number;
   grade?: string;
+  downloadData?: {
+    bytes: number;
+    duration: number;
+    chunks: number;
+    avgChunkSize: number;
+  };
+  uploadData?: {
+    bytes: number;
+    duration: number;
+    chunks: number;
+    avgChunkSize: number;
+  };
 }
 
 interface TestProgress {
@@ -70,6 +82,7 @@ export default function InternetSpeedSection({
   const [persistentPing, setPersistentPing] = useState<number | null>(null);
   const [maxDownloadSpeed, setMaxDownloadSpeed] = useState<number>(0);
   const [maxUploadSpeed, setMaxUploadSpeed] = useState<number>(0);
+  const [showDetailedMetrics, setShowDetailedMetrics] = useState<boolean>(false);
   // Update persistent values when results come in
   useEffect(() => {
     // Reset values when test starts
@@ -179,10 +192,34 @@ export default function InternetSpeedSection({
       </div>
     );
   };
-  
-  const formatSpeed = (speed: number): string => {
-    if (speed < 1) return `${(speed * 1000).toFixed(0)} Kbps`;
-    return `${speed.toFixed(1)} Mbps`;
+    // Enhanced unit conversion logic similar to Cloudflare's speed test
+  const formatSpeed = (speed: number): { value: string; unit: string; fullString: string } => {
+    if (speed < 1) {
+      const kbps = speed * 1000;
+      return {
+        value: kbps.toFixed(0),
+        unit: 'Kbps',
+        fullString: `${kbps.toFixed(0)} Kbps`
+      };
+    } else if (speed >= 1000) {
+      const gbps = speed / 1000;
+      return {
+        value: gbps.toFixed(2),
+        unit: 'Gbps',
+        fullString: `${gbps.toFixed(2)} Gbps`
+      };
+    } else {
+      return {
+        value: speed.toFixed(1),
+        unit: 'Mbps',
+        fullString: `${speed.toFixed(1)} Mbps`
+      };
+    }
+  };
+
+  // Helper function for backwards compatibility
+  const formatSpeedString = (speed: number): string => {
+    return formatSpeed(speed).fullString;
   };
 
   const getSpeedGrade = (speed: number): { grade: string; color: string } => {
@@ -337,19 +374,18 @@ export default function InternetSpeedSection({
                 </div>
               </div>              <div className="text-6xl font-light text-white mb-2">
                 {persistentDownload !== null 
-                  ? formatSpeed(persistentDownload).split(' ')[0] 
+                  ? formatSpeed(persistentDownload).value 
                   : '—'
                 }
               </div>
               <div className="text-gray-400 text-lg mb-2">
-                {persistentDownload !== null ? 'Mbps' : ''}
-              </div>
-              {/* Max speed indicator */}
+                {persistentDownload !== null ? formatSpeed(persistentDownload).unit : ''}
+              </div>              {/* Max speed indicator */}
               {isTestRunning && testProgress.phase === 'download' && maxDownloadSpeed > 0 && (
                 <div className="text-xs text-blue-400 mb-2">
-                  Max: {formatSpeed(maxDownloadSpeed)}
+                  Max: {formatSpeedString(maxDownloadSpeed)}
                 </div>
-              )}              {/* Real-time Download Chart */}
+              )}{/* Real-time Download Chart */}
               {progressHistory?.download && progressHistory.download.length > 0 ? (
                 <ProgressChart 
                   data={progressHistory.download} 
@@ -365,6 +401,30 @@ export default function InternetSpeedSection({
                   : '50th percentile'
                 }
               </div>
+              
+              {/* Detailed Download Measurements */}
+              {currentResult && currentResult.downloadData && (
+                <div className="mt-2 bg-gray-800/40 rounded-md p-2 text-left text-xs">
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-1">
+                    <div className="text-gray-400">Data transferred:</div>
+                    <div className="text-white text-right font-mono">
+                      {(currentResult.downloadData.bytes / (1024 * 1024)).toFixed(2)} MB
+                    </div>
+                    <div className="text-gray-400">Duration:</div>
+                    <div className="text-white text-right font-mono">
+                      {currentResult.downloadData.duration.toFixed(2)}s
+                    </div>
+                    <div className="text-gray-400">Chunks:</div>
+                    <div className="text-white text-right font-mono">
+                      {currentResult.downloadData.chunks}
+                    </div>
+                    <div className="text-gray-400">Avg. chunk size:</div>
+                    <div className="text-white text-right font-mono">
+                      {(currentResult.downloadData.avgChunkSize / 1024).toFixed(2)} KB
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>            {/* Upload Speed */}
             <div className="text-center w-full max-w-xs mx-auto">
               <div className="flex items-center justify-center gap-2 mb-2">
@@ -374,19 +434,18 @@ export default function InternetSpeedSection({
                 </div>
               </div>              <div className="text-6xl font-light text-white mb-2">
                 {persistentUpload !== null 
-                  ? Math.round(persistentUpload) 
+                  ? formatSpeed(persistentUpload).value 
                   : '—'
                 }
               </div>
               <div className="text-gray-400 text-lg mb-2">
-                {persistentUpload !== null ? 'Mbps' : ''}
-              </div>
-              {/* Max speed indicator */}
+                {persistentUpload !== null ? formatSpeed(persistentUpload).unit : ''}
+              </div>              {/* Max speed indicator */}
               {isTestRunning && testProgress.phase === 'upload' && maxUploadSpeed > 0 && (
                 <div className="text-xs text-purple-400 mb-2">
-                  Max: {formatSpeed(maxUploadSpeed)}
+                  Max: {formatSpeedString(maxUploadSpeed)}
                 </div>
-              )}              {/* Real-time Upload Chart */}
+              )}{/* Real-time Upload Chart */}
               {progressHistory?.upload && progressHistory.upload.length > 0 ? (
                 <ProgressChart 
                   data={progressHistory.upload} 
@@ -402,6 +461,30 @@ export default function InternetSpeedSection({
                   : '5th percentile'
                 }
               </div>
+              
+              {/* Detailed Upload Measurements */}
+              {currentResult && currentResult.uploadData && (
+                <div className="mt-2 bg-gray-800/40 rounded-md p-2 text-left text-xs">
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-1">
+                    <div className="text-gray-400">Data transferred:</div>
+                    <div className="text-white text-right font-mono">
+                      {(currentResult.uploadData.bytes / (1024 * 1024)).toFixed(2)} MB
+                    </div>
+                    <div className="text-gray-400">Duration:</div>
+                    <div className="text-white text-right font-mono">
+                      {currentResult.uploadData.duration.toFixed(2)}s
+                    </div>
+                    <div className="text-gray-400">Chunks:</div>
+                    <div className="text-white text-right font-mono">
+                      {currentResult.uploadData.chunks}
+                    </div>
+                    <div className="text-gray-400">Avg. chunk size:</div>
+                    <div className="text-white text-right font-mono">
+                      {(currentResult.uploadData.avgChunkSize / 1024).toFixed(2)} KB
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>            {/* Latency & Jitter */}
             <div className="text-center w-full max-w-xs mx-auto">
               <div className="mb-6">
@@ -480,27 +563,26 @@ export default function InternetSpeedSection({
                 <h3 className="text-lg font-semibold text-white mb-4 flex items-center justify-center gap-2">
                   <span className="text-green-400">✓</span>
                   Speed Test Results Summary
-                </h3>
-                <div className="grid grid-cols-2 gap-6">
+                </h3>                <div className="grid grid-cols-2 gap-6">
                   <div className="text-center">
                     <div className="text-2xl font-bold text-orange-400 mb-1">
-                      {formatSpeed(currentResult.download)}
+                      {formatSpeedString(currentResult.download)}
                     </div>
                     <div className="text-sm text-gray-300">Download Speed</div>
                     <div className="text-xs text-gray-500 mt-1">
-                      Max: {formatSpeed(maxDownloadSpeed)}
+                      Max: {formatSpeedString(maxDownloadSpeed)}
                     </div>
                   </div>
                   <div className="text-center">
                     <div className="text-2xl font-bold text-purple-400 mb-1">
-                      {formatSpeed(currentResult.upload)}
+                      {formatSpeedString(currentResult.upload)}
                     </div>
                     <div className="text-sm text-gray-300">Upload Speed</div>
                     <div className="text-xs text-gray-500 mt-1">
-                      Max: {formatSpeed(maxUploadSpeed)}
+                      Max: {formatSpeedString(maxUploadSpeed)}
                     </div>
                   </div>
-                </div>                <div className="grid grid-cols-2 gap-6 mt-4 pt-4 border-t border-gray-600/50">
+                </div><div className="grid grid-cols-2 gap-6 mt-4 pt-4 border-t border-gray-600/50">
                   <div className="text-center">
                     <div className="text-lg font-semibold text-blue-400 mb-1">
                       {currentResult.ping.toFixed(1)} ms

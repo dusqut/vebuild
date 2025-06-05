@@ -271,12 +271,34 @@ export default function SpeedTestClient() {
     } finally {
       setIsTestRunning(false);
     }
+  };  // Enhanced unit conversion logic similar to Cloudflare's speed test
+  const formatSpeed = (speed: number): { value: string; unit: string; fullString: string } => {
+    if (speed < 1) {
+      const kbps = speed * 1000;
+      return {
+        value: kbps.toFixed(0),
+        unit: 'Kbps',
+        fullString: `${kbps.toFixed(0)} Kbps`
+      };
+    } else if (speed >= 1000) {
+      const gbps = speed / 1000;
+      return {
+        value: gbps.toFixed(2),
+        unit: 'Gbps',
+        fullString: `${gbps.toFixed(2)} Gbps`
+      };
+    } else {
+      return {
+        value: speed.toFixed(1),
+        unit: 'Mbps',
+        fullString: `${speed.toFixed(1)} Mbps`
+      };
+    }
   };
-  const formatSpeed = (speed: number): string => {
-    if (speed < 0.1) return `${(speed * 1000).toFixed(0)} Kbps`;
-    if (speed < 1) return `${(speed * 1000).toFixed(0)} Kbps`;
-    if (speed < 1000) return `${speed.toFixed(1)} Mbps`;
-    return `${(speed / 1000).toFixed(2)} Gbps`;
+
+  // Helper function for backwards compatibility
+  const formatSpeedString = (speed: number): string => {
+    return formatSpeed(speed).fullString;
   };
 
   const getSpeedComparison = (speed: number): string => {
@@ -298,10 +320,9 @@ export default function SpeedTestClient() {
   };
   const shareResults = () => {
     if (!currentResult) return;
-    
-    const text = `My Internet Speed Test Results:
-Download: ${formatSpeed(currentResult.download)}
-Upload: ${formatSpeed(currentResult.upload)}
+      const text = `My Internet Speed Test Results:
+Download: ${formatSpeedString(currentResult.download)}
+Upload: ${formatSpeedString(currentResult.upload)}
 Ping: ${currentResult.ping.toFixed(0)}ms
 Tested on VeBuild Speed Test - speed.vebuild.com`;
     
@@ -421,7 +442,12 @@ Tested on VeBuild Speed Test - speed.vebuild.com`;
                         </h3>
                         <p className="text-2xl font-bold text-blue-400">
                           {testProgress.phase === 'ping' && `${testProgress.speed.toFixed(0)}ms`}
-                          {(testProgress.phase === 'download' || testProgress.phase === 'upload') && formatSpeed(testProgress.speed)}
+                          {(testProgress.phase === 'download' || testProgress.phase === 'upload') && (
+                            <>
+                              <span>{formatSpeed(testProgress.speed).value}</span>
+                              <span className="text-sm ml-1">{formatSpeed(testProgress.speed).unit}</span>
+                            </>
+                          )}
                         </p>
                         <p className="text-sm text-gray-400 mt-1">
                           {testProgress.phase === 'ping' && 'Lower is better'}
@@ -457,10 +483,10 @@ Tested on VeBuild Speed Test - speed.vebuild.com`;
                         className="text-center p-6 bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-xl border border-blue-500/30"
                       >
                         <FaDownload className="text-4xl text-blue-400 mx-auto mb-4" />
-                        <h4 className="text-lg font-semibold mb-2">Download</h4>
-                        <p className="text-4xl font-bold text-blue-400 mb-2">
-                          {formatSpeed(currentResult.download)}
-                        </p>                        <p className={`text-sm font-medium ${getSpeedGrade(currentResult.download).color}`}>
+                        <h4 className="text-lg font-semibold mb-2">Download</h4>                        <p className="text-4xl font-bold text-blue-400 mb-2">
+                          <span>{formatSpeed(currentResult.download).value}</span>
+                          <span className="text-lg ml-2">{formatSpeed(currentResult.download).unit}</span>
+                        </p><p className={`text-sm font-medium ${getSpeedGrade(currentResult.download).color}`}>
                           Grade: {getSpeedGrade(currentResult.download).grade}
                         </p>
                         <p className="text-xs text-gray-300 mt-1">
@@ -473,10 +499,10 @@ Tested on VeBuild Speed Test - speed.vebuild.com`;
                         className="text-center p-6 bg-gradient-to-br from-green-500/20 to-green-600/10 rounded-xl border border-green-500/30"
                       >
                         <FaUpload className="text-4xl text-green-400 mx-auto mb-4" />
-                        <h4 className="text-lg font-semibold mb-2">Upload</h4>
-                        <p className="text-4xl font-bold text-green-400 mb-2">
-                          {formatSpeed(currentResult.upload)}
-                        </p>                        <p className={`text-sm font-medium ${getSpeedGrade(currentResult.upload).color}`}>
+                        <h4 className="text-lg font-semibold mb-2">Upload</h4>                        <p className="text-4xl font-bold text-green-400 mb-2">
+                          <span>{formatSpeed(currentResult.upload).value}</span>
+                          <span className="text-lg ml-2">{formatSpeed(currentResult.upload).unit}</span>
+                        </p><p className={`text-sm font-medium ${getSpeedGrade(currentResult.upload).color}`}>
                           Grade: {getSpeedGrade(currentResult.upload).grade}
                         </p>
                         <p className="text-xs text-gray-300 mt-1">
@@ -586,9 +612,8 @@ Tested on VeBuild Speed Test - speed.vebuild.com`;
                     >
                       {testHistory.slice(0, 5).map((test, index) => (
                         <div key={index} className="p-3 bg-gray-700/50 rounded-lg text-sm">
-                          <div className="flex justify-between mb-1">
-                            <span className="text-blue-400">↓ {formatSpeed(test.download)}</span>
-                            <span className="text-green-400">↑ {formatSpeed(test.upload)}</span>
+                          <div className="flex justify-between mb-1">                            <span className="text-blue-400">↓ {formatSpeedString(test.download)}</span>
+                            <span className="text-green-400">↑ {formatSpeedString(test.upload)}</span>
                           </div>
                           <div className="text-gray-400 text-xs">
                             {test.timestamp.toLocaleDateString()} {test.timestamp.toLocaleTimeString()}
