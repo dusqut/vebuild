@@ -64,6 +64,21 @@ interface Props {
   userISP: string;
   progressHistory?: ProgressHistory;
   connectionQuality?: Array<{ type: string; quality: string; color: string }>;
+  serverInfo?: {
+    id: string;
+    name: string;
+    location: string;
+    city?: string;
+    country?: string;
+    region?: string;
+    latitude?: number;
+    longitude?: number;
+    provider?: string;
+    datacenter?: string;
+    asn?: string;
+    colo?: string;
+    clientIP?: string;
+  } | null;
 }
 
 export default function InternetSpeedSection({
@@ -75,7 +90,8 @@ export default function InternetSpeedSection({
   userLocation,
   userISP,
   progressHistory,
-  connectionQuality
+  connectionQuality,
+  serverInfo
 }: Props) {
     const [persistentDownload, setPersistentDownload] = useState<number | null>(null);
   const [persistentUpload, setPersistentUpload] = useState<number | null>(null);
@@ -362,185 +378,73 @@ export default function InternetSpeedSection({
                 )}
               </div>
             </div>
-          )}          {/* Speed Results Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 justify-items-center w-full max-w-3xl">
-            
-            {/* Packet Loss & Connection Quality Banner */}
-            {(currentResult?.packetLoss !== undefined || isTestRunning) && (
-              <div className="md:col-span-3 w-full mb-4">
-                <div className="bg-gradient-to-r from-gray-800/50 to-gray-700/50 backdrop-blur-sm rounded-xl p-4 border border-gray-600/30">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-                    
-                    {/* Packet Loss */}
-                    <div className="flex flex-col items-center">
-                      <div className="text-sm text-gray-400 mb-1">Packet Loss</div>
-                      <div className="text-2xl font-bold text-white mb-1">
-                        {currentResult?.packetLoss !== undefined 
-                          ? `${currentResult.packetLoss.toFixed(1)}%` 
-                          : isTestRunning && testProgress.phase === 'ping' 
-                            ? 'Testing...' 
-                            : '—'
-                        }
-                      </div>
-                      <div className={`text-xs px-2 py-1 rounded-full ${
-                        currentResult?.packetLoss !== undefined 
-                          ? currentResult.packetLoss === 0 
-                            ? 'bg-green-500/20 text-green-400' 
-                            : currentResult.packetLoss < 1 
-                              ? 'bg-yellow-500/20 text-yellow-400' 
-                              : 'bg-red-500/20 text-red-400'
-                          : 'bg-gray-500/20 text-gray-400'
-                      }`}>
-                        {currentResult?.packetLoss !== undefined 
-                          ? currentResult.packetLoss === 0 
-                            ? 'Perfect' 
-                            : currentResult.packetLoss < 1 
-                              ? 'Excellent' 
-                              : currentResult.packetLoss < 2 
-                                ? 'Good' 
-                                : currentResult.packetLoss < 5 
-                                  ? 'Fair' 
-                                  : 'Poor'
-                          : 'Measuring'
-                        }
-                      </div>
-                    </div>
-
-                    {/* Connection Grade */}
-                    <div className="flex flex-col items-center">
-                      <div className="text-sm text-gray-400 mb-1">Connection Grade</div>
-                      <div className={`text-2xl font-bold mb-1 ${
-                        currentResult?.grade 
-                          ? currentResult.grade === 'A+' || currentResult.grade === 'A' 
-                            ? 'text-green-400' 
-                            : currentResult.grade === 'B' 
-                              ? 'text-yellow-400' 
-                              : currentResult.grade === 'C' 
-                                ? 'text-orange-400' 
-                                : 'text-red-400'
-                          : 'text-gray-400'
-                      }`}>
-                        {currentResult?.grade || (isTestRunning ? 'Testing...' : '—')}
-                      </div>
-                      <div className="text-xs text-gray-400">
-                        Overall Performance
-                      </div>
-                    </div>
-
-                    {/* Jitter */}
-                    <div className="flex flex-col items-center">
-                      <div className="text-sm text-gray-400 mb-1">Jitter</div>
-                      <div className="text-2xl font-bold text-white mb-1">
-                        {currentResult?.jitter !== undefined 
-                          ? `${currentResult.jitter.toFixed(1)} ms` 
-                          : isTestRunning && testProgress.phase === 'ping' 
-                            ? 'Testing...' 
-                            : '—'
-                        }
-                      </div>
-                      <div className={`text-xs px-2 py-1 rounded-full ${
-                        currentResult?.jitter !== undefined 
-                          ? currentResult.jitter <= 5 
-                            ? 'bg-green-500/20 text-green-400' 
-                            : currentResult.jitter <= 15 
-                              ? 'bg-yellow-500/20 text-yellow-400' 
-                              : 'bg-red-500/20 text-red-400'
-                          : 'bg-gray-500/20 text-gray-400'
-                      }`}>
-                        {currentResult?.jitter !== undefined 
-                          ? currentResult.jitter <= 5 
-                            ? 'Stable' 
-                            : currentResult.jitter <= 15 
-                              ? 'Moderate' 
-                              : 'High'
-                          : 'Measuring'
-                        }
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}{/* Download Speed */}
-            <div className="text-center w-full max-w-xs mx-auto">
-              <div className="flex items-center justify-center gap-2 mb-2">
-                <span className="text-white text-lg">Download</span>
-                <div className="w-4 h-4 border border-gray-400 rounded-full flex items-center justify-center">
-                  <span className="text-gray-400 text-xs">i</span>
-                </div>
-              </div>              <div className="text-6xl font-light text-white mb-2">
+          )}          {/* Main Speed Results Grid - Cloudflare Style */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 justify-items-center w-full max-w-4xl">            {/* Download Speed */}
+            <div className="text-center w-full max-w-sm mx-auto">
+              <div className="flex items-center justify-center gap-2 mb-3">
+                <FaDownload className="text-orange-400" />
+                <span className="text-white text-xl font-medium">Download</span>
+              </div>              
+              <div className="text-7xl font-light text-white mb-3">
                 {persistentDownload !== null 
                   ? formatSpeed(persistentDownload).value 
                   : '—'
                 }
               </div>
-              <div className="text-gray-400 text-lg mb-2">
+              <div className="text-gray-300 text-xl mb-4">
                 {persistentDownload !== null ? formatSpeed(persistentDownload).unit : ''}
-              </div>              {/* Max speed indicator */}
+              </div>
+
+              {/* Max speed indicator */}
               {isTestRunning && testProgress.phase === 'download' && maxDownloadSpeed > 0 && (
-                <div className="text-xs text-blue-400 mb-2">
-                  Max: {formatSpeedString(maxDownloadSpeed)}
+                <div className="text-sm text-orange-400 mb-3">
+                  Peak: {formatSpeedString(maxDownloadSpeed)}
                 </div>
-              )}{/* Real-time Download Chart */}
+              )}
+
+              {/* Real-time Download Chart */}
               {progressHistory?.download && progressHistory.download.length > 0 ? (
                 <ProgressChart 
                   data={progressHistory.download} 
-                  color="from-orange-300 to-orange-500" 
+                  color="from-orange-400 to-orange-600" 
                   isActive={isTestRunning && testProgress.phase === 'download'}
                 />
               ) : (
-                <div className="h-16 bg-gradient-to-r from-orange-300 to-orange-500 rounded opacity-70 mx-auto"></div>
+                <div className="h-20 bg-gradient-to-r from-orange-400 to-orange-600 rounded-lg opacity-30 mx-auto"></div>
               )}
-              <div className="text-xs text-gray-500 mt-1">
+              
+              <div className="text-xs text-gray-500 mt-2">
                 {isTestRunning && testProgress.phase === 'download' 
                   ? `${testProgress.progress.toFixed(0)}% complete` 
-                  : '50th percentile'
+                  : 'Download speed measurement'
                 }
               </div>
-                {/* Detailed Download Measurements */}
-              {currentResult && currentResult.downloadData && (
-                <div className="mt-2 bg-gray-800/40 rounded-md p-2 text-left text-xs">
-                  <div className="text-center text-gray-300 font-semibold mb-2 text-xs">Download Measurements</div>
-                  <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-                    <div className="text-gray-400">Data transferred:</div>
-                    <div className="text-white text-right font-mono">
-                      {(currentResult.downloadData.bytes / (1024 * 1024)).toFixed(2)} MB
-                    </div>
-                    <div className="text-gray-400">Duration:</div>
-                    <div className="text-white text-right font-mono">
-                      {currentResult.downloadData.duration.toFixed(2)}s
-                    </div>
-                    <div className="text-gray-400">Streams:</div>
-                    <div className="text-white text-right font-mono">
-                      {currentResult.downloadData.chunks}
-                    </div>
-                    <div className="text-gray-400">Efficiency:</div>
-                    <div className="text-white text-right font-mono">
-                      {((currentResult.downloadData.bytes / currentResult.downloadData.duration) / (1024 * 1024 / 8)).toFixed(1)} Mbps
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>            {/* Upload Speed */}
-            <div className="text-center w-full max-w-xs mx-auto">
-              <div className="flex items-center justify-center gap-2 mb-2">
-                <span className="text-white text-lg">Upload</span>
-                <div className="w-4 h-4 border border-gray-400 rounded-full flex items-center justify-center">
-                  <span className="text-gray-400 text-xs">i</span>
-                </div>
-              </div>              <div className="text-6xl font-light text-white mb-2">
+            </div>
+
+            {/* Upload Speed */}
+            <div className="text-center w-full max-w-sm mx-auto">
+              <div className="flex items-center justify-center gap-2 mb-3">
+                <FaUpload className="text-purple-400" />
+                <span className="text-white text-xl font-medium">Upload</span>
+              </div>              
+              <div className="text-7xl font-light text-white mb-3">
                 {persistentUpload !== null 
                   ? formatSpeed(persistentUpload).value 
                   : '—'
                 }
               </div>
-              <div className="text-gray-400 text-lg mb-2">
+              <div className="text-gray-300 text-xl mb-4">
                 {persistentUpload !== null ? formatSpeed(persistentUpload).unit : ''}
-              </div>              {/* Max speed indicator */}
+              </div>
+
+              {/* Max speed indicator */}
               {isTestRunning && testProgress.phase === 'upload' && maxUploadSpeed > 0 && (
-                <div className="text-xs text-purple-400 mb-2">
-                  Max: {formatSpeedString(maxUploadSpeed)}
+                <div className="text-sm text-purple-400 mb-3">
+                  Peak: {formatSpeedString(maxUploadSpeed)}
                 </div>
-              )}{/* Real-time Upload Chart */}
+              )}
+
+              {/* Real-time Upload Chart */}
               {progressHistory?.upload && progressHistory.upload.length > 0 ? (
                 <ProgressChart 
                   data={progressHistory.upload} 
@@ -548,96 +452,132 @@ export default function InternetSpeedSection({
                   isActive={isTestRunning && testProgress.phase === 'upload'}
                 />
               ) : (
-                <div className="h-16 bg-gradient-to-r from-purple-400 to-purple-600 rounded opacity-70 mx-auto"></div>
+                <div className="h-20 bg-gradient-to-r from-purple-400 to-purple-600 rounded-lg opacity-30 mx-auto"></div>
               )}
-              <div className="text-xs text-gray-500 mt-1">
+              
+              <div className="text-xs text-gray-500 mt-2">
                 {isTestRunning && testProgress.phase === 'upload' 
                   ? `${testProgress.progress.toFixed(0)}% complete` 
-                  : '5th percentile'
+                  : 'Upload speed measurement'
                 }
               </div>
-                {/* Detailed Upload Measurements */}
-              {currentResult && currentResult.uploadData && (
-                <div className="mt-2 bg-gray-800/40 rounded-md p-2 text-left text-xs">
-                  <div className="text-center text-gray-300 font-semibold mb-2 text-xs">Upload Measurements</div>
-                  <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-                    <div className="text-gray-400">Data transferred:</div>
-                    <div className="text-white text-right font-mono">
-                      {(currentResult.uploadData.bytes / (1024 * 1024)).toFixed(2)} MB
-                    </div>
-                    <div className="text-gray-400">Duration:</div>
-                    <div className="text-white text-right font-mono">
-                      {currentResult.uploadData.duration.toFixed(2)}s
-                    </div>
-                    <div className="text-gray-400">Streams:</div>
-                    <div className="text-white text-right font-mono">
-                      {currentResult.uploadData.chunks}
-                    </div>
-                    <div className="text-gray-400">Efficiency:</div>
-                    <div className="text-white text-right font-mono">
-                      {((currentResult.uploadData.bytes / currentResult.uploadData.duration) / (1024 * 1024 / 8)).toFixed(1)} Mbps
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>            {/* Latency & Jitter */}
-            <div className="text-center w-full max-w-xs mx-auto">
-              <div className="mb-6">
-                <div className="flex items-center justify-center gap-2 mb-2">
-                  <span className="text-white text-lg">Latency</span>
-                  <div className="w-4 h-4 border border-gray-400 rounded-full flex items-center justify-center">
-                    <span className="text-gray-400 text-xs">i</span>
-                  </div>
-                </div>
-                <div className="text-4xl font-light text-white">
-                  {persistentPing !== null 
-                    ? `${persistentPing.toFixed(1)}` 
-                    : '—'
-                  }
-                </div>
-                <div className="text-gray-400">ms</div>
-                <div className="flex items-center justify-center gap-2 mt-1">
-                  <span className="text-orange-400 text-sm">▲ 80.5 ms</span>
-                  <span className="text-purple-400 text-sm">▼ 507 ms</span>
-                </div>
+            </div>
+
+            {/* Latency (Ping) */}
+            <div className="text-center w-full max-w-sm mx-auto">
+              <div className="flex items-center justify-center gap-2 mb-3">
+                <FaWifi className="text-blue-400" />
+                <span className="text-white text-xl font-medium">Latency</span>
               </div>
               
-              <div className="mb-6">
-                <div className="flex items-center justify-center gap-2 mb-2">
-                  <span className="text-white text-lg">Jitter</span>
-                  <div className="w-4 h-4 border border-gray-400 rounded-full flex items-center justify-center">
-                    <span className="text-gray-400 text-xs">i</span>
-                  </div>
-                </div>
-                <div className="text-4xl font-light text-white">
-                  {currentResult ? `${currentResult.jitter.toFixed(1)}` : '—'}
-                </div>
-                <div className="text-gray-400">ms</div>
-                <div className="flex items-center justify-center gap-2 mt-1">
-                  <span className="text-orange-400 text-sm">▲ 40.9 ms</span>
-                  <span className="text-purple-400 text-sm">▼ 383 ms</span>
-                </div>
+              <div className="text-7xl font-light text-white mb-3">
+                {persistentPing !== null 
+                  ? `${persistentPing.toFixed(0)}` 
+                  : '—'
+                }
               </div>
-                <div>
-                <div className="text-white text-lg mb-2">Packet Loss</div>
-                <div className="text-4xl font-light text-white">
-                  {currentResult && currentResult.packetLoss !== undefined 
-                    ? `${currentResult.packetLoss.toFixed(1)}%` 
-                    : '—'
-                  }
-                </div>
-                <div className="text-gray-400">
-                  {currentResult && currentResult.packetLoss !== undefined && (
-                    currentResult.packetLoss < 1 
-                      ? '(Excellent)' 
-                      : currentResult.packetLoss < 2.5 
-                        ? '(Good)' 
-                        : '(Poor)'
-                  )}
-                </div>
+              <div className="text-gray-300 text-xl mb-4">ms</div>
+              
+              <div className="h-20 bg-gradient-to-r from-blue-400 to-blue-600 rounded-lg opacity-30 mx-auto mb-2"></div>
+              
+              <div className="text-xs text-gray-500">
+                {isTestRunning && testProgress.phase === 'ping' 
+                  ? 'Measuring latency...' 
+                  : 'Round-trip time'
+                }
               </div>
             </div>
-          </div>          {/* Control Buttons - Only show after test completion */}
+          </div>
+
+          {/* Secondary Metrics - Cloudflare Style */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 w-full max-w-4xl">
+            {/* Jitter */}
+            <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50 text-center">
+              <div className="text-gray-400 text-sm mb-2">Jitter</div>
+              <div className="text-3xl font-bold text-white mb-2">
+                {currentResult?.jitter !== undefined 
+                  ? `${currentResult.jitter.toFixed(1)} ms` 
+                  : isTestRunning && testProgress.phase === 'ping' 
+                    ? 'Testing...' 
+                    : '—'
+                }
+              </div>
+              <div className={`text-xs px-3 py-1 rounded-full ${
+                currentResult?.jitter !== undefined 
+                  ? currentResult.jitter <= 5 
+                    ? 'bg-green-500/20 text-green-400' 
+                    : currentResult.jitter <= 15 
+                      ? 'bg-yellow-500/20 text-yellow-400' 
+                      : 'bg-red-500/20 text-red-400'
+                  : 'bg-gray-500/20 text-gray-400'
+              }`}>
+                {currentResult?.jitter !== undefined 
+                  ? currentResult.jitter <= 5 
+                    ? 'Stable' 
+                    : currentResult.jitter <= 15 
+                      ? 'Moderate' 
+                      : 'High Variance'
+                  : 'Measuring'
+                }
+              </div>
+            </div>
+
+            {/* Packet Loss */}
+            <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50 text-center">
+              <div className="text-gray-400 text-sm mb-2">Packet Loss</div>
+              <div className="text-3xl font-bold text-white mb-2">
+                {currentResult?.packetLoss !== undefined 
+                  ? `${currentResult.packetLoss.toFixed(1)}%` 
+                  : isTestRunning && testProgress.phase === 'ping' 
+                    ? 'Testing...' 
+                    : '—'
+                }
+              </div>
+              <div className={`text-xs px-3 py-1 rounded-full ${
+                currentResult?.packetLoss !== undefined 
+                  ? currentResult.packetLoss === 0 
+                    ? 'bg-green-500/20 text-green-400' 
+                    : currentResult.packetLoss < 1 
+                      ? 'bg-yellow-500/20 text-yellow-400' 
+                      : 'bg-red-500/20 text-red-400'
+                  : 'bg-gray-500/20 text-gray-400'
+              }`}>
+                {currentResult?.packetLoss !== undefined 
+                  ? currentResult.packetLoss === 0 
+                    ? 'Perfect' 
+                    : currentResult.packetLoss < 1 
+                      ? 'Excellent' 
+                      : currentResult.packetLoss < 2 
+                        ? 'Good' 
+                        : currentResult.packetLoss < 5 
+                          ? 'Fair' 
+                          : 'Poor'
+                  : 'Measuring'
+                }
+              </div>
+            </div>
+
+            {/* Connection Grade */}
+            <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50 text-center">
+              <div className="text-gray-400 text-sm mb-2">Connection Grade</div>
+              <div className={`text-3xl font-bold mb-2 ${
+                currentResult?.grade 
+                  ? currentResult.grade === 'A+' || currentResult.grade === 'A' 
+                    ? 'text-green-400' 
+                    : currentResult.grade === 'B' 
+                      ? 'text-yellow-400' 
+                      : currentResult.grade === 'C' 
+                        ? 'text-orange-400' 
+                        : 'text-red-400'
+                  : 'text-gray-400'
+              }`}>
+                {currentResult?.grade || (isTestRunning ? 'Testing...' : '—')}
+              </div>
+              <div className="text-xs text-gray-400">
+                Overall Performance
+              </div>
+            </div>
+          </div>{/* Control Buttons - Only show after test completion */}
           {currentResult && !isTestRunning && (
             <div className="flex justify-center gap-4 mb-12 w-full">
               <button
@@ -648,96 +588,67 @@ export default function InternetSpeedSection({
                 Test Again
               </button>
             </div>
-          )}          {/* Measured At */}
-          <div className="text-center mb-12">
+          )}          {/* Measured At & Results Summary */}
+          <div className="text-center mb-12 w-full max-w-4xl">
             <span className="text-gray-400 text-sm">⏱ Measured at {new Date().toLocaleTimeString()}</span>
             
-            {/* Speed Summary - LibreSpeed Style */}
+            {/* Clean Results Summary - Cloudflare Style */}
             {currentResult && (
-              <div className="mt-6 bg-gray-800/30 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50 max-w-2xl mx-auto">
-                <h3 className="text-lg font-semibold text-white mb-4 flex items-center justify-center gap-2">
+              <div className="mt-8 bg-gray-800/30 backdrop-blur-sm rounded-2xl p-8 border border-gray-700/50">
+                <h3 className="text-xl font-semibold text-white mb-6 flex items-center justify-center gap-2">
                   <span className="text-green-400">✓</span>
-                  Speed Test Results Summary
-                </h3>                <div className="grid grid-cols-2 gap-6">
+                  Test Results Summary
+                </h3>                
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-orange-400 mb-1">
+                    <div className="text-3xl font-bold text-orange-400 mb-2">
                       {formatSpeedString(currentResult.download)}
                     </div>
-                    <div className="text-sm text-gray-300">Download Speed</div>
-                    <div className="text-xs text-gray-500 mt-1">
-                      Max: {formatSpeedString(maxDownloadSpeed)}
-                    </div>
+                    <div className="text-sm text-gray-300">Download</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-purple-400 mb-1">
+                    <div className="text-3xl font-bold text-purple-400 mb-2">
                       {formatSpeedString(currentResult.upload)}
                     </div>
-                    <div className="text-sm text-gray-300">Upload Speed</div>
-                    <div className="text-xs text-gray-500 mt-1">
-                      Max: {formatSpeedString(maxUploadSpeed)}
-                    </div>
+                    <div className="text-sm text-gray-300">Upload</div>
                   </div>
-                </div><div className="grid grid-cols-2 gap-6 mt-4 pt-4 border-t border-gray-600/50">
                   <div className="text-center">
-                    <div className="text-lg font-semibold text-blue-400 mb-1">
-                      {currentResult.ping.toFixed(1)} ms
+                    <div className="text-3xl font-bold text-blue-400 mb-2">
+                      {currentResult.ping.toFixed(0)} ms
                     </div>
-                    <div className="text-xs text-gray-400">Latency</div>
+                    <div className="text-sm text-gray-300">Latency</div>
                   </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-gray-600/50">
                   <div className="text-center">
                     <div className="text-lg font-semibold text-cyan-400 mb-1">
                       {currentResult.jitter.toFixed(1)} ms
                     </div>
                     <div className="text-xs text-gray-400">Jitter</div>
                   </div>
-                </div>
-                
-                {/* Add packet loss and overall grade */}
-                <div className="grid grid-cols-2 gap-6 mt-4 pt-4 border-t border-gray-600/50">
+                  
                   {currentResult.packetLoss !== undefined && (
                     <div className="text-center">
-                      <div className="text-lg font-semibold text-amber-400 mb-1">
+                      <div className="text-lg font-semibold text-green-400 mb-1">
                         {currentResult.packetLoss.toFixed(1)}%
                       </div>
                       <div className="text-xs text-gray-400">Packet Loss</div>
                     </div>
                   )}
+                  
                   {currentResult.grade && (
                     <div className="text-center">
-                      <div className={`text-lg font-bold ${
-                        currentResult.grade === 'A+' || currentResult.grade === 'A' ? 'text-green-400' :
-                        currentResult.grade === 'B' ? 'text-yellow-400' :
-                        currentResult.grade === 'C' ? 'text-orange-400' :
-                        currentResult.grade === 'D' ? 'text-red-400' : 'text-red-500'
-                      } mb-1`}>
+                      <div className={`text-lg font-semibold mb-1 ${
+                        currentResult.grade === 'A+' || currentResult.grade === 'A' 
+                          ? 'text-green-400' 
+                          : currentResult.grade === 'B' 
+                            ? 'text-yellow-400' 
+                            : 'text-orange-400'
+                      }`}>
                         {currentResult.grade}
                       </div>
-                      <div className="text-xs text-gray-400">Overall Grade</div>
-                    </div>
-                  )}
-                </div>
-                
-                {/* Add packet loss and overall grade */}
-                <div className="grid grid-cols-2 gap-6 mt-4 pt-4 border-t border-gray-600/50">
-                  {currentResult.packetLoss !== undefined && (
-                    <div className="text-center">
-                      <div className="text-lg font-semibold text-amber-400 mb-1">
-                        {currentResult.packetLoss.toFixed(1)}%
-                      </div>
-                      <div className="text-xs text-gray-400">Packet Loss</div>
-                    </div>
-                  )}
-                  {currentResult.grade && (
-                    <div className="text-center">
-                      <div className={`text-lg font-bold ${
-                        currentResult.grade === 'A+' || currentResult.grade === 'A' ? 'text-green-400' :
-                        currentResult.grade === 'B' ? 'text-yellow-400' :
-                        currentResult.grade === 'C' ? 'text-orange-400' :
-                        currentResult.grade === 'D' ? 'text-red-400' : 'text-red-500'
-                      } mb-1`}>
-                        {currentResult.grade}
-                      </div>
-                      <div className="text-xs text-gray-400">Overall Grade</div>
+                      <div className="text-xs text-gray-400">Grade</div>
                     </div>
                   )}
                 </div>
@@ -794,7 +705,46 @@ export default function InternetSpeedSection({
                   <span className="text-gray-400 text-xs">i</span>
                 </div>
               </div>
-                {/* Interactive Map */}
+                
+              {/* Server Info Display - Cloudflare Style */}
+              {serverInfo && (
+                <div className="bg-gray-800/30 border border-gray-600/50 rounded-lg p-4 mb-4">
+                  <div className="space-y-3 text-sm">
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-400">Test Server:</span>
+                      <span className="text-white font-medium">{serverInfo.city}, {serverInfo.country}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-400">Provider:</span>
+                      <span className="text-white">{serverInfo.provider || 'VeBuild CDN'}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-400">Data Center:</span>
+                      <span className="text-white">{serverInfo.datacenter || serverInfo.colo || 'Edge Location'}</span>
+                    </div>
+                    {serverInfo.region && (
+                      <div className="flex justify-between items-center">
+                        <span className="text-gray-400">Region:</span>
+                        <span className="text-white">{serverInfo.region}</span>
+                      </div>
+                    )}
+                    {serverInfo.clientIP && (
+                      <div className="flex justify-between items-center">
+                        <span className="text-gray-400">Your IP:</span>
+                        <span className="text-white font-mono">{serverInfo.clientIP}</span>
+                      </div>
+                    )}
+                    {serverInfo.asn && (
+                      <div className="flex justify-between items-center">
+                        <span className="text-gray-400">ASN:</span>
+                        <span className="text-white font-mono">{serverInfo.asn}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Interactive Map */}
               <div className="bg-gray-800 rounded-lg h-64 overflow-hidden mb-4">
                 <InteractiveMap
                   userLocation={userLocation ? {
@@ -803,7 +753,12 @@ export default function InternetSpeedSection({
                     city: userLocation.city || 'Unknown',
                     country: userLocation.country || 'Unknown'
                   } : undefined}
-                  serverLocation={{
+                  serverLocation={serverInfo ? {
+                    lat: serverInfo.latitude || 37.7749,
+                    lng: serverInfo.longitude || -122.4194,
+                    city: serverInfo.city || 'San Francisco',
+                    country: serverInfo.country || 'USA'
+                  } : {
                     lat: 37.7749,
                     lng: -122.4194,
                     city: 'San Francisco',

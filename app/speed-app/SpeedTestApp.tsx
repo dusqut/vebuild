@@ -54,6 +54,17 @@ interface ServerInfo {
   jitter?: number;
   selected?: boolean;
   distance?: number;
+  // Enhanced geographic properties
+  city?: string;
+  country?: string;
+  region?: string;
+  latitude?: number;
+  longitude?: number;
+  provider?: string;
+  datacenter?: string;
+  asn?: string;
+  colo?: string;
+  clientIP?: string;
 }
 
 export default function SpeedTestApp() {
@@ -79,21 +90,22 @@ export default function SpeedTestApp() {
   } | null>(null);
   const [userISP, setUserISP] = useState<string>('Unknown');
   const [showHistory, setShowHistory] = useState(false);
-  const [error, setError] = useState<string>('');
-  const [selectedServer, setSelectedServer] = useState<ServerInfo | null>(null);
+  const [error, setError] = useState<string>('');  const [selectedServer, setSelectedServer] = useState<ServerInfo | null>(null);
+  const [serverInfo, setServerInfo] = useState<ServerInfo | null>(null);
   const [availableServers] = useState<ServerInfo[]>([
     { id: 'auto', name: 'Auto Select', location: 'Best Server' },
     { id: 'local', name: 'VeBuild CDN', location: 'Global' },
     { id: 'cf', name: 'Cloudflare', location: 'Global CDN' },
   ]);
-
   // Test configuration
   const downloadSizes = [1, 5, 10, 25]; // MB
   const uploadSizes = [1, 5, 10]; // MB
   const testDuration = 10000; // 10 seconds per test
+  
   useEffect(() => {
     getUserInfo();
     loadTestHistory();
+    fetchServerInfo();
     setSelectedServer(availableServers[0]);
     
     // Auto-start speed test after a short delay
@@ -127,7 +139,6 @@ export default function SpeedTestApp() {
       setUserISP('Unknown ISP');
     }
   };
-
   const loadTestHistory = () => {
     const saved = localStorage.getItem('speedtest-history');
     if (saved) {
@@ -140,6 +151,16 @@ export default function SpeedTestApp() {
       } catch (error) {
         console.error('Failed to load test history:', error);
       }
+    }
+  };
+
+  const fetchServerInfo = async () => {
+    try {
+      const response = await fetch('/api/server-info');
+      const data = await response.json();
+      setServerInfo(data);
+    } catch (error) {
+      console.error('Failed to fetch server info:', error);
     }
   };
   
@@ -602,19 +623,20 @@ export default function SpeedTestApp() {
               }
               return;
             }
+              const elapsedSecs = (now - lastUpdateTime) / 1000;
             
-            const elapsedSecs = (now - lastUpdateTime) / 1000;            if (elapsedSecs > 0.2) { // Update every 200ms              // Use 1000 * 1000 for proper decimal Mbps (network speeds use decimal, not binary)
-              const rawSpeed = (totalBytesUploaded * 8) / ((now - lastUpdateTime) / 1000) / (1000 * 1000);
+            if (elapsedSecs > 0.1) { // Update every 100ms for more frequent measurements
+              // Use proper decimal conversion (1000 * 1000) for network speeds
+              const rawSpeed = (totalBytesUploaded * 8) / elapsedSecs / (1000 * 1000);
               const speedMbps = rawSpeed * OVERHEAD_COMPENSATION_FACTOR;
               
               // In development, cap the speed to realistic values for testing
               const finalSpeedMbps = process.env.NODE_ENV === 'development' 
-                ? Math.min(speedMbps, Math.random() * 0.3 + 0.1)  // Cap at 0.1-0.4 Mbps for dev upload
+                ? Math.min(speedMbps, Math.random() * 0.5 + 0.2)  // Cap at 0.2-0.7 Mbps for dev upload
                 : speedMbps;
               
-              // Debug logging
-              console.log(`Upload calculation: ${totalBytesUploaded} bytes in ${elapsedSecs}s = ${rawSpeed.toFixed(2)} raw Mbps, ${speedMbps.toFixed(2)} adjusted Mbps, ${finalSpeedMbps.toFixed(2)} final Mbps`);
-                if (finalSpeedMbps > 0) {
+              // Only add valid speed measurements
+              if (finalSpeedMbps > 0 && totalBytesUploaded > 1024) { // At least 1KB transferred
                 speeds.push(finalSpeedMbps);
                 
                 setProgressHistory(prev => ({
@@ -629,17 +651,22 @@ export default function SpeedTestApp() {
                 }));
               }
               
-              // Reset for next interval
+              // Reset counters for next interval
               totalBytesUploaded = 0;
               lastUpdateTime = now;
             }
           }
         };
-        
-        xhr.upload.onload = () => {
+          xhr.upload.onload = () => {
           const elapsed = (performance.now() - startTime) / 1000;
           const blobSizeMB = blob.size / (1024 * 1024);
-          const speedMbps = (blobSizeMB * 8) / elapsed;
+          const speedMbps = (blobSizeMB * 8) / elapsed * OVERHEAD_COMPENSATION_FACTOR;
+          
+          // Add final speed measurement from completed upload
+          if (speedMbps > 0 && elapsed > 0.5) { // Only count uploads that took reasonable time
+            speeds.push(speedMbps);
+          }
+          
           resolve(speedMbps);
           
           // If test is still going, start another upload
@@ -757,17 +784,25 @@ export default function SpeedTestApp() {
       
       return fallbackSpeed;
     }
-    
-    // Filter outliers and get representative speed
+      // Filter outliers and get representative speed using median for more stability
     speeds.sort((a, b) => a - b);
-    const validSpeeds = speeds.slice(
-      Math.floor(speeds.length * 0.1),
-      Math.ceil(speeds.length * 0.9)
-    );
     
-    // Return the 90th percentile speed for consistency
-    const index = Math.floor(validSpeeds.length * 0.9);
-    return validSpeeds.length > 0 ? validSpeeds[index] : Math.max(...speeds);
+    if (speeds.length === 0) {
+      return 0;
+    }
+    
+    // Remove extreme outliers (bottom 5% and top 5%)
+    const startIndex = Math.floor(speeds.length * 0.05);
+    const endIndex = Math.ceil(speeds.length * 0.95);
+    const filteredSpeeds = speeds.slice(startIndex, endIndex);
+    
+    if (filteredSpeeds.length === 0) {
+      return speeds[Math.floor(speeds.length / 2)]; // fallback to median of all speeds
+    }
+    
+    // Use the 80th percentile of filtered speeds for more consistent results
+    const percentileIndex = Math.floor(filteredSpeeds.length * 0.8);
+    return filteredSpeeds[Math.min(percentileIndex, filteredSpeeds.length - 1)];
   };  const runSpeedTest = async () => {
     if (isTestRunning) return;
     
@@ -980,6 +1015,7 @@ Test your speed at: https://speed.vebuild.com`;
         userISP={userISP}
         progressHistory={progressHistory}
         connectionQuality={connectionQuality}
+        serverInfo={serverInfo}
       />
 
       {/* Additional Content Section */}
