@@ -475,9 +475,9 @@ Test your speed at: https://speed.vebuild.com`;
       {/* Additional Content Section */}
       <div className="container mx-auto px-6 py-8">
         <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
               {/* Left Column - Additional Features */}
-            <div className="lg:col-span-2 space-y-6">
+            <div className="lg:col-span-2 space-y-4 lg:space-y-6">
               
               {/* Share Results Section */}
               {currentResult && !isTestRunning && (

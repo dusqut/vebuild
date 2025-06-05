@@ -9,14 +9,15 @@ export default function SpeedNavbar() {  return (
         <div className="flex items-center justify-between">
           {/* Logo Section - with spacer to push it right */}
           <div className="flex items-center">
-            <div className="w-32"></div> {/* Spacer */}
+            <div className="w-32 h-14"></div> {/* Spacer */}
             <a href="https://vebuild.com" className="flex items-center text-white hover:text-blue-400 transition-colors">
-              <div className="flex items-center">
-                <span className="text-xl font-bold text-blue-400 mr-4">VeBuild</span>
-                <span className="text-gray-400 text-lg mx-4">|</span>
-                <span className="text-lg font-medium ml-4">Internet Speed Test</span>
-              </div>
+                <div className="flex items-center gap-x-4">
+                    <span className="text-xl font-bold text-blue-400">VeBuild</span>
+                    <span className="text-gray-400 text-lg">|</span>
+                    <span className="text-lg font-medium">Internet Speed Test</span>
+                </div>
             </a>
+
           </div>
 
           {/* Navigation Links */}

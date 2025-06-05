@@ -199,11 +199,6 @@ export default function InternetSpeedSection({
             <h1 className="text-3xl md:text-4xl font-semibold text-white mb-2">
               Your Internet Speed
             </h1>
-            {process.env.NODE_ENV === 'development' && (
-              <div className="mt-4 p-3 bg-yellow-900/50 border border-yellow-500/50 rounded-lg text-yellow-300 text-sm max-w-2xl mx-auto">
-                <strong>Development Mode:</strong> Results may not reflect actual internet speeds when running locally. Deploy to production for accurate testing.
-              </div>
-            )}
             {!currentResult && !isTestRunning && (
               <div className="mt-4 p-3 bg-blue-900/50 border border-blue-500/50 rounded-lg text-blue-300 text-sm max-w-2xl mx-auto">
                 Speed test will start automatically...
@@ -439,15 +434,6 @@ export default function InternetSpeedSection({
               >
                 <FaRedo className="inline mr-2" />
                 Test Again
-              </button>
-              <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded transition-colors">
-                <span>🐦</span>
-              </button>
-              <button className="flex items-center gap-2 px-4 py-2 bg-blue-800 hover:bg-blue-900 text-white rounded transition-colors">
-                <span>f</span>
-              </button>
-              <button className="flex items-center gap-2 px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded transition-colors">
-                <span>⬇</span>
               </button>
             </div>
           )}          {/* Measured At */}
