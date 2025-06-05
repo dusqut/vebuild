@@ -21,7 +21,7 @@ interface SpeedResult {
   location: string;
   isp: string;
   packetLoss?: number;
-  grade?: string;
+  connectionQuality?: string;
   downloadData?: {
     bytes: number;
     duration: number;
@@ -239,15 +239,13 @@ export default function InternetSpeedSection({
   // Helper function for backwards compatibility
   const formatSpeedString = (speed: number): string => {
     return formatSpeed(speed).fullString;
-  };
-
-  const getSpeedGrade = (speed: number): { grade: string; color: string } => {
-    if (speed >= 100) return { grade: 'A+', color: 'text-green-400' };
-    if (speed >= 50) return { grade: 'A', color: 'text-green-400' };
-    if (speed >= 25) return { grade: 'B', color: 'text-yellow-400' };
-    if (speed >= 10) return { grade: 'C', color: 'text-orange-400' };
-    if (speed >= 5) return { grade: 'D', color: 'text-red-400' };
-    return { grade: 'F', color: 'text-red-500' };  };  return (
+  };  const getConnectionQuality = (speed: number): { quality: string; color: string } => {
+    if (speed >= 100) return { quality: 'Excellent', color: 'text-green-400' };
+    if (speed >= 50) return { quality: 'Very Good', color: 'text-green-400' };
+    if (speed >= 25) return { quality: 'Good', color: 'text-yellow-400' };
+    if (speed >= 10) return { quality: 'Fair', color: 'text-orange-400' };
+    if (speed >= 5) return { quality: 'Poor', color: 'text-red-400' };
+    return { quality: 'Very Poor', color: 'text-red-500' };  };return (
     <div className="bg-black min-h-screen flex flex-col mobile-enhanced-spacing">
       {/* Mobile Safe Area + Enhanced Navbar Spacer */}
       <div className="h-28 sm:h-32 md:h-36 safe-area-top"></div>
@@ -476,10 +474,7 @@ export default function InternetSpeedSection({
                   ? `${persistentPing.toFixed(0)}` 
                   : '—'
                 }
-              </div>
-              <div className="text-gray-300 text-xl sm:text-2xl mb-6 sm:mb-8">ms</div>
-              
-              <div className="h-20 sm:h-24 bg-gradient-to-r from-blue-400 to-blue-600 rounded-lg opacity-30 mx-auto mb-3 sm:mb-4"></div>
+              </div>              <div className="text-gray-300 text-xl sm:text-2xl mb-6 sm:mb-8">ms</div>
               
               <div className="text-xs sm:text-sm text-gray-500">
                 {isTestRunning && testProgress.phase === 'ping' 
@@ -553,23 +548,21 @@ export default function InternetSpeedSection({
                   : 'Measuring'
                 }
               </div>
-            </div>
-
-            {/* Connection Grade */}
+            </div>            {/* Connection Quality */}
             <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 sm:p-8 border border-gray-700/50 text-center">
-              <div className="text-gray-400 text-sm sm:text-base mb-3 sm:mb-4">Connection Grade</div>
+              <div className="text-gray-400 text-sm sm:text-base mb-3 sm:mb-4">Connection Quality</div>
               <div className={`text-3xl sm:text-4xl font-bold mb-3 sm:mb-4 ${
-                currentResult?.grade 
-                  ? currentResult.grade === 'A+' || currentResult.grade === 'A' 
+                currentResult?.connectionQuality 
+                  ? currentResult.connectionQuality === 'Excellent' || currentResult.connectionQuality === 'Very Good'
                     ? 'text-green-400' 
-                    : currentResult.grade === 'B' 
+                    : currentResult.connectionQuality === 'Good' 
                       ? 'text-yellow-400' 
-                      : currentResult.grade === 'C' 
+                      : currentResult.connectionQuality === 'Fair' 
                         ? 'text-orange-400' 
                         : 'text-red-400'
                   : 'text-gray-400'
               }`}>
-                {currentResult?.grade || (isTestRunning ? 'Testing...' : '—')}
+                {currentResult?.connectionQuality || (isTestRunning ? 'Testing...' : '—')}
               </div>
               <div className="text-xs sm:text-sm text-gray-400">
                 Overall Performance
@@ -631,20 +624,18 @@ export default function InternetSpeedSection({
                       </div>
                       <div className="text-xs sm:text-sm text-gray-400">Packet Loss</div>
                     </div>
-                  )}
-                  
-                  {currentResult.grade && (
+                  )}                  {currentResult.connectionQuality && (
                     <div className="text-center py-2 sm:py-3">
                       <div className={`text-base sm:text-lg font-semibold mb-1 sm:mb-2 ${
-                        currentResult.grade === 'A+' || currentResult.grade === 'A' 
+                        currentResult.connectionQuality === 'Excellent' || currentResult.connectionQuality === 'Very Good'
                           ? 'text-green-400' 
-                          : currentResult.grade === 'B' 
+                          : currentResult.connectionQuality === 'Good' 
                             ? 'text-yellow-400' 
                             : 'text-orange-400'
                       }`}>
-                        {currentResult.grade}
+                        {currentResult.connectionQuality}
                       </div>
-                      <div className="text-xs sm:text-sm text-gray-400">Grade</div>
+                      <div className="text-xs sm:text-sm text-gray-400">Quality</div>
                     </div>
                   )}
                 </div>
@@ -739,12 +730,6 @@ export default function InternetSpeedSection({
                     lng: userLocation.longitude,
                     city: userLocation.city,
                     country: userLocation.country
-                  } : undefined}
-                  serverLocation={serverInfo ? {
-                    lat: serverInfo.coordinates?.lat || 19.0760, // Mumbai default
-                    lng: serverInfo.coordinates?.lng || 72.8777, // Mumbai default
-                    city: serverInfo.city || 'VeBuild CDN',
-                    country: serverInfo.country || 'Global'
                   } : undefined}
                 />
               </div>

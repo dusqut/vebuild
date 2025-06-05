@@ -31,7 +31,7 @@ interface SpeedTestResult {
   isp: string;
   serverId?: string;
   packetLoss?: number;
-  grade?: string;
+  connectionQuality?: string;
 }
 
 interface TestProgress {
@@ -912,10 +912,8 @@ export default function SpeedTestApp() {
       setTestProgress({ phase: 'upload', progress: 100, speed: uploadSpeed });
       
       // Brief pause to show upload completion
-      await new Promise(resolve => setTimeout(resolve, 500));
-      
-      // Calculate overall grade based on all metrics
-      const grade = calculateOverallGrade(downloadSpeed, uploadSpeed, avgPing, jitter, packetLoss);
+      await new Promise(resolve => setTimeout(resolve, 500));      // Get connection quality directly instead of using grades
+      const { quality } = getConnectionQuality(downloadSpeed);
       
       // Create final result
       const result: SpeedTestResult = {
@@ -928,7 +926,7 @@ export default function SpeedTestApp() {
         location: userLocation?.display || 'Unknown',
         isp: userISP,
         serverId: selectedServer?.id,
-        grade: grade
+        connectionQuality: quality
       };
       
       // Record and save result
@@ -936,9 +934,9 @@ export default function SpeedTestApp() {
       saveTestResult(result);
       setTestProgress({ phase: 'complete', progress: 100, speed: 0 });
       
-      // Calculate connection quality
-      const quality = measureConnectionQuality(downloadSpeed, uploadSpeed, avgPing, jitter);
-      setConnectionQuality(quality);
+      // Calculate detailed connection quality for specific activities
+      const qualityDetails = measureConnectionQuality(downloadSpeed, uploadSpeed, avgPing, jitter);
+      setConnectionQuality(qualityDetails);
       
     } catch (error) {
       setError('Test failed. Please try again. ' + (error instanceof Error ? error.message : ''));
@@ -963,77 +961,7 @@ export default function SpeedTestApp() {
       setIsTestRunning(false);
     }
   };
-  
-  // Calculate overall grade based on all metrics
-  const calculateOverallGrade = (
-    downloadSpeed: number, 
-    uploadSpeed: number, 
-    ping: number, 
-    jitter: number, 
-    packetLoss: number
-  ): string => {
-    // Download speed scoring (0-40 points)
-    let downloadScore = 0;
-    if (downloadSpeed >= 100) downloadScore = 40;
-    else if (downloadSpeed >= 50) downloadScore = 35;
-    else if (downloadSpeed >= 25) downloadScore = 30;
-    else if (downloadSpeed >= 10) downloadScore = 25;
-    else if (downloadSpeed >= 5) downloadScore = 20;
-    else if (downloadSpeed >= 2) downloadScore = 15;
-    else if (downloadSpeed >= 1) downloadScore = 10;
-    else downloadScore = Math.floor(downloadSpeed * 10);
-    
-    // Upload speed scoring (0-20 points)
-    let uploadScore = 0;
-    if (uploadSpeed >= 50) uploadScore = 20;
-    else if (uploadSpeed >= 25) uploadScore = 18;
-    else if (uploadSpeed >= 10) uploadScore = 16;
-    else if (uploadSpeed >= 5) uploadScore = 14;
-    else if (uploadSpeed >= 2) uploadScore = 12;
-    else if (uploadSpeed >= 1) uploadScore = 10;
-    else uploadScore = Math.floor(uploadSpeed * 10);
-    
-    // Ping scoring (0-20 points)
-    let pingScore = 0;
-    if (ping <= 10) pingScore = 20;
-    else if (ping <= 20) pingScore = 18;
-    else if (ping <= 50) pingScore = 16;
-    else if (ping <= 100) pingScore = 14;
-    else if (ping <= 200) pingScore = 10;
-    else if (ping <= 300) pingScore = 5;
-    else pingScore = 0;
-    
-    // Jitter scoring (0-10 points)
-    let jitterScore = 0;
-    if (jitter <= 1) jitterScore = 10;
-    else if (jitter <= 2) jitterScore = 9;
-    else if (jitter <= 5) jitterScore = 8;
-    else if (jitter <= 10) jitterScore = 6;
-    else if (jitter <= 15) jitterScore = 4;
-    else if (jitter <= 25) jitterScore = 2;
-    else jitterScore = 0;
-    
-    // Packet loss scoring (0-10 points)
-    let packetLossScore = 0;
-    if (packetLoss === 0) packetLossScore = 10;
-    else if (packetLoss <= 0.5) packetLossScore = 9;
-    else if (packetLoss <= 1) packetLossScore = 8;
-    else if (packetLoss <= 2) packetLossScore = 6;
-    else if (packetLoss <= 5) packetLossScore = 4;
-    else if (packetLoss <= 10) packetLossScore = 2;
-    else packetLossScore = 0;
-    
-    // Total score (0-100)
-    const totalScore = downloadScore + uploadScore + pingScore + jitterScore + packetLossScore;
-    
-    // Convert to letter grade
-    if (totalScore >= 90) return "A+";
-    else if (totalScore >= 80) return "A";
-    else if (totalScore >= 70) return "B";
-    else if (totalScore >= 60) return "C";
-    else if (totalScore >= 50) return "D";
-    else return "F";
-  };
+    // We've simplified the grade system to use descriptive quality indicators
   const formatSpeed = (speed: number): string => {
     // Always display in Mbps for consistency
     if (speed < 1) {
@@ -1041,14 +969,13 @@ export default function SpeedTestApp() {
     }
     return `${speed.toFixed(1)} Mbps`;
   };
-
-  const getSpeedGrade = (speed: number): { grade: string; color: string } => {
-    if (speed >= 100) return { grade: 'A+', color: 'text-green-400' };
-    if (speed >= 50) return { grade: 'A', color: 'text-green-400' };
-    if (speed >= 25) return { grade: 'B', color: 'text-yellow-400' };
-    if (speed >= 10) return { grade: 'C', color: 'text-orange-400' };
-    if (speed >= 5) return { grade: 'D', color: 'text-red-400' };
-    return { grade: 'F', color: 'text-red-500' };
+  const getConnectionQuality = (speed: number): { quality: string; color: string } => {
+    if (speed >= 100) return { quality: 'Excellent', color: 'text-green-400' };
+    if (speed >= 50) return { quality: 'Very Good', color: 'text-green-400' };
+    if (speed >= 25) return { quality: 'Good', color: 'text-yellow-400' };
+    if (speed >= 10) return { quality: 'Fair', color: 'text-orange-400' };
+    if (speed >= 5) return { quality: 'Poor', color: 'text-red-400' };
+    return { quality: 'Very Poor', color: 'text-red-500' };
   };
 
   const shareResults = () => {
@@ -1097,31 +1024,25 @@ Test your speed at: https://speed.vebuild.com`;
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
               {/* Left Column - Additional Features */}
             <div className="lg:col-span-2 space-y-4 lg:space-y-6">
-              
-              {/* Share Results Section */}
+                {/* Share Results Section */}
               {currentResult && !isTestRunning && (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="bg-gray-800/50 backdrop-blur-lg rounded-2xl p-6 border border-gray-700"
+                  className="flex justify-center gap-4 py-6"
                 >
-                  <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                    <FaShareAlt className="text-blue-400" /> Share Your Results
-                  </h3>
-                  <div className="flex flex-wrap gap-4">
-                    <button
-                      onClick={shareResults}
-                      className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 rounded-lg transition-all transform hover:scale-105 text-white font-medium"
-                    >
-                      <FaShareAlt /> Share Results
-                    </button>
-                    <button
-                      onClick={runSpeedTest}
-                      className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-gray-600 to-gray-700 hover:from-gray-700 hover:to-gray-800 rounded-lg transition-all transform hover:scale-105 text-white font-medium"
-                    >
-                      <FaRedo /> Test Again
-                    </button>
-                  </div>
+                  <button
+                    onClick={shareResults}
+                    className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-gray-600 to-gray-700 hover:from-gray-700 hover:to-gray-800 rounded-lg transition-all transform hover:scale-105 text-white font-medium"
+                  >
+                    <FaShareAlt /> Share Results
+                  </button>
+                  <button
+                    onClick={runSpeedTest}
+                    className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-gray-600 to-gray-700 hover:from-gray-700 hover:to-gray-800 rounded-lg transition-all transform hover:scale-105 text-white font-medium"
+                  >
+                    <FaRedo /> Test Again
+                  </button>
                 </motion.div>
               )}
 

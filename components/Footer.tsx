@@ -33,10 +33,11 @@ export default function Footer() {
             <h3 className="footer-title">Quick Links</h3>
             <ul className="footer-links">
               <li><Link href="/about">About Us</Link></li>
-              <li><Link href="/services">Services</Link></li>              <li><Link href="/about#process">Our Process</Link></li>
+              <li><Link href="/services">Services</Link></li>              
+              <li><Link href="/about#process">Our Process</Link></li>
               <li><Link href="/#projects">Testimonials</Link></li>
               <li><Link href="/about#team">Our Team</Link></li>
-              <li><a href="https://speed.vebuild.com" target="_blank" rel="noopener noreferrer">Speed Test</a></li>
+              <li><a href="https://speed.vebuild.com" target="_blank" rel="noopener noreferrer">Internet Speed</a></li>
             </ul>
           </div>
 
