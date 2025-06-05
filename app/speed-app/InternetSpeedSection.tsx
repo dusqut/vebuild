@@ -250,9 +250,8 @@ export default function InternetSpeedSection({
       <div className="h-20 sm:h-24 md:h-28"></div>
       
       {/* Main Content Container with More Generous Spacing */}
-      <div className="pt-12 sm:pt-16 md:pt-20 lg:pt-24 pb-16 sm:pb-20 md:pb-24 lg:pb-28 flex-1 flex justify-center">
-        <div className="w-full max-w-7xl px-6 sm:px-8 md:px-12 lg:px-16 flex flex-col items-center">
-            {/* Header Section */}
+      <div className="pt-12 sm:pt-16 md:pt-20 lg:pt-24 pb-24 sm:pb-28 md:pb-32 lg:pb-36 flex-1 flex justify-center">        <div className="w-full max-w-7xl px-6 sm:px-8 md:px-12 lg:px-16 flex flex-col items-center">
+          {/* Header Section */}
           <div className="text-center mb-12 sm:mb-16 md:mb-20 lg:mb-24 w-full">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-4 sm:mb-6">
               Your Internet Speed
@@ -262,7 +261,7 @@ export default function InternetSpeedSection({
                 Speed test will start automatically...
               </div>
             )}
-          </div>          {/* Progress Indicator */}
+          </div>{/* Progress Indicator */}
           {isTestRunning && (
             <div className="text-center mb-12 sm:mb-16 md:mb-20 w-full">
               {/* Overall Progress Bar */}
@@ -688,46 +687,41 @@ export default function InternetSpeedSection({
                 </>
               )}
             </div>
-          </div>          {/* Server Location and Latency Measurements - Enhanced Mobile Container Spacing */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 border-t border-gray-800 pt-8 sm:pt-12 md:pt-16 w-full max-w-4xl py-6 sm:py-8 md:py-10">{/* Server Location - Enhanced Mobile Spacing */}
+          </div>          {/* Test Location and Latency Measurements - Enhanced Mobile Container Spacing */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 border-t border-gray-800 pt-8 sm:pt-12 md:pt-16 pb-8 sm:pb-12 md:pb-16 w-full max-w-4xl py-6 sm:py-8 md:py-10">{/* Test Location - Enhanced Mobile Spacing */}
             <div className="py-6 sm:py-8 md:py-10">
               <div className="flex items-center gap-2 mb-6 sm:mb-8">
-                <h2 className="text-xl sm:text-2xl font-semibold text-white">Server Location</h2>
+                <h2 className="text-xl sm:text-2xl font-semibold text-white">Test Location</h2>
                 <div className="w-4 h-4 border border-gray-400 rounded-full flex items-center justify-center">
                   <span className="text-gray-400 text-xs">i</span>
                 </div>
               </div>
-                  {/* Server Info Display - Cloudflare Style with Enhanced Mobile Spacing */}
-              {serverInfo && (
+              
+              {/* User Location Info Display - Enhanced Mobile Spacing */}
+              {userLocation && (
                 <div className="bg-gray-800/30 border border-gray-600/50 rounded-lg p-4 sm:p-6 mb-4 sm:mb-6">
                   <div className="space-y-3 sm:space-y-4 text-sm sm:text-base">
                     <div className="flex justify-between items-center py-1 sm:py-2">
-                      <span className="text-gray-400">Test Server:</span>
-                      <span className="text-white font-medium">{serverInfo.city}, {serverInfo.country}</span>
+                      <span className="text-gray-400">Your Location:</span>
+                      <span className="text-white font-medium">{userLocation.city}, {userLocation.country}</span>
                     </div>
                     <div className="flex justify-between items-center py-1 sm:py-2">
-                      <span className="text-gray-400">Provider:</span>
-                      <span className="text-white">{serverInfo.provider || 'VeBuild CDN'}</span>
+                      <span className="text-gray-400">ISP:</span>
+                      <span className="text-white">{userISP || 'Detecting...'}</span>
                     </div>
                     <div className="flex justify-between items-center py-1 sm:py-2">
-                      <span className="text-gray-400">Data Center:</span>
-                      <span className="text-white">{serverInfo.datacenter || serverInfo.colo || 'Edge Location'}</span>
+                      <span className="text-gray-400">Test Type:</span>
+                      <span className="text-white">HTML5 Speed Test</span>
                     </div>
-                    {serverInfo.region && (
-                      <div className="flex justify-between items-center py-1 sm:py-2">
-                        <span className="text-gray-400">Region:</span>
-                        <span className="text-white">{serverInfo.region}</span>
-                      </div>
-                    )}
-                    {serverInfo.clientIP && (
+                    {serverInfo?.clientIP && (
                       <div className="flex justify-between items-center py-1 sm:py-2">
                         <span className="text-gray-400">Your IP:</span>
                         <span className="text-white font-mono text-sm">{serverInfo.clientIP}</span>
                       </div>
                     )}
-                    {serverInfo.asn && (
+                    {serverInfo?.asn && (
                       <div className="flex justify-between items-center py-1 sm:py-2">
-                        <span className="text-gray-400">ASN:</span>
+                        <span className="text-gray-400">Network:</span>
                         <span className="text-white font-mono text-sm">{serverInfo.asn}</span>
                       </div>
                     )}
@@ -735,7 +729,7 @@ export default function InternetSpeedSection({
                 </div>
               )}
 
-              {/* Interactive Map with Enhanced Mobile Spacing */}
+              {/* Interactive Map with Enhanced Mobile Spacing - Show User Location */}
               <div className="bg-gray-800 rounded-lg h-64 sm:h-72 md:h-80 overflow-hidden mb-6 sm:mb-8">
                 <InteractiveMap
                   userLocation={userLocation ? {
@@ -744,20 +738,15 @@ export default function InternetSpeedSection({
                     city: userLocation.city || 'Unknown',
                     country: userLocation.country || 'Unknown'
                   } : undefined}
-                  serverLocation={serverInfo ? {
-                    lat: serverInfo.latitude || 37.7749,
-                    lng: serverInfo.longitude || -122.4194,
-                    city: serverInfo.city || 'San Francisco',
-                    country: serverInfo.country || 'USA'
-                  } : {
-                    lat: 37.7749,
-                    lng: -122.4194,
-                    city: 'San Francisco',
-                    country: 'USA'
-                  }}
+                  serverLocation={userLocation ? {
+                    lat: userLocation.latitude || 40.7128,
+                    lng: userLocation.longitude || -74.0060,
+                    city: userLocation.city || 'Unknown',
+                    country: userLocation.country || 'Unknown'
+                  } : undefined}
                 />
               </div>
-            </div>            {/* Latency Measurements - Enhanced Mobile Spacing */}
+            </div>{/* Latency Measurements - Enhanced Mobile Spacing */}
             <div className="py-6 sm:py-8 md:py-10">
               <div className="flex items-center gap-2 mb-6 sm:mb-8">
                 <h2 className="text-xl sm:text-2xl font-semibold text-white">Latency Measurements</h2>
