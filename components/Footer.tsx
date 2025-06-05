@@ -22,21 +22,21 @@ export default function Footer() {
           <div className="footer-section">
             <h3 className="footer-title">Services</h3>
             <ul className="footer-links">
-              <li><a href="/services#web-development">Web Development</a></li>
-              <li><a href="/services#ui-ux-design">UI/UX Design</a></li>
-              <li><a href="/services#e-commerce">E-commerce Solutions</a></li>
-              <li><a href="/services#maintenance">Website Maintenance</a></li>
-              <li><a href="/services#consulting">Technical Consulting</a></li>
+              <li><Link href="/services#web-development">Web Development</Link></li>
+              <li><Link href="/services#ui-ux-design">UI/UX Design</Link></li>
+              <li><Link href="/services#e-commerce">E-commerce Solutions</Link></li>
+              <li><Link href="/services#maintenance">Website Maintenance</Link></li>
+              <li><Link href="/services#consulting">Technical Consulting</Link></li>
             </ul>
           </div>          {/* Quick Links */}
           <div className="footer-section">
             <h3 className="footer-title">Quick Links</h3>
             <ul className="footer-links">
-              <li><a href="/about">About Us</a></li>
-              <li><a href="/services">Services</a></li>
-              <li><a href="/about#process">Our Process</a></li>
-              <li><a href="/#projects">Testimonials</a></li>
-              <li><a href="/about#team">Our Team</a></li>
+              <li><Link href="/about">About Us</Link></li>
+              <li><Link href="/services">Services</Link></li>              <li><Link href="/about#process">Our Process</Link></li>
+              <li><Link href="/#projects">Testimonials</Link></li>
+              <li><Link href="/about#team">Our Team</Link></li>
+              <li><a href="https://speed.vebuild.com" target="_blank" rel="noopener noreferrer">Speed Test</a></li>
             </ul>
           </div>
 
@@ -76,10 +76,9 @@ export default function Footer() {
           <div className="footer-bottom-content">
             <p className="copyright">
               © {currentYear} VeBuild. All rights reserved.
-            </p>
-            <div className="footer-bottom-links">
-              <a href="/privacy">Privacy Policy</a>
-              <a href="/terms">Terms of Service</a>
+            </p>            <div className="footer-bottom-links">
+              <Link href="/privacy">Privacy Policy</Link>
+              <Link href="/terms">Terms of Service</Link>
             </div>
           </div>
         </div>
