@@ -182,23 +182,36 @@ const ServicesPageClient = () => {
     <div className="services-page">
       <Navbar />
       
-      {/* Hero Section */}
-      <section className="services-hero">
+      {/* Hero Section */}      <section className="services-hero">
         <div className="container mx-auto px-6">
-          <motion.div 
-            className="text-center max-w-4xl mx-auto"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="services-hero-title">
-              What We Build
-            </h1>
-            <p className="services-hero-subtitle">
-              From concept to deployment, we deliver comprehensive digital solutions 
-              that drive growth and transform your business presence online.
-            </p>
-          </motion.div>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+            <motion.div 
+              className="text-left md:max-w-2xl"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <h1 className="services-hero-title">
+                What We Build
+              </h1>
+              <p className="services-hero-subtitle">
+                From concept to deployment, we deliver comprehensive digital solutions 
+                that drive growth and transform your business presence online.
+              </p>
+            </motion.div>
+              <motion.div
+              className="w-full md:w-1/3 flex justify-center"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >              
+            <img 
+                src="/cat.webp" 
+                alt="Cat" 
+                className="rounded-lg shadow-2xl object-cover w-1/2 md:w-full max-w-md h-auto opacity-60" 
+              />
+            </motion.div>
+          </div>
           
           <motion.div 
             className="flex flex-wrap justify-center gap-8 text-center"

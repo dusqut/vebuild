@@ -255,7 +255,7 @@ export default function InternetSpeedSection({
       <div className="pt-16 sm:pt-20 md:pt-24 lg:pt-28 pb-52 sm:pb-60 md:pb-68 lg:pb-76 flex-1 flex justify-center px-6 sm:px-8 pl-safe pr-safe mobile-content-spacing"><div className="w-full max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12 flex flex-col items-center">
           {/* Header Section */}
           <div className="text-center mb-12 sm:mb-16 md:mb-20 lg:mb-24 w-full">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-4 sm:mb-6">
+            <h1 className="text-xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-4 sm:mb-6">
               Your Internet Speed
             </h1>
             {!currentResult && !isTestRunning && (
