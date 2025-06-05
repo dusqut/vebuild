@@ -1,0 +1,148 @@
+/* Mobile viewport adjustments */
+@supports (padding-top: env(safe-area-inset-top)) {
+  :root {
+    --sat: env(safe-area-inset-top);
+    --sab: env(safe-area-inset-bottom);
+    --sal: env(safe-area-inset-left);
+    --sar: env(safe-area-inset-right);
+  }
+}
+
+/* Ensure the app takes up at least the full viewport height */
+html, 
+body {
+  min-height: 100vh;
+  /* Use the stretch value to enable the address bar to be revealed on scroll */
+  min-height: -webkit-fill-available;
+  overflow-x: hidden;
+  background-color: #000000;
+}
+
+/* Fix for Safari mobile height issues */
+html {
+  height: -webkit-fill-available;
+}
+
+/* Fix iOS browser chrome overlapping content */
+@supports (-webkit-touch-callout: none) {
+  /* Apply only on iOS devices */
+  .mobile-content-spacing {
+    padding-top: max(7rem, var(--sat, 0) + 5rem);
+    padding-bottom: max(5rem, var(--sab, 0) + 3rem);
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  
+  /* Fixed navbar should respect safe area */
+  .fixed-nav {
+    padding-top: var(--sat, 0);
+    margin-top: 2px;
+  }
+  
+  /* Add breathing room on the edges for the progress bar */
+  body {
+    padding: 0 2px;
+  }
+}
+
+/* Prevent content from being hidden under browser chrome */
+.prevent-overflow {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Handle content that may be hidden behind navigation bars */
+@media (max-width: 767px) {
+  .mobile-extra-bottom-padding {
+    padding-bottom: max(30px, var(--sab, 0) + 20px);
+  }
+}
+
+/* Center test location information */
+.location-info-container {
+  text-align: center;
+}
+
+/* Style for location info rows */
+.location-info-row {
+  padding: 0.5rem 0;
+}
+
+/* Responsive layout adjustments */
+@media (max-width: 768px) {
+  /* Keep location info on same line for mobile */
+  .location-info-row {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.35rem 0;
+  }
+  
+  /* Center headings on mobile */
+  .flex.items-center.gap-2.mb-6.sm\:mb-8 {
+    justify-content: center;
+  }
+}
+
+/* On larger screens, maintain horizontal layout with centered items */
+@media (min-width: 769px) {
+  .location-info-row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.5rem 1rem;
+  }
+}
+
+/* Center the map content */
+.bg-gray-800.rounded-lg.h-64.sm\:h-72.md\:h-80.overflow-hidden.mb-6.sm\:mb-8 {
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Add proper spacing between sections */
+.grid.grid-cols-1.lg\:grid-cols-2.gap-8.sm\:gap-12.md\:gap-16.border-t.border-gray-800.pt-8.sm\:pt-12.md\:pt-16.pb-16.sm\:pb-24.md\:pb-32.lg\:pb-40.w-full.max-w-4xl.safe-area-bottom > div {
+  margin-bottom: 1.5rem;
+}
+
+/* Add margins to location info container for mobile */
+.location-info-container {
+  margin: 0 5px;
+}
+
+/* Ensure proper content spacing on iOS */
+@supports (-webkit-touch-callout: none) {
+  .safe-area-bottom {
+    padding-bottom: max(2rem, var(--sab, 0) + 1rem);
+  }
+}
+
+/* Ensure progress bar doesn't touch edges */
+.fixed {
+  margin: 0 2px;
+  max-width: calc(100% - 4px);
+  width: calc(100% - 4px);
+}
+
+/* Better spacing for mobile view */
+@media (max-width: 640px) {
+  .py-6, .py-8, .py-10 {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+}
+
+/* Adjust spacing for the latency charts */
+.bg-gray-800.border.border-gray-600.rounded.px-4.sm\:px-6.py-3.sm\:py-4.flex.justify-between.items-center.cursor-pointer {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 90%;
+}
+
+/* Ensure headings have proper margins */
+.text-xl.sm\:text-2xl.font-semibold.text-white {
+  margin-left: auto;
+  margin-right: auto;
+}

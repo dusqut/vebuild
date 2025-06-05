@@ -248,10 +248,11 @@ export default function InternetSpeedSection({
     return { quality: 'Very Poor', color: 'text-red-500' };  };return (
     <div className="bg-black min-h-screen flex flex-col mobile-enhanced-spacing">
       {/* Mobile Safe Area + Enhanced Navbar Spacer */}
-      <div className="h-28 sm:h-32 md:h-36 safe-area-top"></div>
+      {/* Empty div for top spacing that accounts for the fixed navbar */}
+      <div className="h-32 sm:h-32 md:h-36 lg:h-40"></div>
       
       {/* Main Content Container with Enhanced Mobile Spacing + Safe Area */}
-      <div className="pt-24 sm:pt-28 md:pt-32 lg:pt-36 pb-52 sm:pb-60 md:pb-68 lg:pb-76 flex-1 flex justify-center px-6 sm:px-8 safe-area-x mobile-content-spacing"><div className="w-full max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12 flex flex-col items-center">
+      <div className="pt-16 sm:pt-20 md:pt-24 lg:pt-28 pb-52 sm:pb-60 md:pb-68 lg:pb-76 flex-1 flex justify-center px-6 sm:px-8 pl-safe pr-safe mobile-content-spacing"><div className="w-full max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12 flex flex-col items-center">
           {/* Header Section */}
           <div className="text-center mb-12 sm:mb-16 md:mb-20 lg:mb-24 w-full">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-4 sm:mb-6">
@@ -683,38 +684,35 @@ export default function InternetSpeedSection({
             </div>
           </div>          {/* Test Location and Latency Measurements - Enhanced Mobile Container Spacing */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 border-t border-gray-800 pt-8 sm:pt-12 md:pt-16 pb-16 sm:pb-24 md:pb-32 lg:pb-40 w-full max-w-4xl safe-area-bottom">{/* Test Location - Enhanced Mobile Spacing */}
-            <div className="py-6 sm:py-8 md:py-10">
-              <div className="flex items-center gap-2 mb-6 sm:mb-8">
+            <div className="py-6 sm:py-8 md:py-10 text-center">
+              <div className="flex items-center gap-2 mb-6 sm:mb-8 justify-center">
                 <h2 className="text-xl sm:text-2xl font-semibold text-white">Test Location</h2>
                 <div className="w-4 h-4 border border-gray-400 rounded-full flex items-center justify-center">
                   <span className="text-gray-400 text-xs">i</span>
                 </div>
               </div>
-              
-              {/* User Location Info Display - Enhanced Mobile Spacing */}
+                {/* User Location Info Display - Enhanced Mobile Spacing */}
               {userLocation && (
-                <div className="bg-gray-800/30 border border-gray-600/50 rounded-lg p-4 sm:p-6 mb-4 sm:mb-6">
-                  <div className="space-y-3 sm:space-y-4 text-sm sm:text-base">
-                    <div className="flex justify-between items-center py-1 sm:py-2">
+                <div className="bg-gray-800/30 border border-gray-600/50 rounded-lg p-4 sm:p-6 mb-4 sm:mb-6 location-info-container">
+                  <div className="space-y-3 sm:space-y-4 text-sm sm:text-base">                    <div className="flex justify-between items-center py-1 sm:py-2 location-info-row">
                       <span className="text-gray-400">Your Location:</span>
                       <span className="text-white font-medium">{userLocation.city}, {userLocation.country}</span>
                     </div>
-                    <div className="flex justify-between items-center py-1 sm:py-2">
+                    <div className="flex justify-between items-center py-1 sm:py-2 location-info-row">
                       <span className="text-gray-400">ISP:</span>
                       <span className="text-white">{userISP || 'Detecting...'}</span>
                     </div>
-                    <div className="flex justify-between items-center py-1 sm:py-2">
+                    <div className="flex justify-between items-center py-1 sm:py-2 location-info-row">
                       <span className="text-gray-400">Test Type:</span>
                       <span className="text-white">HTML5 Speed Test</span>
-                    </div>
-                    {serverInfo?.clientIP && (
-                      <div className="flex justify-between items-center py-1 sm:py-2">
+                    </div>                    {serverInfo?.clientIP && (
+                      <div className="flex justify-between items-center py-1 sm:py-2 location-info-row">
                         <span className="text-gray-400">Your IP:</span>
                         <span className="text-white font-mono text-sm">{serverInfo.clientIP}</span>
                       </div>
                     )}
                     {serverInfo?.asn && (
-                      <div className="flex justify-between items-center py-1 sm:py-2">
+                      <div className="flex justify-between items-center py-1 sm:py-2 location-info-row">
                         <span className="text-gray-400">Network:</span>
                         <span className="text-white font-mono text-sm">{serverInfo.asn}</span>
                       </div>
@@ -734,8 +732,8 @@ export default function InternetSpeedSection({
                 />
               </div>
             </div>{/* Latency Measurements - Enhanced Mobile Spacing */}
-            <div className="py-6 sm:py-8 md:py-10">
-              <div className="flex items-center gap-2 mb-6 sm:mb-8">
+            <div className="py-6 sm:py-8 md:py-10 text-center">
+              <div className="flex items-center gap-2 mb-6 sm:mb-8 justify-center">
                 <h2 className="text-xl sm:text-2xl font-semibold text-white">Latency Measurements</h2>
                 <div className="w-4 h-4 border border-gray-400 rounded-full flex items-center justify-center">
                   <span className="text-gray-400 text-xs">i</span>

@@ -3,8 +3,9 @@ import type { Metadata, Viewport } from 'next';
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  maximumScale: 5,
+  minimumScale: 1,
+  userScalable: true,
   viewportFit: 'cover',
 };
 
@@ -41,14 +42,17 @@ export default function SpeedAppLayout({
   children,
 }: {
   children: React.ReactNode;
-}) {
-  return (
+}) {  return (
     <html lang="en">
       <head>
         <link rel="canonical" href="https://speed.vebuild.com" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <meta name="theme-color" content="#1f2937" />      </head>      <body className="antialiased min-h-screen">
+        <meta name="theme-color" content="#000000" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+      </head>
+      <body className="antialiased min-h-screen bg-black overflow-x-hidden pb-safe">
         {children}
       </body>
     </html>

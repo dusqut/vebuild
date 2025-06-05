@@ -19,6 +19,7 @@ import {
 } from 'react-icons/fa';
 import SpeedNavbar from './SpeedNavbar';
 import InternetSpeedSection from './InternetSpeedSection';
+import './SpeedTest.css'; // Import custom CSS for mobile fixes
 import InteractiveMap from './InteractiveMap';
 
 interface SpeedTestResult {
@@ -1001,9 +1002,9 @@ Test your speed at: https://speed.vebuild.com`;
       alert('Results copied to clipboard!');
     }
   };  return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-black text-white prevent-overflow mobile-extra-bottom-padding">
       {/* Navigation */}
-      <SpeedNavbar />      {/* Main Hero Section */}      <InternetSpeedSection
+      <SpeedNavbar />      {/* Main Hero Section */}<InternetSpeedSection
         onTestStart={runSpeedTest}
         onTestComplete={(result) => {
           setCurrentResult(result);
