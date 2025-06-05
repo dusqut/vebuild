@@ -98,9 +98,10 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({
       return [40.7128, -74.0060]; // New York as default
     }
   })();
-
-  // Increased zoom levels for better detail view - more zoomed in by default
-  const defaultZoom = userLocation && serverLocation ? 8 : userLocation ? 12 : 6;
+  // Increased zoom levels for better detail view - much more zoomed in for test location
+  const defaultZoom = userLocation && serverLocation && 
+    (userLocation.lat !== serverLocation.lat || userLocation.lng !== serverLocation.lng) ? 10 : 
+    userLocation ? 15 : 6;
 
   return (
     <div className="w-full h-64 rounded-lg overflow-hidden border border-gray-700">
@@ -114,19 +115,18 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        
-        {userLocation && (
+          {userLocation && (
           <Marker position={[userLocation.lat, userLocation.lng]} icon={leafletIcons.userIcon}>
             <Popup>
               <div className="text-center">
-                <strong>Your Location</strong><br/>
+                <strong>Test Location</strong><br/>
                 {userLocation.city}, {userLocation.country}
               </div>
             </Popup>
           </Marker>
         )}
         
-        {serverLocation && (
+        {serverLocation && serverLocation.lat !== userLocation?.lat && (
           <Marker position={[serverLocation.lat, serverLocation.lng]} icon={leafletIcons.serverIcon}>
             <Popup>
               <div className="text-center">

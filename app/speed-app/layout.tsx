@@ -3,6 +3,9 @@ import type { Metadata, Viewport } from 'next';
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: 'cover',
 };
 
 export const metadata: Metadata = {
@@ -45,11 +48,8 @@ export default function SpeedAppLayout({
         <link rel="canonical" href="https://speed.vebuild.com" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <meta name="theme-color" content="#1f2937" />
-      </head>      <body className="antialiased min-h-screen">
-        <div className="px-4 sm:px-6 md:px-8 lg:px-12">
-          {children}
-        </div>
+        <meta name="theme-color" content="#1f2937" />      </head>      <body className="antialiased min-h-screen">
+        {children}
       </body>
     </html>
   );

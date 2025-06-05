@@ -245,12 +245,12 @@ export default function InternetSpeedSection({
     if (speed >= 10) return { grade: 'C', color: 'text-orange-400' };
     if (speed >= 5) return { grade: 'D', color: 'text-red-400' };
     return { grade: 'F', color: 'text-red-500' };  };  return (
-    <div className="bg-black min-h-screen flex flex-col">
-      {/* Navbar Spacer */}
-      <div className="h-20 sm:h-24 md:h-28"></div>
+    <div className="bg-black min-h-screen flex flex-col mobile-enhanced-spacing">
+      {/* Mobile Safe Area + Enhanced Navbar Spacer */}
+      <div className="h-28 sm:h-32 md:h-36 safe-area-top"></div>
       
-      {/* Main Content Container with More Generous Spacing */}
-      <div className="pt-12 sm:pt-16 md:pt-20 lg:pt-24 pb-24 sm:pb-28 md:pb-32 lg:pb-36 flex-1 flex justify-center">        <div className="w-full max-w-7xl px-6 sm:px-8 md:px-12 lg:px-16 flex flex-col items-center">
+      {/* Main Content Container with Enhanced Mobile Spacing + Safe Area */}
+      <div className="pt-24 sm:pt-28 md:pt-32 lg:pt-36 pb-52 sm:pb-60 md:pb-68 lg:pb-76 flex-1 flex justify-center px-6 sm:px-8 safe-area-x mobile-content-spacing"><div className="w-full max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12 flex flex-col items-center">
           {/* Header Section */}
           <div className="text-center mb-12 sm:mb-16 md:mb-20 lg:mb-24 w-full">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-4 sm:mb-6">
@@ -688,7 +688,7 @@ export default function InternetSpeedSection({
               )}
             </div>
           </div>          {/* Test Location and Latency Measurements - Enhanced Mobile Container Spacing */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 border-t border-gray-800 pt-8 sm:pt-12 md:pt-16 pb-8 sm:pb-12 md:pb-16 w-full max-w-4xl py-6 sm:py-8 md:py-10">{/* Test Location - Enhanced Mobile Spacing */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 border-t border-gray-800 pt-8 sm:pt-12 md:pt-16 pb-16 sm:pb-24 md:pb-32 lg:pb-40 w-full max-w-4xl safe-area-bottom">{/* Test Location - Enhanced Mobile Spacing */}
             <div className="py-6 sm:py-8 md:py-10">
               <div className="flex items-center gap-2 mb-6 sm:mb-8">
                 <h2 className="text-xl sm:text-2xl font-semibold text-white">Test Location</h2>
