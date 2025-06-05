@@ -20,10 +20,12 @@ interface SpeedResult {
   timestamp: Date;
   location: string;
   isp: string;
+  packetLoss?: number;
+  grade?: string;
 }
 
 interface TestProgress {
-  phase: 'idle' | 'ping' | 'download' | 'upload' | 'complete';
+  phase: 'idle' | 'server-selection' | 'ping' | 'download' | 'upload' | 'complete';
   progress: number;
   speed: number;
 }
@@ -232,13 +234,27 @@ export default function InternetSpeedSection({
                   ></div>
                 </div>
               </div>
-              
-              {/* Phase Indicators */}
+                {/* Phase Indicators */}
               <div className="flex items-center justify-center gap-4 mb-4">
+                <div className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm transition-all ${
+                  testProgress.phase === 'server-selection' 
+                    ? 'bg-teal-500 text-white shadow-lg' 
+                    : testProgress.phase === 'idle' 
+                      ? 'bg-gray-600 text-gray-300' 
+                      : testProgress.phase === 'ping' || testProgress.phase === 'download' || testProgress.phase === 'upload' || testProgress.phase === 'complete'
+                        ? 'bg-green-500 text-white'
+                        : 'bg-gray-600 text-gray-300'
+                }`}>
+                  <span className={`w-2 h-2 rounded-full bg-current ${testProgress.phase === 'server-selection' ? 'animate-pulse' : ''}`}></span>
+                  Server
+                  {testProgress.phase === 'server-selection' && (
+                    <span className="text-xs opacity-75">({testProgress.progress.toFixed(0)}%)</span>
+                  )}
+                </div>
                 <div className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm transition-all ${
                   testProgress.phase === 'ping' 
                     ? 'bg-blue-500 text-white shadow-lg' 
-                    : testProgress.phase === 'idle' 
+                    : testProgress.phase === 'idle' || testProgress.phase === 'server-selection'
                       ? 'bg-gray-600 text-gray-300' 
                       : 'bg-green-500 text-white'
                 }`}>
@@ -275,13 +291,18 @@ export default function InternetSpeedSection({
                   )}
                 </div>
               </div>
-              
-              {/* Status Text */}
+                {/* Status Text */}
               <div className="text-gray-300 text-sm">
+                {testProgress.phase === 'server-selection' && (
+                  <div className="flex items-center justify-center gap-2">
+                    <div className="w-2 h-2 bg-teal-400 rounded-full animate-bounce"></div>
+                    Selecting optimal test server...
+                  </div>
+                )}
                 {testProgress.phase === 'ping' && (
                   <div className="flex items-center justify-center gap-2">
                     <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce"></div>
-                    Measuring network latency...
+                    Measuring network latency and packet loss...
                   </div>
                 )}
                 {testProgress.phase === 'download' && (
@@ -419,10 +440,23 @@ export default function InternetSpeedSection({
                   <span className="text-purple-400 text-sm">▼ 383 ms</span>
                 </div>
               </div>
-              
-              <div>
+                <div>
                 <div className="text-white text-lg mb-2">Packet Loss</div>
-                <div className="text-4xl font-light text-white">—</div>
+                <div className="text-4xl font-light text-white">
+                  {currentResult && currentResult.packetLoss !== undefined 
+                    ? `${currentResult.packetLoss.toFixed(1)}%` 
+                    : '—'
+                  }
+                </div>
+                <div className="text-gray-400">
+                  {currentResult && currentResult.packetLoss !== undefined && (
+                    currentResult.packetLoss < 1 
+                      ? '(Excellent)' 
+                      : currentResult.packetLoss < 2.5 
+                        ? '(Good)' 
+                        : '(Poor)'
+                  )}
+                </div>
               </div>
             </div>
           </div>          {/* Control Buttons - Only show after test completion */}
@@ -466,8 +500,7 @@ export default function InternetSpeedSection({
                       Max: {formatSpeed(maxUploadSpeed)}
                     </div>
                   </div>
-                </div>
-                <div className="grid grid-cols-2 gap-6 mt-4 pt-4 border-t border-gray-600/50">
+                </div>                <div className="grid grid-cols-2 gap-6 mt-4 pt-4 border-t border-gray-600/50">
                   <div className="text-center">
                     <div className="text-lg font-semibold text-blue-400 mb-1">
                       {currentResult.ping.toFixed(1)} ms
@@ -480,6 +513,56 @@ export default function InternetSpeedSection({
                     </div>
                     <div className="text-xs text-gray-400">Jitter</div>
                   </div>
+                </div>
+                
+                {/* Add packet loss and overall grade */}
+                <div className="grid grid-cols-2 gap-6 mt-4 pt-4 border-t border-gray-600/50">
+                  {currentResult.packetLoss !== undefined && (
+                    <div className="text-center">
+                      <div className="text-lg font-semibold text-amber-400 mb-1">
+                        {currentResult.packetLoss.toFixed(1)}%
+                      </div>
+                      <div className="text-xs text-gray-400">Packet Loss</div>
+                    </div>
+                  )}
+                  {currentResult.grade && (
+                    <div className="text-center">
+                      <div className={`text-lg font-bold ${
+                        currentResult.grade === 'A+' || currentResult.grade === 'A' ? 'text-green-400' :
+                        currentResult.grade === 'B' ? 'text-yellow-400' :
+                        currentResult.grade === 'C' ? 'text-orange-400' :
+                        currentResult.grade === 'D' ? 'text-red-400' : 'text-red-500'
+                      } mb-1`}>
+                        {currentResult.grade}
+                      </div>
+                      <div className="text-xs text-gray-400">Overall Grade</div>
+                    </div>
+                  )}
+                </div>
+                
+                {/* Add packet loss and overall grade */}
+                <div className="grid grid-cols-2 gap-6 mt-4 pt-4 border-t border-gray-600/50">
+                  {currentResult.packetLoss !== undefined && (
+                    <div className="text-center">
+                      <div className="text-lg font-semibold text-amber-400 mb-1">
+                        {currentResult.packetLoss.toFixed(1)}%
+                      </div>
+                      <div className="text-xs text-gray-400">Packet Loss</div>
+                    </div>
+                  )}
+                  {currentResult.grade && (
+                    <div className="text-center">
+                      <div className={`text-lg font-bold ${
+                        currentResult.grade === 'A+' || currentResult.grade === 'A' ? 'text-green-400' :
+                        currentResult.grade === 'B' ? 'text-yellow-400' :
+                        currentResult.grade === 'C' ? 'text-orange-400' :
+                        currentResult.grade === 'D' ? 'text-red-400' : 'text-red-500'
+                      } mb-1`}>
+                        {currentResult.grade}
+                      </div>
+                      <div className="text-xs text-gray-400">Overall Grade</div>
+                    </div>
+                  )}
                 </div>
               </div>
             )}

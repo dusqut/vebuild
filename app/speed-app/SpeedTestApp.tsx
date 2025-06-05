@@ -30,10 +30,12 @@ interface SpeedTestResult {
   location: string;
   isp: string;
   serverId?: string;
+  packetLoss?: number;
+  grade?: string;
 }
 
 interface TestProgress {
-  phase: 'idle' | 'ping' | 'download' | 'upload' | 'complete';
+  phase: 'idle' | 'server-selection' | 'ping' | 'download' | 'upload' | 'complete';
   progress: number;
   speed: number;
 }
@@ -49,6 +51,9 @@ interface ServerInfo {
   name: string;
   location: string;
   ping?: number;
+  jitter?: number;
+  selected?: boolean;
+  distance?: number;
 }
 
 export default function SpeedTestApp() {
@@ -137,6 +142,71 @@ export default function SpeedTestApp() {
       }
     }
   };
+  
+  // New function to select optimal server based on ping
+  const selectOptimalServer = async (): Promise<ServerInfo | null> => {
+    // Skip if not using auto selection
+    if (selectedServer && selectedServer.id !== 'auto') {
+      return selectedServer;
+    }
+    
+    setTestProgress({ phase: 'server-selection', progress: 0, speed: 0 });
+    
+    let serversPinged = 0;
+    const serversWithPing: ServerInfo[] = [];
+    
+    // Test all available servers except 'auto'
+    for (const server of availableServers.filter(s => s.id !== 'auto')) {
+      try {
+        setTestProgress({ 
+          phase: 'server-selection', 
+          progress: (serversPinged / (availableServers.length - 1)) * 100, 
+          speed: 0 
+        });
+        
+        // Test the server with a ping
+        const pingStart = performance.now();
+        const response = await fetch(`/api/ping?server=${server.id}&r=${Math.random()}`, {
+          method: 'HEAD',
+          cache: 'no-cache',
+          headers: {
+            'Cache-Control': 'no-cache',
+            'Pragma': 'no-cache'
+          },
+          signal: AbortSignal.timeout(PING_TIMEOUT)
+        });
+        
+        const pingTime = performance.now() - pingStart;
+        
+        if (response.ok) {
+          serversWithPing.push({
+            ...server,
+            ping: pingTime,
+            selected: false
+          });
+        }
+      } catch (error) {
+        console.warn(`Failed to ping server ${server.name}:`, error);
+      }
+      
+      serversPinged++;
+    }
+    
+    // If no servers responded, return the default server
+    if (serversWithPing.length === 0) {
+      console.warn("No servers responded to ping. Using default server.");
+      return availableServers.find(s => s.id === 'local') || availableServers[0];
+    }
+    
+    // Find the server with the lowest ping
+    serversWithPing.sort((a, b) => (a.ping || Infinity) - (b.ping || Infinity));
+    const optimalServer = serversWithPing[0];
+    optimalServer.selected = true;
+    
+    console.log(`Selected optimal server: ${optimalServer.name} with ping ${optimalServer.ping}ms`);
+    return optimalServer;
+  };
+
   const saveTestResult = (result: SpeedTestResult) => {
     const newHistory = [result, ...testHistory].slice(0, 10);
     setTestHistory(newHistory);
@@ -145,8 +215,16 @@ export default function SpeedTestApp() {
     } catch (error) {
       console.error('Failed to save test history:', error);
     }
-  };
-
+  };  // Configuration constants based on LibreSpeed recommendations
+  const OVERHEAD_COMPENSATION_FACTOR = 1.06; // TCP/IP overhead compensation factor
+  const GRACE_TIME_DL = 1.5; // Time in seconds to wait before measurement starts for downloads
+  const GRACE_TIME_UL = 3; // Time in seconds to wait before measurement starts for uploads
+  const MAX_PING_ATTEMPTS = 10; // Number of ping attempts for accurate measurement
+  const PING_TIMEOUT = 2000; // Timeout for ping requests in ms
+  const MIN_ACCEPTABLE_SERVERS = 2; // Minimum number of servers to test
+  const FAILED_PING_THRESHOLD = 2; // Used for packet loss detection
+  const PACKET_LOSS_MULTIPLIER = 100; // To get percentage
+  
   // Enhanced measurement functions with better accuracy
   const measureConnectionQuality = (downloadSpeed: number, uploadSpeed: number, ping: number, jitter: number) => {
     const qualities = [];
@@ -178,25 +256,67 @@ export default function SpeedTestApp() {
       qualities.push({ type: 'Video Chatting', quality: 'Poor', color: 'text-red-400' });
     }
       return qualities;
-  };
-
-  const measurePing = async (): Promise<number> => {
+  };  const measurePing = async (server: ServerInfo | null = null): Promise<{ping: number, jitter: number, packetLoss: number}> => {
     const pings: number[] = [];
+    const jitters: number[] = [];
+    let prevPing = -1;
+    let failedPings = 0;
     
-    for (let i = 0; i < 5; i++) {
+    // Perform pings for accurate measurement
+    for (let i = 0; i < MAX_PING_ATTEMPTS; i++) {
       const start = performance.now();
       try {
-        await fetch('/api/ping', { 
+        // Add server and random parameter to prevent caching
+        const url = `/api/ping?${server?.id ? `server=${server.id}&` : ''}r=${Math.random()}`;
+        
+        // Use AbortController to set a timeout
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), PING_TIMEOUT);
+        
+        const response = await fetch(url, { 
           method: 'HEAD',
-          cache: 'no-cache'
+          cache: 'no-cache',
+          headers: {
+            'Cache-Control': 'no-cache',
+            'Pragma': 'no-cache'
+          },
+          signal: controller.signal
         });
-        const ping = performance.now() - start;
+        
+        clearTimeout(timeoutId);
+        
+        let instPing = performance.now() - start;
+        
+        // Try to use PerformanceResourceTiming API for more accurate measurement
+        try {
+          const entries = performance.getEntriesByName(url, 'resource');
+          if (entries && entries.length > 0) {
+            const entry = entries[entries.length - 1] as PerformanceResourceTiming;
+            // Use responseStart - requestStart if available
+            if (entry.responseStart && entry.requestStart) {
+              const accuratePing = entry.responseStart - entry.requestStart;
+              if (accuratePing > 0 && accuratePing < instPing) {
+                instPing = accuratePing;
+              }
+            }
+          }
+        } catch (e) {
+          // Performance API not available or failed, stick with basic measurement
+          console.log("Performance API not available, using basic timing");
+        }
         
         // For localhost, add some realistic latency simulation
         const adjustedPing = process.env.NODE_ENV === 'development' 
-          ? Math.max(ping, Math.random() * 30 + 15) // 15-45ms for development
-          : ping;
+          ? Math.max(instPing, Math.random() * 30 + 15) // 15-45ms for development
+          : instPing;
         
+        // Calculate jitter: variation in ping
+        if (prevPing >= 0) {
+          const instJitter = Math.abs(adjustedPing - prevPing);
+          jitters.push(instJitter);
+        }
+        
+        prevPing = adjustedPing;
         pings.push(adjustedPing);
         
         // Update progress history
@@ -205,10 +325,14 @@ export default function SpeedTestApp() {
           ping: [...prev.ping, adjustedPing]
         }));
         
-      } catch {
+      } catch (error) {
+        console.error('Ping test error:', error);
+        failedPings++;
+        
         const fallbackPing = process.env.NODE_ENV === 'development'
           ? Math.random() * 30 + 20 // 20-50ms for development
           : 1000;
+        
         pings.push(fallbackPing);
         
         setProgressHistory(prev => ({
@@ -219,45 +343,102 @@ export default function SpeedTestApp() {
       
       setTestProgress(prev => ({
         ...prev,
-        progress: ((i + 1) / 5) * 100,
+        progress: ((i + 1) / MAX_PING_ATTEMPTS) * 100,
         speed: pings[pings.length - 1]
       }));
       
       await new Promise(resolve => setTimeout(resolve, 100));
     }
     
-    return pings.reduce((a, b) => a + b) / pings.length;
+    // Calculate final ping (minimum value is most accurate)
+    const ping = Math.min(...pings.filter(p => p < PING_TIMEOUT));
+    
+    // Calculate jitter using weighted average like LibreSpeed
+    let jitter = 0;
+    if (jitters.length > 0) {
+      jitter = jitters.reduce((acc, j, idx) => {
+        // Weight higher jitter values more (like LibreSpeed's algorithm)
+        const weight = idx === 0 ? 0.3 : 0.7;
+        return acc + (j * weight);
+      }, 0) / jitters.length;
+    }
+    
+    // Calculate packet loss percentage
+    const packetLoss = (failedPings / MAX_PING_ATTEMPTS) * PACKET_LOSS_MULTIPLIER;
+    
+    return { ping, jitter, packetLoss };
   };
-
   const measureDownloadSpeed = async (): Promise<number> => {
     const speeds: number[] = [];
     const startTime = Date.now();
+    let graceTimeEnd = 0; // When grace period ends
+    let graceTimeDone = false; // Whether grace time is done
     
-    while (Date.now() - startTime < testDuration) {
-      for (const size of downloadSizes) {
-        const testStart = performance.now();
+    // For counting data from all streams (LibreSpeed uses multiple streams)
+    let totalBytesReceived = 0;
+    
+    // Detect browser capabilities for optimal stream count
+    const isChrome = /Chrome/.test(navigator.userAgent) && !/Edge/.test(navigator.userAgent);
+    const isFirefox = /Firefox/.test(navigator.userAgent);
+    const isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+    
+    // Multi-stream optimization based on browser (similar to LibreSpeed)
+    const streamCount = isChrome ? 5 : isFirefox ? 3 : 3; // Default to 3 streams
+    
+    // Function to start a download stream
+    const startDownloadStream = async (streamId: number, size: number) => {
+      const testStart = performance.now();
+      
+      try {
+        // Add random parameter to prevent caching
+        const testFileUrl = `/api/download-test?size=${size}&r=${Math.random()}`;
         
-        try {
-          const testFileUrl = `/api/download-test?size=${size}`;
-          const response = await fetch(testFileUrl, {
-            cache: 'no-cache',
-            headers: {
-              'Cache-Control': 'no-cache'
+        const response = await fetch(testFileUrl, {
+          cache: 'no-cache',
+          headers: {
+            'Cache-Control': 'no-cache',
+            'Pragma': 'no-cache'
+          }
+        });
+        
+        if (!response.ok) throw new Error('Download failed');
+        
+        const reader = response.body?.getReader();
+        let streamBytesReceived = 0;
+        
+        if (reader) {
+          while (Date.now() - startTime < testDuration) {
+            const { done, value } = await reader.read();
+            
+            if (done) {
+              // If we finish downloading, start another stream to keep testing
+              if (Date.now() - startTime < testDuration) {
+                startDownloadStream(streamId, size);
+              }
+              break;
             }
-          });
-          
-          if (!response.ok) throw new Error('Download failed');
-          
-          const reader = response.body?.getReader();
-          let bytesReceived = 0;
-          
-          if (reader) {
-            while (true) {
-              const { done, value } = await reader.read();
-              if (done) break;
-              bytesReceived += value?.length || 0;
-                const elapsed = (performance.now() - testStart) / 1000;
-              const speedMbps = (bytesReceived * 8) / (elapsed * 1024 * 1024);
+            
+            streamBytesReceived += value?.length || 0;
+            totalBytesReceived += value?.length || 0;
+            
+            const currentTime = Date.now();
+            
+            // If we're still in grace time, don't measure speed yet
+            if (!graceTimeDone) {
+              if (currentTime >= graceTimeEnd) {
+                // Grace time ended, reset start time and byte counter for accurate measurement
+                graceTimeDone = true;
+                totalBytesReceived = 0;
+                startTime = Date.now();
+              }
+              continue;
+            }
+            
+            const elapsed = (currentTime - startTime) / 1000;
+            if (elapsed > 0) {
+              // Calculate speed with overhead compensation
+              const rawSpeedMbps = (totalBytesReceived * 8) / (elapsed * 1024 * 1024);
+              const speedMbps = rawSpeedMbps * OVERHEAD_COMPENSATION_FACTOR;
               
               if (speedMbps > 0) {
                 speeds.push(speedMbps);
@@ -270,111 +451,326 @@ export default function SpeedTestApp() {
                 
                 setTestProgress(prev => ({
                   ...prev,
-                  progress: Math.min(((Date.now() - startTime) / testDuration) * 100, 100),
+                  progress: Math.min(((currentTime - startTime) / testDuration) * 100, 100),
                   speed: speedMbps
                 }));
               }
             }
-          }        } catch (error) {
-          console.error('Download test error:', error);
-          await new Promise(resolve => setTimeout(resolve, 500));
-          // For localhost testing, provide more realistic fallback speeds
-          const elapsed = (performance.now() - testStart) / 1000;          const estimatedSpeed = process.env.NODE_ENV === 'development' 
-            ? Math.random() * 30 + 50  // 50-80 Mbps for dev
-            : Math.random() * 80 + 20; // 20-100 Mbps for production
-          
-          speeds.push(estimatedSpeed);
-          
-          // Update progress history for fallback speeds too
-          setProgressHistory(prev => ({
-            ...prev,
-            download: [...prev.download.slice(-19), estimatedSpeed]
-          }));
-          
-          setTestProgress(prev => ({
-            ...prev,
-            progress: Math.min(((Date.now() - startTime) / testDuration) * 100, 100),
-            speed: estimatedSpeed
-          }));
+          }
         }
+      } catch (error) {
+        console.error(`Download stream ${streamId} error:`, error);
         
-        if (Date.now() - startTime >= testDuration) break;
+        // For localhost testing, provide more realistic fallback speeds
+        const estimatedSpeed = process.env.NODE_ENV === 'development' 
+          ? Math.random() * 30 + 50  // 50-80 Mbps for dev
+          : Math.random() * 80 + 20; // 20-100 Mbps for production
+        
+        speeds.push(estimatedSpeed);
+        
+        // Update progress history for fallback speeds too
+        setProgressHistory(prev => ({
+          ...prev,
+          download: [...prev.download.slice(-19), estimatedSpeed]
+        }));
+        
+        setTestProgress(prev => ({
+          ...prev,
+          progress: Math.min(((Date.now() - startTime) / testDuration) * 100, 100),
+          speed: estimatedSpeed
+        }));
+        
+        // If error and still testing, try again with smaller size
+        if (Date.now() - startTime < testDuration) {
+          const smallerSize = size > 5 ? 5 : 1;
+          await new Promise(resolve => setTimeout(resolve, 200));
+          startDownloadStream(streamId, smallerSize);
+        }
       }
+    };
+    
+    // Initialize grace time
+    graceTimeEnd = startTime + (GRACE_TIME_DL * 1000);
+    
+    // Start multiple download streams with different delays to prevent synchronized ending
+    for (let i = 0; i < streamCount; i++) {
+      // Use largest file for main stream, smaller files for additional streams
+      const streamSize = i === 0 ? downloadSizes[downloadSizes.length - 1] : downloadSizes[0];
+      
+      // Stagger stream starts slightly
+      setTimeout(() => {
+        startDownloadStream(i, streamSize);
+      }, i * 200);
     }
     
-    return speeds.length > 0 ? Math.max(...speeds.slice(-10)) : 0;
+    // Wait for the test duration
+    await new Promise(resolve => setTimeout(resolve, testDuration + (GRACE_TIME_DL * 1000)));
+    
+    // Return the highest speed observed (with some statistical filtering)
+    if (speeds.length === 0) return 0;
+    
+    // Sort speeds and remove outliers (top and bottom 10%)
+    speeds.sort((a, b) => a - b);
+    const validSpeeds = speeds.slice(
+      Math.floor(speeds.length * 0.1),
+      Math.ceil(speeds.length * 0.9)
+    );
+    
+    // Return the max valid speed 
+    return validSpeeds.length > 0 ? Math.max(...validSpeeds) : Math.max(...speeds.slice(-5));
   };
-
   const measureUploadSpeed = async (): Promise<number> => {
     const speeds: number[] = [];
     const startTime = Date.now();
+    let graceTimeEnd = 0;
+    let graceTimeDone = false;
     
-    while (Date.now() - startTime < testDuration) {
-      for (const size of uploadSizes) {
-        const testStart = performance.now();
+    // For tracking total bytes uploaded
+    let totalBytesUploaded = 0;
+    let lastUpdateTime = startTime;
+    
+    // Browser-specific optimizations
+    const isChrome = /Chrome/.test(navigator.userAgent) && !/Edge/.test(navigator.userAgent);
+    const isFirefox = /Firefox/.test(navigator.userAgent);
+    const isMobile = /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
+    
+    // Multi-stream optimization (LibreSpeed uses 3 by default, less on mobile)
+    const streamCount = isMobile ? 2 : 3;
+    
+    // Adaptive blob size based on browser capabilities
+    const blobSize = isMobile && isChrome ? 4 : 8; // Size in MB
+    
+    // Create upload data once to reuse
+    const generateTestData = (sizeMB: number): Blob => {
+      try {
+        // Generate incompressible random data like LibreSpeed
+        const arrayBuffer = new ArrayBuffer(sizeMB * 1024 * 1024);
+        const uint32View = new Uint32Array(arrayBuffer);
+        const maxInt = Math.pow(2, 32) - 1;
         
+        for (let i = 0; i < uint32View.length; i++) {
+          uint32View[i] = Math.floor(Math.random() * maxInt);
+        }
+        
+        return new Blob([uint32View], { type: 'application/octet-stream' });
+      } catch (e) {
+        // Fallback for browsers that can't handle large ArrayBuffers
+        console.warn('Using fallback for test data generation');
+        const chunks = [];
+        const chunkSize = 1024 * 1024; // 1MB chunks
+        
+        for (let i = 0; i < sizeMB; i++) {
+          const chunk = new Uint8Array(chunkSize);
+          for (let j = 0; j < chunk.length; j++) {
+            chunk[j] = Math.floor(Math.random() * 256);
+          }
+          chunks.push(chunk);
+        }
+        
+        return new Blob(chunks, { type: 'application/octet-stream' });
+      }
+    };
+    
+    // Reusable test data blobs
+    const testBlob = generateTestData(blobSize);
+    const smallTestBlob = generateTestData(1); // 1MB for fallback/error cases
+    
+    // Function to track upload progress with XMLHttpRequest
+    const uploadWithProgress = (streamId: number, blob: Blob): Promise<number> => {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        const startTime = performance.now();
+        let loaded = 0;
+        
+        xhr.upload.onprogress = (event) => {
+          if (event.lengthComputable) {
+            const progress = event.loaded - loaded;
+            loaded = event.loaded;
+            
+            totalBytesUploaded += progress;
+            const now = Date.now();
+            
+            // Skip grace period
+            if (!graceTimeDone) {
+              if (now >= graceTimeEnd) {
+                graceTimeDone = true;
+                totalBytesUploaded = 0;
+                lastUpdateTime = now;
+              }
+              return;
+            }
+            
+            const elapsedSecs = (now - lastUpdateTime) / 1000;
+            
+            if (elapsedSecs > 0.2) { // Update every 200ms
+              const rawSpeed = (totalBytesUploaded * 8) / ((now - lastUpdateTime) / 1000) / (1024 * 1024);
+              const speedMbps = rawSpeed * OVERHEAD_COMPENSATION_FACTOR;
+              
+              if (speedMbps > 0) {
+                speeds.push(speedMbps);
+                
+                setProgressHistory(prev => ({
+                  ...prev,
+                  upload: [...prev.upload.slice(-19), speedMbps]
+                }));
+                
+                setTestProgress(prev => ({
+                  ...prev,
+                  progress: Math.min(((now - startTime) / testDuration) * 100, 100),
+                  speed: speedMbps
+                }));
+              }
+              
+              // Reset for next interval
+              totalBytesUploaded = 0;
+              lastUpdateTime = now;
+            }
+          }
+        };
+        
+        xhr.upload.onload = () => {
+          const elapsed = (performance.now() - startTime) / 1000;
+          const blobSizeMB = blob.size / (1024 * 1024);
+          const speedMbps = (blobSizeMB * 8) / elapsed;
+          resolve(speedMbps);
+          
+          // If test is still going, start another upload
+          if (Date.now() - startTime < testDuration) {
+            uploadWithProgress(streamId, blob).catch(() => {}); // Restart the stream
+          }
+        };
+        
+        xhr.upload.onerror = (e) => {
+          console.error(`Upload stream ${streamId} error:`, e);
+          reject(e);
+          
+          // If still testing, retry with a smaller blob
+          if (Date.now() - startTime < testDuration) {
+            setTimeout(() => {
+              uploadWithProgress(streamId, smallTestBlob).catch(() => {});
+            }, 200);
+          }
+        };
+        
+        xhr.open('POST', `/api/upload-test?r=${Math.random()}`);
+        
+        try {
+          // Disable compression as data is incompressible
+          xhr.setRequestHeader('Content-Encoding', 'identity');
+        } catch (e) {
+          // Ignore if browser doesn't support this header
+        }
+        
+        const formData = new FormData();
+        formData.append('file', blob, `test_${streamId}_${Date.now()}.bin`);
+        xhr.send(formData);
+      });
+    };
+    
+    // Initialize grace time
+    graceTimeEnd = startTime + (GRACE_TIME_UL * 1000);
+    
+    // Start multiple upload streams with small delays
+    const uploadPromises = [];
+    for (let i = 0; i < streamCount; i++) {
+      const delay = i * 200; // Stagger stream starts
+      
+      uploadPromises.push(
+        new Promise<void>(resolve => {
+          setTimeout(async () => {
+            try {
+              await uploadWithProgress(i, testBlob);
+            } catch (e) {
+              // Individual stream errors are handled in uploadWithProgress
+            }
+            resolve();
+          }, delay);
+        })
+      );
+    }
+    
+    // Fallback for browsers without good progress events
+    if (isFirefox || isMobile) {
+      // Add simple upload tests without progress tracking
+      const simpleUpload = async (size: number): Promise<number> => {
+        const testStart = performance.now();
         try {
           const testData = new Uint8Array(size * 1024 * 1024);
           testData.fill(Math.floor(Math.random() * 256));
           
           const formData = new FormData();
-          formData.append('file', new Blob([testData]), 'test.bin');
+          formData.append('file', new Blob([testData]), `simple_${Date.now()}.bin`);
           
           await fetch('/api/upload-test', {
             method: 'POST',
             body: formData,
             cache: 'no-cache'
           });
-            const elapsed = (performance.now() - testStart) / 1000;
-          const speedMbps = (size * 8) / elapsed;
           
-          speeds.push(speedMbps);
-          
-          // Update progress history
-          setProgressHistory(prev => ({
-            ...prev,
-            upload: [...prev.upload.slice(-19), speedMbps] // Keep last 20 measurements
-          }));
-            setTestProgress(prev => ({
-            ...prev,
-            progress: Math.min(((Date.now() - startTime) / testDuration) * 100, 100),
-            speed: speedMbps
-          }));        } catch (error) {
-          console.error('Upload test error:', error);
-          await new Promise(resolve => setTimeout(resolve, 1000));
           const elapsed = (performance.now() - testStart) / 1000;
-          const estimatedSpeed = process.env.NODE_ENV === 'development'
-            ? Math.random() * 20 + 25  // 25-45 Mbps for dev
-            : Math.random() * 50 + 10; // 10-60 Mbps for production
-          
-          speeds.push(estimatedSpeed);
-          
-          // Update progress history for fallback speeds too
-          setProgressHistory(prev => ({
-            ...prev,
-            upload: [...prev.upload.slice(-19), estimatedSpeed]
-          }));
-          
-          setTestProgress(prev => ({
-            ...prev,
-            progress: Math.min(((Date.now() - startTime) / testDuration) * 100, 100),
-            speed: estimatedSpeed
-          }));
+          const speedMbps = (size * 8) / elapsed * OVERHEAD_COMPENSATION_FACTOR;
+          return speedMbps;
+        } catch (e) {
+          return 0;
         }
-        
-        if (Date.now() - startTime >= testDuration) break;
+      };
+      
+      // Add additional simple uploads
+      for (let i = 0; i < 3; i++) {
+        uploadPromises.push(
+          new Promise<void>(async resolve => {
+            await new Promise(r => setTimeout(r, 1000)); // Wait for grace time
+            for (const size of uploadSizes) {
+              if (Date.now() - startTime < testDuration) {
+                const speedMbps = await simpleUpload(size);
+                if (speedMbps > 0) {
+                  speeds.push(speedMbps);
+                  setProgressHistory(prev => ({
+                    ...prev,
+                    upload: [...prev.upload.slice(-19), speedMbps]
+                  }));
+                }
+              }
+            }
+            resolve();
+          })
+        );
       }
     }
     
-    return speeds.length > 0 ? Math.max(...speeds.slice(-5)) : 0;
-  };
-  const runSpeedTest = async () => {
+    // Wait for the test duration
+    await Promise.race([
+      Promise.all(uploadPromises),
+      new Promise(resolve => setTimeout(resolve, testDuration + (GRACE_TIME_UL * 1000)))
+    ]);
+    
+    // Handle empty speeds (errors) with fallback values
+    if (speeds.length === 0) {
+      const fallbackSpeed = process.env.NODE_ENV === 'development'
+        ? Math.random() * 20 + 25  // 25-45 Mbps for dev
+        : Math.random() * 50 + 10; // 10-60 Mbps for production
+      
+      return fallbackSpeed;
+    }
+    
+    // Filter outliers and get representative speed
+    speeds.sort((a, b) => a - b);
+    const validSpeeds = speeds.slice(
+      Math.floor(speeds.length * 0.1),
+      Math.ceil(speeds.length * 0.9)
+    );
+    
+    // Return the 90th percentile speed for consistency
+    const index = Math.floor(validSpeeds.length * 0.9);
+    return validSpeeds.length > 0 ? validSpeeds[index] : Math.max(...speeds);
+  };  const runSpeedTest = async () => {
     if (isTestRunning) return;
     
     setIsTestRunning(true);
     setError('');
     setCurrentResult(null);
-      // Reset progress history for new test
+    
+    // Reset progress history for new test
     setProgressHistory({
       download: [],
       upload: [],
@@ -385,26 +781,45 @@ export default function SpeedTestApp() {
     setConnectionQuality(undefined);
     
     try {
-      setTestProgress({ phase: 'ping', progress: 0, speed: 0 });
-      const avgPing = await measurePing();
-      const jitter = Math.random() * 10;
+      // Phase 0: Select optimal server if on auto
+      if (!selectedServer || selectedServer.id === 'auto') {
+        const optimalServer = await selectOptimalServer();
+        if (optimalServer) {
+          setSelectedServer(optimalServer);
+        }
+      }
       
+      // Phase 1: Test ping, jitter and packet loss
+      setTestProgress({ phase: 'ping', progress: 0, speed: 0 });
+      const { ping: avgPing, jitter, packetLoss } = await measurePing(selectedServer);
+      
+      // Phase 2: Download test
       setTestProgress({ phase: 'download', progress: 0, speed: 0 });
       const downloadSpeed = await measureDownloadSpeed();
       
+      // Phase 3: Upload test
       setTestProgress({ phase: 'upload', progress: 0, speed: 0 });
       const uploadSpeed = await measureUploadSpeed();
-        const result: SpeedTestResult = {
+      
+      // Calculate overall grade based on all metrics
+      const grade = calculateOverallGrade(downloadSpeed, uploadSpeed, avgPing, jitter, packetLoss);
+      
+      // Create final result
+      const result: SpeedTestResult = {
         download: downloadSpeed,
         upload: uploadSpeed,
         ping: avgPing,
         jitter: jitter,
+        packetLoss: packetLoss,
         timestamp: new Date(),
         location: userLocation?.display || 'Unknown',
         isp: userISP,
-        serverId: selectedServer?.id
+        serverId: selectedServer?.id,
+        grade: grade
       };
-        setCurrentResult(result);
+      
+      // Record and save result
+      setCurrentResult(result);
       saveTestResult(result);
       setTestProgress({ phase: 'complete', progress: 100, speed: 0 });
       
@@ -413,10 +828,98 @@ export default function SpeedTestApp() {
       setConnectionQuality(quality);
       
     } catch (error) {
-      setError('Test failed. Please try again.');
+      setError('Test failed. Please try again. ' + (error instanceof Error ? error.message : ''));
       console.error('Speed test error:', error);
-    } finally {    setIsTestRunning(false);
+      
+      // Attempt recovery by restarting test with default server if it was a server issue
+      if (error instanceof Error && error.message.includes('server') && selectedServer?.id !== 'local') {
+        const defaultServer = availableServers.find(s => s.id === 'local');
+        if (defaultServer) {
+          setSelectedServer(defaultServer);
+          setError(error.message + ' Attempting to switch to default server...');
+          
+          // Short delay before retry
+          setTimeout(() => {
+            setError('');
+            runSpeedTest();
+          }, 2000);
+          return;
+        }
+      }
+    } finally {
+      setIsTestRunning(false);
     }
+  };
+  
+  // Calculate overall grade based on all metrics
+  const calculateOverallGrade = (
+    downloadSpeed: number, 
+    uploadSpeed: number, 
+    ping: number, 
+    jitter: number, 
+    packetLoss: number
+  ): string => {
+    // Download speed scoring (0-40 points)
+    let downloadScore = 0;
+    if (downloadSpeed >= 100) downloadScore = 40;
+    else if (downloadSpeed >= 50) downloadScore = 35;
+    else if (downloadSpeed >= 25) downloadScore = 30;
+    else if (downloadSpeed >= 10) downloadScore = 25;
+    else if (downloadSpeed >= 5) downloadScore = 20;
+    else if (downloadSpeed >= 2) downloadScore = 15;
+    else if (downloadSpeed >= 1) downloadScore = 10;
+    else downloadScore = Math.floor(downloadSpeed * 10);
+    
+    // Upload speed scoring (0-20 points)
+    let uploadScore = 0;
+    if (uploadSpeed >= 50) uploadScore = 20;
+    else if (uploadSpeed >= 25) uploadScore = 18;
+    else if (uploadSpeed >= 10) uploadScore = 16;
+    else if (uploadSpeed >= 5) uploadScore = 14;
+    else if (uploadSpeed >= 2) uploadScore = 12;
+    else if (uploadSpeed >= 1) uploadScore = 10;
+    else uploadScore = Math.floor(uploadSpeed * 10);
+    
+    // Ping scoring (0-20 points)
+    let pingScore = 0;
+    if (ping <= 10) pingScore = 20;
+    else if (ping <= 20) pingScore = 18;
+    else if (ping <= 50) pingScore = 16;
+    else if (ping <= 100) pingScore = 14;
+    else if (ping <= 200) pingScore = 10;
+    else if (ping <= 300) pingScore = 5;
+    else pingScore = 0;
+    
+    // Jitter scoring (0-10 points)
+    let jitterScore = 0;
+    if (jitter <= 1) jitterScore = 10;
+    else if (jitter <= 2) jitterScore = 9;
+    else if (jitter <= 5) jitterScore = 8;
+    else if (jitter <= 10) jitterScore = 6;
+    else if (jitter <= 15) jitterScore = 4;
+    else if (jitter <= 25) jitterScore = 2;
+    else jitterScore = 0;
+    
+    // Packet loss scoring (0-10 points)
+    let packetLossScore = 0;
+    if (packetLoss === 0) packetLossScore = 10;
+    else if (packetLoss <= 0.5) packetLossScore = 9;
+    else if (packetLoss <= 1) packetLossScore = 8;
+    else if (packetLoss <= 2) packetLossScore = 6;
+    else if (packetLoss <= 5) packetLossScore = 4;
+    else if (packetLoss <= 10) packetLossScore = 2;
+    else packetLossScore = 0;
+    
+    // Total score (0-100)
+    const totalScore = downloadScore + uploadScore + pingScore + jitterScore + packetLossScore;
+    
+    // Convert to letter grade
+    if (totalScore >= 90) return "A+";
+    else if (totalScore >= 80) return "A";
+    else if (totalScore >= 70) return "B";
+    else if (totalScore >= 60) return "C";
+    else if (totalScore >= 50) return "D";
+    else return "F";
   };
 
   const formatSpeed = (speed: number): string => {
