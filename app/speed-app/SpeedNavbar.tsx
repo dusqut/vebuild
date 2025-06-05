@@ -3,19 +3,18 @@
 import React from 'react';
 import Link from 'next/link';
 
-export default function SpeedNavbar() {
-  return (
+export default function SpeedNavbar() {  return (
     <nav className="fixed top-0 left-0 right-0 bg-black/90 backdrop-blur-lg border-b border-gray-800/50 z-50">
-      <div className="max-w-7xl mx-auto px-6 py-4">
+      <div className="max-w-7xl mx-auto px-6 py-8 mt-4">
         <div className="flex items-center justify-between">
           {/* Logo Section - with spacer to push it right */}
           <div className="flex items-center">
             <div className="w-32"></div> {/* Spacer */}
-            <a href="https://vebuild.com" className="flex items-center space-x-3 text-white hover:text-blue-400 transition-colors">
-              <div className="flex items-center space-x-2">
-                <span className="text-xl font-bold text-blue-400">VeBuild</span>
-                <span className="text-gray-400 text-lg">|</span>
-                <span className="text-lg font-medium">Internet Speed Test</span>
+            <a href="https://vebuild.com" className="flex items-center text-white hover:text-blue-400 transition-colors">
+              <div className="flex items-center">
+                <span className="text-xl font-bold text-blue-400 mr-4">VeBuild</span>
+                <span className="text-gray-400 text-lg mx-4">|</span>
+                <span className="text-lg font-medium ml-4">Internet Speed Test</span>
               </div>
             </a>
           </div>

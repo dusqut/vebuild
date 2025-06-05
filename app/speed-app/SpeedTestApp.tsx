@@ -19,6 +19,7 @@ import {
 } from 'react-icons/fa';
 import SpeedNavbar from './SpeedNavbar';
 import InternetSpeedSection from './InternetSpeedSection';
+import InteractiveMap from './InteractiveMap';
 
 interface SpeedTestResult {
   download: number;
@@ -37,6 +38,12 @@ interface TestProgress {
   speed: number;
 }
 
+interface ProgressHistory {
+  download: number[];
+  upload: number[];
+  ping: number[];
+}
+
 interface ServerInfo {
   id: string;
   name: string;
@@ -51,9 +58,20 @@ export default function SpeedTestApp() {
     progress: 0,
     speed: 0
   });
-  const [currentResult, setCurrentResult] = useState<SpeedTestResult | null>(null);
+  const [progressHistory, setProgressHistory] = useState<ProgressHistory>({
+    download: [],
+    upload: [],
+    ping: []
+  });  const [currentResult, setCurrentResult] = useState<SpeedTestResult | null>(null);
+  const [connectionQuality, setConnectionQuality] = useState<Array<{ type: string; quality: string; color: string }> | undefined>(undefined);
   const [testHistory, setTestHistory] = useState<SpeedTestResult[]>([]);
-  const [userLocation, setUserLocation] = useState<string>('Unknown');
+  const [userLocation, setUserLocation] = useState<{
+    display: string;
+    latitude: number;
+    longitude: number;
+    city: string;
+    country: string;
+  } | null>(null);
   const [userISP, setUserISP] = useState<string>('Unknown');
   const [showHistory, setShowHistory] = useState(false);
   const [error, setError] = useState<string>('');
@@ -80,16 +98,27 @@ export default function SpeedTestApp() {
 
     return () => clearTimeout(autoStartTimer);
   }, []);
-
   const getUserInfo = async () => {
     try {
       const response = await fetch('https://ipapi.co/json/');
       const data = await response.json();
-      setUserLocation(`${data.city}, ${data.country_name}`);
+      setUserLocation({
+        display: `${data.city}, ${data.country_name}`,
+        latitude: data.latitude || 40.7128,
+        longitude: data.longitude || -74.0060,
+        city: data.city || 'Unknown',
+        country: data.country_name || 'Unknown'
+      });
       setUserISP(data.org || 'Unknown ISP');
     } catch (error) {
       console.error('Failed to get user info:', error);
-      setUserLocation('Unknown Location');
+      setUserLocation({
+        display: 'Unknown Location',
+        latitude: 40.7128,
+        longitude: -74.0060,
+        city: 'Unknown',
+        country: 'Unknown'
+      });
       setUserISP('Unknown ISP');
     }
   };
@@ -108,7 +137,6 @@ export default function SpeedTestApp() {
       }
     }
   };
-
   const saveTestResult = (result: SpeedTestResult) => {
     const newHistory = [result, ...testHistory].slice(0, 10);
     setTestHistory(newHistory);
@@ -118,6 +146,40 @@ export default function SpeedTestApp() {
       console.error('Failed to save test history:', error);
     }
   };
+
+  // Enhanced measurement functions with better accuracy
+  const measureConnectionQuality = (downloadSpeed: number, uploadSpeed: number, ping: number, jitter: number) => {
+    const qualities = [];
+    
+    // Video Streaming Quality
+    if (downloadSpeed >= 25 && ping <= 50) {
+      qualities.push({ type: 'Video Streaming', quality: 'Excellent', color: 'text-green-400' });
+    } else if (downloadSpeed >= 5 && ping <= 100) {
+      qualities.push({ type: 'Video Streaming', quality: 'Good', color: 'text-yellow-400' });
+    } else {
+      qualities.push({ type: 'Video Streaming', quality: 'Poor', color: 'text-red-400' });
+    }
+    
+    // Online Gaming Quality
+    if (ping <= 20 && jitter <= 5 && downloadSpeed >= 3) {
+      qualities.push({ type: 'Online Gaming', quality: 'Excellent', color: 'text-green-400' });
+    } else if (ping <= 50 && jitter <= 10 && downloadSpeed >= 1) {
+      qualities.push({ type: 'Online Gaming', quality: 'Good', color: 'text-yellow-400' });
+    } else {
+      qualities.push({ type: 'Online Gaming', quality: 'Poor', color: 'text-red-400' });
+    }
+    
+    // Video Chatting Quality
+    if (uploadSpeed >= 1 && downloadSpeed >= 1 && ping <= 150) {
+      qualities.push({ type: 'Video Chatting', quality: 'Excellent', color: 'text-green-400' });
+    } else if (uploadSpeed >= 0.5 && downloadSpeed >= 0.5 && ping <= 300) {
+      qualities.push({ type: 'Video Chatting', quality: 'Good', color: 'text-yellow-400' });
+    } else {
+      qualities.push({ type: 'Video Chatting', quality: 'Poor', color: 'text-red-400' });
+    }
+      return qualities;
+  };
+
   const measurePing = async (): Promise<number> => {
     const pings: number[] = [];
     
@@ -136,11 +198,23 @@ export default function SpeedTestApp() {
           : ping;
         
         pings.push(adjustedPing);
+        
+        // Update progress history
+        setProgressHistory(prev => ({
+          ...prev,
+          ping: [...prev.ping, adjustedPing]
+        }));
+        
       } catch {
         const fallbackPing = process.env.NODE_ENV === 'development'
           ? Math.random() * 30 + 20 // 20-50ms for development
           : 1000;
         pings.push(fallbackPing);
+        
+        setProgressHistory(prev => ({
+          ...prev,
+          ping: [...prev.ping, fallbackPing]
+        }));
       }
       
       setTestProgress(prev => ({
@@ -182,12 +256,18 @@ export default function SpeedTestApp() {
               const { done, value } = await reader.read();
               if (done) break;
               bytesReceived += value?.length || 0;
-              
-              const elapsed = (performance.now() - testStart) / 1000;
+                const elapsed = (performance.now() - testStart) / 1000;
               const speedMbps = (bytesReceived * 8) / (elapsed * 1024 * 1024);
               
               if (speedMbps > 0) {
                 speeds.push(speedMbps);
+                
+                // Update progress history
+                setProgressHistory(prev => ({
+                  ...prev,
+                  download: [...prev.download.slice(-19), speedMbps] // Keep last 20 measurements
+                }));
+                
                 setTestProgress(prev => ({
                   ...prev,
                   progress: Math.min(((Date.now() - startTime) / testDuration) * 100, 100),
@@ -199,12 +279,18 @@ export default function SpeedTestApp() {
           console.error('Download test error:', error);
           await new Promise(resolve => setTimeout(resolve, 500));
           // For localhost testing, provide more realistic fallback speeds
-          const elapsed = (performance.now() - testStart) / 1000;
-          const estimatedSpeed = process.env.NODE_ENV === 'development' 
+          const elapsed = (performance.now() - testStart) / 1000;          const estimatedSpeed = process.env.NODE_ENV === 'development' 
             ? Math.random() * 30 + 50  // 50-80 Mbps for dev
             : Math.random() * 80 + 20; // 20-100 Mbps for production
           
           speeds.push(estimatedSpeed);
+          
+          // Update progress history for fallback speeds too
+          setProgressHistory(prev => ({
+            ...prev,
+            download: [...prev.download.slice(-19), estimatedSpeed]
+          }));
+          
           setTestProgress(prev => ({
             ...prev,
             progress: Math.min(((Date.now() - startTime) / testDuration) * 100, 100),
@@ -239,12 +325,17 @@ export default function SpeedTestApp() {
             body: formData,
             cache: 'no-cache'
           });
-          
-          const elapsed = (performance.now() - testStart) / 1000;
+            const elapsed = (performance.now() - testStart) / 1000;
           const speedMbps = (size * 8) / elapsed;
           
           speeds.push(speedMbps);
-          setTestProgress(prev => ({
+          
+          // Update progress history
+          setProgressHistory(prev => ({
+            ...prev,
+            upload: [...prev.upload.slice(-19), speedMbps] // Keep last 20 measurements
+          }));
+            setTestProgress(prev => ({
             ...prev,
             progress: Math.min(((Date.now() - startTime) / testDuration) * 100, 100),
             speed: speedMbps
@@ -257,6 +348,13 @@ export default function SpeedTestApp() {
             : Math.random() * 50 + 10; // 10-60 Mbps for production
           
           speeds.push(estimatedSpeed);
+          
+          // Update progress history for fallback speeds too
+          setProgressHistory(prev => ({
+            ...prev,
+            upload: [...prev.upload.slice(-19), estimatedSpeed]
+          }));
+          
           setTestProgress(prev => ({
             ...prev,
             progress: Math.min(((Date.now() - startTime) / testDuration) * 100, 100),
@@ -270,13 +368,21 @@ export default function SpeedTestApp() {
     
     return speeds.length > 0 ? Math.max(...speeds.slice(-5)) : 0;
   };
-
   const runSpeedTest = async () => {
     if (isTestRunning) return;
     
     setIsTestRunning(true);
     setError('');
     setCurrentResult(null);
+      // Reset progress history for new test
+    setProgressHistory({
+      download: [],
+      upload: [],
+      ping: []
+    });
+    
+    // Reset connection quality
+    setConnectionQuality(undefined);
     
     try {
       setTestProgress({ phase: 'ping', progress: 0, speed: 0 });
@@ -288,27 +394,28 @@ export default function SpeedTestApp() {
       
       setTestProgress({ phase: 'upload', progress: 0, speed: 0 });
       const uploadSpeed = await measureUploadSpeed();
-      
-      const result: SpeedTestResult = {
+        const result: SpeedTestResult = {
         download: downloadSpeed,
         upload: uploadSpeed,
         ping: avgPing,
         jitter: jitter,
         timestamp: new Date(),
-        location: userLocation,
+        location: userLocation?.display || 'Unknown',
         isp: userISP,
         serverId: selectedServer?.id
       };
-      
-      setCurrentResult(result);
+        setCurrentResult(result);
       saveTestResult(result);
       setTestProgress({ phase: 'complete', progress: 100, speed: 0 });
+      
+      // Calculate connection quality
+      const quality = measureConnectionQuality(downloadSpeed, uploadSpeed, avgPing, jitter);
+      setConnectionQuality(quality);
       
     } catch (error) {
       setError('Test failed. Please try again.');
       console.error('Speed test error:', error);
-    } finally {
-      setIsTestRunning(false);
+    } finally {    setIsTestRunning(false);
     }
   };
 
@@ -351,57 +458,27 @@ Test your speed at: https://speed.vebuild.com`;
   };  return (
     <div className="min-h-screen bg-black text-white">
       {/* Navigation */}
-      <SpeedNavbar />
-
-      {/* Main Hero Section */}
-      <InternetSpeedSection
+      <SpeedNavbar />      {/* Main Hero Section */}      <InternetSpeedSection
         onTestStart={runSpeedTest}
         onTestComplete={(result) => {
           setCurrentResult(result);
           saveTestResult(result);
-        }}
-        isTestRunning={isTestRunning}
+        }}        isTestRunning={isTestRunning}
         testProgress={testProgress}
         currentResult={currentResult}
         userLocation={userLocation}
         userISP={userISP}
+        progressHistory={progressHistory}
+        connectionQuality={connectionQuality}
       />
 
       {/* Additional Content Section */}
       <div className="container mx-auto px-6 py-8">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-3 gap-8">
-            
-            {/* Left Column - Additional Features */}
+              {/* Left Column - Additional Features */}
             <div className="lg:col-span-2 space-y-6">
               
-              {/* Server Selection */}
-              {!isTestRunning && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="bg-gray-800/50 backdrop-blur-lg rounded-2xl p-6 border border-gray-700"
-                >
-                  <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                    <FaServer className="text-blue-400" /> Test Server Selection
-                  </h3>
-                  <select
-                    value={selectedServer?.id || ''}
-                    onChange={(e) => {
-                      const server = availableServers.find(s => s.id === e.target.value);
-                      setSelectedServer(server || null);
-                    }}
-                    className="w-full bg-gray-700/50 border border-gray-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  >
-                    {availableServers.map(server => (
-                      <option key={server.id} value={server.id}>
-                        {server.name} - {server.location}
-                      </option>
-                    ))}
-                  </select>
-                </motion.div>
-              )}
-
               {/* Share Results Section */}
               {currentResult && !isTestRunning && (
                 <motion.div
@@ -485,47 +562,11 @@ Test your speed at: https://speed.vebuild.com`;
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.div>
-
-              {/* Speed Guide */}
+              </motion.div>              {/* Tips Section */}
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.1 }}
-                className="bg-gray-800/50 backdrop-blur-lg rounded-2xl p-6 border border-gray-700"
-              >
-                <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
-                  <FaChartLine className="text-blue-400" /> Speed Guide
-                </h3>
-                <div className="space-y-3 text-sm">
-                  <div className="flex justify-between items-center">
-                    <span>Basic browsing</span>
-                    <span className="text-gray-400 bg-gray-700/50 px-2 py-1 rounded">1-5 Mbps</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span>HD video streaming</span>
-                    <span className="text-gray-400 bg-gray-700/50 px-2 py-1 rounded">5-25 Mbps</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span>4K video streaming</span>
-                    <span className="text-gray-400 bg-gray-700/50 px-2 py-1 rounded">25-50 Mbps</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span>Gaming & streaming</span>
-                    <span className="text-gray-400 bg-gray-700/50 px-2 py-1 rounded">50-100 Mbps</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span>Professional work</span>
-                    <span className="text-gray-400 bg-gray-700/50 px-2 py-1 rounded">100+ Mbps</span>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Tips Section */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2 }}
                 className="bg-gray-800/50 backdrop-blur-lg rounded-2xl p-6 border border-gray-700"
               >
                 <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
