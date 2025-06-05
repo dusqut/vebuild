@@ -63,8 +63,7 @@ interface Props {
   } | null;
   userISP: string;
   progressHistory?: ProgressHistory;
-  connectionQuality?: Array<{ type: string; quality: string; color: string }>;
-  serverInfo?: {
+  connectionQuality?: Array<{ type: string; quality: string; color: string }>;  serverInfo?: {
     id: string;
     name: string;
     location: string;
@@ -73,6 +72,10 @@ interface Props {
     region?: string;
     latitude?: number;
     longitude?: number;
+    coordinates?: {
+      lat: number;
+      lng: number;
+    };
     provider?: string;
     datacenter?: string;
     asn?: string;
@@ -730,19 +733,18 @@ export default function InternetSpeedSection({
               )}
 
               {/* Interactive Map with Enhanced Mobile Spacing - Show User Location */}
-              <div className="bg-gray-800 rounded-lg h-64 sm:h-72 md:h-80 overflow-hidden mb-6 sm:mb-8">
-                <InteractiveMap
+              <div className="bg-gray-800 rounded-lg h-64 sm:h-72 md:h-80 overflow-hidden mb-6 sm:mb-8">                <InteractiveMap
                   userLocation={userLocation ? {
-                    lat: userLocation.latitude || 40.7128,
-                    lng: userLocation.longitude || -74.0060,
-                    city: userLocation.city || 'Unknown',
-                    country: userLocation.country || 'Unknown'
+                    lat: userLocation.latitude,
+                    lng: userLocation.longitude,
+                    city: userLocation.city,
+                    country: userLocation.country
                   } : undefined}
-                  serverLocation={userLocation ? {
-                    lat: userLocation.latitude || 40.7128,
-                    lng: userLocation.longitude || -74.0060,
-                    city: userLocation.city || 'Unknown',
-                    country: userLocation.country || 'Unknown'
+                  serverLocation={serverInfo ? {
+                    lat: serverInfo.coordinates?.lat || 19.0760, // Mumbai default
+                    lng: serverInfo.coordinates?.lng || 72.8777, // Mumbai default
+                    city: serverInfo.city || 'VeBuild CDN',
+                    country: serverInfo.country || 'Global'
                   } : undefined}
                 />
               </div>

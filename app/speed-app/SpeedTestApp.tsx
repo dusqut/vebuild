@@ -60,6 +60,10 @@ interface ServerInfo {
   region?: string;
   latitude?: number;
   longitude?: number;
+  coordinates?: {
+    lat: number;
+    lng: number;
+  };
   provider?: string;
   datacenter?: string;
   asn?: string;
@@ -114,27 +118,32 @@ export default function SpeedTestApp() {
     }, 1500); // 1.5 second delay to allow page to load
 
     return () => clearTimeout(autoStartTimer);
-  }, []);
-  const getUserInfo = async () => {
+  }, []);  const getUserInfo = async () => {
     try {
       const response = await fetch('https://ipapi.co/json/');
       const data = await response.json();
+      
+      // Validate location data
+      const latitude = typeof data.latitude === 'number' && !isNaN(data.latitude) ? data.latitude : 19.0760; // Mumbai default
+      const longitude = typeof data.longitude === 'number' && !isNaN(data.longitude) ? data.longitude : 72.8777; // Mumbai default
+      
       setUserLocation({
-        display: `${data.city}, ${data.country_name}`,
-        latitude: data.latitude || 40.7128,
-        longitude: data.longitude || -74.0060,
-        city: data.city || 'Unknown',
-        country: data.country_name || 'Unknown'
+        display: `${data.city || 'Mumbai'}, ${data.country_name || 'India'}`,
+        latitude: latitude,
+        longitude: longitude,
+        city: data.city || 'Mumbai',
+        country: data.country_name || 'India'
       });
       setUserISP(data.org || 'Unknown ISP');
     } catch (error) {
       console.error('Failed to get user info:', error);
+      // Default to Mumbai, India as fallback
       setUserLocation({
-        display: 'Unknown Location',
-        latitude: 40.7128,
-        longitude: -74.0060,
-        city: 'Unknown',
-        country: 'Unknown'
+        display: 'Mumbai, India',
+        latitude: 19.0760,
+        longitude: 72.8777,
+        city: 'Mumbai',
+        country: 'India'
       });
       setUserISP('Unknown ISP');
     }
@@ -697,8 +706,7 @@ export default function SpeedTestApp() {
                   ...prev,
                   upload: [...prev.upload.slice(-19), finalSpeedMbps]
                 }));
-                
-                setTestProgress(prev => ({
+                  setTestProgress(prev => ({
                   ...prev,
                   progress: Math.min(((now - startTime) / testDuration) * 100, 100),
                   speed: finalSpeedMbps
@@ -823,8 +831,7 @@ export default function SpeedTestApp() {
         );
       }
     }
-    
-    // Wait for the test duration or all uploads to complete
+      // Wait for the test duration or all uploads to complete
     await Promise.race([
       Promise.all(uploadPromises),
       new Promise(resolve => setTimeout(resolve, testDuration + (GRACE_TIME_UL * 1000)))
@@ -833,7 +840,14 @@ export default function SpeedTestApp() {
     // Wait for any remaining active uploads
     while (activeUploads > 0) {
       await new Promise(resolve => setTimeout(resolve, 100));
-    }    // Handle empty speeds with improved fallback values
+    }
+    
+    // Force progress to 100% at end of upload test
+    setTestProgress(prev => ({
+      ...prev,
+      progress: 100,
+      speed: speeds.length > 0 ? speeds[speeds.length - 1] : prev.speed
+    }));// Handle empty speeds with improved fallback values
     if (speeds.length === 0) {
       const fallbackSpeed = process.env.NODE_ENV === 'development'
         ? Math.random() * 50 + 25  // 25-75 Mbps for dev
@@ -890,10 +904,15 @@ export default function SpeedTestApp() {
       // Phase 2: Download test
       setTestProgress({ phase: 'download', progress: 0, speed: 0 });
       const downloadSpeed = await measureDownloadSpeed();
-      
-      // Phase 3: Upload test
+        // Phase 3: Upload test
       setTestProgress({ phase: 'upload', progress: 0, speed: 0 });
       const uploadSpeed = await measureUploadSpeed();
+      
+      // Ensure upload test progress reaches 100% before moving to complete
+      setTestProgress({ phase: 'upload', progress: 100, speed: uploadSpeed });
+      
+      // Brief pause to show upload completion
+      await new Promise(resolve => setTimeout(resolve, 500));
       
       // Calculate overall grade based on all metrics
       const grade = calculateOverallGrade(downloadSpeed, uploadSpeed, avgPing, jitter, packetLoss);

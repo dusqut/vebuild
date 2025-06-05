@@ -84,7 +84,6 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({
         <div className="text-gray-400">Loading map...</div>
       </div>
     );  }
-
   // Calculate center point based on available locations
   const defaultCenter: LatLngExpression = (() => {
     if (userLocation && serverLocation) {
@@ -94,14 +93,27 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({
       return [midLat, midLng];
     } else if (userLocation) {
       return [userLocation.lat, userLocation.lng];
+    } else if (serverLocation) {
+      // If we have server location but no user location, center on server
+      return [serverLocation.lat, serverLocation.lng];
     } else {
-      return [40.7128, -74.0060]; // New York as default
+      // Default to Mumbai, India (more central global location)
+      return [19.0760, 72.8777];
+    }
+  })();  // Improved zoom levels for better location display
+  const defaultZoom = (() => {
+    if (userLocation && serverLocation && 
+        (userLocation.lat !== serverLocation.lat || userLocation.lng !== serverLocation.lng)) {
+      // Both locations available and different - show both
+      return 10;
+    } else if (userLocation || serverLocation) {
+      // Single location available - zoom in more
+      return 13;
+    } else {
+      // No specific location - world view
+      return 4;
     }
   })();
-  // Increased zoom levels for better detail view - much more zoomed in for test location
-  const defaultZoom = userLocation && serverLocation && 
-    (userLocation.lat !== serverLocation.lat || userLocation.lng !== serverLocation.lng) ? 10 : 
-    userLocation ? 15 : 6;
 
   return (
     <div className="w-full h-64 rounded-lg overflow-hidden border border-gray-700">
