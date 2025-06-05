@@ -191,21 +191,13 @@ export default function InternetSpeedSection({
         </svg>
       </div>
     );
-  };
-  // Enhanced unit conversion logic similar to Cloudflare's speed test
+  };  // Enhanced unit conversion logic - Always display in Mbps
   const formatSpeed = (speed: number): { value: string; unit: string; fullString: string } => {
     // Debug logging to track speed values
     console.log(`formatSpeed called with: ${speed} Mbps`);
     
-    if (speed < 1) {
-      const kbps = speed * 1000;
-      console.log(`Converting to Kbps: ${speed} * 1000 = ${kbps}`);
-      return {
-        value: kbps.toFixed(0),
-        unit: 'Kbps',
-        fullString: `${kbps.toFixed(0)} Kbps`
-      };
-    } else if (speed >= 1000) {
+    // Always display in Mbps for consistency
+    if (speed >= 1000) {
       const gbps = speed / 1000;
       console.log(`Converting to Gbps: ${speed} / 1000 = ${gbps}`);
       return {
@@ -214,11 +206,13 @@ export default function InternetSpeedSection({
         fullString: `${gbps.toFixed(2)} Gbps`
       };
     } else {
+      // For all speeds less than 1000 Mbps, show in Mbps (including decimals for < 1 Mbps)
       console.log(`Showing as Mbps: ${speed}`);
+      const displayValue = speed < 1 ? speed.toFixed(2) : speed.toFixed(1);
       return {
-        value: speed.toFixed(1),
+        value: displayValue,
         unit: 'Mbps',
-        fullString: `${speed.toFixed(1)} Mbps`
+        fullString: `${displayValue} Mbps`
       };
     }
   };
@@ -368,10 +362,105 @@ export default function InternetSpeedSection({
                 )}
               </div>
             </div>
-          )}
+          )}          {/* Speed Results Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 justify-items-center w-full max-w-3xl">
+            
+            {/* Packet Loss & Connection Quality Banner */}
+            {(currentResult?.packetLoss !== undefined || isTestRunning) && (
+              <div className="md:col-span-3 w-full mb-4">
+                <div className="bg-gradient-to-r from-gray-800/50 to-gray-700/50 backdrop-blur-sm rounded-xl p-4 border border-gray-600/30">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                    
+                    {/* Packet Loss */}
+                    <div className="flex flex-col items-center">
+                      <div className="text-sm text-gray-400 mb-1">Packet Loss</div>
+                      <div className="text-2xl font-bold text-white mb-1">
+                        {currentResult?.packetLoss !== undefined 
+                          ? `${currentResult.packetLoss.toFixed(1)}%` 
+                          : isTestRunning && testProgress.phase === 'ping' 
+                            ? 'Testing...' 
+                            : '—'
+                        }
+                      </div>
+                      <div className={`text-xs px-2 py-1 rounded-full ${
+                        currentResult?.packetLoss !== undefined 
+                          ? currentResult.packetLoss === 0 
+                            ? 'bg-green-500/20 text-green-400' 
+                            : currentResult.packetLoss < 1 
+                              ? 'bg-yellow-500/20 text-yellow-400' 
+                              : 'bg-red-500/20 text-red-400'
+                          : 'bg-gray-500/20 text-gray-400'
+                      }`}>
+                        {currentResult?.packetLoss !== undefined 
+                          ? currentResult.packetLoss === 0 
+                            ? 'Perfect' 
+                            : currentResult.packetLoss < 1 
+                              ? 'Excellent' 
+                              : currentResult.packetLoss < 2 
+                                ? 'Good' 
+                                : currentResult.packetLoss < 5 
+                                  ? 'Fair' 
+                                  : 'Poor'
+                          : 'Measuring'
+                        }
+                      </div>
+                    </div>
 
-          {/* Speed Results Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 justify-items-center w-full max-w-3xl">            {/* Download Speed */}
+                    {/* Connection Grade */}
+                    <div className="flex flex-col items-center">
+                      <div className="text-sm text-gray-400 mb-1">Connection Grade</div>
+                      <div className={`text-2xl font-bold mb-1 ${
+                        currentResult?.grade 
+                          ? currentResult.grade === 'A+' || currentResult.grade === 'A' 
+                            ? 'text-green-400' 
+                            : currentResult.grade === 'B' 
+                              ? 'text-yellow-400' 
+                              : currentResult.grade === 'C' 
+                                ? 'text-orange-400' 
+                                : 'text-red-400'
+                          : 'text-gray-400'
+                      }`}>
+                        {currentResult?.grade || (isTestRunning ? 'Testing...' : '—')}
+                      </div>
+                      <div className="text-xs text-gray-400">
+                        Overall Performance
+                      </div>
+                    </div>
+
+                    {/* Jitter */}
+                    <div className="flex flex-col items-center">
+                      <div className="text-sm text-gray-400 mb-1">Jitter</div>
+                      <div className="text-2xl font-bold text-white mb-1">
+                        {currentResult?.jitter !== undefined 
+                          ? `${currentResult.jitter.toFixed(1)} ms` 
+                          : isTestRunning && testProgress.phase === 'ping' 
+                            ? 'Testing...' 
+                            : '—'
+                        }
+                      </div>
+                      <div className={`text-xs px-2 py-1 rounded-full ${
+                        currentResult?.jitter !== undefined 
+                          ? currentResult.jitter <= 5 
+                            ? 'bg-green-500/20 text-green-400' 
+                            : currentResult.jitter <= 15 
+                              ? 'bg-yellow-500/20 text-yellow-400' 
+                              : 'bg-red-500/20 text-red-400'
+                          : 'bg-gray-500/20 text-gray-400'
+                      }`}>
+                        {currentResult?.jitter !== undefined 
+                          ? currentResult.jitter <= 5 
+                            ? 'Stable' 
+                            : currentResult.jitter <= 15 
+                              ? 'Moderate' 
+                              : 'High'
+                          : 'Measuring'
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}{/* Download Speed */}
             <div className="text-center w-full max-w-xs mx-auto">
               <div className="flex items-center justify-center gap-2 mb-2">
                 <span className="text-white text-lg">Download</span>
@@ -407,10 +496,10 @@ export default function InternetSpeedSection({
                   : '50th percentile'
                 }
               </div>
-              
-              {/* Detailed Download Measurements */}
+                {/* Detailed Download Measurements */}
               {currentResult && currentResult.downloadData && (
                 <div className="mt-2 bg-gray-800/40 rounded-md p-2 text-left text-xs">
+                  <div className="text-center text-gray-300 font-semibold mb-2 text-xs">Download Measurements</div>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-1">
                     <div className="text-gray-400">Data transferred:</div>
                     <div className="text-white text-right font-mono">
@@ -420,13 +509,13 @@ export default function InternetSpeedSection({
                     <div className="text-white text-right font-mono">
                       {currentResult.downloadData.duration.toFixed(2)}s
                     </div>
-                    <div className="text-gray-400">Chunks:</div>
+                    <div className="text-gray-400">Streams:</div>
                     <div className="text-white text-right font-mono">
                       {currentResult.downloadData.chunks}
                     </div>
-                    <div className="text-gray-400">Avg. chunk size:</div>
+                    <div className="text-gray-400">Efficiency:</div>
                     <div className="text-white text-right font-mono">
-                      {(currentResult.downloadData.avgChunkSize / 1024).toFixed(2)} KB
+                      {((currentResult.downloadData.bytes / currentResult.downloadData.duration) / (1024 * 1024 / 8)).toFixed(1)} Mbps
                     </div>
                   </div>
                 </div>
@@ -467,10 +556,10 @@ export default function InternetSpeedSection({
                   : '5th percentile'
                 }
               </div>
-              
-              {/* Detailed Upload Measurements */}
+                {/* Detailed Upload Measurements */}
               {currentResult && currentResult.uploadData && (
                 <div className="mt-2 bg-gray-800/40 rounded-md p-2 text-left text-xs">
+                  <div className="text-center text-gray-300 font-semibold mb-2 text-xs">Upload Measurements</div>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-1">
                     <div className="text-gray-400">Data transferred:</div>
                     <div className="text-white text-right font-mono">
@@ -480,13 +569,13 @@ export default function InternetSpeedSection({
                     <div className="text-white text-right font-mono">
                       {currentResult.uploadData.duration.toFixed(2)}s
                     </div>
-                    <div className="text-gray-400">Chunks:</div>
+                    <div className="text-gray-400">Streams:</div>
                     <div className="text-white text-right font-mono">
                       {currentResult.uploadData.chunks}
                     </div>
-                    <div className="text-gray-400">Avg. chunk size:</div>
+                    <div className="text-gray-400">Efficiency:</div>
                     <div className="text-white text-right font-mono">
-                      {(currentResult.uploadData.avgChunkSize / 1024).toFixed(2)} KB
+                      {((currentResult.uploadData.bytes / currentResult.uploadData.duration) / (1024 * 1024 / 8)).toFixed(1)} Mbps
                     </div>
                   </div>
                 </div>

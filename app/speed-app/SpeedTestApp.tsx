@@ -926,9 +926,11 @@ export default function SpeedTestApp() {
     else if (totalScore >= 50) return "D";
     else return "F";
   };
-
   const formatSpeed = (speed: number): string => {
-    if (speed < 1) return `${(speed * 1000).toFixed(0)} Kbps`;
+    // Always display in Mbps for consistency
+    if (speed < 1) {
+      return `${speed.toFixed(2)} Mbps`;
+    }
     return `${speed.toFixed(1)} Mbps`;
   };
 
