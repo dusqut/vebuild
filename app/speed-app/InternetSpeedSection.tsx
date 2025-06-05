@@ -192,10 +192,14 @@ export default function InternetSpeedSection({
       </div>
     );
   };
-    // Enhanced unit conversion logic similar to Cloudflare's speed test
+  // Enhanced unit conversion logic similar to Cloudflare's speed test
   const formatSpeed = (speed: number): { value: string; unit: string; fullString: string } => {
+    // Debug logging to track speed values
+    console.log(`formatSpeed called with: ${speed} Mbps`);
+    
     if (speed < 1) {
       const kbps = speed * 1000;
+      console.log(`Converting to Kbps: ${speed} * 1000 = ${kbps}`);
       return {
         value: kbps.toFixed(0),
         unit: 'Kbps',
@@ -203,12 +207,14 @@ export default function InternetSpeedSection({
       };
     } else if (speed >= 1000) {
       const gbps = speed / 1000;
+      console.log(`Converting to Gbps: ${speed} / 1000 = ${gbps}`);
       return {
         value: gbps.toFixed(2),
         unit: 'Gbps',
         fullString: `${gbps.toFixed(2)} Gbps`
       };
     } else {
+      console.log(`Showing as Mbps: ${speed}`);
       return {
         value: speed.toFixed(1),
         unit: 'Mbps',

@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import AboutPageClient from '@/app/about/AboutPageClient';
+import AboutPageClient from './AboutPageClient';
 
 // Metadata for SEO
 export const metadata: Metadata = {
