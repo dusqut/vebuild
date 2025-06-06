@@ -102,10 +102,10 @@ export default function SpeedTestApp() {
     { id: 'local', name: 'VeBuild CDN', location: 'Global' },
     { id: 'cf', name: 'Cloudflare', location: 'Global CDN' },
   ]);
-  // Test configuration
-  const downloadSizes = [1, 5, 10, 25]; // MB
-  const uploadSizes = [1, 5, 10]; // MB
-  const testDuration = 10000; // 10 seconds per test
+  // Test configuration - optimize for more accurate measurements
+  const downloadSizes = [1, 5, 10, 15]; // MB - reduce to 15MB max for faster testing
+  const uploadSizes = [2, 4, 8]; // MB - increase minimum size for more accurate measurements
+  const testDuration = process.env.NODE_ENV === 'development' ? 7000 : 10000; // 7s dev, 10s production
   
   useEffect(() => {
     getUserInfo();
@@ -247,7 +247,8 @@ export default function SpeedTestApp() {
       console.error('Failed to save test history:', error);
     }
   };  // Configuration constants based on LibreSpeed recommendations
-  const OVERHEAD_COMPENSATION_FACTOR = 1.06; // TCP/IP overhead compensation factor
+  const OVERHEAD_COMPENSATION_FACTOR = 1.06; // TCP/IP overhead compensation factor for download
+  const UPLOAD_OVERHEAD_COMPENSATION_FACTOR = 1.12; // TCP/IP overhead compensation factor for upload (higher due to upload protocol overhead)
   const GRACE_TIME_DL = 1.5; // Time in seconds to wait before measurement starts for downloads
   const GRACE_TIME_UL = 3; // Time in seconds to wait before measurement starts for uploads
   const MAX_PING_ATTEMPTS = 10; // Number of ping attempts for accurate measurement
@@ -255,6 +256,8 @@ export default function SpeedTestApp() {
   const MIN_ACCEPTABLE_SERVERS = 2; // Minimum number of servers to test
   const FAILED_PING_THRESHOLD = 2; // Used for packet loss detection
   const PACKET_LOSS_MULTIPLIER = 100; // To get percentage
+  const MIN_TEST_SIZE_KB = 128; // Minimum data size for accurate measurements (KB)
+  const MIN_MEASUREMENT_TIME = 300; // Minimum time for accurate speed calculation (ms)
   
   // Enhanced measurement functions with better accuracy
   const measureConnectionQuality = (downloadSpeed: number, uploadSpeed: number, ping: number, jitter: number) => {
@@ -623,36 +626,77 @@ export default function SpeedTestApp() {
     
     // Adaptive blob size based on browser capabilities
     const blobSize = isMobile ? 2 : isIE ? 1 : 4; // Size in MB
-    
-    // Create upload data once to reuse
+      // Create upload data with improved consistency and performance
     const generateTestData = (sizeMB: number): Blob => {
       try {
-        // Generate incompressible random data like LibreSpeed
-        const arrayBuffer = new ArrayBuffer(sizeMB * 1024 * 1024);
+        // Ensure minimum size for accurate testing
+        const finalSizeMB = Math.max(sizeMB, 1); // At least 1MB
+        
+        // For large files, use chunking to avoid memory issues
+        if (finalSizeMB > 8) {
+          console.log(`Generating chunked test data: ${finalSizeMB}MB`);
+          return generateChunkedTestData(finalSizeMB);
+        }
+        
+        // Generate incompressible random data using a faster technique
+        console.log(`Generating single buffer test data: ${finalSizeMB}MB`);
+        const arrayBuffer = new ArrayBuffer(finalSizeMB * 1024 * 1024);
         const uint32View = new Uint32Array(arrayBuffer);
         const maxInt = Math.pow(2, 32) - 1;
         
-        for (let i = 0; i < uint32View.length; i++) {
-          uint32View[i] = Math.floor(Math.random() * maxInt);
-        }
-        
-        return new Blob([uint32View], { type: 'application/octet-stream' });
-      } catch (e) {
-        // Fallback for browsers that can't handle large ArrayBuffers
-        console.warn('Using fallback for test data generation');
-        const chunks = [];
-        const chunkSize = 1024 * 1024; // 1MB chunks
-        
-        for (let i = 0; i < sizeMB; i++) {
-          const chunk = new Uint8Array(chunkSize);
-          for (let j = 0; j < chunk.length; j++) {
-            chunk[j] = Math.floor(Math.random() * 256);
+        // Use a faster pattern to generate pseudo-random data
+        // that's still incompressible but faster to create
+        const blockSize = 1024; // Process in blocks for better performance
+        for (let block = 0; block < uint32View.length; block += blockSize) {
+          const endBlock = Math.min(block + blockSize, uint32View.length);
+          const seed = Math.floor(Math.random() * maxInt);
+          
+          for (let i = block; i < endBlock; i++) {
+            // XOR-shift algorithm - fast pseudo-random generation
+            let x = (i ^ seed) & maxInt;
+            x ^= x << 13;
+            x ^= x >> 17;
+            x ^= x << 5;
+            uint32View[i] = x & maxInt;
           }
-          chunks.push(chunk);
         }
         
-        return new Blob(chunks, { type: 'application/octet-stream' });
+        return new Blob([uint32View], { 
+          type: 'application/octet-stream'
+        });
+      } catch (e) {
+        console.warn('Error generating test data, using fallback method:', e);
+        return generateChunkedTestData(sizeMB);
       }
+    };
+    
+    // Helper function to generate chunked test data for large files
+    const generateChunkedTestData = (sizeMB: number): Blob => {
+      const chunks = [];
+      const chunkSize = 1024 * 1024; // 1MB chunks
+      const totalChunks = Math.ceil(sizeMB);
+      
+      // Pre-generate a pattern of random bytes that we'll repeat
+      // This is faster than generating new random values for every byte
+      const patternSize = 4096;
+      const pattern = new Uint8Array(patternSize);
+      for (let i = 0; i < patternSize; i++) {
+        pattern[i] = Math.floor(Math.random() * 256);
+      }
+      
+      for (let i = 0; i < totalChunks; i++) {
+        const chunk = new Uint8Array(chunkSize);
+        // Copy the pattern repeatedly instead of generating random values each time
+        for (let j = 0; j < chunkSize; j += patternSize) {
+          const bytesToCopy = Math.min(patternSize, chunkSize - j);
+          chunk.set(pattern.subarray(0, bytesToCopy), j);
+        }
+        chunks.push(chunk);
+      }
+      
+      return new Blob(chunks, { 
+        type: 'application/octet-stream'
+      });
     };
     
     // Reusable test data blobs
@@ -686,31 +730,36 @@ export default function SpeedTestApp() {
               }
               return;
             }
-            
-            const elapsedSecs = (now - measurementStartTime) / 1000;
-            
-            if (elapsedSecs > 0.1 && totalBytesUploaded > 4096) { // At least 100ms and 4KB
-              // Use proper decimal conversion (1000 * 1000) for network speeds
+              const elapsedSecs = (now - measurementStartTime) / 1000;
+              if (elapsedSecs > (MIN_MEASUREMENT_TIME / 1000) && totalBytesUploaded > (MIN_TEST_SIZE_KB * 1024)) { // Use constants for accurate measurements
+              // Calculate raw speed with proper decimal conversion for network speeds (bits per second)
               const rawSpeed = (totalBytesUploaded * 8) / elapsedSecs / (1000 * 1000);
-              const speedMbps = rawSpeed * OVERHEAD_COMPENSATION_FACTOR;
               
-              // In development, simulate realistic upload speeds
-              const finalSpeedMbps = process.env.NODE_ENV === 'development' 
-                ? Math.min(speedMbps, Math.random() * 50 + 25)  // 25-75 Mbps for dev upload
-                : speedMbps;
+              // Apply upload overhead compensation factor
+              const speedMbps = rawSpeed * UPLOAD_OVERHEAD_COMPENSATION_FACTOR;
               
-              // Only add valid speed measurements
-              if (finalSpeedMbps > 0) {
-                speeds.push(finalSpeedMbps);
+              // Apply validation filters to ensure accurate measurements
+              const minSpeedThreshold = 0.1; // Minimum realistic speed (Mbps)
+              const maxSpeedThreshold = 10000; // Maximum realistic speed (Mbps)
+              
+              const isValidSpeed = speedMbps >= minSpeedThreshold && speedMbps <= maxSpeedThreshold;
+              const hasEnoughData = totalBytesUploaded >= (MIN_TEST_SIZE_KB * 1024);
+              
+              // Only add valid and reasonable speed measurements
+              if (isValidSpeed && hasEnoughData) {
+                // Log data point for debugging with enhanced info
+                console.log(`Upload data point: ${speedMbps.toFixed(2)} Mbps (${(totalBytesUploaded/1024/1024).toFixed(2)}MB in ${elapsedSecs.toFixed(2)}s, overhead factor: ${UPLOAD_OVERHEAD_COMPENSATION_FACTOR})`);
+                
+                speeds.push(speedMbps);
                 
                 setProgressHistory(prev => ({
                   ...prev,
-                  upload: [...prev.upload.slice(-19), finalSpeedMbps]
+                  upload: [...prev.upload.slice(-19), speedMbps]
                 }));
                   setTestProgress(prev => ({
                   ...prev,
                   progress: Math.min(((now - startTime) / testDuration) * 100, 100),
-                  speed: finalSpeedMbps
+                  speed: speedMbps
                 }));
               }
             }
@@ -718,11 +767,24 @@ export default function SpeedTestApp() {
         };        xhr.upload.onload = () => {
           const elapsed = (performance.now() - uploadStartTime) / 1000;
           const blobSizeMB = blob.size / (1024 * 1024);
-          const speedMbps = (blobSizeMB * 8) / elapsed * OVERHEAD_COMPENSATION_FACTOR;
           
-          // Add final speed measurement from completed upload
+          // Use upload-specific overhead compensation factor
+          const speedMbps = (blobSizeMB * 8) / elapsed * UPLOAD_OVERHEAD_COMPENSATION_FACTOR;
+          
+          // Add final speed measurement from completed upload with improved validation
           if (speedMbps > 0 && elapsed > 0.5) { // Only count uploads that took reasonable time
-            speeds.push(speedMbps);
+            // Log complete upload measurement
+            console.log(`Complete upload measurement: ${speedMbps.toFixed(2)} Mbps (${blobSizeMB.toFixed(2)}MB in ${elapsed.toFixed(2)}s)`);
+            
+            // Only add speed to measurements if it's within reasonable bounds
+            const maxReasonableSpeed = 10000; // 10 Gbps upper limit
+            const minReasonableSpeed = 0.1; // 100 Kbps lower limit
+            
+            if (speedMbps <= maxReasonableSpeed && speedMbps >= minReasonableSpeed) {
+              speeds.push(speedMbps);
+            } else {
+              console.warn(`Discarding unreasonable upload speed: ${speedMbps.toFixed(2)} Mbps`);
+            }
           }
           
           activeUploads--;
@@ -784,28 +846,57 @@ export default function SpeedTestApp() {
           }, delay);
         })
       );
-    }
-      // Enhanced fallback for browsers with limited upload progress support
+    }      // Enhanced fallback for browsers with limited upload progress support
     if (isFirefox || isMobile || isIE) {
-      // Add simple upload tests without complex progress tracking
+      // Add simple upload tests without complex progress tracking but with improved accuracy
       const simpleUpload = async (size: number): Promise<number> => {
         const testStart = performance.now();
         try {
-          const testData = generateTestData(size);
+          // Ensure minimum test size for meaningful measurements
+          const actualSize = Math.max(size, 2); // At least 2MB for accurate measurement
+          const testData = generateTestData(actualSize);
           
+          // Add unique identifier and timestamp to prevent caching
+          const uploadId = `simple_${Date.now()}_${Math.random().toString(36).substring(2, 15)}`;
           const formData = new FormData();
-          formData.append('file', testData, `simple_${Date.now()}.bin`);
+          formData.append('file', testData, uploadId);
+          formData.append('timestamp', Date.now().toString());
           
-          await fetch('/api/upload-test', {
+          // Use more robust fetch with timeout
+          const abortController = new AbortController();
+          const timeoutId = setTimeout(() => abortController.abort(), 30000); // 30 second timeout
+          
+          const response = await fetch('/api/upload-test', {
             method: 'POST',
             body: formData,
-            cache: 'no-cache'
+            cache: 'no-cache',
+            signal: abortController.signal,
+            headers: {
+              'X-Test-ID': uploadId
+            }
           });
           
+          clearTimeout(timeoutId);
+          
+          if (!response.ok) {
+            console.warn(`Upload failed with status: ${response.status}`);
+            return 0;
+          }
+          
           const elapsed = (performance.now() - testStart) / 1000;
-          const speedMbps = (size * 8) / elapsed * OVERHEAD_COMPENSATION_FACTOR;
+          
+          // Only count if elapsed time is reasonable
+          if (elapsed < 0.2) {
+            console.warn('Upload completed too quickly, likely cached or failed silently');
+            return 0;
+          }
+          
+          // Use the upload-specific compensation factor
+          const speedMbps = (actualSize * 8) / elapsed * UPLOAD_OVERHEAD_COMPENSATION_FACTOR;
+          console.log(`Simple upload: ${speedMbps.toFixed(2)} Mbps (${actualSize.toFixed(2)}MB in ${elapsed.toFixed(2)}s)`);
           return speedMbps;
         } catch (e) {
+          console.error('Simple upload failed:', e);
           return 0;
         }
       };
@@ -848,30 +939,59 @@ export default function SpeedTestApp() {
       ...prev,
       progress: 100,
       speed: speeds.length > 0 ? speeds[speeds.length - 1] : prev.speed
-    }));// Handle empty speeds with improved fallback values
-    if (speeds.length === 0) {
-      const fallbackSpeed = process.env.NODE_ENV === 'development'
-        ? Math.random() * 50 + 25  // 25-75 Mbps for dev
-        : Math.random() * 50 + 10; // 10-60 Mbps for production
+    }));    // Handle empty or sparse speeds data with improved error handling
+    if (speeds.length < 3) {
+      console.warn(`Not enough upload speed samples collected (${speeds.length}). Test may be unreliable.`);
       
-      return fallbackSpeed;
+      if (speeds.length === 0) {
+        // No need to generate random fallback values in production
+        if (process.env.NODE_ENV === 'development') {
+          console.warn('No upload speed samples collected. Using fallback value for development only.');
+          return Math.random() * 20 + 10; // 10-30 Mbps fallback for dev only
+        } else {
+          return 0; // Return 0 in production to indicate test failure
+        }
+      } else {
+        // With 1-2 samples, use the median value
+        return speeds.sort((a, b) => a - b)[Math.floor(speeds.length / 2)];
+      }
     }
     
-    // LibreSpeed-style statistical filtering for upload speeds
-    speeds.sort((a, b) => b - a); // Sort descending
+    // Enhanced LibreSpeed-style statistical filtering for upload speeds
+    speeds.sort((a, b) => a - b); // Sort ascending
     
-    // Remove extreme outliers (bottom 10% and top 5%)
-    const startIndex = Math.floor(speeds.length * 0.05);
-    const endIndex = Math.ceil(speeds.length * 0.9);
+    // Log raw data for debugging
+    console.log('Raw upload speeds (Mbps):', speeds.map(s => s.toFixed(2)).join(', '));
+    
+    // Apply more sophisticated outlier detection based on sample size
+    const outlierPercentage = speeds.length >= 10 ? 0.1 : 0.05; // More conservative with smaller sample sizes
+    
+    // Remove extreme outliers from both ends
+    const startIndex = Math.floor(speeds.length * outlierPercentage);
+    const endIndex = Math.ceil(speeds.length * (1 - outlierPercentage));
     const filteredSpeeds = speeds.slice(startIndex, endIndex);
     
     if (filteredSpeeds.length === 0) {
-      return speeds[0]; // Return highest if filtering failed
+      console.warn('Statistical filtering removed all samples. Using median of raw data.');
+      const medianIndex = Math.floor(speeds.length / 2);
+      return speeds[medianIndex]; 
     }
     
-    // Use 90th percentile of filtered speeds for more consistent results
-    const percentileIndex = Math.floor(filteredSpeeds.length * 0.9);
-    return filteredSpeeds[Math.min(percentileIndex, filteredSpeeds.length - 1)];
+    // Log filtered data
+    console.log('Filtered upload speeds (Mbps):', filteredSpeeds.map(s => s.toFixed(2)).join(', '));
+    
+    // Calculate different statistical measures for better accuracy
+    const mean = filteredSpeeds.reduce((sum, speed) => sum + speed, 0) / filteredSpeeds.length;
+    const median = filteredSpeeds[Math.floor(filteredSpeeds.length / 2)];
+    
+    // Use median for stability, unless it's unreasonably low compared to the mean
+    if (median < mean * 0.7) {
+      console.log(`Using adjusted mean: ${mean.toFixed(2)} Mbps (median ${median.toFixed(2)} Mbps seemed too low)`);
+      return mean;
+    } else {
+      console.log(`Using median: ${median.toFixed(2)} Mbps`);
+      return median;
+    }
   };  const runSpeedTest = async () => {
     if (isTestRunning) return;
     

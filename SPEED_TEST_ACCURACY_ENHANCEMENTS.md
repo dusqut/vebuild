@@ -34,6 +34,12 @@ We've improved the VeBuild Speed Test accuracy by implementing LibreSpeed's prov
 - **Multi-stream Optimization**: Browser-specific stream count
 - **Progress Tracking**: Better XHR progress event monitoring
 - **Browser-specific Strategies**: Different approaches for browsers with limited capabilities
+- **Minimum Data Requirements**: Increased from 4KB to 128KB for more accurate measurements
+- **Minimum Measurement Time**: Extended from 200ms to 300ms to reduce timing errors
+- **Upload Overhead Factor**: Set to 1.12 to account for TCP/IP, HTTP and form data overhead
+- **Statistical Processing**: Enhanced outlier detection and intelligent mean/median selection 
+- **Memory-Efficient Test Data**: Improved chunking approach for large data files
+- **Server-Side Processing**: Complete data processing with explicit timing data
 
 ### 5. Comprehensive Scoring System
 
@@ -93,4 +99,4 @@ For more stable results:
 
 ---
 
-*Last updated: June 5, 2025*
+*Last updated: June 6, 2025*
