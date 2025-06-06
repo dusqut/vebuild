@@ -1,0 +1,140 @@
+/* Modern metrics display styling */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  width: 100%;
+  max-width: 1200px;
+}
+
+@media (min-width: 768px) {
+  .metrics-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+}
+
+.metric-card {
+  padding: 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* Timestamp indicator */
+.timestamp {
+  font-size: 0.875rem;
+  color: #9CA3AF;
+  text-align: right;
+  margin-top: 1rem;
+}
+
+.metric-label {
+  color: #9CA3AF;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.metric-value {
+  font-size: 5.5rem;
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+  color: #FFFFFF;
+}
+
+.metric-unit {
+  font-size: 1.5rem;
+  color: #D1D5DB;
+  margin-bottom: 1.5rem;
+}
+
+.additional-metrics {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+.min-value {
+  color: #FCD34D;
+}
+
+.max-value {
+  color: #818CF8;
+}
+
+.secondary-metric-card {
+  background-color: rgba(31, 41, 55, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(75, 85, 99, 0.5);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.secondary-metric-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+/* Page title styling */
+.page-title {
+  font-size: 2rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  color: white;
+}
+
+@media (min-width: 640px) {
+  .page-title {
+    font-size: 2.5rem;
+    margin-bottom: 3.5rem;
+  }
+}
+
+/* Progress chart styling */
+.progress-chart {
+  width: 100%;
+  height: 4rem;
+  margin: 1rem 0;
+  background: linear-gradient(90deg, rgba(249, 115, 22, 0.05), rgba(249, 115, 22, 0.2));
+  border-radius: 0.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-chart::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.3));
+  clip-path: polygon(75% 0, 100% 0, 100% 100%, 85% 100%);
+}
+
+.upload-chart {
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.3));
+}
+
+.upload-chart::after {
+  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.4));
+}
+
+/* Make sure the metrics have some space between them on small screens */
+@media (max-width: 767px) {
+  .metric-card {
+    margin-bottom: 2rem;
+  }
+}

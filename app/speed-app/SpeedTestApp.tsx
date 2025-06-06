@@ -20,6 +20,7 @@ import {
 import SpeedNavbar from './SpeedNavbar';
 import InternetSpeedSection from './InternetSpeedSection';
 import './SpeedTest.css'; // Import custom CSS for mobile fixes
+import './MetricsDisplay.css'; // Import custom CSS for metrics display
 import InteractiveMap from './InteractiveMap';
 
 interface SpeedTestResult {

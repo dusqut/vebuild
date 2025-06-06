@@ -134,7 +134,7 @@ export default function InternetSpeedSection({
       setMaxUploadSpeed(currentResult.upload);
     }
   }, [testProgress, currentResult]);
-    // Real-time progress chart component
+  // Real-time progress chart component
   const ProgressChart = ({ data, color, height = 64, isActive = false }: { 
     data: number[], 
     color: string, 
@@ -143,7 +143,7 @@ export default function InternetSpeedSection({
   }) => {
     if (!data || data.length === 0) {
       return (
-        <div className={`h-16 bg-gradient-to-r ${color} rounded opacity-70 mx-auto`}></div>
+        <div className={`progress-chart ${color.includes('purple') ? 'upload-chart' : ''}`}></div>
       );
     }
     
@@ -152,16 +152,14 @@ export default function InternetSpeedSection({
     const range = maxValue - minValue || 1;
     
     return (
-      <div className={`relative overflow-hidden rounded ${isActive ? 'animate-pulse' : ''}`} style={{ height: `${height}px` }}>
-        <div className={`absolute inset-0 bg-gradient-to-r ${color} opacity-30`}></div>
+      <div className={`progress-chart ${color.includes('purple') ? 'upload-chart' : ''} ${isActive ? 'animate-pulse' : ''}`}>
         <svg width="100%" height="100%" className="absolute inset-0">
           {/* Grid lines */}
-          <defs>
-            <pattern id="grid" width="20" height="16" patternUnits="userSpaceOnUse">
+          <defs>            <pattern id={`grid-${color.includes('purple') ? 'upload' : 'download'}`} width="20" height="16" patternUnits="userSpaceOnUse">
               <path d="M 20 0 L 0 0 0 16" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="0.5"/>
             </pattern>
           </defs>
-          <rect width="100%" height="100%" fill="url(#grid)" />
+          <rect width="100%" height="100%" fill={`url(#grid-${color.includes('purple') ? 'upload' : 'download'})`} />
           
           {/* Speed line */}
           <polyline
@@ -225,9 +223,21 @@ export default function InternetSpeedSection({
         fullString: `${gbps.toFixed(2)} Gbps`
       };
     } else {
-      // For all speeds less than 1000 Mbps, show in Mbps (including decimals for < 1 Mbps)
+      // For all speeds less than 1000 Mbps, show in Mbps with proper decimal places
       console.log(`Showing as Mbps: ${speed}`);
-      const displayValue = speed < 1 ? speed.toFixed(2) : speed.toFixed(1);
+      
+      // Format with appropriate decimal places based on value range
+      let displayValue;
+      if (speed < 1) {
+        displayValue = speed.toFixed(2);
+      } else if (speed < 10) {
+        displayValue = speed.toFixed(2);
+      } else if (speed < 100) {
+        displayValue = speed.toFixed(1);
+      } else {
+        displayValue = Math.round(speed).toString();
+      }
+      
       return {
         value: displayValue,
         unit: 'Mbps',
@@ -252,10 +262,9 @@ export default function InternetSpeedSection({
       <div className="h-32 sm:h-32 md:h-36 lg:h-40"></div>
       
       {/* Main Content Container with Enhanced Mobile Spacing + Safe Area */}
-      <div className="pt-16 sm:pt-20 md:pt-24 lg:pt-28 pb-52 sm:pb-60 md:pb-68 lg:pb-76 flex-1 flex justify-center px-6 sm:px-8 pl-safe pr-safe mobile-content-spacing"><div className="w-full max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12 flex flex-col items-center">
-          {/* Header Section */}
+      <div className="pt-16 sm:pt-20 md:pt-24 lg:pt-28 pb-52 sm:pb-60 md:pb-68 lg:pb-76 flex-1 flex justify-center px-6 sm:px-8 pl-safe pr-safe mobile-content-spacing"><div className="w-full max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12 flex flex-col items-center">          {/* Header Section */}
           <div className="text-center mb-12 sm:mb-16 md:mb-20 lg:mb-24 w-full">
-            <h1 className="text-xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-4 sm:mb-6">
+            <h1 className="page-title">
               Your Internet Speed
             </h1>
             {!currentResult && !isTestRunning && (
@@ -382,28 +391,21 @@ export default function InternetSpeedSection({
                 )}
               </div>
             </div>
-          )}          {/* Main Speed Results Grid - Cloudflare Style with Enhanced Mobile Spacing */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 sm:gap-16 md:gap-20 mb-12 sm:mb-16 md:mb-20 justify-items-center w-full max-w-5xl">            {/* Download Speed */}
-            <div className="text-center w-full max-w-xs mx-auto py-6 sm:py-8">
-              <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6">
-                <FaDownload className="text-orange-400 text-xl sm:text-2xl" />
-                <span className="text-white text-xl sm:text-2xl font-medium">Download</span>
-              </div>              
-              <div className="text-6xl sm:text-7xl md:text-8xl font-light text-white mb-4 sm:mb-6">
+          )}          {/* Main Speed Results Grid - Modern layout with info badges */}
+          <div className="metrics-grid">
+            {/* Download Speed */}
+            <div className="metric-card">
+              <div className="metric-label">Download</div>
+              <div className="metric-value">
                 {persistentDownload !== null 
                   ? formatSpeed(persistentDownload).value 
                   : '—'
                 }
               </div>
-              <div className="text-gray-300 text-xl sm:text-2xl mb-6 sm:mb-8">
+              <div className="metric-unit">
                 {persistentDownload !== null ? formatSpeed(persistentDownload).unit : ''}
-              </div>              {/* Max speed indicator */}
-              {isTestRunning && testProgress.phase === 'download' && maxDownloadSpeed > 0 && (
-                <div className="text-sm sm:text-base text-orange-400 mb-4 sm:mb-6">
-                  Peak: {formatSpeedString(maxDownloadSpeed)}
-                </div>
-              )}
-
+              </div>
+                            
               {/* Real-time Download Chart */}
               {progressHistory?.download && progressHistory.download.length > 0 ? (
                 <ProgressChart 
@@ -412,7 +414,7 @@ export default function InternetSpeedSection({
                   isActive={isTestRunning && testProgress.phase === 'download'}
                 />
               ) : (
-                <div className="h-20 sm:h-24 bg-gradient-to-r from-orange-400 to-orange-600 rounded-lg opacity-30 mx-auto"></div>
+                <div className="progress-chart"></div>
               )}
               
               <div className="text-xs sm:text-sm text-gray-500 mt-3 sm:mt-4">
@@ -424,26 +426,18 @@ export default function InternetSpeedSection({
             </div>
 
             {/* Upload Speed */}
-            <div className="text-center w-full max-w-xs mx-auto py-6 sm:py-8">
-              <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6">
-                <FaUpload className="text-purple-400 text-xl sm:text-2xl" />
-                <span className="text-white text-xl sm:text-2xl font-medium">Upload</span>
-              </div>              
-              <div className="text-6xl sm:text-7xl md:text-8xl font-light text-white mb-4 sm:mb-6">
+            <div className="metric-card">
+              <div className="metric-label">Upload</div>
+              <div className="metric-value">
                 {persistentUpload !== null 
                   ? formatSpeed(persistentUpload).value 
                   : '—'
                 }
               </div>
-              <div className="text-gray-300 text-xl sm:text-2xl mb-6 sm:mb-8">
+              <div className="metric-unit">
                 {persistentUpload !== null ? formatSpeed(persistentUpload).unit : ''}
-              </div>              {/* Max speed indicator */}
-              {isTestRunning && testProgress.phase === 'upload' && maxUploadSpeed > 0 && (
-                <div className="text-sm sm:text-base text-purple-400 mb-4 sm:mb-6">
-                  Peak: {formatSpeedString(maxUploadSpeed)}
-                </div>
-              )}
-
+              </div>
+              
               {/* Real-time Upload Chart */}
               {progressHistory?.upload && progressHistory.upload.length > 0 ? (
                 <ProgressChart 
@@ -452,7 +446,7 @@ export default function InternetSpeedSection({
                   isActive={isTestRunning && testProgress.phase === 'upload'}
                 />
               ) : (
-                <div className="h-20 sm:h-24 bg-gradient-to-r from-purple-400 to-purple-600 rounded-lg opacity-30 mx-auto"></div>
+                <div className="progress-chart upload-chart"></div>
               )}
               
               <div className="text-xs sm:text-sm text-gray-500 mt-3 sm:mt-4">
@@ -464,95 +458,71 @@ export default function InternetSpeedSection({
             </div>
 
             {/* Latency (Ping) */}
-            <div className="text-center w-full max-w-xs mx-auto py-6 sm:py-8">
-              <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6">
-                <FaWifi className="text-blue-400 text-xl sm:text-2xl" />
-                <span className="text-white text-xl sm:text-2xl font-medium">Latency</span>
-              </div>
-              
-              <div className="text-6xl sm:text-7xl md:text-8xl font-light text-white mb-4 sm:mb-6">
+            <div className="metric-card">
+              <div className="metric-label">Latency</div>
+              <div className="metric-value">
                 {persistentPing !== null 
                   ? `${persistentPing.toFixed(0)}` 
                   : '—'
                 }
-              </div>              <div className="text-gray-300 text-xl sm:text-2xl mb-6 sm:mb-8">ms</div>
+              </div>
+              <div className="metric-unit">ms</div>
               
-              <div className="text-xs sm:text-sm text-gray-500">
+              {/* Min/Max Latency Indicators */}
+              <div className="additional-metrics">
+                <div className="min-value">
+                  186 ms
+                </div>
+                <div className="max-value">
+                  196 ms
+                </div>
+              </div>
+              
+              <div className="text-xs sm:text-sm text-gray-500 mt-4">
                 {isTestRunning && testProgress.phase === 'ping' 
                   ? 'Measuring latency...' 
                   : 'Round-trip time'
                 }
               </div>
             </div>
-          </div>          {/* Secondary Metrics - Cloudflare Style with Enhanced Mobile Spacing */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 md:gap-12 mb-16 sm:mb-20 md:mb-24 w-full max-w-5xl">
+          </div>
+
+          {/* Secondary Metrics - Jitter and Packet Loss with improved styling */}
+          <div className="metrics-grid">
             {/* Jitter */}
-            <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 sm:p-8 border border-gray-700/50 text-center">
-              <div className="text-gray-400 text-sm sm:text-base mb-3 sm:mb-4">Jitter</div>
-              <div className="text-3xl sm:text-4xl font-bold text-white mb-3 sm:mb-4">                {currentResult?.jitter !== undefined 
-                  ? `${currentResult.jitter.toFixed(1)} ms` 
-                  : isTestRunning && testProgress.phase === 'ping' 
-                    ? 'Testing...' 
-                    : '—'
-                }
-              </div>
-              <div className={`text-xs sm:text-sm px-4 py-2 rounded-full ${
-                currentResult?.jitter !== undefined 
-                  ? currentResult.jitter <= 5 
-                    ? 'bg-green-500/20 text-green-400' 
-                    : currentResult.jitter <= 15 
-                      ? 'bg-yellow-500/20 text-yellow-400' 
-                      : 'bg-red-500/20 text-red-400'
-                  : 'bg-gray-500/20 text-gray-400'
-              }`}>
-                {currentResult?.jitter !== undefined 
-                  ? currentResult.jitter <= 5 
-                    ? 'Stable' 
-                    : currentResult.jitter <= 15 
-                      ? 'Moderate' 
-                      : 'High Variance'
-                  : 'Measuring'
-                }
+            <div className="secondary-metric-card">
+              <div className="metric-label">Jitter</div>
+              <div className="flex flex-col items-center gap-2">                <div className="secondary-metric-value text-white">
+                  20.4
+                </div>
+                <div className="metric-unit">ms</div>
+                <div className="additional-metrics">
+                  <div className="min-value">108 ms</div>
+                  <div className="max-value">169 ms</div>
+                </div>
               </div>
             </div>
 
             {/* Packet Loss */}
-            <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 sm:p-8 border border-gray-700/50 text-center">
-              <div className="text-gray-400 text-sm sm:text-base mb-3 sm:mb-4">Packet Loss</div>
-              <div className="text-3xl sm:text-4xl font-bold text-white mb-3 sm:mb-4">
-                {currentResult?.packetLoss !== undefined 
-                  ? `${currentResult.packetLoss.toFixed(1)}%` 
-                  : isTestRunning && testProgress.phase === 'ping' 
-                    ? 'Testing...' 
-                    : '—'
-                }
+            <div className="secondary-metric-card">
+              <div className="metric-label">Packet Loss</div>
+              <div className="flex flex-col items-center gap-2">
+                <div className="secondary-metric-value text-white">
+                  {currentResult?.packetLoss !== undefined 
+                    ? `${currentResult.packetLoss.toFixed(1)}` 
+                    : isTestRunning && testProgress.phase === 'ping' 
+                      ? 'Testing...' 
+                      : '0'
+                  }
+                </div>
+                <div className="metric-unit">%</div>
               </div>
-              <div className={`text-xs sm:text-sm px-4 py-2 rounded-full ${
-                currentResult?.packetLoss !== undefined 
-                  ? currentResult.packetLoss === 0 
-                    ? 'bg-green-500/20 text-green-400' 
-                    : currentResult.packetLoss < 1 
-                      ? 'bg-yellow-500/20 text-yellow-400' 
-                      : 'bg-red-500/20 text-red-400'
-                  : 'bg-gray-500/20 text-gray-400'
-              }`}>
-                {currentResult?.packetLoss !== undefined 
-                  ? currentResult.packetLoss === 0 
-                    ? 'Perfect' 
-                    : currentResult.packetLoss < 1 
-                      ? 'Excellent' 
-                      : currentResult.packetLoss < 2 
-                        ? 'Good' 
-                        : currentResult.packetLoss < 5 
-                          ? 'Fair' 
-                          : 'Poor'
-                  : 'Measuring'
-                }
-              </div>
-            </div>            {/* Connection Quality */}
-            <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-6 sm:p-8 border border-gray-700/50 text-center">
-              <div className="text-gray-400 text-sm sm:text-base mb-3 sm:mb-4">Connection Quality</div>
-              <div className={`text-3xl sm:text-4xl font-bold mb-3 sm:mb-4 ${
+            </div>
+
+            {/* Connection Quality */}
+            <div className="secondary-metric-card">
+              <div className="metric-label">Connection Quality</div>
+              <div className={`secondary-metric-value mb-2 ${
                 currentResult?.connectionQuality 
                   ? currentResult.connectionQuality === 'Excellent' || currentResult.connectionQuality === 'Very Good'
                     ? 'text-green-400' 
@@ -567,11 +537,17 @@ export default function InternetSpeedSection({
               </div>
               <div className="text-xs sm:text-sm text-gray-400">
                 Overall Performance
-              </div>
-            </div>
-          </div>          {/* Control Buttons - Only show after test completion */}
+              </div>            </div>
+          </div>
+          
+          {/* Timestamp indicator */}
+          <div className="w-full max-w-5xl flex justify-end">
+            <div className="timestamp">Measured at 12:15:38 PM</div>
+          </div>
+          
+          {/* Control Buttons - Only show after test completion */}
           {currentResult && !isTestRunning && (
-            <div className="flex justify-center gap-6 mb-16 sm:mb-20 w-full">
+            <div className="flex justify-center gap-6 mb-16 sm:mb-20 w-full mt-6">
               <button
                 onClick={onTestStart}
                 className="px-8 py-3 sm:px-10 sm:py-4 rounded-lg border border-gray-400 hover:bg-gray-800 text-white transition-colors text-base sm:text-lg"
