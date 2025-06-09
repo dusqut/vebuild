@@ -118,7 +118,8 @@ export default function Home() {
                       </a>
                     </div>
                   </div>
-                </li>                <li>
+                </li>                
+                <li>
                   <a href="https://beurolink.com/" target="_blank">BeuroLink (Ongoing)</a>                  <div className="website-preview-popup">
                     <button className="close-btn" title="Close preview">×</button>
                     <div className="preview-header">BeuroLink</div>
@@ -139,7 +140,30 @@ export default function Home() {
                     </div>
                   </div>
                 </li>
-                <li>                  <a href="https://digimind.pro/" target="_blank">DigiMind</a>                  <div className="website-preview-popup">
+                <li>
+                  <a href="https://jetsera.com/" target="_blank">Jetsera (Ongoing)</a>                  <div className="website-preview-popup">
+                    <button className="close-btn" title="Close preview">×</button>
+                    <div className="preview-header">Jetsera</div>
+                    <div className="preview-content">
+                      <div className="loading-message">Loading preview...</div>
+                      <iframe 
+                        src="https://jetsera.com/" 
+                        title="Jetsera Preview"
+                        loading="lazy"
+                        sandbox="allow-same-origin allow-scripts allow-forms"
+                        referrerPolicy="no-referrer-when-downgrade"
+                      />
+                    </div>
+                    <div className="preview-footer">
+                      <a href="https://jetsera.com/" target="_blank" className="visit-site-btn">
+                        Visit jetsera.com →
+                      </a>
+                    </div>
+                  </div>
+                </li>
+
+                <li>                  
+                  <a href="https://digimind.pro/" target="_blank">DigiMind</a>                  <div className="website-preview-popup">
                     <button className="close-btn" title="Close preview">×</button>
                     <div className="preview-header">DigiMind</div>
                     <div className="preview-content">
