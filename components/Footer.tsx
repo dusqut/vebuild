@@ -38,6 +38,7 @@ export default function Footer() {
               <li><Link href="/#projects">Testimonials</Link></li>
               <li><Link href="/about#team">Our Team</Link></li>
               <li><a href="https://speed.vebuild.com" target="_blank" rel="noopener noreferrer">Internet Speed</a></li>
+              <li><Link href="/blog">blog</Link></li>
             </ul>
           </div>
 

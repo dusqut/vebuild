@@ -3354,6 +3354,7 @@ body {
   padding: 150px 0 100px;
   background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
   text-align: center;
+  margin-top: 80px; /* Account for fixed navbar */
 }
 
 .blog-hero h1 {
@@ -3514,6 +3515,7 @@ body {
 .article-header {
   padding: 150px 0 50px;
   background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+  margin-top: 80px; /* Account for fixed navbar */
 }
 
 .breadcrumb {

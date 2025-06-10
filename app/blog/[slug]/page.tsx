@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import Navbar from '../../../components/Navbar';
+import Footer from '../../../components/Footer';
 
 // Sample blog post data (in production, this would come from a CMS)
 const blogPosts = {
@@ -82,19 +84,20 @@ export default function BlogPost({ params }: Props) {
   if (!post) {
     notFound();
   }
-
   return (
-    <article className="blog-post-page">
-      {/* Article Header */}
-      <header className="article-header">
-        <div className="container">
-          <nav className="breadcrumb">
-            <Link href="/">Home</Link>
-            <span>/</span>
-            <Link href="/blog">Blog</Link>
-            <span>/</span>
-            <span>{post.title}</span>
-          </nav>
+    <>
+      <Navbar />
+      <article className="blog-post-page">
+        {/* Article Header */}
+        <header className="article-header">
+          <div className="container">
+            <nav className="breadcrumb">
+              <Link href="/">Home</Link>
+              <span>/</span>
+              <Link href="/blog">Blog</Link>
+              <span>/</span>
+              <span>{post.title}</span>
+            </nav>
           
           <div className="article-meta">
             <span className="category">{post.category}</span>
@@ -210,9 +213,10 @@ export default function BlogPost({ params }: Props) {
                 "item": `https://vebuild.com/blog/${params.slug}`
               }
             ]
-          })
-        }}
+          })        }}
       />
+      <Footer />
     </article>
+    </>
   );
 }
