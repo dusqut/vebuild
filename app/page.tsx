@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import ErrorBoundary from '../components/ErrorBoundary';
 import Navbar from '../components/Navbar';
@@ -24,9 +24,28 @@ const serviceData = {
 
 export default function Home() {
   const [selectedService, setSelectedService] = useState<'design' | 'development' | 'innovation'>('design');
-  
+  const [isMounted, setIsMounted] = useState(false);
+    // Ensure client-side only execution to prevent hydration mismatch
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   // Initialize website preview functionality
   useWebsitePreview();
+
+  if (!isMounted) {
+    return (
+      <ErrorBoundary>
+        <div className="page">
+          <Navbar />
+          <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div>Loading...</div>
+          </div>
+        </div>
+      </ErrorBoundary>
+    );
+  }
+
   return (
     <ErrorBoundary>
       <div className="page">
@@ -41,8 +60,11 @@ export default function Home() {
               <div className="hero-divider"></div>
             </div>
           </div>
-        </div>        <div className="second">
-          <div className="second-container">            <ul>
+        </div>
+
+        <div className="second">
+          <div className="second-container">
+            <ul>
               <li 
                 id="design" 
                 className={selectedService === 'design' ? 'active' : ''}
@@ -66,19 +88,20 @@ export default function Home() {
               </li>
             </ul>
             <p id="content">{serviceData[selectedService]}</p>
-          </div>          <div id="canvas-container-details">
+          </div>
+          <div id="canvas-container-details">
             <InteractiveStatue key="interactive-statue" selectedService={selectedService} />
           </div>
-        </div>        
+        </div>
+        
         <div className="third" id="projects">
           <div className="third-container">
             <div className="third-content">
               <h1>Our Projects</h1>
-              <p>
-                Here are some of the projects we have worked on:
-              </p>              <ul>
+              <p>Here are some of the projects we have worked on:</p>              <ul>
                 <li>
-                  <a href="https://glenfallsrest.com/" target="_blank">Glen Falls Rest</a>                  <div className="website-preview-popup">
+                  <a href="https://glenfallsrest.com/" target="_blank">Glen Falls Rest</a>
+                  <div className="website-preview-popup">
                     <button className="close-btn" title="Close preview">×</button>
                     <div className="preview-header">Glen Falls Rest</div>
                     <div className="preview-content">
@@ -99,7 +122,8 @@ export default function Home() {
                   </div>
                 </li>
                 <li>
-                  <a href="https://thepremiumsupport.com/" target="_blank">The Premium Support</a>                  <div className="website-preview-popup">
+                  <a href="https://thepremiumsupport.com/" target="_blank">The Premium Support</a>
+                  <div className="website-preview-popup">
                     <button className="close-btn" title="Close preview">×</button>
                     <div className="preview-header">The Premium Support</div>
                     <div className="preview-content">
@@ -118,9 +142,10 @@ export default function Home() {
                       </a>
                     </div>
                   </div>
-                </li>                
+                </li>
                 <li>
-                  <a href="https://beurolink.com/" target="_blank">BeuroLink (Ongoing)</a>                  <div className="website-preview-popup">
+                  <a href="https://beurolink.com/" target="_blank">BeuroLink (Ongoing)</a>
+                  <div className="website-preview-popup">
                     <button className="close-btn" title="Close preview">×</button>
                     <div className="preview-header">BeuroLink</div>
                     <div className="preview-content">
@@ -141,7 +166,8 @@ export default function Home() {
                   </div>
                 </li>
                 <li>
-                  <a href="https://jetsera.com/" target="_blank">Jetsera (Ongoing)</a>                  <div className="website-preview-popup">
+                  <a href="https://jetsera.com/" target="_blank">Jetsera (Ongoing)</a>
+                  <div className="website-preview-popup">
                     <button className="close-btn" title="Close preview">×</button>
                     <div className="preview-header">Jetsera</div>
                     <div className="preview-content">
@@ -161,9 +187,9 @@ export default function Home() {
                     </div>
                   </div>
                 </li>
-
-                <li>                  
-                  <a href="https://digimind.pro/" target="_blank">DigiMind</a>                  <div className="website-preview-popup">
+                <li>
+                  <a href="https://digimind.pro/" target="_blank">DigiMind</a>
+                  <div className="website-preview-popup">
                     <button className="close-btn" title="Close preview">×</button>
                     <div className="preview-header">DigiMind</div>
                     <div className="preview-content">
@@ -183,7 +209,9 @@ export default function Home() {
                     </div>
                   </div>
                 </li>
-                <li>                  <a href="http://technoblueautomart.top/" target="_blank">TechnoBlue Automart</a>                  <div className="website-preview-popup">
+                <li>
+                  <a href="http://technoblueautomart.top/" target="_blank">TechnoBlue Automart</a>
+                  <div className="website-preview-popup">
                     <button className="close-btn" title="Close preview">×</button>
                     <div className="preview-header">TechnoBlue Automart</div>
                     <div className="preview-content">
@@ -207,7 +235,7 @@ export default function Home() {
               <div className="footer">
                 <p>Empowering businesses with innovative web solutions</p>
               </div>
-            </div>            
+            </div>
           </div>
         </div>
         <Footer />
