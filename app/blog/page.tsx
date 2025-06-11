@@ -32,25 +32,23 @@ const blogPosts = [
     category: 'Three.js',
     readTime: '8 min read',
     featured: true
-  },
-  {
+  },  {
     id: 2,
     title: 'React Performance Optimization: Best Practices for 2025',
     excerpt: 'Discover advanced techniques to optimize React applications for better user experience.',
     slug: 'react-performance-optimization-2025',
     publishDate: '2025-05-28',
     category: 'React',
-    readTime: '12 min read',
+    readTime: '22 min read',
     featured: false
-  },
-  {
+  },  {
     id: 3,
     title: 'WebGL vs Canvas: Choosing the Right Technology',
     excerpt: 'A comprehensive comparison to help you choose between WebGL and Canvas for your project.',
     slug: 'webgl-vs-canvas-choosing-right-technology',
     publishDate: '2025-05-25',
     category: 'WebGL',
-    readTime: '6 min read',
+    readTime: '28 min read',
     featured: false
   }
 ];
