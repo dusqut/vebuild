@@ -57,17 +57,17 @@ export default function Footer() {
               <p>
                 <span className="contact-label">Phone:</span>
                 <a href="tel:+94702047140">+94 (70) 20-47-140</a>
-              </p>
+              </p>              
               <div className="social-links">
-                <a href="#" aria-label="LinkedIn" className="social-link">
-                  <span>LinkedIn</span>
-                </a>
-                <a href="#" aria-label="GitHub" className="social-link">
-                  <span>GitHub</span>
-                </a>
-                <a href="#" aria-label="Twitter" className="social-link">
-                  <span>Twitter</span>
-                </a>
+                <Link href="https://www.linkedin.com/company/vebuild/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="social-link">
+                  <span>Linkedin</span>
+                </Link>
+                <Link href="http://instagram.com/vebuild_com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="social-link">
+                  <span>Instagram</span>
+                </Link>
+                <Link href="https://www.facebook.com/vebuild" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="social-link">
+                  <span>Facebook</span>
+                </Link>
               </div>
             </div>
           </div>
