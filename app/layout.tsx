@@ -12,7 +12,7 @@ const playfairDisplay = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL('https://vebuild.com'),
   title: {
-    default: "VeBuild | Modern Web Development Studio - Three.js & React Experts",
+    default: "VeBuild | Modern Web Development Studio",
     template: "%s | VeBuild"
   },
   description:
