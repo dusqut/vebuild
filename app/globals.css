@@ -973,7 +973,7 @@ header.show {
 .subtitle {
   font-family: "Josefin Sans", sans-serif;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.2);
   margin-top: 5px;
   letter-spacing: 2px;
   text-transform: uppercase;
