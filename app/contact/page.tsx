@@ -302,15 +302,6 @@ export default function ContactPage() {
                       <p>Ragama, Sri Lanka 11010</p>
                     </div>
                   </div>
-
-                  <div className="contact-method">
-                    <div className="contact-icon">💬</div>
-                    <div>
-                      <h4>Live Chat</h4>
-                      <p>Available 24/7</p>
-                      <p>Quick response guaranteed</p>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
