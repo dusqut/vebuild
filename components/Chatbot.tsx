@@ -16,8 +16,7 @@ const Chatbot: React.FC<ChatbotProps> = ({
   initialMessage = 'Hi! How can I assist you?',
   primaryColor = '#000000' 
 }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Array<{text: string, sender: 'user' | 'bot', timestamp: Date}>>([
+  const [isOpen, setIsOpen] = useState(false);  const [messages, setMessages] = useState<Array<{text: string, isHTML?: boolean, sender: 'user' | 'bot', timestamp: Date}>>([
     { text: initialMessage, sender: 'bot', timestamp: new Date() }
   ]);
   const [inputValue, setInputValue] = useState('');
@@ -43,13 +42,15 @@ const Chatbot: React.FC<ChatbotProps> = ({
     
     // Simulate bot thinking
     setIsTyping(true);
-    
-    // Simulate a response (replace this with your actual API call)
+      // Simulate a response (replace this with your actual API call)
     setTimeout(() => {
       // Initialize variables outside of conditionals to fix scope issues
       let botResponse = 'Thank you for your message. I\'ll redirect you to our contact page where our team can assist you further. Redirecting in 3 seconds...';
       let shouldRedirect = true;
       let redirectPath = '/contact';
+      
+      // Check if user is already on the contact page
+      const isOnContactPage = typeof window !== 'undefined' && window.location.pathname === '/contact';
       
       const lowerCaseInput = inputValue.toLowerCase();
       
@@ -74,17 +75,35 @@ const Chatbot: React.FC<ChatbotProps> = ({
         botResponse = 'I\'ll take you to our about page where you can learn more about our team and company. Redirecting in 3 seconds...';
         shouldRedirect = true;
         redirectPath = '/about';
-      }
-      // Check for contact-related queries
+      }      // Check for contact-related queries
       else if (lowerCaseInput.includes('contact') || 
           lowerCaseInput.includes('call') || 
           lowerCaseInput.includes('email') || 
           lowerCaseInput.includes('talk to') ||
           lowerCaseInput.includes('reach') ||
-          lowerCaseInput.includes('get in touch')) {
-        botResponse = 'I\'ll redirect you to our contact page where you can reach out to our team directly. Redirecting in 3 seconds...';
-        shouldRedirect = true;
-        redirectPath = '/contact';
+          lowerCaseInput.includes('get in touch')) {        // If already on contact page, show contact methods instead of redirecting
+        if (isOnContactPage) {
+          botResponse = '<div style="display:flex;flex-direction:column;gap:10px;font-size:14px;">' +
+                        '<p style="margin:0 0 10px 0;font-weight:500;">How would you like to contact us? Please choose one of the following options:</p>' +
+                        '<div>1. Fill out our <a href="#contact-form" style="color:#0066cc;text-decoration:underline;font-weight:500;">Contact Form</a> on this page</div>' +
+                        '<div>2. Email: <a href="mailto:projects@vebuild.com" style="color:#0066cc;text-decoration:underline;">projects@vebuild.com</a></div>' +
+                        '<div>3. Phone: <a href="tel:+94702047140" style="color:#0066cc;text-decoration:underline;">+94 (70) 204-7140</a></div>' +
+                        '<div>4. WhatsApp: <a href="https://wa.me/94702047140" target="_blank" style="color:#0066cc;text-decoration:underline;">+94 (70) 204-7140</a></div>' +
+                        '<div>5. Viber: <a href="viber://chat?number=%2B94702047140" style="color:#0066cc;text-decoration:underline;">+94 (70) 204-7140</a></div>' +
+                        '<div>6. WeChat: <a href="weixin://dl/chat?wxid_3nnmr8evqfd822" style="color:#0066cc;text-decoration:underline;">wxid_3nnmr8evqfd822</a></div>' +
+                        '</div>';
+          shouldRedirect = false;
+          // Set isHTML flag to true for this response
+          setMessages(prev => [...prev, { text: botResponse, sender: 'bot', isHTML: true, timestamp: new Date() }]);
+          setIsTyping(false);
+          
+          // Skip the standard bot response addition as we've already added it with HTML support
+          return;
+        } else {
+          botResponse = 'I\'ll redirect you to our contact page where you can reach out to our team directly. Redirecting in 3 seconds...';
+          shouldRedirect = true;
+          redirectPath = '/contact';
+        }
       }
       // Check for services-related queries
       else if (lowerCaseInput.includes('services') || 
@@ -108,16 +127,21 @@ const Chatbot: React.FC<ChatbotProps> = ({
         botResponse = 'Our pricing starts at $2,500 for basic websites and varies based on complexity. I\'ll redirect you to our contact page for a custom quote. Redirecting in 3 seconds...';
         shouldRedirect = true;
         redirectPath = '/contact';
-      }
-      // Handle timeline queries
+      }      // Handle timeline queries
       else if (lowerCaseInput.includes('time') || 
                lowerCaseInput.includes('timeline') || 
                lowerCaseInput.includes('long') ||
                lowerCaseInput.includes('schedule') ||
                lowerCaseInput.includes('deadline')) {
-        botResponse = 'Our typical projects take 4-12 weeks from start to finish, depending on complexity and project requirements. I\'ll redirect you to our contact page to discuss your timeline needs. Redirecting in 3 seconds...';
-        shouldRedirect = true;
-        redirectPath = '/contact';
+        // If already on contact page, provide FAQ info directly
+        if (isOnContactPage) {
+          botResponse = 'Project timelines vary based on complexity, but most websites take 4-8 weeks from start to launch. You can discuss your specific timeline needs with our team using the form on this page.';
+          shouldRedirect = false;
+        } else {
+          botResponse = 'Project timelines vary based on complexity, but most websites take 4-8 weeks from start to launch. I\'ll redirect you to our contact page to discuss your specific timeline needs. Redirecting in 3 seconds...';
+          shouldRedirect = true;
+          redirectPath = '/contact';
+        }
       }
       // Handle quote requests directly
       else if (lowerCaseInput.includes('quote') || 
@@ -126,13 +150,35 @@ const Chatbot: React.FC<ChatbotProps> = ({
                lowerCaseInput.includes('consultation')) {
         botResponse = 'I\'ll redirect you to our contact page where you can request a detailed quote. Redirecting in 3 seconds...';
         shouldRedirect = true;
-        redirectPath = '/contact';
-      }
+        redirectPath = '/contact';      }
+      
       // For all other queries, redirect to contact page (default case)
       else {
-        botResponse = 'Thank you for your message. I\'ll redirect you to our contact page where our team can assist you with your specific needs. Redirecting in 3 seconds...';
-        shouldRedirect = true;
-        redirectPath = '/contact';
+        // If already on contact page and query is not about "about" or "services", show contact methods
+        if (isOnContactPage && 
+            !lowerCaseInput.includes('about') && 
+            !lowerCaseInput.includes('services')) {
+          botResponse = '<div style="display:flex;flex-direction:column;gap:10px;font-size:14px;">' +
+                        '<p style="margin:0 0 10px 0;font-weight:500;">How would you like to contact us? Please choose one of the following options:</p>' +
+                        '<div>1. Fill out our <a href="#contact-form" style="color:#0066cc;text-decoration:underline;font-weight:500;">Contact Form</a> on this page</div>' +
+                        '<div>2. Email: <a href="mailto:projects@vebuild.com" style="color:#0066cc;text-decoration:underline;">projects@vebuild.com</a></div>' +
+                        '<div>3. Phone: <a href="tel:+94702047140" style="color:#0066cc;text-decoration:underline;">+94 (70) 204-7140</a></div>' +
+                        '<div>4. WhatsApp: <a href="https://wa.me/94702047140" target="_blank" style="color:#0066cc;text-decoration:underline;">+94 (70) 204-7140</a></div>' +
+                        '<div>5. Viber: <a href="viber://chat?number=%2B94702047140" style="color:#0066cc;text-decoration:underline;">+94 (70) 204-7140</a></div>' +
+                        '<div>6. WeChat: <a href="weixin://dl/chat?wxid_3nnmr8evqfd822" style="color:#0066cc;text-decoration:underline;">wxid_3nnmr8evqfd822</a></div>' +
+                        '</div>';
+          shouldRedirect = false;
+          // Set isHTML flag to true for this response
+          setMessages(prev => [...prev, { text: botResponse, sender: 'bot', isHTML: true, timestamp: new Date() }]);
+          setIsTyping(false);
+          
+          // Skip the standard bot response addition as we've already added it with HTML support
+          return;
+        } else {
+          botResponse = 'Thank you for your message. I\'ll redirect you to our contact page where our team can assist you with your specific needs. Redirecting in 3 seconds...';
+          shouldRedirect = true;
+          redirectPath = '/contact';
+        }
       }
       
       // Add bot response
@@ -271,11 +317,14 @@ const Chatbot: React.FC<ChatbotProps> = ({
       color: 'white',
       borderRadius: '18px',
       borderBottomRightRadius: '5px',
-    },
-    messageText: {
+    },    messageText: {
       marginBottom: '2px',
       lineHeight: 1.4,
       fontSize: '14px',
+      whiteSpace: 'pre-line', // This allows \n to create line breaks
+    },
+    messageContentHTML: {
+      width: '100%',
     },
     messageTime: {
       textAlign: 'right',
@@ -413,12 +462,14 @@ const Chatbot: React.FC<ChatbotProps> = ({
                   <div style={styles.avatar}>
                     <img src="/favicon.ico" alt="Bot" style={styles.avatarImg} />
                   </div>
-                )}
-                <div style={{
+                )}                <div style={{
                   ...styles.messageContent,
                   ...(msg.sender === 'user' ? styles.messageContentUser : {})
                 }}>
-                  <div style={styles.messageText}>{msg.text}</div>
+                  <div 
+                    style={styles.messageText}
+                    {...(msg.isHTML ? { dangerouslySetInnerHTML: { __html: msg.text } } : { children: msg.text })}
+                  />
                   <div style={{
                     ...styles.messageTime,
                     ...(msg.sender === 'user' ? styles.messageTimeUser : {})
