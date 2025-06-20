@@ -12,7 +12,7 @@ export default function AboutPageClient() {
     {
       name: "Ravindu Dushmantha",
       role: "Lead Full-Stack Developer and Sales Manager",
-      bio: "Specializes in React, Node.js, and cloud architecture. 8+ years of experience building scalable web applications.",
+      bio: "Specializes in React, Node.js, and cloud architecture. 4+ years of experience building scalable web applications.",
       image: "/team/ravindu.webp",
       skills: ["React", "Node.js", "AWS", "TypeScript","Client Relations"]
     },
@@ -39,10 +39,10 @@ export default function AboutPageClient() {
     },
     {
       name: "Nuwan Chathuranga",
-      role: "Front End Engineer",
+      role: "Front End & Mobile App Engineer",
       bio: "Frontend specialist focused on creating responsive and interactive user interfaces. Expert in modern JavaScript frameworks and mobile-first design.",
       image: "/team/nuwan.webp",
-      skills: ["React", "TypeScript", "CSS/SCSS", "Responsive Design"]
+      skills: ["React", "React Native", "CSS/SCSS", "Responsive Design", "Flutter"]
     },
     
   ];
@@ -95,7 +95,7 @@ export default function AboutPageClient() {
           >
             <h1 className="hero-title">VeBuild ~ Next Level Web</h1>
             <p className="hero-subtitle">
-              Transforming ideas into exceptional digital experiences since 2019
+              Transforming ideas into exceptional digital experiences since 2023
             </p>
           </motion.div>
           
@@ -133,7 +133,7 @@ export default function AboutPageClient() {
             >
               <h2 className="section-title">Our Story</h2>
               <p className="story-text">
-                Founded in 2022, VeBuild emerged from a simple belief: every business deserves 
+                Founded in 2023, VeBuild emerged from a simple belief: every business deserves 
                 a powerful digital presence that drives real results. What started as a small team 
                 of passionate developers has grown into a full-service web development agency 
                 trusted by businesses worldwide.
