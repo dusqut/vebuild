@@ -10,7 +10,7 @@ export default function AboutPageClient() {
 
   const teamMembers = [
     {
-      name: "Ravindu De Zoysa",
+      name: "Ravindu Dushmantha",
       role: "Lead Full-Stack Developer and Sales Manager",
       bio: "Specializes in React, Node.js, and cloud architecture. 8+ years of experience building scalable web applications.",
       image: "/team/ravindu.webp",
@@ -150,10 +150,13 @@ export default function AboutPageClient() {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               className="story-image"
-            >
-              <div className="story-image-placeholder">
-                <span>🚀</span>
-                <p>Building the future of web development</p>
+            >              <div className="story-image">
+                <img 
+                  src="/services.webp" 
+                  alt="Our services" 
+                  style={styles.fullWidthImage}
+                  loading="lazy"
+                />
               </div>
             </motion.div>
           </div>
@@ -619,3 +622,14 @@ export default function AboutPageClient() {
     </div>
   );
 }
+
+// Styling for the services image
+const styles = {
+  fullWidthImage: {
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover' as 'cover',
+    borderRadius: '8px',
+    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)',
+  }
+};
