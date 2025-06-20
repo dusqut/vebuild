@@ -45,7 +45,7 @@ const Chatbot: React.FC<ChatbotProps> = ({
       // Simulate a response (replace this with your actual API call)
     setTimeout(() => {
       // Initialize variables outside of conditionals to fix scope issues
-      let botResponse = 'Thank you for your message. I\'ll redirect you to our contact page where our team can assist you further. Redirecting in 3 seconds...';
+      let botResponse = 'I\'ll redirect you to our contact page where our team can assist you further. Redirecting in 3 seconds...';
       let shouldRedirect = true;
       let redirectPath = '/contact';
       
@@ -175,7 +175,7 @@ const Chatbot: React.FC<ChatbotProps> = ({
           // Skip the standard bot response addition as we've already added it with HTML support
           return;
         } else {
-          botResponse = 'Thank you for your message. I\'ll redirect you to our contact page where our team can assist you with your specific needs. Redirecting in 3 seconds...';
+          botResponse = 'I\'ll redirect you to our contact page where our team can assist you with your specific needs. Redirecting in 3 seconds...';
           shouldRedirect = true;
           redirectPath = '/contact';
         }
@@ -218,14 +218,14 @@ const Chatbot: React.FC<ChatbotProps> = ({
       boxShadow: '0 5px 15px rgba(0, 0, 0, 0.2)',
       zIndex: 9999,
       transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-    },
+    },    
     chatWindow: {
       position: 'fixed',
       bottom: '100px',
       right: '30px',
       width: '350px',
       height: '500px',
-      backgroundColor: '#fff',
+      backgroundColor: '#f8f8f8',
       borderRadius: '15px',
       boxShadow: '0 10px 30px rgba(0, 0, 0, 0.2)',
       display: 'flex',
@@ -305,9 +305,8 @@ const Chatbot: React.FC<ChatbotProps> = ({
     avatarImg: {
       width: '100%',
       height: 'auto',
-    },
-    messageContent: {
-      backgroundColor: '#f1f1f1',
+    },    messageContent: {
+      backgroundColor: '#f0f0f0',
       padding: '12px 15px',
       borderRadius: '18px',
       borderBottomLeftRadius: '5px',
@@ -333,19 +332,19 @@ const Chatbot: React.FC<ChatbotProps> = ({
     },
     messageTimeUser: {
       color: '#ccc',
-    },
-    chatInputContainer: {
+    },    chatInputContainer: {
       padding: '15px',
-      borderTop: '1px solid #eee',
+      borderTop: '1px solid #e8e8e8',
       display: 'flex',
-    },
-    chatInput: {
+      backgroundColor: '#f8f8f8',
+    },    chatInput: {
       flexGrow: 1,
       border: '1px solid #ddd',
       borderRadius: '20px',
       padding: '10px 15px',
       fontSize: '14px',
       outline: 'none',
+      backgroundColor: '#ffffff',
     },
     sendButton: {
       width: '40px',
@@ -363,10 +362,9 @@ const Chatbot: React.FC<ChatbotProps> = ({
     sendButtonDisabled: {
       backgroundColor: '#ccc',
       cursor: 'not-allowed',
-    },
-    typingIndicator: {
+    },    typingIndicator: {
       padding: '15px',
-      backgroundColor: '#f1f1f1',
+      backgroundColor: '#f0f0f0',
       borderRadius: '18px',
       borderBottomLeftRadius: '5px',
       display: 'flex',

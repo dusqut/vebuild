@@ -9,7 +9,8 @@ A modern, interactive chatbot has been added to the VeBuild website that can ans
 - **Visual Feedback**: Shows a spinner overlay during redirection
 - **Responsive Design**: Works well on both desktop and mobile devices
 - **Professional Greeting**: Responds professionally to simple greetings without redirecting
-- **Interactive Contact Methods**: Provides clickable links for email, phone, WhatsApp, Viber, and contact form
+- **Interactive Contact Methods**: Provides clickable links for email, phone, WhatsApp, Viber, and WeChat
+- **Soft Color Scheme**: Uses an off-white (#f8f8f8) background for a more comfortable user experience
 
 ## Redirection Logic
 The chatbot analyzes user queries and redirects to specific pages:
