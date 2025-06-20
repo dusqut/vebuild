@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display } from "next/font/google";
 import "./globals.css";
+import dynamic from 'next/dynamic';
 
 const playfairDisplay = Playfair_Display({
   variable: "--font-playfair",
@@ -8,6 +9,12 @@ const playfairDisplay = Playfair_Display({
   style: ['normal', 'italic'],
   weight: ['400', '700']
 });
+
+// Dynamically import the Chatbot component to avoid SSR issues
+const ChatbotWithNoSSR = dynamic(
+  () => import('../components/Chatbot'),
+  { ssr: false }
+);
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://vebuild.com'),
@@ -254,10 +261,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             height="0" 
             width="0" 
             style={{display: 'none', visibility: 'hidden'}}
-          />
-        </noscript>
+          />        </noscript>
         {/* End Google Tag Manager (noscript) */}
-        {children}
+        {children}        {/* Chatbot component */}
+        <ChatbotWithNoSSR initialMessage="Hello! 👋 I'm VeBuild's virtual assistant. How can I help you today?" primaryColor="#0f0f0f" />
       </body>
     </html>
   );
