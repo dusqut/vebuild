@@ -52,6 +52,7 @@ export default function Footer() {
               </p>
               <p>
                 <span className="contact-label">WhatsApp:</span>
+                <a href="https://wa.me/94702047140">+94 (70) 20-47-140</a>
                 <a href="https://wa.me/31687269540">+31 (6) 872-69-540</a>
               </p>
               <p>

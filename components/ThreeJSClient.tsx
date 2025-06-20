@@ -5,6 +5,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useGLTF, ContactShadows } from '@react-three/drei';
 import { Group, Vector3, Color, MeshPhongMaterial } from 'three';
 import * as TWEEN from '@tweenjs/tween.js';
+import WebGLErrorBoundary from './WebGLErrorBoundary';
 
 // Initialize Draco decoder path and preload model
 if (typeof window !== 'undefined') {
@@ -327,25 +328,45 @@ export default function ThreeJSClient() {
         pointerEvents: isVisible ? 'auto' : 'none',
         transition: 'opacity 0.5s ease'
       }}>
-        <Canvas 
-          className="webgl"
-          camera={{ position: [0, 2, 12], fov: 35 }} // Updated initial camera position
-          shadows
-          dpr={[1, 2]}
-          performance={{ min: 0.5 }}
-          gl={{ 
-            antialias: true,
-            alpha: false, // Changed to false for darker background
-            preserveDrawingBuffer: true,
-            outputColorSpace: 'srgb',
-            powerPreference: 'high-performance',
-            stencil: false,
-            depth: true
-          }}
-          scene={{ background: new Color('#000000') }} // Set scene background to black
+        <WebGLErrorBoundary
+          fallback={
+            <div className="webgl-error">
+              <div className="webgl-error-content">
+                <h2>3D Visualization Unavailable</h2>
+                <p>We couldn't initialize the 3D content because WebGL is not available on your device.</p>
+                <p>You can still explore our website without the 3D effects.</p>
+              </div>
+            </div>
+          }
         >
-          <Scene selectedService={selectedService} onIntroComplete={() => setIntroComplete(true)} />
-        </Canvas>        {/* Header - updated for web development */}
+          <Canvas 
+            className="webgl"
+            camera={{ position: [0, 2, 12], fov: 35 }} // Updated initial camera position
+            shadows
+            dpr={[1, 2]}
+            performance={{ min: 0.5 }}
+            gl={{ 
+              antialias: true,
+              alpha: false, // Changed to false for darker background
+              preserveDrawingBuffer: true,
+              outputColorSpace: 'srgb',
+              powerPreference: 'high-performance',
+              stencil: false,
+              depth: true,
+              failIfMajorPerformanceCaveat: false // Allow WebGL to run in software mode if hardware acceleration isn't available
+            }}
+            scene={{ background: new Color('#000000') }} // Set scene background to black
+            onCreated={({ gl }) => {
+              // Additional WebGL context setup
+              if (gl.getContextAttributes) {
+                console.log('WebGL context attributes:', gl.getContextAttributes());
+              }
+            }}
+          >
+            <Scene selectedService={selectedService} onIntroComplete={() => setIntroComplete(true)} />
+          </Canvas>
+        </WebGLErrorBoundary>
+        {/* Header - updated for web development */}
         <header className={introComplete ? 'show' : ''}>
           <div className="subtitle">Innovation through code</div>
         </header>

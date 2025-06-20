@@ -24,9 +24,25 @@ export default class ErrorBoundary extends React.Component<
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
     return { hasError: true, error }
   }
-
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     console.error('ErrorBoundary caught an error:', error, errorInfo)
+    
+    // Check if this is a WebGL-related error
+    const errorMessage = error.message?.toLowerCase() || '';
+    const errorStack = error.stack?.toLowerCase() || '';
+    const isWebGLError = 
+      errorMessage.includes('webgl') || 
+      errorMessage.includes('context') || 
+      errorStack.includes('webgl') ||
+      errorMessage.includes('canvas') && errorMessage.includes('error');
+    
+    // Set a specific error message for WebGL errors
+    if (isWebGLError) {
+      this.setState({ 
+        hasError: true, 
+        error: new Error('Error creating WebGL context.') 
+      });
+    }
   }
 
   resetError = () => {

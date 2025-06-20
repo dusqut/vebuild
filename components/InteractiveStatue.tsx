@@ -5,6 +5,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useGLTF, ContactShadows } from '@react-three/drei';
 import { MeshPhongMaterial, Vector3, Color } from 'three';
 import * as TWEEN from '@tweenjs/tween.js';
+import WebGLErrorBoundary from './WebGLErrorBoundary';
 
 // Camera Animation Hook
 function CameraAnimator({ targetPosition, targetRotation }: { 
@@ -216,29 +217,41 @@ export default function InteractiveStatue({ selectedService }: { selectedService
       zIndex: 1 // Behind the text content (z-index: 2)
     }}>
       
-      <Canvas
-        camera={{ 
-          position: cameraPosition, 
-          fov: 35,
-          near: 0.1,
-          far: 1000 
-        }}
-        className="interactive-canvas"        style={{ 
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%', 
-          height: '100%', 
-          display: 'block',
-          pointerEvents: 'auto' // Allow interaction with the statue
-        }}
-        gl={{ 
-          antialias: true, 
-          alpha: false,
-          preserveDrawingBuffer: true,
-          outputColorSpace: 'srgb',
-          powerPreference: 'high-performance'
-        }}        onCreated={(state) => {
+      <WebGLErrorBoundary
+        fallback={
+          <div className="webgl-error" style={{ height: '100%' }}>
+            <div className="webgl-error-content">
+              <h2>Interactive View Unavailable</h2>
+              <p>Your browser doesn't support WebGL, which is needed for this interactive view.</p>
+            </div>
+          </div>
+        }
+      >
+        <Canvas
+          camera={{ 
+            position: cameraPosition, 
+            fov: 35,
+            near: 0.1,
+            far: 1000 
+          }}
+          className="interactive-canvas"        
+          style={{ 
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%', 
+            height: '100%', 
+            display: 'block',
+            pointerEvents: 'auto' // Allow interaction with the statue
+          }}
+          gl={{ 
+            antialias: true, 
+            alpha: false,
+            preserveDrawingBuffer: true,
+            outputColorSpace: 'srgb',
+            powerPreference: 'high-performance',
+            failIfMajorPerformanceCaveat: false // Allow WebGL to run in software mode if hardware acceleration isn't available
+          }}onCreated={(state) => {
           console.log('InteractiveStatue Canvas created successfully');
           console.log('Canvas state:', state);
           setIsLoading(false);
@@ -259,6 +272,7 @@ export default function InteractiveStatue({ selectedService }: { selectedService
             color="#000000"
           />        </Suspense>
       </Canvas>
+      </WebGLErrorBoundary>
       
       {isLoading && (
         <div style={{
