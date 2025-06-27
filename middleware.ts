@@ -1,29 +1,36 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 export function middleware(request: NextRequest) {
-  const { pathname, protocol } = request.nextUrl;
+  const { pathname } = request.nextUrl;
   const hostname = request.headers.get('host') || '';
 
-  // Check if this is the speed subdomain
-  if (hostname.startsWith('speed.')) {
-    // If accessing speed subdomain, serve the speed test app
-    if (pathname === '/') {
-      // Rewrite root path to speed test
-      return NextResponse.rewrite(new URL('/speed-app', request.url));
+  // Extract the base domain to handle local and production environments
+  const baseDomain = hostname.replace(/^qr\.|^speed\.|^www\./, '');
+
+  // QR subdomain routing
+  if (hostname.startsWith('qr.')) {
+    if (pathname.startsWith('/qr-generator')) {
+        return NextResponse.rewrite(new URL(pathname, request.url));
     }
-    
-    // For other paths on speed subdomain, also rewrite to speed-app
-    if (!pathname.startsWith('/speed-app') && !pathname.startsWith('/_next') && !pathname.startsWith('/api')) {
-      return NextResponse.rewrite(new URL(`/speed-app${pathname}`, request.url));
-    }
+    return NextResponse.rewrite(new URL(`/qr-generator${pathname}`, request.url));
   }
 
-  // For main domain, continue as normal but block /speed path
-  if (pathname.startsWith('/speed') && !hostname.startsWith('speed.')) {
-    // Redirect /speed to speed subdomain
-    const speedUrl = new URL(request.url);
-    speedUrl.hostname = `speed.${hostname}`;
-    speedUrl.pathname = '/';
+  // Speed test subdomain routing
+  if (hostname.startsWith('speed.')) {
+    if (pathname.startsWith('/speed-app')) {
+        return NextResponse.rewrite(new URL(pathname, request.url));
+    }
+    return NextResponse.rewrite(new URL(`/speed-app${pathname}`, request.url));
+  }
+
+  // Redirects from main domain to subdomains
+  if (!hostname.startsWith('qr.') && pathname.startsWith('/qr-generator')) {
+    const qrUrl = new URL('/', `https://${'qr.' + baseDomain}`);
+    return NextResponse.redirect(qrUrl);
+  }
+
+  if (!hostname.startsWith('speed.') && pathname.startsWith('/speed-app')) {
+    const speedUrl = new URL('/', `https://${'speed.' + baseDomain}`);
     return NextResponse.redirect(speedUrl);
   }
 
