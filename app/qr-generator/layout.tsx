@@ -1,4 +1,4 @@
-import Navbar from '../../components/Navbar';
+import QRNavbar from '../../components/QRNavbar';
 import Footer from '../../components/Footer';
 
 export default function QrGeneratorLayout({
@@ -8,7 +8,7 @@ export default function QrGeneratorLayout({
 }) {
     return (
         <div className="page">
-            <Navbar />
+            <QRNavbar />
             {children}
             <Footer />
         </div>

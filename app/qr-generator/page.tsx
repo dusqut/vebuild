@@ -35,9 +35,9 @@ const QRCodeGenerator = () => {
   const handleCountryCodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const code = e.target.value.replace(/[^0-9]/g, '');
     setCountryCode(code);
-    const country = countryCodeLookup.byCallingCode(code);
-    if (country && country.iso2) {
-      setCountryIso(country.iso2);
+    const countries = countryCodeLookup.byCallingCode(code);
+    if (countries && countries.length > 0 && countries[0].iso2) {
+      setCountryIso(countries[0].iso2);
     } else {
       setCountryIso('');
     }
@@ -127,12 +127,12 @@ END:VCARD`;
   };
 
   return (
-    <div style={{ padding: isMobile ? '4rem 1rem 2rem 1rem' : '6rem 2rem 2rem 2rem', maxWidth: '1000px', margin: 'auto', color: 'white' }}>
-      <h1 style={{ textAlign: 'center', marginBottom: '2rem' }}>QR Code Business Profile Generator</h1>
-      <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '2rem' }}>
+    <div style={{ padding: isMobile ? '6rem 1rem 2rem 1rem' : '6rem 2rem 2rem 2rem', maxWidth: '1000px', margin: 'auto', color: 'white' }}>
+      <h1 style={{ textAlign: 'center', marginBottom: '2rem', fontSize: isMobile ? '2.0rem' : '2.2rem', fontWeight: 'bold' }}>QR Code Business Profile Generator</h1>
+      <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: '2rem' }}>
         
         {/* Form Section */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', flex: 1 }}>
           <h2 style={{ marginBottom: '0.5rem' }}>Enter Your Details</h2>
           <input type="text" placeholder="Full Name" value={name} onChange={(e) => setName(e.target.value)} style={inputStyle} />
           <input type="text" placeholder="Position / Title" value={position} onChange={(e) => setPosition(e.target.value)} style={inputStyle} />
@@ -189,7 +189,7 @@ END:VCARD`;
         </div>
 
         {/* QR Code Section */}
-        <div style={{ marginTop: isMobile ? '2rem' : '0' }}>
+        <div style={{ marginTop: isMobile ? '2rem' : '0', flex: 1 }}>
           <h2 style={{ marginBottom: '1rem' }}>Your QR Code</h2>
           <div ref={qrRef} style={{ background: 'white', color: 'black', border: '1px solid #ccc', padding: '1rem', minHeight: isMobile ? 'auto' : '250px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', borderRadius: '8px' }}>
             {qrCodeValue ? (
