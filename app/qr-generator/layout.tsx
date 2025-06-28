@@ -1,5 +1,5 @@
 import QRNavbar from '../../components/QRNavbar';
-import Footer from '../../components/Footer';
+import QRFooter from '../../components/QRFooter';
 
 export default function QrGeneratorLayout({
     children,
@@ -10,7 +10,7 @@ export default function QrGeneratorLayout({
         <div className="page">
             <QRNavbar />
             {children}
-            <Footer />
+            <QRFooter />
         </div>
     );
 }
