@@ -66,13 +66,32 @@ END:VCARD`;
     return vCard;
   };
 
-  const handleGenerate = () => {
+  const handleGenerate = async () => {
     if (!recaptchaToken) {
       alert('Please complete the reCAPTCHA challenge.');
       return;
     }
-    const vCardData = generateVCard();
-    setQrCodeValue(vCardData);
+
+    try {
+      const response = await fetch('/api/validate-recaptcha', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ token: recaptchaToken }),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        const vCardData = generateVCard();
+        setQrCodeValue(vCardData);
+      } else {
+        alert(`reCAPTCHA validation failed: ${data.message || 'Unknown error'}`);
+      }
+    } catch (error) {
+      alert('An error occurred while validating reCAPTCHA.');
+    }
   };
 
   const handleDownload = () => {
@@ -123,7 +142,7 @@ END:VCARD`;
           </div>
           <div style={{ marginTop: '1.5rem' }}>
             <ReCAPTCHA
-              sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" // This is a public test key. Replace with your actual site key.
+              sitekey="6LexxXArAAAAAH9tH9Wlzcj2CC0giST7JJS6KqGF"
               onChange={(token) => setRecaptchaToken(token)}
               theme="dark"
             />
