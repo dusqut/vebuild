@@ -15,6 +15,7 @@ const QRCodeGenerator = () => {
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [website, setWebsite] = useState('');
+  const [linkedin, setLinkedin] = useState('');
   const [address, setAddress] = useState('');
   const [qrCodeValue, setQrCodeValue] = useState('');
   const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
@@ -78,6 +79,7 @@ TITLE:${position}
 TEL;TYPE=WORK,VOICE:${fullPhone}
 EMAIL:${email}
 URL:${website}
+URL;TYPE=LinkedIn:${linkedin}
 ADR;TYPE=WORK:;;${address}
 END:VCARD`;
     return vCard;
@@ -174,6 +176,7 @@ END:VCARD`;
 
           <input type="email" placeholder="Email Address" value={email} onChange={(e) => setEmail(e.target.value)} style={inputStyle} />
           <input type="url" placeholder="Website URL" value={website} onChange={(e) => setWebsite(e.target.value)} style={inputStyle} />
+          <input type="url" placeholder="LinkedIn Profile URL" value={linkedin} onChange={(e) => setLinkedin(e.target.value)} style={inputStyle} />
           <textarea placeholder="Full Address" value={address} onChange={(e) => setAddress(e.target.value)} style={{ ...inputStyle, minHeight: '80px' }} />
           
           <div style={{ marginTop: '1rem' }}>
@@ -204,6 +207,12 @@ END:VCARD`;
             )}
           </div>
         </div>
+      </div>
+
+      {/* Feedback Section */}
+      <div style={{ textAlign: 'center', marginTop: '4rem', padding: '1rem', borderTop: '1px solid #444' }}>
+        <p style={{ marginBottom: '0.5rem' }}>Have feedback or suggestions to improve this tool?</p>
+        <p>We'd love to hear from you! Email us at <a href="mailto:projects@vebuild.com" style={{ color: '#00aaff', textDecoration: 'underline' }}>projects@vebuild.com</a>.</p>
       </div>
     </div>
   );
