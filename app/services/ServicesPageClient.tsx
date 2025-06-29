@@ -182,7 +182,8 @@ const ServicesPageClient = () => {
     <div className="services-page">
       <Navbar />
       
-      {/* Hero Section */}      <section className="services-hero">
+      {/* Hero Section */}      
+      <section className="services-hero">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-8">
             <motion.div 
@@ -389,7 +390,8 @@ const ServicesPageClient = () => {
                     </div>
                   </div>
                 </div>
-              </div>              <div className="mt-8">
+              </div>              
+              <div className="mt-8">
                 <Link 
                   href="/contact"
                   className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 px-6 rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 text-center block"
@@ -403,13 +405,17 @@ const ServicesPageClient = () => {
       )}
 
       {/* Process Section */}
-      <section className="py-20 bg-gradient-to-r from-gray-800 to-gray-900 text-white">
+      <section className="py-10 bg-gradient-to-r from-gray-800 to-gray-900 text-white">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-black/30 pointer-events-none"></div>
         <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
+          <div className="text-center mb-20">
             <h2 className="text-4xl font-bold mb-4">Our Process</h2>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              A proven methodology that ensures successful project delivery
-            </p>
+            <div className="flex justify-center">
+              <p className="text-xl text-gray-300 text-center max-w-2xl">
+                A proven methodology that ensures successful project delivery
+              </p>
+            </div>
+            <div className="h-10"></div>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -422,11 +428,11 @@ const ServicesPageClient = () => {
                 transition={{ duration: 0.6, delay: index * 0.2 }}
               >
                 <div className="relative mb-6">
-                  <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-2xl font-bold mx-auto">
+                  <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-xl font-bold mx-auto">
                     {step.step}
                   </div>
                   {index < processSteps.length - 1 && (
-                    <div className="hidden lg:block absolute top-10 left-full w-full h-0.5 bg-gray-600"></div>
+                    <div className="hidden lg:block absolute top-8 left-full w-full h-0.5 bg-gray-600"></div>
                   )}
                 </div>
                 <h3 className="text-xl font-bold mb-3">{step.title}</h3>
@@ -439,20 +445,23 @@ const ServicesPageClient = () => {
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-20">
+      <section className="py-10">
         <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-800 mb-4">Why Choose VeBuild?</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              We deliver exceptional results through expertise, dedication, and innovation
-            </p>
+          <div className="text-center mb-20">
+            <h2 className="text-4xl font-bold text-gray-100 mb-4">Why Choose VeBuild?</h2>
+            <div className="flex justify-center">
+              <p className="text-xl text-gray-300 text-center max-w-2xl">
+                We deliver exceptional results through expertise, dedication, and innovation
+              </p>
+            </div>
+            <div className="h-10"></div>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {whyChooseUs.map((item, index) => (
               <motion.div
                 key={index}
-                className="text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+                className="text-center p-6 bg-white/80 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
@@ -468,8 +477,10 @@ const ServicesPageClient = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-blue-600 to-purple-700 text-white">
-        <div className="container mx-auto px-6 text-center">
+      <section className="relative py-20 bg-gradient-to-r from-blue-600 to-purple-700 text-white overflow-hidden">
+        {/* Fade overlays for left and right sides */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-transparent to-black/30 pointer-events-none"></div>
+        <div className="container mx-auto px-6 text-center relative z-10">
           <motion.h2 
             className="text-4xl font-bold mb-6"
             initial={{ opacity: 0, y: 30 }}
@@ -478,14 +489,17 @@ const ServicesPageClient = () => {
           >
             Ready to Start Your Project?
           </motion.h2>
-          <motion.p 
-            className="text-xl mb-8 max-w-2xl mx-auto"
+          <motion.div
+            className="flex justify-center mb-8"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            Let's discuss your ideas and create something amazing together
-          </motion.p>
+            <p className="text-xl max-w-2xl text-center text-gray-200">
+              Let's discuss your ideas and create something amazing together
+            </p>
+          </motion.div>
+          <div className="h-10"></div>
           <motion.div 
             className="flex flex-col sm:flex-row gap-4 justify-center"
             initial={{ opacity: 0, y: 30 }}
@@ -494,9 +508,12 @@ const ServicesPageClient = () => {
           >
             <Link 
               href="/contact"
-              className="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-all duration-300 inline-flex items-center justify-center"
+              className="group relative bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-2xl font-bold text-xl sm:text-2xl hover:from-purple-600 hover:to-blue-500 transition-all duration-500 inline-flex items-center justify-center shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform hover:-translate-y-2 border-2 border-white/20 hover:border-white/40"
+              style={{ padding: "0.75em 1.5em" }}
             >
-              Get Free Quote <FaArrowRight className="ml-2" />
+              <span className="relative z-10 text-white">Get Free Quote</span>
+              <FaArrowRight className="ml-4 text-white group-hover:translate-x-1 transition-transform duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-white/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             </Link>
           </motion.div>
         </div>

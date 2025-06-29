@@ -70,7 +70,7 @@ const QRCodeGenerator = () => {
 
   const generateVCard = () => {
     const fullPhone = `+${countryCode}${phone}`.replace(/[^0-9+]/g, '');
-    const vCard = `BEGIN:VCARD
+    let vCard = `BEGIN:VCARD
 VERSION:3.0
 N:${name};;;
 FN:${name}
@@ -78,10 +78,11 @@ ORG:${company}
 TITLE:${position}
 TEL;TYPE=WORK,VOICE:${fullPhone}
 EMAIL:${email}
-URL:${website}
-URL;TYPE=LinkedIn:${linkedin}
-ADR;TYPE=WORK:;;${address}
-END:VCARD`;
+URL:${website}`;
+    if (linkedin) {
+      vCard += `\nURL;TYPE=LinkedIn:https://www.linkedin.com/in/${linkedin}`;
+    }
+    vCard += `\nADR;TYPE=WORK:;;${address}\nEND:VCARD`;
     return vCard;
   };
 
@@ -159,7 +160,7 @@ END:VCARD`;
               )}
               <input
                 type="text"
-                placeholder="1"
+                placeholder="Country Code"
                 value={countryCode}
                 onChange={handleCountryCodeChange}
                 style={{ ...inputStyle, paddingLeft: countryIso ? '45px' : '0.75rem' }}
@@ -176,7 +177,19 @@ END:VCARD`;
 
           <input type="email" placeholder="Email Address" value={email} onChange={(e) => setEmail(e.target.value)} style={inputStyle} />
           <input type="url" placeholder="Website URL" value={website} onChange={(e) => setWebsite(e.target.value)} style={inputStyle} />
-          <input type="url" placeholder="LinkedIn Profile URL" value={linkedin} onChange={(e) => setLinkedin(e.target.value)} style={inputStyle} />
+          
+          {/* LinkedIn Input Group */}
+          <div style={{ display: 'flex', alignItems: 'center' }}>
+            <span style={{ ...inputStyle, borderRight: 'none', borderTopRightRadius: 0, borderBottomRightRadius: 0, width: 'auto', whiteSpace: 'nowrap', backgroundColor: '#333' }}>linkedin.com/in/</span>
+            <input
+              type="text"
+              placeholder="your-profile"
+              value={linkedin}
+              onChange={(e) => setLinkedin(e.target.value)}
+              style={{ ...inputStyle, borderLeft: 'none', borderTopLeftRadius: 0, borderBottomLeftRadius: 0, flex: 1 }}
+            />
+          </div>
+
           <textarea placeholder="Full Address" value={address} onChange={(e) => setAddress(e.target.value)} style={{ ...inputStyle, minHeight: '80px' }} />
           
           <div style={{ marginTop: '1rem' }}>
