@@ -189,7 +189,31 @@ const Chatbot: React.FC<ChatbotProps> = ({
       if (shouldRedirect) {
         setRedirecting(true);
         setTimeout(() => {
-          window.location.href = redirectPath;
+          // Ensure we always redirect to the main domain
+          const currentHostname = typeof window !== 'undefined' ? window.location.hostname : '';
+          const currentPort = typeof window !== 'undefined' ? window.location.port : '';
+          const currentProtocol = typeof window !== 'undefined' ? window.location.protocol : '';
+          
+          // Check if we're on a subdomain (production or localhost)
+          const isProductionSubdomain = currentHostname !== 'vebuild.com' && 
+                                       currentHostname.endsWith('.vebuild.com');
+          const isLocalhostSubdomain = currentHostname.includes('.localhost') && 
+                                      currentHostname !== 'localhost';
+          
+          let redirectUrl;
+          if (isProductionSubdomain) {
+            // Production subdomain -> redirect to main domain
+            redirectUrl = `https://vebuild.com${redirectPath}`;
+          } else if (isLocalhostSubdomain) {
+            // Localhost subdomain -> redirect to main localhost
+            const portPart = currentPort ? `:${currentPort}` : '';
+            redirectUrl = `${currentProtocol}//localhost${portPart}${redirectPath}`;
+          } else {
+            // Already on main domain -> use relative path
+            redirectUrl = redirectPath;
+          }
+            
+          window.location.href = redirectUrl;
         }, 3000);
       }
     }, 1000);
