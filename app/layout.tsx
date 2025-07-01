@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | VeBuild"
   },
   description:
-    "VeBuild is a premium web development studio specializing in immersive, interactive websites using Three.js, React, and WebGL. We create stunning digital experiences that drive engagement and conversions.",
+    "VeBuild: Premium web development for immersive, interactive sites with Three.js & React. We build stunning digital experiences to drive engagement.",
   keywords: [
     "web development studio",
     "Three.js development",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "VeBuild | Modern Web Development Studio",
-    description: "Premium web development studio for immersive, interactive websites using Three.js, React, and WebGL.",
+    description: "VeBuild: Premium web development for immersive, interactive sites with Three.js & React. We build stunning digital experiences to drive engagement.",
     url: "https://vebuild.com",
     siteName: "VeBuild",
     images: [
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "VeBuild | Modern Web Development Studio",
-    description: "Premium web development studio for immersive, interactive websites using Three.js, React, and WebGL.",
+    description: "VeBuild: Premium web development for immersive, interactive sites with Three.js & React. Stunning digital experiences.",
     creator: "@vebuild",
     images: ["https://vebuild.com/twitter-image.jpg"],
   },
