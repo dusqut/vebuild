@@ -1,8 +1,30 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 export function middleware(request: NextRequest) {
-  // COMPLETELY DISABLE ALL MIDDLEWARE TEMPORARILY
-  // This will help us isolate if the issue is in middleware or elsewhere
+  const { pathname } = request.nextUrl;
+  const hostname = request.headers.get('host') || '';
+
+  // QR subdomain routing - ONLY rewrites, absolutely NO redirects
+  if (hostname.startsWith('qr.')) {
+    // If already accessing qr-generator paths, just continue
+    if (pathname.startsWith('/qr-generator')) {
+      return NextResponse.next();
+    }
+    // For root or other paths, rewrite to qr-generator
+    return NextResponse.rewrite(new URL(`/qr-generator${pathname}`, request.url));
+  }
+
+  // Speed test subdomain routing - ONLY rewrites, absolutely NO redirects
+  if (hostname.startsWith('speed.')) {
+    // If already accessing speed-app paths, just continue
+    if (pathname.startsWith('/speed-app')) {
+      return NextResponse.next();
+    }
+    // For root or other paths, rewrite to speed-app
+    return NextResponse.rewrite(new URL(`/speed-app${pathname}`, request.url));
+  }
+
+  // For main domain (vebuild.com), just continue normally - NO redirects to subdomains
   return NextResponse.next();
 }
 

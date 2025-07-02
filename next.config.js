@@ -59,10 +59,10 @@ const nextConfig = {
     ]
   },
 
-  // Redirects temporarily disabled to fix redirect loops
+  // Safe redirects - only short URLs to subdomains
   async redirects() {
     return [
-      // Only basic redirects for now
+      // Basic redirects
       {
         source: '/home',
         destination: '/',
@@ -71,6 +71,17 @@ const nextConfig = {
       {
         source: '/index',
         destination: '/',
+        permanent: true,
+      },
+      // Short URL redirects to subdomains (these are safe)
+      {
+        source: '/qr',
+        destination: 'https://qr.vebuild.com',
+        permanent: true,
+      },
+      {
+        source: '/speed',
+        destination: 'https://speed.vebuild.com',
         permanent: true,
       },
     ]
