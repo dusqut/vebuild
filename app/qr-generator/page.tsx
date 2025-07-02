@@ -139,29 +139,46 @@ URL:${website}`;
     canvas.width = 1050; // 3.5 inches at 300 DPI
     canvas.height = 600;  // 2 inches at 300 DPI
 
-    // Dark background
+    // Add subtle shadow effect to the card
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetX = 3;
+    ctx.shadowOffsetY = 3;
+    
+    // Dark background with rounded corners
     ctx.fillStyle = '#2c2c2c';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    // Company branding area (left side) - blue accent
+    ctx.beginPath();
+    ctx.roundRect(0, 0, canvas.width, canvas.height, 15);
+    ctx.fill();
+    
+    // Reset shadow for content
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+    
+    // Clip all subsequent drawing to the rounded rectangle
+    ctx.clip();
+    
+    // Company branding area (left side) - blue accent bar as per reference
     ctx.fillStyle = '#007bff';
     ctx.fillRect(0, 0, 120, canvas.height);
 
     // Personal information (main area)
-    const leftMargin = 50;
+    const leftMargin = 150; // Increased margin to account for blue bar on left
     const rightMargin = 200; // Space for QR code
     const availableWidth = canvas.width - leftMargin - rightMargin;
     let yPosition = 80;
-    const lineHeight = 40;
+    const lineHeight = 45; // Increased line height for larger fonts
 
     ctx.fillStyle = 'white';
     ctx.textAlign = 'left';
 
-    // Name - large and bold
+    // Name - larger and bold to match reference image
     const nameText = name || 'Ravindu De Zoysa';
-    let fontSize = 32;
+    let fontSize = 38; // Increased font size
     ctx.font = `bold ${fontSize}px Arial`;
-    while (ctx.measureText(nameText).width > availableWidth && fontSize > 24) {
+    while (ctx.measureText(nameText).width > availableWidth && fontSize > 30) {
       fontSize -= 1;
       ctx.font = `bold ${fontSize}px Arial`;
     }
@@ -169,14 +186,14 @@ URL:${website}`;
     yPosition += lineHeight + 10;
 
     // Position
-    ctx.font = '20px Arial';
+    ctx.font = '24px Arial'; // Increased font size
     ctx.fillStyle = '#cccccc';
     const positionText = position || 'Engineer';
     ctx.fillText(positionText, leftMargin, yPosition);
     yPosition += lineHeight;
 
-    // Contact details
-    ctx.font = '18px Arial';
+    // Contact details - larger font size
+    ctx.font = '22px Arial'; // Increased from 18px
     ctx.fillStyle = 'white';
     
     if (phone && countryCode) {
@@ -214,7 +231,7 @@ URL:${website}`;
     }
 
     if (address) {
-      ctx.font = '16px Arial';
+      ctx.font = '20px Arial'; // Increased from 16px
       ctx.fillStyle = '#cccccc';
       const words = address.split(' ');
       let line = '';
@@ -222,7 +239,7 @@ URL:${website}`;
         const testLine = line + words[i] + ' ';
         if (ctx.measureText(`📍 ${testLine}`).width > availableWidth && line !== '') {
           ctx.fillText(`📍 ${line.trim()}`, leftMargin, yPosition);
-          yPosition += 25;
+          yPosition += 28; // Increased from 25
           line = words[i] + ' ';
         } else {
           line = testLine;
@@ -237,17 +254,19 @@ URL:${website}`;
     if (qrRef.current) {
       const qrCanvas = qrRef.current.querySelector('canvas');
       if (qrCanvas) {
-        const qrSize = 160;
+        const qrSize = 180; // Slightly larger QR code
         const qrX = canvas.width - qrSize - 40;
         const qrY = canvas.height - qrSize - 40;
         
-        // QR code background
+        // QR code background with rounded corners
         ctx.fillStyle = 'white';
-        ctx.fillRect(qrX - 10, qrY - 25, qrSize + 20, qrSize + 35);
+        ctx.beginPath();
+        ctx.roundRect(qrX - 10, qrY - 25, qrSize + 20, qrSize + 35, 8);
+        ctx.fill();
         
         // "Scan for Contact" label
         ctx.fillStyle = 'black';
-        ctx.font = '12px Arial';
+        ctx.font = '14px Arial'; // Slightly larger text
         ctx.textAlign = 'center';
         ctx.fillText('Scan for Contact', qrX + qrSize/2, qrY - 8);
         
@@ -276,29 +295,46 @@ URL:${website}`;
     canvas.width = 1050; // 3.5 inches at 300 DPI
     canvas.height = 600;  // 2 inches at 300 DPI
 
-    // Dark background
+    // Add subtle shadow effect to the card
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetX = 3;
+    ctx.shadowOffsetY = 3;
+    
+    // Dark background with rounded corners
     ctx.fillStyle = '#2c2c2c';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    // Company branding area (left side) - blue accent
+    ctx.beginPath();
+    ctx.roundRect(0, 0, canvas.width, canvas.height, 15);
+    ctx.fill();
+    
+    // Reset shadow for content
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+    
+    // Clip all subsequent drawing to the rounded rectangle
+    ctx.clip();
+    
+    // Company branding area (left side) - blue accent bar as per reference
     ctx.fillStyle = '#007bff';
     ctx.fillRect(0, 0, 120, canvas.height);
 
     // Personal information (main area)
-    const leftMargin = 50;
+    const leftMargin = 150; // Increased margin to account for blue bar on left
     const rightMargin = 200; // Space for QR code
     const availableWidth = canvas.width - leftMargin - rightMargin;
     let yPosition = 80;
-    const lineHeight = 40;
+    const lineHeight = 45; // Increased line height for larger fonts
 
     ctx.fillStyle = 'white';
     ctx.textAlign = 'left';
 
-    // Name - large and bold
+    // Name - larger and bold to match reference image
     const nameText = name || 'Ravindu De Zoysa';
-    let fontSize = 32;
+    let fontSize = 38; // Increased font size
     ctx.font = `bold ${fontSize}px Arial`;
-    while (ctx.measureText(nameText).width > availableWidth && fontSize > 24) {
+    while (ctx.measureText(nameText).width > availableWidth && fontSize > 30) {
       fontSize -= 1;
       ctx.font = `bold ${fontSize}px Arial`;
     }
@@ -306,14 +342,14 @@ URL:${website}`;
     yPosition += lineHeight + 10;
 
     // Position
-    ctx.font = '20px Arial';
+    ctx.font = '24px Arial'; // Increased font size
     ctx.fillStyle = '#cccccc';
     const positionText = position || 'Engineer';
     ctx.fillText(positionText, leftMargin, yPosition);
     yPosition += lineHeight;
 
-    // Contact details
-    ctx.font = '18px Arial';
+    // Contact details - larger font size
+    ctx.font = '22px Arial'; // Increased from 18px
     ctx.fillStyle = 'white';
     
     if (phone && countryCode) {
@@ -351,7 +387,7 @@ URL:${website}`;
     }
 
     if (address) {
-      ctx.font = '16px Arial';
+      ctx.font = '20px Arial'; // Increased from 16px
       ctx.fillStyle = '#cccccc';
       const words = address.split(' ');
       let line = '';
@@ -359,7 +395,7 @@ URL:${website}`;
         const testLine = line + words[i] + ' ';
         if (ctx.measureText(`📍 ${testLine}`).width > availableWidth && line !== '') {
           ctx.fillText(`📍 ${line.trim()}`, leftMargin, yPosition);
-          yPosition += 25;
+          yPosition += 28; // Increased from 25
           line = words[i] + ' ';
         } else {
           line = testLine;
@@ -374,17 +410,19 @@ URL:${website}`;
     if (qrRef.current) {
       const qrCanvas = qrRef.current.querySelector('canvas');
       if (qrCanvas) {
-        const qrSize = 160;
+        const qrSize = 180; // Slightly larger QR code
         const qrX = canvas.width - qrSize - 40;
         const qrY = canvas.height - qrSize - 40;
         
-        // QR code background
+        // QR code background with rounded corners
         ctx.fillStyle = 'white';
-        ctx.fillRect(qrX - 10, qrY - 25, qrSize + 20, qrSize + 35);
+        ctx.beginPath();
+        ctx.roundRect(qrX - 10, qrY - 25, qrSize + 20, qrSize + 35, 8);
+        ctx.fill();
         
         // "Scan for Contact" label
         ctx.fillStyle = 'black';
-        ctx.font = '12px Arial';
+        ctx.font = '14px Arial'; // Slightly larger text
         ctx.textAlign = 'center';
         ctx.fillText('Scan for Contact', qrX + qrSize/2, qrY - 8);
         
@@ -576,14 +614,8 @@ URL:${website}`;
     ctx.roundRect(0.5, 0.5, canvas.width - 1, canvas.height - 1, 15);
     ctx.stroke();
 
-    // Download the business card
-    const image = canvas.toDataURL('image/png');
-    const anchor = document.createElement('a');
-    anchor.href = image;
-    anchor.download = 'digital-business-card-minimal.png';
-    document.body.appendChild(anchor);
-    anchor.click();
-    document.body.removeChild(anchor);
+    // Return the preview image
+    return canvas.toDataURL('image/png');
   };
 
   const handlePreviewBusinessCardV2 = () => {
