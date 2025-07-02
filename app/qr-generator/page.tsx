@@ -154,42 +154,64 @@ URL:${website}`;
       }
     }
 
-    // Company branding area (left side)
+    // Company branding area (left side) - reduced width
     ctx.fillStyle = '#007bff';
-    ctx.fillRect(0, 0, 300, canvas.height);
+    ctx.fillRect(0, 0, 250, canvas.height);
 
-    // Company name
+    // Company name - better positioned
     ctx.fillStyle = 'white';
-    ctx.font = 'bold 36px Arial';
+    ctx.font = 'bold 28px Arial';
     ctx.textAlign = 'center';
-    ctx.fillText(company || 'Your Company', 150, 100);
+    const companyText = company || 'Your Company';
+    const maxCompanyWidth = 220;
+    let fontSize = 28;
+    ctx.font = `bold ${fontSize}px Arial`;
+    while (ctx.measureText(companyText).width > maxCompanyWidth && fontSize > 18) {
+      fontSize -= 2;
+      ctx.font = `bold ${fontSize}px Arial`;
+    }
+    ctx.fillText(companyText, 125, 80);
 
-    // VeBuild watermark
-    ctx.font = '14px Arial';
+    // VeBuild watermark - moved up
+    ctx.font = '12px Arial';
     ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
-    ctx.fillText('Powered by VeBuild', 150, 580);
+    ctx.fillText('Powered by VeBuild', 125, 560);
 
-    // Personal information (right side)
-    const leftMargin = 340;
-    let yPosition = 80;
-    const lineHeight = 45;
+    // Add decorative elements
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+    ctx.fillRect(0, 120, 250, 2);
+    ctx.fillRect(0, 480, 250, 2);
+
+    // Personal information (right side) - adjusted margins
+    const leftMargin = 280;
+    const rightMargin = 170; // Space for QR code
+    const availableWidth = canvas.width - leftMargin - rightMargin;
+    let yPosition = 60;
+    const lineHeight = 35;
 
     ctx.fillStyle = 'white';
     ctx.textAlign = 'left';
 
-    // Name
-    ctx.font = 'bold 32px Arial';
-    ctx.fillText(name || 'Your Name', leftMargin, yPosition);
-    yPosition += lineHeight + 10;
+    // Name - with dynamic sizing
+    const nameText = name || 'Your Name';
+    fontSize = 26;
+    ctx.font = `bold ${fontSize}px Arial`;
+    while (ctx.measureText(nameText).width > availableWidth && fontSize > 18) {
+      fontSize -= 1;
+      ctx.font = `bold ${fontSize}px Arial`;
+    }
+    ctx.fillText(nameText, leftMargin, yPosition);
+    yPosition += lineHeight + 5;
 
     // Position
-    ctx.font = '20px Arial';
+    ctx.font = '18px Arial';
     ctx.fillStyle = '#cccccc';
-    ctx.fillText(position || 'Your Position', leftMargin, yPosition);
+    const positionText = position || 'Your Position';
+    ctx.fillText(positionText, leftMargin, yPosition);
     yPosition += lineHeight;
 
-    // Contact details
-    ctx.font = '18px Arial';
+    // Contact details with better spacing
+    ctx.font = '16px Arial';
     ctx.fillStyle = 'white';
     
     if (phone && countryCode) {
@@ -198,12 +220,28 @@ URL:${website}`;
     }
 
     if (email) {
-      ctx.fillText(`✉️ ${email}`, leftMargin, yPosition);
+      // Truncate email if too long
+      let emailText = email;
+      if (ctx.measureText(emailText).width > availableWidth) {
+        while (ctx.measureText(emailText + '...').width > availableWidth && emailText.length > 10) {
+          emailText = emailText.slice(0, -1);
+        }
+        emailText += '...';
+      }
+      ctx.fillText(`✉️ ${emailText}`, leftMargin, yPosition);
       yPosition += lineHeight - 5;
     }
 
     if (website) {
-      ctx.fillText(`🌐 ${website}`, leftMargin, yPosition);
+      // Clean up website URL for display
+      let websiteText = website.replace(/^https?:\/\//, '').replace(/\/$/, '');
+      if (ctx.measureText(websiteText).width > availableWidth) {
+        while (ctx.measureText(websiteText + '...').width > availableWidth && websiteText.length > 10) {
+          websiteText = websiteText.slice(0, -1);
+        }
+        websiteText += '...';
+      }
+      ctx.fillText(`🌐 ${websiteText}`, leftMargin, yPosition);
       yPosition += lineHeight - 5;
     }
 
@@ -213,39 +251,222 @@ URL:${website}`;
     }
 
     if (address) {
-      ctx.font = '16px Arial';
+      ctx.font = '14px Arial';
       ctx.fillStyle = '#cccccc';
-      ctx.fillText(`📍 ${address}`, leftMargin, yPosition);
+      // Wrap address text if too long
+      const words = address.split(' ');
+      let line = '';
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + ' ';
+        if (ctx.measureText(`📍 ${testLine}`).width > availableWidth && line !== '') {
+          ctx.fillText(`📍 ${line.trim()}`, leftMargin, yPosition);
+          yPosition += 20;
+          line = words[i] + ' ';
+        } else {
+          line = testLine;
+        }
+      }
+      if (line.trim()) {
+        ctx.fillText(`📍 ${line.trim()}`, leftMargin, yPosition);
+      }
     }
 
-    // Add QR code if available
+    // Add QR code if available - better positioned
     if (qrRef.current) {
       const qrCanvas = qrRef.current.querySelector('canvas');
       if (qrCanvas) {
-        const qrSize = 120;
-        const qrX = canvas.width - qrSize - 40;
-        const qrY = canvas.height - qrSize - 40;
+        const qrSize = 140;
+        const qrX = canvas.width - qrSize - 30;
+        const qrY = (canvas.height - qrSize) / 2;
         
-        // QR code background
+        // QR code background with shadow effect
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+        ctx.fillRect(qrX - 8, qrY - 8, qrSize + 16, qrSize + 16);
         ctx.fillStyle = 'white';
-        ctx.fillRect(qrX - 10, qrY - 10, qrSize + 20, qrSize + 20);
+        ctx.fillRect(qrX - 5, qrY - 5, qrSize + 10, qrSize + 10);
         
         // Draw QR code
         ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
         
         // QR code label
         ctx.fillStyle = 'white';
-        ctx.font = '12px Arial';
+        ctx.font = '11px Arial';
         ctx.textAlign = 'center';
-        ctx.fillText('Scan for vCard', qrX + qrSize/2, qrY - 15);
+        ctx.fillText('Scan for Contact', qrX + qrSize/2, qrY - 12);
       }
     }
+
+    // Add a subtle border
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(1, 1, canvas.width - 2, canvas.height - 2);
 
     // Download the business card
     const image = canvas.toDataURL('image/png');
     const anchor = document.createElement('a');
     anchor.href = image;
-    anchor.download = 'digital-business-card.png';
+    anchor.download = 'digital-business-card-dark.png';
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
+  };
+
+  const handleDownloadBusinessCardV2 = () => {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    if (!ctx) return;
+
+    // Set canvas dimensions (standard business card ratio)
+    canvas.width = 1050; // 3.5 inches at 300 DPI
+    canvas.height = 600;  // 2 inches at 300 DPI
+
+    // White background
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Create geometric pattern in top right corner (similar to the image)
+    const drawGeometricPattern = () => {
+      const startX = canvas.width - 300;
+      const startY = 0;
+      const patternWidth = 300;
+      const patternHeight = 200;
+
+      // Create gradient for pattern
+      const patternGradient = ctx.createLinearGradient(startX, startY, startX + patternWidth, startY + patternHeight);
+      patternGradient.addColorStop(0, 'rgba(100, 200, 255, 0.1)');
+      patternGradient.addColorStop(1, 'rgba(100, 200, 255, 0.05)');
+      
+      // Draw triangular pattern
+      ctx.fillStyle = patternGradient;
+      for (let i = 0; i < 20; i++) {
+        for (let j = 0; j < 10; j++) {
+          const x = startX + i * 15;
+          const y = startY + j * 20;
+          const size = 8 - (i * 0.2);
+          
+          if (size > 2) {
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + size, y + size);
+            ctx.lineTo(x, y + size);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+      }
+
+      // Add some dots pattern
+      ctx.fillStyle = 'rgba(100, 200, 255, 0.08)';
+      for (let i = 0; i < 100; i++) {
+        const x = startX + Math.random() * patternWidth;
+        const y = startY + Math.random() * patternHeight;
+        const radius = Math.random() * 3 + 1;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    drawGeometricPattern();
+
+    // NFC symbol (top left)
+    ctx.fillStyle = '#333';
+    ctx.font = 'bold 20px Arial';
+    ctx.textAlign = 'left';
+    ctx.fillText('N))', 40, 50);
+
+    // Name (large, bold, left aligned)
+    const nameText = (name || 'YOUR NAME').toUpperCase();
+    ctx.fillStyle = '#2c3e50';
+    ctx.font = 'bold 42px Arial';
+    ctx.textAlign = 'left';
+    
+    // Adjust font size if name is too long
+    let nameFontSize = 42;
+    ctx.font = `bold ${nameFontSize}px Arial`;
+    while (ctx.measureText(nameText).width > 600 && nameFontSize > 24) {
+      nameFontSize -= 2;
+      ctx.font = `bold ${nameFontSize}px Arial`;
+    }
+    
+    ctx.fillText(nameText, 50, 180);
+
+    // Position/Title (smaller, gray)
+    ctx.fillStyle = '#7f8c8d';
+    ctx.font = '18px Arial';
+    const positionText = position || 'Your Position';
+    ctx.fillText(positionText, 50, 210);
+
+    // Contact details (bottom area)
+    let contactY = 400;
+    const contactLineHeight = 35;
+    ctx.fillStyle = '#2c3e50';
+    ctx.font = '16px Arial';
+
+    // Create contact info array
+    const contactInfo = [];
+    if (phone && countryCode) contactInfo.push(`+${countryCode} ${phone}`);
+    if (email) contactInfo.push(email);
+    if (website) contactInfo.push(website.replace(/^https?:\/\//, ''));
+    if (linkedin) contactInfo.push(`linkedin.com/in/${linkedin}`);
+
+    // Display contact info in rows
+    contactInfo.forEach((info, index) => {
+      if (index < 4) { // Limit to 4 contact items to prevent overflow
+        ctx.fillText(info, 50, contactY + (index * contactLineHeight));
+      }
+    });
+
+    // Address at the bottom if available
+    if (address) {
+      ctx.fillStyle = '#95a5a6';
+      ctx.font = '14px Arial';
+      ctx.fillText(address, 50, 550);
+    }
+
+    // QR Code (bottom right)
+    if (qrRef.current) {
+      const qrCanvas = qrRef.current.querySelector('canvas');
+      if (qrCanvas) {
+        const qrSize = 120;
+        const qrX = canvas.width - qrSize - 50;
+        const qrY = canvas.height - qrSize - 50;
+        
+        // QR code border
+        ctx.strokeStyle = '#ecf0f1';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(qrX - 5, qrY - 5, qrSize + 10, qrSize + 10);
+        
+        // Draw QR code
+        ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
+      }
+    }
+
+    // Company name or watermark (very subtle)
+    if (company) {
+      ctx.fillStyle = 'rgba(52, 73, 94, 0.3)';
+      ctx.font = '12px Arial';
+      ctx.textAlign = 'right';
+      ctx.fillText(company, canvas.width - 50, canvas.height - 20);
+    }
+
+    // VeBuild watermark
+    ctx.fillStyle = 'rgba(149, 165, 166, 0.5)';
+    ctx.font = '10px Arial';
+    ctx.textAlign = 'left';
+    ctx.fillText('Powered by VeBuild', 50, canvas.height - 20);
+
+    // Subtle border
+    ctx.strokeStyle = '#ecf0f1';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0, 0, canvas.width, canvas.height);
+
+    // Download the business card
+    const image = canvas.toDataURL('image/png');
+    const anchor = document.createElement('a');
+    anchor.href = image;
+    anchor.download = 'digital-business-card-minimal.png';
     document.body.appendChild(anchor);
     anchor.click();
     document.body.removeChild(anchor);
@@ -340,13 +561,17 @@ URL:${website}`;
                     📱 Download QR Code Only
                   </button>
                   <button onClick={handleDownloadBusinessCard} style={{ ...buttonStyle, backgroundColor: '#28a745' }}>
-                    💳 Download Complete Business Card
+                    💳 Download Business Card (Dark)
+                  </button>
+                  <button onClick={handleDownloadBusinessCardV2} style={{ ...buttonStyle, backgroundColor: '#6c757d' }}>
+                    🎨 Download Business Card (Minimal)
                   </button>
                 </div>
                 
                 <p style={{ marginTop: '1rem', fontSize: '0.9rem', color: '#666', textAlign: 'center' }}>
                   QR Code contains your contact info as vCard format.<br/>
-                  Business card includes QR code + professional design.
+                  Dark version: Professional with blue accent<br/>
+                  Minimal version: Clean white design with geometric patterns
                 </p>
               </div>
             ) : (
