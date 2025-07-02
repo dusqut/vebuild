@@ -139,79 +139,44 @@ URL:${website}`;
     canvas.width = 1050; // 3.5 inches at 300 DPI
     canvas.height = 600;  // 2 inches at 300 DPI
 
-    // Background gradient
-    const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-    gradient.addColorStop(0, '#1a1a1a');
-    gradient.addColorStop(1, '#2d2d2d');
-    ctx.fillStyle = gradient;
+    // Dark background
+    ctx.fillStyle = '#2c2c2c';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Add subtle pattern/texture
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.02)';
-    for (let i = 0; i < canvas.width; i += 20) {
-      for (let j = 0; j < canvas.height; j += 20) {
-        ctx.fillRect(i, j, 1, 1);
-      }
-    }
-
-    // Company branding area (left side) - reduced width
+    // Company branding area (left side) - blue accent
     ctx.fillStyle = '#007bff';
-    ctx.fillRect(0, 0, 250, canvas.height);
+    ctx.fillRect(0, 0, 120, canvas.height);
 
-    // Company name - better positioned
-    ctx.fillStyle = 'white';
-    ctx.font = 'bold 28px Arial';
-    ctx.textAlign = 'center';
-    const companyText = company || 'Your Company';
-    const maxCompanyWidth = 220;
-    let fontSize = 28;
-    ctx.font = `bold ${fontSize}px Arial`;
-    while (ctx.measureText(companyText).width > maxCompanyWidth && fontSize > 18) {
-      fontSize -= 2;
-      ctx.font = `bold ${fontSize}px Arial`;
-    }
-    ctx.fillText(companyText, 125, 80);
-
-    // VeBuild watermark - moved up
-    ctx.font = '12px Arial';
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
-    ctx.fillText('Powered by VeBuild', 125, 560);
-
-    // Add decorative elements
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
-    ctx.fillRect(0, 120, 250, 2);
-    ctx.fillRect(0, 480, 250, 2);
-
-    // Personal information (right side) - adjusted margins
-    const leftMargin = 280;
-    const rightMargin = 170; // Space for QR code
+    // Personal information (main area)
+    const leftMargin = 50;
+    const rightMargin = 200; // Space for QR code
     const availableWidth = canvas.width - leftMargin - rightMargin;
-    let yPosition = 60;
-    const lineHeight = 35;
+    let yPosition = 80;
+    const lineHeight = 40;
 
     ctx.fillStyle = 'white';
     ctx.textAlign = 'left';
 
-    // Name - with dynamic sizing
-    const nameText = name || 'Your Name';
-    fontSize = 26;
+    // Name - large and bold
+    const nameText = name || 'Ravindu De Zoysa';
+    let fontSize = 32;
     ctx.font = `bold ${fontSize}px Arial`;
-    while (ctx.measureText(nameText).width > availableWidth && fontSize > 18) {
+    while (ctx.measureText(nameText).width > availableWidth && fontSize > 24) {
       fontSize -= 1;
       ctx.font = `bold ${fontSize}px Arial`;
     }
     ctx.fillText(nameText, leftMargin, yPosition);
-    yPosition += lineHeight + 5;
+    yPosition += lineHeight + 10;
 
     // Position
-    ctx.font = '18px Arial';
+    ctx.font = '20px Arial';
     ctx.fillStyle = '#cccccc';
-    const positionText = position || 'Your Position';
+    const positionText = position || 'Engineer';
     ctx.fillText(positionText, leftMargin, yPosition);
     yPosition += lineHeight;
 
-    // Contact details with better spacing
-    ctx.font = '16px Arial';
+    // Contact details
+    ctx.font = '18px Arial';
     ctx.fillStyle = 'white';
     
     if (phone && countryCode) {
@@ -220,7 +185,6 @@ URL:${website}`;
     }
 
     if (email) {
-      // Truncate email if too long
       let emailText = email;
       if (ctx.measureText(emailText).width > availableWidth) {
         while (ctx.measureText(emailText + '...').width > availableWidth && emailText.length > 10) {
@@ -233,7 +197,6 @@ URL:${website}`;
     }
 
     if (website) {
-      // Clean up website URL for display
       let websiteText = website.replace(/^https?:\/\//, '').replace(/\/$/, '');
       if (ctx.measureText(websiteText).width > availableWidth) {
         while (ctx.measureText(websiteText + '...').width > availableWidth && websiteText.length > 10) {
@@ -251,16 +214,15 @@ URL:${website}`;
     }
 
     if (address) {
-      ctx.font = '14px Arial';
+      ctx.font = '16px Arial';
       ctx.fillStyle = '#cccccc';
-      // Wrap address text if too long
       const words = address.split(' ');
       let line = '';
       for (let i = 0; i < words.length; i++) {
         const testLine = line + words[i] + ' ';
         if (ctx.measureText(`📍 ${testLine}`).width > availableWidth && line !== '') {
           ctx.fillText(`📍 ${line.trim()}`, leftMargin, yPosition);
-          yPosition += 20;
+          yPosition += 25;
           line = words[i] + ' ';
         } else {
           line = testLine;
@@ -271,35 +233,28 @@ URL:${website}`;
       }
     }
 
-    // Add QR code if available - better positioned
+    // Add QR code - positioned like in your image
     if (qrRef.current) {
       const qrCanvas = qrRef.current.querySelector('canvas');
       if (qrCanvas) {
-        const qrSize = 140;
-        const qrX = canvas.width - qrSize - 30;
-        const qrY = (canvas.height - qrSize) / 2;
+        const qrSize = 160;
+        const qrX = canvas.width - qrSize - 40;
+        const qrY = canvas.height - qrSize - 40;
         
-        // QR code background with shadow effect
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
-        ctx.fillRect(qrX - 8, qrY - 8, qrSize + 16, qrSize + 16);
+        // QR code background
         ctx.fillStyle = 'white';
-        ctx.fillRect(qrX - 5, qrY - 5, qrSize + 10, qrSize + 10);
+        ctx.fillRect(qrX - 10, qrY - 25, qrSize + 20, qrSize + 35);
+        
+        // "Scan for Contact" label
+        ctx.fillStyle = 'black';
+        ctx.font = '12px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('Scan for Contact', qrX + qrSize/2, qrY - 8);
         
         // Draw QR code
         ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
-        
-        // QR code label
-        ctx.fillStyle = 'white';
-        ctx.font = '11px Arial';
-        ctx.textAlign = 'center';
-        ctx.fillText('Scan for Contact', qrX + qrSize/2, qrY - 12);
       }
     }
-
-    // Add a subtle border
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(1, 1, canvas.width - 2, canvas.height - 2);
 
     // Download the business card
     const image = canvas.toDataURL('image/png');
@@ -321,79 +276,44 @@ URL:${website}`;
     canvas.width = 1050; // 3.5 inches at 300 DPI
     canvas.height = 600;  // 2 inches at 300 DPI
 
-    // Background gradient
-    const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-    gradient.addColorStop(0, '#1a1a1a');
-    gradient.addColorStop(1, '#2d2d2d');
-    ctx.fillStyle = gradient;
+    // Dark background
+    ctx.fillStyle = '#2c2c2c';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Add subtle pattern/texture
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.02)';
-    for (let i = 0; i < canvas.width; i += 20) {
-      for (let j = 0; j < canvas.height; j += 20) {
-        ctx.fillRect(i, j, 1, 1);
-      }
-    }
-
-    // Company branding area (left side) - reduced width
+    // Company branding area (left side) - blue accent
     ctx.fillStyle = '#007bff';
-    ctx.fillRect(0, 0, 250, canvas.height);
+    ctx.fillRect(0, 0, 120, canvas.height);
 
-    // Company name - better positioned
-    ctx.fillStyle = 'white';
-    ctx.font = 'bold 28px Arial';
-    ctx.textAlign = 'center';
-    const companyText = company || 'Your Company';
-    const maxCompanyWidth = 220;
-    let fontSize = 28;
-    ctx.font = `bold ${fontSize}px Arial`;
-    while (ctx.measureText(companyText).width > maxCompanyWidth && fontSize > 18) {
-      fontSize -= 2;
-      ctx.font = `bold ${fontSize}px Arial`;
-    }
-    ctx.fillText(companyText, 125, 80);
-
-    // VeBuild watermark - moved up
-    ctx.font = '12px Arial';
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
-    ctx.fillText('Powered by VeBuild', 125, 560);
-
-    // Add decorative elements
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
-    ctx.fillRect(0, 120, 250, 2);
-    ctx.fillRect(0, 480, 250, 2);
-
-    // Personal information (right side) - adjusted margins
-    const leftMargin = 280;
-    const rightMargin = 170; // Space for QR code
+    // Personal information (main area)
+    const leftMargin = 50;
+    const rightMargin = 200; // Space for QR code
     const availableWidth = canvas.width - leftMargin - rightMargin;
-    let yPosition = 60;
-    const lineHeight = 35;
+    let yPosition = 80;
+    const lineHeight = 40;
 
     ctx.fillStyle = 'white';
     ctx.textAlign = 'left';
 
-    // Name - with dynamic sizing
-    const nameText = name || 'Your Name';
-    fontSize = 26;
+    // Name - large and bold
+    const nameText = name || 'Ravindu De Zoysa';
+    let fontSize = 32;
     ctx.font = `bold ${fontSize}px Arial`;
-    while (ctx.measureText(nameText).width > availableWidth && fontSize > 18) {
+    while (ctx.measureText(nameText).width > availableWidth && fontSize > 24) {
       fontSize -= 1;
       ctx.font = `bold ${fontSize}px Arial`;
     }
     ctx.fillText(nameText, leftMargin, yPosition);
-    yPosition += lineHeight + 5;
+    yPosition += lineHeight + 10;
 
     // Position
-    ctx.font = '18px Arial';
+    ctx.font = '20px Arial';
     ctx.fillStyle = '#cccccc';
-    const positionText = position || 'Your Position';
+    const positionText = position || 'Engineer';
     ctx.fillText(positionText, leftMargin, yPosition);
     yPosition += lineHeight;
 
-    // Contact details with better spacing
-    ctx.font = '16px Arial';
+    // Contact details
+    ctx.font = '18px Arial';
     ctx.fillStyle = 'white';
     
     if (phone && countryCode) {
@@ -402,7 +322,6 @@ URL:${website}`;
     }
 
     if (email) {
-      // Truncate email if too long
       let emailText = email;
       if (ctx.measureText(emailText).width > availableWidth) {
         while (ctx.measureText(emailText + '...').width > availableWidth && emailText.length > 10) {
@@ -415,7 +334,6 @@ URL:${website}`;
     }
 
     if (website) {
-      // Clean up website URL for display
       let websiteText = website.replace(/^https?:\/\//, '').replace(/\/$/, '');
       if (ctx.measureText(websiteText).width > availableWidth) {
         while (ctx.measureText(websiteText + '...').width > availableWidth && websiteText.length > 10) {
@@ -433,16 +351,15 @@ URL:${website}`;
     }
 
     if (address) {
-      ctx.font = '14px Arial';
+      ctx.font = '16px Arial';
       ctx.fillStyle = '#cccccc';
-      // Wrap address text if too long
       const words = address.split(' ');
       let line = '';
       for (let i = 0; i < words.length; i++) {
         const testLine = line + words[i] + ' ';
         if (ctx.measureText(`📍 ${testLine}`).width > availableWidth && line !== '') {
           ctx.fillText(`📍 ${line.trim()}`, leftMargin, yPosition);
-          yPosition += 20;
+          yPosition += 25;
           line = words[i] + ' ';
         } else {
           line = testLine;
@@ -453,35 +370,28 @@ URL:${website}`;
       }
     }
 
-    // Add QR code if available - better positioned
+    // Add QR code - positioned like in your image
     if (qrRef.current) {
       const qrCanvas = qrRef.current.querySelector('canvas');
       if (qrCanvas) {
-        const qrSize = 140;
-        const qrX = canvas.width - qrSize - 30;
-        const qrY = (canvas.height - qrSize) / 2;
+        const qrSize = 160;
+        const qrX = canvas.width - qrSize - 40;
+        const qrY = canvas.height - qrSize - 40;
         
-        // QR code background with shadow effect
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
-        ctx.fillRect(qrX - 8, qrY - 8, qrSize + 16, qrSize + 16);
+        // QR code background
         ctx.fillStyle = 'white';
-        ctx.fillRect(qrX - 5, qrY - 5, qrSize + 10, qrSize + 10);
+        ctx.fillRect(qrX - 10, qrY - 25, qrSize + 20, qrSize + 35);
+        
+        // "Scan for Contact" label
+        ctx.fillStyle = 'black';
+        ctx.font = '12px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('Scan for Contact', qrX + qrSize/2, qrY - 8);
         
         // Draw QR code
         ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
-        
-        // QR code label
-        ctx.fillStyle = 'white';
-        ctx.font = '11px Arial';
-        ctx.textAlign = 'center';
-        ctx.fillText('Scan for Contact', qrX + qrSize/2, qrY - 12);
       }
     }
-
-    // Add a subtle border
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(1, 1, canvas.width - 2, canvas.height - 2);
 
     // Return the preview image
     return canvas.toDataURL('image/png');
@@ -497,45 +407,60 @@ URL:${website}`;
     canvas.width = 1050; // 3.5 inches at 300 DPI
     canvas.height = 600;  // 2 inches at 300 DPI
 
+    // Add subtle shadow effect to the card
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.15)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetX = 2;
+    ctx.shadowOffsetY = 2;
+    
     // White background with rounded corners
     ctx.fillStyle = 'white';
     ctx.beginPath();
     ctx.roundRect(0, 0, canvas.width, canvas.height, 15);
     ctx.fill();
     
+    // Reset shadow for content drawing
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+    
     // Clip all subsequent drawing to the rounded rectangle
     ctx.clip();
+    
+    // Create subtle gradient shading on the card
+    const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    gradient.addColorStop(0, 'rgba(245, 245, 245, 1)');
+    gradient.addColorStop(0.5, 'rgba(255, 255, 255, 1)');
+    gradient.addColorStop(1, 'rgba(248, 248, 248, 1)');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Create geometric pattern in top right corner that fades toward center
+    // Create geometric pattern that fades from right to left
     const drawGeometricPattern = () => {
-      const patternStartX = canvas.width - 400;
-      const patternStartY = 0;
-      const patternWidth = 400;
+      const patternWidth = canvas.width;
       const patternHeight = 300;
-      const centerX = canvas.width / 2;
-      const centerY = canvas.height / 2;
-
-      // Draw triangular pattern that fades toward the center of the card
-      for (let i = 0; i < 30; i++) {
+      
+      // Draw triangular pattern that fades from right to left
+      for (let i = 0; i < 40; i++) {
         for (let j = 0; j < 15; j++) {
-          const x = patternStartX + i * 14;
-          const y = patternStartY + j * 20;
+          const x = i * 28;
+          const y = j * 20;
           const size = 12;
           
-          // Calculate distance from center of the card (not pattern start)
-          const distanceFromCenter = Math.sqrt(Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2));
-          const maxDistance = Math.sqrt(Math.pow(canvas.width / 2, 2) + Math.pow(canvas.height / 2, 2));
+          // Calculate horizontal position ratio (1.0 at right edge, 0.0 at left edge)
+          const horizontalPosition = x / patternWidth;
           
-          // Opacity increases with distance from center (so it fades toward center more dramatically)
-          // Patterns should disappear completely by the middle area of the card
-          const opacity = Math.min(0.6, 0.01 + (distanceFromCenter / maxDistance) * 0.59);
+          // Apply power curve for smoother fade (adjust power for fade intensity)
+          // Higher power = more dramatic fade from right to left
+          const fadePower = 2.5; // Increased for stronger right-to-left fade
+          let opacity = Math.pow(horizontalPosition, fadePower) * 0.65;
           
-          // Additional check to ensure patterns disappear in the middle area
-          const fadeThreshold = maxDistance * 0.6; // Patterns disappear by 60% distance from center
-          const finalOpacity = distanceFromCenter < fadeThreshold ? 0 : opacity;
+          // Add slight vertical variation to make it look more natural
+          opacity *= 1 - Math.abs(0.5 - (y / patternHeight)) * 0.4;
           
-          if (finalOpacity > 0.02 && x < canvas.width && y < patternHeight) {
-            ctx.fillStyle = `rgba(100, 180, 255, ${finalOpacity})`;
+          if (opacity > 0.02 && x < patternWidth && y < patternHeight) {
+            ctx.fillStyle = `rgba(100, 180, 255, ${opacity})`;
             ctx.beginPath();
             ctx.moveTo(x, y);
             ctx.lineTo(x + size, y + size);
@@ -546,26 +471,24 @@ URL:${website}`;
         }
       }
 
-      // Add dots pattern that also fades toward center
-      for (let i = 0; i < 200; i++) {
-        const x = patternStartX + Math.random() * patternWidth;
-        const y = patternStartY + Math.random() * patternHeight;
+      // Add dots pattern that also fades from right to left
+      for (let i = 0; i < 250; i++) {
+        const x = Math.random() * patternWidth;
+        const y = Math.random() * patternHeight;
         const radius = Math.random() * 2 + 0.5;
         
-        // Calculate distance from center of card
-        const distanceFromCenter = Math.sqrt(Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2));
-        const maxDistance = Math.sqrt(Math.pow(canvas.width / 2, 2) + Math.pow(canvas.height / 2, 2));
+        // Calculate horizontal position ratio (1.0 at right edge, 0.0 at left edge)
+        const horizontalPosition = x / patternWidth;
         
-        // Opacity increases with distance from center (more dramatic fade)
-        // Dots should also disappear completely by the middle area
-        const opacity = Math.min(0.5, 0.005 + (distanceFromCenter / maxDistance) * 0.495);
+        // Apply power curve for smoother fade from right to left
+        const fadePower = 2.8; // Even stronger fade for dots to make right-to-left more pronounced
+        let opacity = Math.pow(horizontalPosition, fadePower) * 0.55;
         
-        // Additional check to ensure dots disappear in the middle area  
-        const fadeThreshold = maxDistance * 0.6; // Dots disappear by 60% distance from center
-        const finalOpacity = distanceFromCenter < fadeThreshold ? 0 : opacity;
+        // Add slight vertical variation
+        opacity *= 1 - Math.abs(0.5 - (y / patternHeight)) * 0.3;
         
-        if (finalOpacity > 0.01 && x < canvas.width && y < patternHeight) {
-          ctx.fillStyle = `rgba(100, 180, 255, ${finalOpacity})`;
+        if (opacity > 0.01) {
+          ctx.fillStyle = `rgba(100, 180, 255, ${opacity})`;
           ctx.beginPath();
           ctx.arc(x, y, radius, 0, Math.PI * 2);
           ctx.fill();
@@ -673,45 +596,60 @@ URL:${website}`;
     canvas.width = 1050; // 3.5 inches at 300 DPI
     canvas.height = 600;  // 2 inches at 300 DPI
 
+    // Add subtle shadow effect to the card
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.15)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetX = 2;
+    ctx.shadowOffsetY = 2;
+    
     // White background with rounded corners
     ctx.fillStyle = 'white';
     ctx.beginPath();
     ctx.roundRect(0, 0, canvas.width, canvas.height, 15);
     ctx.fill();
     
+    // Reset shadow for content drawing
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+    
     // Clip all subsequent drawing to the rounded rectangle
     ctx.clip();
+    
+    // Create subtle gradient shading on the card
+    const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    gradient.addColorStop(0, 'rgba(245, 245, 245, 1)');
+    gradient.addColorStop(0.5, 'rgba(255, 255, 255, 1)');
+    gradient.addColorStop(1, 'rgba(248, 248, 248, 1)');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Create geometric pattern in top right corner that fades toward center
+    // Create geometric pattern that fades from right to left
     const drawGeometricPattern = () => {
-      const patternStartX = canvas.width - 400;
-      const patternStartY = 0;
-      const patternWidth = 400;
+      const patternWidth = canvas.width;
       const patternHeight = 300;
-      const centerX = canvas.width / 2;
-      const centerY = canvas.height / 2;
-
-      // Draw triangular pattern that fades toward the center of the card
-      for (let i = 0; i < 30; i++) {
+      
+      // Draw triangular pattern that fades from right to left
+      for (let i = 0; i < 40; i++) {
         for (let j = 0; j < 15; j++) {
-          const x = patternStartX + i * 14;
-          const y = patternStartY + j * 20;
+          const x = i * 28;
+          const y = j * 20;
           const size = 12;
           
-          // Calculate distance from center of the card (not pattern start)
-          const distanceFromCenter = Math.sqrt(Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2));
-          const maxDistance = Math.sqrt(Math.pow(canvas.width / 2, 2) + Math.pow(canvas.height / 2, 2));
+          // Calculate horizontal position ratio (1.0 at right edge, 0.0 at left edge)
+          const horizontalPosition = x / patternWidth;
           
-          // Opacity increases with distance from center (so it fades toward center more dramatically)
-          // Patterns should disappear completely by the middle area of the card
-          const opacity = Math.min(0.6, 0.01 + (distanceFromCenter / maxDistance) * 0.59);
+          // Apply power curve for smoother fade (adjust power for fade intensity)
+          // Higher power = more dramatic fade from right to left
+          const fadePower = 2.5; // Strong right-to-left fade
+          let opacity = Math.pow(horizontalPosition, fadePower) * 0.65;
           
-          // Additional check to ensure patterns disappear in the middle area
-          const fadeThreshold = maxDistance * 0.6; // Patterns disappear by 60% distance from center
-          const finalOpacity = distanceFromCenter < fadeThreshold ? 0 : opacity;
+          // Add slight vertical variation to make it look more natural
+          opacity *= 1 - Math.abs(0.5 - (y / patternHeight)) * 0.4;
           
-          if (finalOpacity > 0.02 && x < canvas.width && y < patternHeight) {
-            ctx.fillStyle = `rgba(100, 180, 255, ${finalOpacity})`;
+          if (opacity > 0.02 && x < patternWidth && y < patternHeight) {
+            ctx.fillStyle = `rgba(100, 180, 255, ${opacity})`;
             ctx.beginPath();
             ctx.moveTo(x, y);
             ctx.lineTo(x + size, y + size);
@@ -722,26 +660,24 @@ URL:${website}`;
         }
       }
 
-      // Add dots pattern that also fades toward center
-      for (let i = 0; i < 200; i++) {
-        const x = patternStartX + Math.random() * patternWidth;
-        const y = patternStartY + Math.random() * patternHeight;
+      // Add dots pattern that also fades from right to left
+      for (let i = 0; i < 250; i++) {
+        const x = Math.random() * patternWidth;
+        const y = Math.random() * patternHeight;
         const radius = Math.random() * 2 + 0.5;
         
-        // Calculate distance from center of card
-        const distanceFromCenter = Math.sqrt(Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2));
-        const maxDistance = Math.sqrt(Math.pow(canvas.width / 2, 2) + Math.pow(canvas.height / 2, 2));
+        // Calculate horizontal position ratio (1.0 at right edge, 0.0 at left edge)
+        const horizontalPosition = x / patternWidth;
         
-        // Opacity increases with distance from center (more dramatic fade)
-        // Dots should also disappear completely by the middle area
-        const opacity = Math.min(0.5, 0.005 + (distanceFromCenter / maxDistance) * 0.495);
+        // Apply power curve for smoother fade from right to left
+        const fadePower = 2.8; // Even stronger fade for dots
+        let opacity = Math.pow(horizontalPosition, fadePower) * 0.55;
         
-        // Additional check to ensure dots disappear in the middle area  
-        const fadeThreshold = maxDistance * 0.6; // Dots disappear by 60% distance from center
-        const finalOpacity = distanceFromCenter < fadeThreshold ? 0 : opacity;
+        // Add slight vertical variation
+        opacity *= 1 - Math.abs(0.5 - (y / patternHeight)) * 0.3;
         
-        if (finalOpacity > 0.01 && x < canvas.width && y < patternHeight) {
-          ctx.fillStyle = `rgba(100, 180, 255, ${finalOpacity})`;
+        if (opacity > 0.01) {
+          ctx.fillStyle = `rgba(100, 180, 255, ${opacity})`;
           ctx.beginPath();
           ctx.arc(x, y, radius, 0, Math.PI * 2);
           ctx.fill();
