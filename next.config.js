@@ -72,11 +72,27 @@ const nextConfig = {
         destination: '/',
         permanent: true,
       },
-      // Speed test redirect to subdomain in production
+      // Short URL redirects to subdomains
+      {
+        source: '/qr',
+        destination: 'https://qr.vebuild.com',
+        permanent: true,
+      },
+      {
+        source: '/qr-code',
+        destination: 'https://qr.vebuild.com',
+        permanent: true,
+      },
+      // Speed test redirect to subdomain
       {
         source: '/speed',
         destination: 'https://speed.vebuild.com',
-        permanent: false,
+        permanent: true,
+      },
+      {
+        source: '/speed-test',
+        destination: 'https://speed.vebuild.com',
+        permanent: true,
       },
     ]
   },
