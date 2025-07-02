@@ -129,6 +129,128 @@ URL:${website}`;
     }
   };
 
+  const handleDownloadBusinessCard = () => {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    if (!ctx) return;
+
+    // Set canvas dimensions (standard business card ratio)
+    canvas.width = 1050; // 3.5 inches at 300 DPI
+    canvas.height = 600;  // 2 inches at 300 DPI
+
+    // Background gradient
+    const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    gradient.addColorStop(0, '#1a1a1a');
+    gradient.addColorStop(1, '#2d2d2d');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Add subtle pattern/texture
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.02)';
+    for (let i = 0; i < canvas.width; i += 20) {
+      for (let j = 0; j < canvas.height; j += 20) {
+        ctx.fillRect(i, j, 1, 1);
+      }
+    }
+
+    // Company branding area (left side)
+    ctx.fillStyle = '#007bff';
+    ctx.fillRect(0, 0, 300, canvas.height);
+
+    // Company name
+    ctx.fillStyle = 'white';
+    ctx.font = 'bold 36px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(company || 'Your Company', 150, 100);
+
+    // VeBuild watermark
+    ctx.font = '14px Arial';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+    ctx.fillText('Powered by VeBuild', 150, 580);
+
+    // Personal information (right side)
+    const leftMargin = 340;
+    let yPosition = 80;
+    const lineHeight = 45;
+
+    ctx.fillStyle = 'white';
+    ctx.textAlign = 'left';
+
+    // Name
+    ctx.font = 'bold 32px Arial';
+    ctx.fillText(name || 'Your Name', leftMargin, yPosition);
+    yPosition += lineHeight + 10;
+
+    // Position
+    ctx.font = '20px Arial';
+    ctx.fillStyle = '#cccccc';
+    ctx.fillText(position || 'Your Position', leftMargin, yPosition);
+    yPosition += lineHeight;
+
+    // Contact details
+    ctx.font = '18px Arial';
+    ctx.fillStyle = 'white';
+    
+    if (phone && countryCode) {
+      ctx.fillText(`📞 +${countryCode} ${phone}`, leftMargin, yPosition);
+      yPosition += lineHeight - 5;
+    }
+
+    if (email) {
+      ctx.fillText(`✉️ ${email}`, leftMargin, yPosition);
+      yPosition += lineHeight - 5;
+    }
+
+    if (website) {
+      ctx.fillText(`🌐 ${website}`, leftMargin, yPosition);
+      yPosition += lineHeight - 5;
+    }
+
+    if (linkedin) {
+      ctx.fillText(`💼 linkedin.com/in/${linkedin}`, leftMargin, yPosition);
+      yPosition += lineHeight - 5;
+    }
+
+    if (address) {
+      ctx.font = '16px Arial';
+      ctx.fillStyle = '#cccccc';
+      ctx.fillText(`📍 ${address}`, leftMargin, yPosition);
+    }
+
+    // Add QR code if available
+    if (qrRef.current) {
+      const qrCanvas = qrRef.current.querySelector('canvas');
+      if (qrCanvas) {
+        const qrSize = 120;
+        const qrX = canvas.width - qrSize - 40;
+        const qrY = canvas.height - qrSize - 40;
+        
+        // QR code background
+        ctx.fillStyle = 'white';
+        ctx.fillRect(qrX - 10, qrY - 10, qrSize + 20, qrSize + 20);
+        
+        // Draw QR code
+        ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
+        
+        // QR code label
+        ctx.fillStyle = 'white';
+        ctx.font = '12px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('Scan for vCard', qrX + qrSize/2, qrY - 15);
+      }
+    }
+
+    // Download the business card
+    const image = canvas.toDataURL('image/png');
+    const anchor = document.createElement('a');
+    anchor.href = image;
+    anchor.download = 'digital-business-card.png';
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
+  };
+
   return (
     <div style={{ padding: isMobile ? '6rem 1rem 2rem 1rem' : '6rem 2rem 2rem 2rem', maxWidth: '1000px', margin: 'auto', color: 'white' }}>
       <h1 style={{ textAlign: 'center', marginBottom: '2rem', fontSize: isMobile ? '2.0rem' : '2.2rem', fontWeight: 'bold' }}>QR Code Business Profile Generator</h1>
@@ -206,14 +328,26 @@ URL:${website}`;
 
         {/* QR Code Section */}
         <div style={{ marginTop: isMobile ? '2rem' : '0', flex: 1 }}>
-          <h2 style={{ marginBottom: '1rem' }}>Your QR Code</h2>
+          <h2 style={{ marginBottom: '1rem' }}>Your QR Code & Business Card</h2>
           <div ref={qrRef} style={{ background: 'white', color: 'black', border: '1px solid #ccc', padding: '1rem', minHeight: isMobile ? 'auto' : '250px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', borderRadius: '8px' }}>
             {qrCodeValue ? (
               <div style={{ textAlign: 'center', width: '100%' }}>
                 <QRCodeCanvas value={qrCodeValue} size={isMobile ? 192 : 256} style={{ maxWidth: '100%', height: 'auto' }} />
-                <button onClick={handleDownload} style={{ ...buttonStyle, marginTop: '1.5rem' }}>
-                  Download QR Code
-                </button>
+                
+                {/* Download Options */}
+                <div style={{ marginTop: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                  <button onClick={handleDownload} style={{ ...buttonStyle, backgroundColor: '#007bff' }}>
+                    📱 Download QR Code Only
+                  </button>
+                  <button onClick={handleDownloadBusinessCard} style={{ ...buttonStyle, backgroundColor: '#28a745' }}>
+                    💳 Download Complete Business Card
+                  </button>
+                </div>
+                
+                <p style={{ marginTop: '1rem', fontSize: '0.9rem', color: '#666', textAlign: 'center' }}>
+                  QR Code contains your contact info as vCard format.<br/>
+                  Business card includes QR code + professional design.
+                </p>
               </div>
             ) : (
               <p style={{ padding: '4rem 1rem' }}>Your QR code will appear here once you generate it.</p>
