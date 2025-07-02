@@ -325,22 +325,30 @@ URL:${website}`;
     ctx.fillStyle = 'white';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Create geometric pattern in top right corner (more accurate to reference)
+    // Create geometric pattern in top right corner that fades toward center
     const drawGeometricPattern = () => {
-      const startX = canvas.width - 350;
-      const startY = 0;
-      const patternWidth = 350;
-      const patternHeight = 250;
+      const patternStartX = canvas.width - 400;
+      const patternStartY = 0;
+      const patternWidth = 400;
+      const patternHeight = 300;
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
 
-      // Draw triangular pattern with proper gradient from light blue to transparent
-      for (let i = 0; i < 25; i++) {
-        for (let j = 0; j < 12; j++) {
-          const x = startX + i * 14;
-          const y = startY + j * 20;
-          const size = 12 - (i * 0.3);
-          const opacity = 0.4 - (i * 0.015) - (j * 0.02);
+      // Draw triangular pattern that fades toward the center of the card
+      for (let i = 0; i < 30; i++) {
+        for (let j = 0; j < 15; j++) {
+          const x = patternStartX + i * 14;
+          const y = patternStartY + j * 20;
+          const size = 12;
           
-          if (size > 3 && opacity > 0.05) {
+          // Calculate distance from center of the card (not pattern start)
+          const distanceFromCenter = Math.sqrt(Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2));
+          const maxDistance = Math.sqrt(Math.pow(canvas.width / 2, 2) + Math.pow(canvas.height / 2, 2));
+          
+          // Opacity increases with distance from center (so it fades toward center)
+          const opacity = Math.min(0.4, 0.05 + (distanceFromCenter / maxDistance) * 0.35);
+          
+          if (opacity > 0.05 && x < canvas.width && y < patternHeight) {
             ctx.fillStyle = `rgba(100, 180, 255, ${opacity})`;
             ctx.beginPath();
             ctx.moveTo(x, y);
@@ -352,16 +360,20 @@ URL:${website}`;
         }
       }
 
-      // Add dots pattern with proper fade
-      for (let i = 0; i < 150; i++) {
-        const x = startX + Math.random() * patternWidth;
-        const y = startY + Math.random() * patternHeight;
+      // Add dots pattern that also fades toward center
+      for (let i = 0; i < 200; i++) {
+        const x = patternStartX + Math.random() * patternWidth;
+        const y = patternStartY + Math.random() * patternHeight;
         const radius = Math.random() * 2 + 0.5;
-        const distanceFromStart = Math.sqrt(Math.pow(x - startX, 2) + Math.pow(y - startY, 2));
-        const maxDistance = Math.sqrt(patternWidth * patternWidth + patternHeight * patternHeight);
-        const opacity = 0.3 * (1 - distanceFromStart / maxDistance);
         
-        if (opacity > 0.05) {
+        // Calculate distance from center of card
+        const distanceFromCenter = Math.sqrt(Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2));
+        const maxDistance = Math.sqrt(Math.pow(canvas.width / 2, 2) + Math.pow(canvas.height / 2, 2));
+        
+        // Opacity increases with distance from center
+        const opacity = Math.min(0.3, 0.03 + (distanceFromCenter / maxDistance) * 0.27);
+        
+        if (opacity > 0.05 && x < canvas.width && y < patternHeight) {
           ctx.fillStyle = `rgba(100, 180, 255, ${opacity})`;
           ctx.beginPath();
           ctx.arc(x, y, radius, 0, Math.PI * 2);
@@ -372,13 +384,20 @@ URL:${website}`;
 
     drawGeometricPattern();
 
-    // NFC symbol (top left) - exactly as in reference
+    // NFC symbol (top left) - with smaller N relative to ))
     ctx.fillStyle = '#2c3e50';
-    ctx.font = 'bold 24px Arial';
     ctx.textAlign = 'left';
-    ctx.fillText('N))', 50, 60);
+    
+    // Draw smaller "N"
+    ctx.font = 'bold 16px Arial';
+    ctx.fillText('N', 50, 60);
+    
+    // Draw larger "))" 
+    ctx.font = 'bold 24px Arial';
+    const nWidth = ctx.measureText('N').width;
+    ctx.fillText('))', 50 + nWidth + 3, 60);
 
-    // Name positioning - centered vertically like in reference
+    // Name and position positioning - moved much lower like in reference
     const nameText = (name || 'DILMY RANAWEERA').toUpperCase();
     ctx.fillStyle = '#2c3e50';
     
@@ -393,8 +412,8 @@ URL:${website}`;
       ctx.font = `bold ${nameFontSize}px Arial`;
     }
     
-    // Position name in center-left area (like reference)
-    const nameY = canvas.height / 2 - 20; // Slightly above center
+    // Position name much lower (closer to bottom like in reference)
+    const nameY = canvas.height - 130; // Even lower positioning
     ctx.fillText(nameText, 50, nameY);
 
     // Position/Title directly below name (like reference)
@@ -403,13 +422,13 @@ URL:${website}`;
     const positionText = position || 'Entrepreneur';
     ctx.fillText(positionText, 50, nameY + 40);
 
-    // QR Code positioning - bottom right like in reference
+    // QR Code positioning - larger size and better positioned
     if (qrRef.current) {
       const qrCanvas = qrRef.current.querySelector('canvas');
       if (qrCanvas) {
-        const qrSize = 140; // Slightly larger QR code
-        const qrX = canvas.width - qrSize - 60; // More margin from right
-        const qrY = canvas.height - qrSize - 60; // More margin from bottom
+        const qrSize = 185; // Increased QR code size even more
+        const qrX = canvas.width - qrSize - 45; // Adjusted margin
+        const qrY = canvas.height - qrSize - 45; // Adjusted margin
         
         // QR code with rounded border like in reference
         ctx.strokeStyle = '#ddd';
