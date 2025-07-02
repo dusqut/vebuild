@@ -321,9 +321,14 @@ URL:${website}`;
     canvas.width = 1050; // 3.5 inches at 300 DPI
     canvas.height = 600;  // 2 inches at 300 DPI
 
-    // White background
+    // White background with rounded corners
     ctx.fillStyle = 'white';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.beginPath();
+    ctx.roundRect(0, 0, canvas.width, canvas.height, 15);
+    ctx.fill();
+    
+    // Clip all subsequent drawing to the rounded rectangle
+    ctx.clip();
 
     // Create geometric pattern in top right corner that fades toward center
     const drawGeometricPattern = () => {
@@ -345,8 +350,8 @@ URL:${website}`;
           const distanceFromCenter = Math.sqrt(Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2));
           const maxDistance = Math.sqrt(Math.pow(canvas.width / 2, 2) + Math.pow(canvas.height / 2, 2));
           
-          // Opacity increases with distance from center (so it fades toward center)
-          const opacity = Math.min(0.4, 0.05 + (distanceFromCenter / maxDistance) * 0.35);
+          // Opacity increases with distance from center (so it fades toward center more dramatically)
+          const opacity = Math.min(0.5, 0.02 + (distanceFromCenter / maxDistance) * 0.48);
           
           if (opacity > 0.05 && x < canvas.width && y < patternHeight) {
             ctx.fillStyle = `rgba(100, 180, 255, ${opacity})`;
@@ -370,8 +375,8 @@ URL:${website}`;
         const distanceFromCenter = Math.sqrt(Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2));
         const maxDistance = Math.sqrt(Math.pow(canvas.width / 2, 2) + Math.pow(canvas.height / 2, 2));
         
-        // Opacity increases with distance from center
-        const opacity = Math.min(0.3, 0.03 + (distanceFromCenter / maxDistance) * 0.27);
+        // Opacity increases with distance from center (more dramatic fade)
+        const opacity = Math.min(0.4, 0.01 + (distanceFromCenter / maxDistance) * 0.39);
         
         if (opacity > 0.05 && x < canvas.width && y < patternHeight) {
           ctx.fillStyle = `rgba(100, 180, 255, ${opacity})`;
@@ -418,7 +423,7 @@ URL:${website}`;
 
     // Position/Title directly below name (like reference)
     ctx.fillStyle = '#7f8c8d';
-    ctx.font = '22px Arial'; // Larger font for position
+    ctx.font = '26px Arial'; // Even larger font for position
     const positionText = position || 'Entrepreneur';
     ctx.fillText(positionText, 50, nameY + 40);
 
@@ -455,10 +460,12 @@ URL:${website}`;
     ctx.textAlign = 'left';
     ctx.fillText('Powered by VeBuild', 50, canvas.height - 15);
 
-    // Subtle border (very light like in reference)
+    // Subtle border with rounded corners (very light like in reference)
     ctx.strokeStyle = '#f5f5f5';
     ctx.lineWidth = 1;
-    ctx.strokeRect(0, 0, canvas.width, canvas.height);
+    ctx.beginPath();
+    ctx.roundRect(0.5, 0.5, canvas.width - 1, canvas.height - 1, 15);
+    ctx.stroke();
 
     // Download the business card
     const image = canvas.toDataURL('image/png');
