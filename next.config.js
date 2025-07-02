@@ -59,9 +59,10 @@ const nextConfig = {
     ]
   },
 
-  // Redirects for SEO
+  // Redirects temporarily disabled to fix redirect loops
   async redirects() {
     return [
+      // Only basic redirects for now
       {
         source: '/home',
         destination: '/',
@@ -70,28 +71,6 @@ const nextConfig = {
       {
         source: '/index',
         destination: '/',
-        permanent: true,
-      },
-      // Short URL redirects to subdomains
-      {
-        source: '/qr',
-        destination: 'https://qr.vebuild.com',
-        permanent: true,
-      },
-      {
-        source: '/qr-code',
-        destination: 'https://qr.vebuild.com',
-        permanent: true,
-      },
-      // Speed test redirect to subdomain
-      {
-        source: '/speed',
-        destination: 'https://speed.vebuild.com',
-        permanent: true,
-      },
-      {
-        source: '/speed-test',
-        destination: 'https://speed.vebuild.com',
         permanent: true,
       },
     ]
