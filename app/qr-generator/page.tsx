@@ -6,6 +6,64 @@ import ReCAPTCHA from 'react-google-recaptcha';
 const countryCodeLookup = require('country-code-lookup');
 import ReactCountryFlag from 'react-country-flag';
 
+// Function to test the minimal card download
+const testMinimalCardDownload = (name: string, position: string, qrRef: React.RefObject<HTMLDivElement>) => {
+  console.log("Test minimal card download function called");
+  
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  
+  if (!ctx) {
+    console.error("Couldn't get canvas context");
+    return;
+  }
+
+  // Set canvas dimensions
+  canvas.width = 1050;
+  canvas.height = 600;
+
+  // White background with rounded corners
+  ctx.fillStyle = 'white';
+  ctx.beginPath();
+  ctx.roundRect(0, 0, canvas.width, canvas.height, 15);
+  ctx.fill();
+
+  // Name
+  const nameText = (name || 'TEST USER').toUpperCase();
+  ctx.fillStyle = '#2c3e50';
+  ctx.font = 'bold 48px Arial';
+  ctx.fillText(nameText, 50, canvas.height - 130);
+
+  // Position
+  ctx.fillStyle = '#7f8c8d';
+  ctx.font = '26px Arial';
+  ctx.fillText(position || 'Test Position', 50, canvas.height - 90);
+
+  // QR Code if available
+  if (qrRef && qrRef.current) {
+    const qrCanvas = qrRef.current.querySelector('canvas');
+    if (qrCanvas) {
+      const qrSize = 185;
+      const qrX = canvas.width - qrSize - 45;
+      const qrY = canvas.height - qrSize - 45;
+      
+      // Draw QR code
+      ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
+    }
+  }
+
+  // Create download link for the image
+  console.log("Creating test card download");
+  const image = canvas.toDataURL('image/png');
+  const anchor = document.createElement('a');
+  anchor.href = image;
+  anchor.download = 'test-card.png';
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
+  console.log("Test download completed");
+};
+
 const QRCodeGenerator = () => {
   const [name, setName] = useState('');
   const [position, setPosition] = useState('');
@@ -285,11 +343,11 @@ URL:${website}`;
     document.body.removeChild(anchor);
   };
 
-  const handlePreviewBusinessCard = () => {
+  const handlePreviewBusinessCard = (): string | undefined => {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     
-    if (!ctx) return;
+    if (!ctx) return undefined;
 
     // Set canvas dimensions (standard business card ratio)
     canvas.width = 1050; // 3.5 inches at 300 DPI
@@ -436,10 +494,14 @@ URL:${website}`;
   };
 
   const handleDownloadBusinessCardV2 = () => {
+    console.log("Starting minimal card download...");
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     
-    if (!ctx) return;
+    if (!ctx) {
+      console.error("Couldn't get canvas context");
+      return;
+    }
 
     // Set canvas dimensions to match the reference card ratio more closely
     canvas.width = 1050; // 3.5 inches at 300 DPI
@@ -614,15 +676,21 @@ URL:${website}`;
     ctx.roundRect(0.5, 0.5, canvas.width - 1, canvas.height - 1, 15);
     ctx.stroke();
 
-    // Return the preview image
-    return canvas.toDataURL('image/png');
+    // Create download link for the image
+    const image = canvas.toDataURL('image/png');
+    const anchor = document.createElement('a');
+    anchor.href = image;
+    anchor.download = 'digital-business-card-minimal.png';
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
   };
 
-  const handlePreviewBusinessCardV2 = () => {
+  const handlePreviewBusinessCardV2 = (): string | undefined => {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     
-    if (!ctx) return;
+    if (!ctx) return undefined;
 
     // Set canvas dimensions to match the reference card ratio more closely
     canvas.width = 1050; // 3.5 inches at 300 DPI
@@ -801,6 +869,39 @@ URL:${website}`;
     return canvas.toDataURL('image/png');
   };
 
+  // The correct implementation for downloading the minimal card
+  const downloadMinimalCard = () => {
+    console.log("Starting minimal card download with proper implementation");
+    
+    // Make sure a QR code has been generated
+    if (!qrCodeValue) {
+      alert('Please generate a QR code first.');
+      return;
+    }
+
+    try {
+      // Use the preview function to get the image data URL
+      const imageDataUrl = handlePreviewBusinessCardV2();
+      
+      // Check if we got a valid image data URL
+      if (!imageDataUrl) {
+        throw new Error("Failed to generate card image");
+      }
+      
+      // Create and trigger download
+      const anchor = document.createElement('a');
+      anchor.href = imageDataUrl;
+      anchor.download = 'digital-business-card-minimal.png';
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
+      console.log("Minimal card download completed successfully");
+    } catch (error) {
+      console.error("Error downloading minimal business card:", error);
+      alert("There was a problem downloading your minimal business card. Please try again.");
+    }
+  };
+
   return (
     <div style={{ padding: isMobile ? '6rem 1rem 2rem 1rem' : '6rem 2rem 2rem 2rem', maxWidth: '1000px', margin: 'auto', color: 'white' }}>
       <h1 style={{ textAlign: 'center', marginBottom: '2rem', fontSize: isMobile ? '2.0rem' : '2.2rem', fontWeight: 'bold' }}>QR Code Business Profile Generator</h1>
@@ -900,7 +1001,12 @@ URL:${website}`;
                         }} 
                       />
                     </div>
-                    <button onClick={handleDownloadBusinessCard} style={{ ...buttonStyle, backgroundColor: '#28a745', marginTop: '0.5rem', fontSize: '0.9rem', padding: '0.5rem 1rem' }}>
+                    <button 
+                      onClick={() => {
+                        console.log("Dark card download button clicked");
+                        handleDownloadBusinessCard();
+                      }} 
+                      style={{ ...buttonStyle, backgroundColor: '#28a745', marginTop: '0.5rem', fontSize: '0.9rem', padding: '0.5rem 1rem' }}>
                       💳 Download Dark Card
                     </button>
                   </div>
@@ -919,7 +1025,13 @@ URL:${website}`;
                         }} 
                       />
                     </div>
-                    <button onClick={handleDownloadBusinessCardV2} style={{ ...buttonStyle, backgroundColor: '#6c757d', marginTop: '0.5rem', fontSize: '0.9rem', padding: '0.5rem 1rem' }}>
+                    <button 
+                      onClick={() => {
+                        console.log("Minimal card download button clicked");
+                        // Call our fixed download function
+                        downloadMinimalCard();
+                      }} 
+                      style={{ ...buttonStyle, backgroundColor: '#6c757d', marginTop: '0.5rem', fontSize: '0.9rem', padding: '0.5rem 1rem' }}>
                       🎨 Download Minimal Card
                     </button>
                   </div>
