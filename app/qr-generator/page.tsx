@@ -317,7 +317,7 @@ URL:${website}`;
     
     if (!ctx) return;
 
-    // Set canvas dimensions (standard business card ratio)
+    // Set canvas dimensions to match the reference card ratio more closely
     canvas.width = 1050; // 3.5 inches at 300 DPI
     canvas.height = 600;  // 2 inches at 300 DPI
 
@@ -325,27 +325,23 @@ URL:${website}`;
     ctx.fillStyle = 'white';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Create geometric pattern in top right corner (similar to the image)
+    // Create geometric pattern in top right corner (more accurate to reference)
     const drawGeometricPattern = () => {
-      const startX = canvas.width - 300;
+      const startX = canvas.width - 350;
       const startY = 0;
-      const patternWidth = 300;
-      const patternHeight = 200;
+      const patternWidth = 350;
+      const patternHeight = 250;
 
-      // Create gradient for pattern
-      const patternGradient = ctx.createLinearGradient(startX, startY, startX + patternWidth, startY + patternHeight);
-      patternGradient.addColorStop(0, 'rgba(100, 200, 255, 0.1)');
-      patternGradient.addColorStop(1, 'rgba(100, 200, 255, 0.05)');
-      
-      // Draw triangular pattern
-      ctx.fillStyle = patternGradient;
-      for (let i = 0; i < 20; i++) {
-        for (let j = 0; j < 10; j++) {
-          const x = startX + i * 15;
+      // Draw triangular pattern with proper gradient from light blue to transparent
+      for (let i = 0; i < 25; i++) {
+        for (let j = 0; j < 12; j++) {
+          const x = startX + i * 14;
           const y = startY + j * 20;
-          const size = 8 - (i * 0.2);
+          const size = 12 - (i * 0.3);
+          const opacity = 0.4 - (i * 0.015) - (j * 0.02);
           
-          if (size > 2) {
+          if (size > 3 && opacity > 0.05) {
+            ctx.fillStyle = `rgba(100, 180, 255, ${opacity})`;
             ctx.beginPath();
             ctx.moveTo(x, y);
             ctx.lineTo(x + size, y + size);
@@ -356,109 +352,92 @@ URL:${website}`;
         }
       }
 
-      // Add some dots pattern
-      ctx.fillStyle = 'rgba(100, 200, 255, 0.08)';
-      for (let i = 0; i < 100; i++) {
+      // Add dots pattern with proper fade
+      for (let i = 0; i < 150; i++) {
         const x = startX + Math.random() * patternWidth;
         const y = startY + Math.random() * patternHeight;
-        const radius = Math.random() * 3 + 1;
-        ctx.beginPath();
-        ctx.arc(x, y, radius, 0, Math.PI * 2);
-        ctx.fill();
+        const radius = Math.random() * 2 + 0.5;
+        const distanceFromStart = Math.sqrt(Math.pow(x - startX, 2) + Math.pow(y - startY, 2));
+        const maxDistance = Math.sqrt(patternWidth * patternWidth + patternHeight * patternHeight);
+        const opacity = 0.3 * (1 - distanceFromStart / maxDistance);
+        
+        if (opacity > 0.05) {
+          ctx.fillStyle = `rgba(100, 180, 255, ${opacity})`;
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
     };
 
     drawGeometricPattern();
 
-    // NFC symbol (top left)
-    ctx.fillStyle = '#333';
-    ctx.font = 'bold 20px Arial';
-    ctx.textAlign = 'left';
-    ctx.fillText('N))', 40, 50);
-
-    // Name (large, bold, left aligned)
-    const nameText = (name || 'YOUR NAME').toUpperCase();
+    // NFC symbol (top left) - exactly as in reference
     ctx.fillStyle = '#2c3e50';
-    ctx.font = 'bold 42px Arial';
+    ctx.font = 'bold 24px Arial';
     ctx.textAlign = 'left';
+    ctx.fillText('N))', 50, 60);
+
+    // Name positioning - centered vertically like in reference
+    const nameText = (name || 'DILMY RANAWEERA').toUpperCase();
+    ctx.fillStyle = '#2c3e50';
     
-    // Adjust font size if name is too long
-    let nameFontSize = 42;
+    // Start with large font size like in reference
+    let nameFontSize = 48;
     ctx.font = `bold ${nameFontSize}px Arial`;
-    while (ctx.measureText(nameText).width > 600 && nameFontSize > 24) {
+    
+    // Adjust font size if name is too long (but keep it large)
+    const maxNameWidth = 650; // Allow more space for name
+    while (ctx.measureText(nameText).width > maxNameWidth && nameFontSize > 32) {
       nameFontSize -= 2;
       ctx.font = `bold ${nameFontSize}px Arial`;
     }
     
-    ctx.fillText(nameText, 50, 180);
+    // Position name in center-left area (like reference)
+    const nameY = canvas.height / 2 - 20; // Slightly above center
+    ctx.fillText(nameText, 50, nameY);
 
-    // Position/Title (smaller, gray)
+    // Position/Title directly below name (like reference)
     ctx.fillStyle = '#7f8c8d';
-    ctx.font = '18px Arial';
-    const positionText = position || 'Your Position';
-    ctx.fillText(positionText, 50, 210);
+    ctx.font = '22px Arial'; // Larger font for position
+    const positionText = position || 'Entrepreneur';
+    ctx.fillText(positionText, 50, nameY + 40);
 
-    // Contact details (bottom area)
-    let contactY = 400;
-    const contactLineHeight = 35;
-    ctx.fillStyle = '#2c3e50';
-    ctx.font = '16px Arial';
-
-    // Create contact info array
-    const contactInfo = [];
-    if (phone && countryCode) contactInfo.push(`+${countryCode} ${phone}`);
-    if (email) contactInfo.push(email);
-    if (website) contactInfo.push(website.replace(/^https?:\/\//, ''));
-    if (linkedin) contactInfo.push(`linkedin.com/in/${linkedin}`);
-
-    // Display contact info in rows
-    contactInfo.forEach((info, index) => {
-      if (index < 4) { // Limit to 4 contact items to prevent overflow
-        ctx.fillText(info, 50, contactY + (index * contactLineHeight));
-      }
-    });
-
-    // Address at the bottom if available
-    if (address) {
-      ctx.fillStyle = '#95a5a6';
-      ctx.font = '14px Arial';
-      ctx.fillText(address, 50, 550);
-    }
-
-    // QR Code (bottom right)
+    // QR Code positioning - bottom right like in reference
     if (qrRef.current) {
       const qrCanvas = qrRef.current.querySelector('canvas');
       if (qrCanvas) {
-        const qrSize = 120;
-        const qrX = canvas.width - qrSize - 50;
-        const qrY = canvas.height - qrSize - 50;
+        const qrSize = 140; // Slightly larger QR code
+        const qrX = canvas.width - qrSize - 60; // More margin from right
+        const qrY = canvas.height - qrSize - 60; // More margin from bottom
         
-        // QR code border
-        ctx.strokeStyle = '#ecf0f1';
+        // QR code with rounded border like in reference
+        ctx.strokeStyle = '#ddd';
         ctx.lineWidth = 2;
-        ctx.strokeRect(qrX - 5, qrY - 5, qrSize + 10, qrSize + 10);
+        ctx.beginPath();
+        ctx.roundRect(qrX - 8, qrY - 8, qrSize + 16, qrSize + 16, 8);
+        ctx.stroke();
+        
+        // White background for QR
+        ctx.fillStyle = 'white';
+        ctx.fill();
         
         // Draw QR code
         ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
       }
     }
 
-    // Company name or watermark (very subtle)
-    if (company) {
-      ctx.fillStyle = 'rgba(52, 73, 94, 0.3)';
-      ctx.font = '12px Arial';
-      ctx.textAlign = 'right';
-      ctx.fillText(company, canvas.width - 50, canvas.height - 20);
-    }
+    // Remove all contact details, company info, and address as they're not in the reference
+    // Keep only name, position, NFC symbol, QR code, and patterns
 
-    // VeBuild watermark
-    ctx.fillStyle = 'rgba(149, 165, 166, 0.5)';
+    // VeBuild watermark (very subtle, bottom left)
+    ctx.fillStyle = 'rgba(149, 165, 166, 0.3)';
     ctx.font = '10px Arial';
     ctx.textAlign = 'left';
-    ctx.fillText('Powered by VeBuild', 50, canvas.height - 20);
+    ctx.fillText('Powered by VeBuild', 50, canvas.height - 15);
 
-    // Subtle border
-    ctx.strokeStyle = '#ecf0f1';
+    // Subtle border (very light like in reference)
+    ctx.strokeStyle = '#f5f5f5';
     ctx.lineWidth = 1;
     ctx.strokeRect(0, 0, canvas.width, canvas.height);
 
