@@ -128,13 +128,13 @@ export default function ProjectsSection() {
               </div>
             </li>
             <li>
-              <a href="https://digimind.pro/" target="_blank">DigiMind</a>
+              <a href="https://digimind.top/" target="_blank">DigiMind</a>
               <div className="website-preview-popup">
                 <button className="close-btn" title="Close preview">×</button>
                 <div className="preview-header">DigiMind</div>
                 <div className="preview-content">
                   <iframe 
-                    src="https://digimind.pro/" 
+                    src="https://digimind.top/" 
                     title="DigiMind Preview"
                     loading="lazy"
                     sandbox="allow-same-origin allow-scripts allow-forms"
@@ -142,29 +142,29 @@ export default function ProjectsSection() {
                   />
                 </div>
                 <div className="preview-footer">
-                  <a href="https://digimind.pro/" target="_blank" className="visit-site-btn">
-                    Visit digimind.pro →
+                  <a href="https://digimind.top/" target="_blank" className="visit-site-btn">
+                    Visit digimind.top →
                   </a>
                 </div>
               </div>
             </li>
             <li>
-              <a href="http://technoblueautomart.top/" target="_blank">TechnoBlue Automart</a>
+              <a href="http://jespera.com/" target="_blank">Jespera</a>
               <div className="website-preview-popup">
                 <button className="close-btn" title="Close preview">×</button>
-                <div className="preview-header">TechnoBlue Automart</div>
+                <div className="preview-header">Jespera</div>
                 <div className="preview-content">
                   <iframe 
-                    src="http://technoblueautomart.top/" 
-                    title="TechnoBlue Automart Preview"
+                    src="http://jespera.com/" 
+                    title="Jespera Preview"
                     loading="lazy"
                     sandbox="allow-same-origin allow-scripts allow-forms"
                     referrerPolicy="no-referrer-when-downgrade"
                   />
                 </div>
                 <div className="preview-footer">
-                  <a href="http://technoblueautomart.top/" target="_blank" className="visit-site-btn">
-                    Visit technoblueautomart.top →
+                  <a href="http://jespera.com/" target="_blank" className="visit-site-btn">
+                    Visit jespera.com →
                   </a>
                 </div>
               </div>
