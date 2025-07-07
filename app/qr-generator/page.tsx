@@ -75,10 +75,16 @@ const QRCodeGenerator = () => {
   const [website, setWebsite] = useState('');
   const [linkedin, setLinkedin] = useState('');
   const [address, setAddress] = useState('');
+  const [instagram, setInstagram] = useState('');
+  const [twitter, setTwitter] = useState('');
+  const [facebook, setFacebook] = useState('');
+  const [youtube, setYoutube] = useState('');
+  const [tiktok, setTiktok] = useState('');
   const [qrCodeValue, setQrCodeValue] = useState('');
   const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
   const qrRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [socialMediaExpanded, setSocialMediaExpanded] = useState(false);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -139,6 +145,21 @@ EMAIL:${email}
 URL:${website}`;
     if (linkedin) {
       vCard += `\nURL;TYPE=LinkedIn:https://www.linkedin.com/in/${linkedin}`;
+    }
+    if (instagram) {
+      vCard += `\nURL;TYPE=Instagram:https://www.instagram.com/${instagram}`;
+    }
+    if (twitter) {
+      vCard += `\nURL;TYPE=Twitter:https://www.twitter.com/${twitter}`;
+    }
+    if (facebook) {
+      vCard += `\nURL;TYPE=Facebook:https://www.facebook.com/${facebook}`;
+    }
+    if (youtube) {
+      vCard += `\nURL;TYPE=YouTube:https://www.youtube.com/${youtube}`;
+    }
+    if (tiktok) {
+      vCard += `\nURL;TYPE=TikTok:https://www.tiktok.com/@${tiktok}`;
     }
     vCard += `\nADR;TYPE=WORK:;;${address}\nEND:VCARD`;
     return vCard;
@@ -220,23 +241,23 @@ URL:${website}`;
     
     // Company branding area (left side) - blue accent bar as per reference
     ctx.fillStyle = '#007bff';
-    ctx.fillRect(0, 0, 120, canvas.height);
+    ctx.fillRect(0, 0, 60, canvas.height); // Reduced from 120 to 60 (half width)
 
     // Personal information (main area)
-    const leftMargin = 150; // Increased margin to account for blue bar on left
+    const leftMargin = 90; // Reduced margin to account for narrower blue bar
     const rightMargin = 200; // Space for QR code
     const availableWidth = canvas.width - leftMargin - rightMargin;
     let yPosition = 80;
-    const lineHeight = 45; // Increased line height for larger fonts
+    const lineHeight = 48; // Increased line height for larger fonts
 
     ctx.fillStyle = 'white';
     ctx.textAlign = 'left';
 
     // Name - larger and bold to match reference image
     const nameText = name || 'Ravindu De Zoysa';
-    let fontSize = 38; // Increased font size
+    let fontSize = 42; // Increased font size from 38 to 42
     ctx.font = `bold ${fontSize}px Arial`;
-    while (ctx.measureText(nameText).width > availableWidth && fontSize > 30) {
+    while (ctx.measureText(nameText).width > availableWidth && fontSize > 32) {
       fontSize -= 1;
       ctx.font = `bold ${fontSize}px Arial`;
     }
@@ -244,14 +265,14 @@ URL:${website}`;
     yPosition += lineHeight + 10;
 
     // Position
-    ctx.font = '24px Arial'; // Increased font size
+    ctx.font = '26px Arial'; // Increased font size from 24 to 26
     ctx.fillStyle = '#cccccc';
     const positionText = position || 'Engineer';
     ctx.fillText(positionText, leftMargin, yPosition);
     yPosition += lineHeight;
 
     // Contact details - larger font size
-    ctx.font = '22px Arial'; // Increased from 18px
+    ctx.font = '24px Arial'; // Increased from 22px to 24px
     ctx.fillStyle = 'white';
     
     if (phone && countryCode) {
@@ -288,8 +309,34 @@ URL:${website}`;
       yPosition += lineHeight - 5;
     }
 
+    // Social Media Links
+    if (instagram) {
+      ctx.fillText(`📷 instagram.com/${instagram}`, leftMargin, yPosition);
+      yPosition += lineHeight - 5;
+    }
+
+    if (twitter) {
+      ctx.fillText(`🐦 twitter.com/${twitter}`, leftMargin, yPosition);
+      yPosition += lineHeight - 5;
+    }
+
+    if (facebook) {
+      ctx.fillText(`📘 facebook.com/${facebook}`, leftMargin, yPosition);
+      yPosition += lineHeight - 5;
+    }
+
+    if (youtube) {
+      ctx.fillText(`🎬 youtube.com/${youtube}`, leftMargin, yPosition);
+      yPosition += lineHeight - 5;
+    }
+
+    if (tiktok) {
+      ctx.fillText(`🎵 tiktok.com/@${tiktok}`, leftMargin, yPosition);
+      yPosition += lineHeight - 5;
+    }
+
     if (address) {
-      ctx.font = '20px Arial'; // Increased from 16px
+      ctx.font = '22px Arial'; // Increased from 20px to 22px
       ctx.fillStyle = '#cccccc';
       const words = address.split(' ');
       let line = '';
@@ -297,7 +344,7 @@ URL:${website}`;
         const testLine = line + words[i] + ' ';
         if (ctx.measureText(`📍 ${testLine}`).width > availableWidth && line !== '') {
           ctx.fillText(`📍 ${line.trim()}`, leftMargin, yPosition);
-          yPosition += 28; // Increased from 25
+          yPosition += 30; // Increased from 28 to 30
           line = words[i] + ' ';
         } else {
           line = testLine;
@@ -376,23 +423,23 @@ URL:${website}`;
     
     // Company branding area (left side) - blue accent bar as per reference
     ctx.fillStyle = '#007bff';
-    ctx.fillRect(0, 0, 120, canvas.height);
+    ctx.fillRect(0, 0, 60, canvas.height); // Reduced from 120 to 60 (half width)
 
     // Personal information (main area)
-    const leftMargin = 150; // Increased margin to account for blue bar on left
+    const leftMargin = 90; // Reduced margin to account for narrower blue bar
     const rightMargin = 200; // Space for QR code
     const availableWidth = canvas.width - leftMargin - rightMargin;
     let yPosition = 80;
-    const lineHeight = 45; // Increased line height for larger fonts
+    const lineHeight = 48; // Increased line height for larger fonts
 
     ctx.fillStyle = 'white';
     ctx.textAlign = 'left';
 
     // Name - larger and bold to match reference image
     const nameText = name || 'Ravindu De Zoysa';
-    let fontSize = 38; // Increased font size
+    let fontSize = 42; // Increased font size from 38 to 42
     ctx.font = `bold ${fontSize}px Arial`;
-    while (ctx.measureText(nameText).width > availableWidth && fontSize > 30) {
+    while (ctx.measureText(nameText).width > availableWidth && fontSize > 32) {
       fontSize -= 1;
       ctx.font = `bold ${fontSize}px Arial`;
     }
@@ -400,14 +447,14 @@ URL:${website}`;
     yPosition += lineHeight + 10;
 
     // Position
-    ctx.font = '24px Arial'; // Increased font size
+    ctx.font = '26px Arial'; // Increased font size from 24 to 26
     ctx.fillStyle = '#cccccc';
     const positionText = position || 'Engineer';
     ctx.fillText(positionText, leftMargin, yPosition);
     yPosition += lineHeight;
 
     // Contact details - larger font size
-    ctx.font = '22px Arial'; // Increased from 18px
+    ctx.font = '24px Arial'; // Increased from 22px to 24px
     ctx.fillStyle = 'white';
     
     if (phone && countryCode) {
@@ -444,8 +491,34 @@ URL:${website}`;
       yPosition += lineHeight - 5;
     }
 
+    // Social Media Links
+    if (instagram) {
+      ctx.fillText(`📷 instagram.com/${instagram}`, leftMargin, yPosition);
+      yPosition += lineHeight - 5;
+    }
+
+    if (twitter) {
+      ctx.fillText(`🐦 twitter.com/${twitter}`, leftMargin, yPosition);
+      yPosition += lineHeight - 5;
+    }
+
+    if (facebook) {
+      ctx.fillText(`📘 facebook.com/${facebook}`, leftMargin, yPosition);
+      yPosition += lineHeight - 5;
+    }
+
+    if (youtube) {
+      ctx.fillText(`🎬 youtube.com/${youtube}`, leftMargin, yPosition);
+      yPosition += lineHeight - 5;
+    }
+
+    if (tiktok) {
+      ctx.fillText(`🎵 tiktok.com/@${tiktok}`, leftMargin, yPosition);
+      yPosition += lineHeight - 5;
+    }
+
     if (address) {
-      ctx.font = '20px Arial'; // Increased from 16px
+      ctx.font = '22px Arial'; // Increased from 20px to 22px
       ctx.fillStyle = '#cccccc';
       const words = address.split(' ');
       let line = '';
@@ -453,7 +526,7 @@ URL:${website}`;
         const testLine = line + words[i] + ' ';
         if (ctx.measureText(`📍 ${testLine}`).width > availableWidth && line !== '') {
           ctx.fillText(`📍 ${line.trim()}`, leftMargin, yPosition);
-          yPosition += 28; // Increased from 25
+          yPosition += 30; // Increased from 28 to 30
           line = words[i] + ' ';
         } else {
           line = testLine;
@@ -553,7 +626,7 @@ URL:${website}`;
           
           // Apply power curve for smoother fade (adjust power for fade intensity)
           // Higher power = more dramatic fade from right to left
-          const fadePower = 2.5; // Increased for stronger right-to-left fade
+          const fadePower = 2.5; // Strong right-to-left fade
           let opacity = Math.pow(horizontalPosition, fadePower) * 0.65;
           
           // Add slight vertical variation to make it look more natural
@@ -581,7 +654,7 @@ URL:${website}`;
         const horizontalPosition = x / patternWidth;
         
         // Apply power curve for smoother fade from right to left
-        const fadePower = 2.8; // Even stronger fade for dots to make right-to-left more pronounced
+        const fadePower = 2.8; // Even stronger fade for dots
         let opacity = Math.pow(horizontalPosition, fadePower) * 0.55;
         
         // Add slight vertical variation
@@ -849,9 +922,6 @@ URL:${website}`;
       }
     }
 
-    // Remove all contact details, company info, and address as they're not in the reference
-    // Keep only name, position, NFC symbol, QR code, and patterns
-
     // VeBuild watermark (very subtle, bottom left)
     ctx.fillStyle = 'rgba(149, 165, 166, 0.3)';
     ctx.font = '10px Arial';
@@ -933,7 +1003,7 @@ URL:${website}`;
               )}
               <input
                 type="text"
-                placeholder="Country Code"
+                placeholder="94"
                 value={countryCode}
                 onChange={handleCountryCodeChange}
                 style={{ ...inputStyle, paddingLeft: countryIso ? '45px' : '0.75rem' }}
@@ -964,6 +1034,95 @@ URL:${website}`;
           </div>
 
           <textarea placeholder="Full Address" value={address} onChange={(e) => setAddress(e.target.value)} style={{ ...inputStyle, minHeight: '80px' }} />
+          
+          {/* Social Media Section */}
+          <div style={{ marginTop: '1rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+              <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#ccc' }}>Social Media (Optional)</h3>
+              <button
+                type="button"
+                onClick={() => setSocialMediaExpanded(!socialMediaExpanded)}
+                style={{
+                  background: 'none',
+                  border: '1px solid #444',
+                  borderRadius: '4px',
+                  color: '#ccc',
+                  cursor: 'pointer',
+                  padding: '0.25rem 0.5rem',
+                  fontSize: '0.8rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.25rem'
+                }}
+              >
+                {socialMediaExpanded ? '▼ Collapse' : '▶ Expand'}
+              </button>
+            </div>
+            
+            {socialMediaExpanded && (
+              <div>
+                {/* Instagram Input Group */}
+                <div style={{ display: 'flex', alignItems: 'center', marginBottom: '0.5rem' }}>
+                  <span style={{ ...inputStyle, borderRight: 'none', borderTopRightRadius: 0, borderBottomRightRadius: 0, width: 'auto', whiteSpace: 'nowrap', backgroundColor: '#333' }}>📷 instagram.com/</span>
+                  <input
+                    type="text"
+                    placeholder="your-handle"
+                    value={instagram}
+                    onChange={(e) => setInstagram(e.target.value)}
+                    style={{ ...inputStyle, borderLeft: 'none', borderTopLeftRadius: 0, borderBottomLeftRadius: 0, flex: 1 }}
+                  />
+                </div>
+
+                {/* Twitter Input Group */}
+                <div style={{ display: 'flex', alignItems: 'center', marginBottom: '0.5rem' }}>
+                  <span style={{ ...inputStyle, borderRight: 'none', borderTopRightRadius: 0, borderBottomRightRadius: 0, width: 'auto', whiteSpace: 'nowrap', backgroundColor: '#333' }}>🐦 twitter.com/</span>
+                  <input
+                    type="text"
+                    placeholder="your-handle"
+                    value={twitter}
+                    onChange={(e) => setTwitter(e.target.value)}
+                    style={{ ...inputStyle, borderLeft: 'none', borderTopLeftRadius: 0, borderBottomLeftRadius: 0, flex: 1 }}
+                  />
+                </div>
+
+                {/* Facebook Input Group */}
+                <div style={{ display: 'flex', alignItems: 'center', marginBottom: '0.5rem' }}>
+                  <span style={{ ...inputStyle, borderRight: 'none', borderTopRightRadius: 0, borderBottomRightRadius: 0, width: 'auto', whiteSpace: 'nowrap', backgroundColor: '#333' }}>📘 facebook.com/</span>
+                  <input
+                    type="text"
+                    placeholder="your-page"
+                    value={facebook}
+                    onChange={(e) => setFacebook(e.target.value)}
+                    style={{ ...inputStyle, borderLeft: 'none', borderTopLeftRadius: 0, borderBottomLeftRadius: 0, flex: 1 }}
+                  />
+                </div>
+
+                {/* YouTube Input Group */}
+                <div style={{ display: 'flex', alignItems: 'center', marginBottom: '0.5rem' }}>
+                  <span style={{ ...inputStyle, borderRight: 'none', borderTopRightRadius: 0, borderBottomRightRadius: 0, width: 'auto', whiteSpace: 'nowrap', backgroundColor: '#333' }}>🎬 youtube.com/</span>
+                  <input
+                    type="text"
+                    placeholder="your-channel"
+                    value={youtube}
+                    onChange={(e) => setYoutube(e.target.value)}
+                    style={{ ...inputStyle, borderLeft: 'none', borderTopLeftRadius: 0, borderBottomLeftRadius: 0, flex: 1 }}
+                  />
+                </div>
+
+                {/* TikTok Input Group */}
+                <div style={{ display: 'flex', alignItems: 'center', marginBottom: '0.5rem' }}>
+                  <span style={{ ...inputStyle, borderRight: 'none', borderTopRightRadius: 0, borderBottomRightRadius: 0, width: 'auto', whiteSpace: 'nowrap', backgroundColor: '#333' }}>🎵 tiktok.com/@</span>
+                  <input
+                    type="text"
+                    placeholder="your-username"
+                    value={tiktok}
+                    onChange={(e) => setTiktok(e.target.value)}
+                    style={{ ...inputStyle, borderLeft: 'none', borderTopLeftRadius: 0, borderBottomLeftRadius: 0, flex: 1 }}
+                  />
+                </div>
+              </div>
+            )}
+          </div>
           
           <div style={{ marginTop: '1rem' }}>
             <ReCAPTCHA
