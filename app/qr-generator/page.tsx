@@ -85,6 +85,7 @@ const QRCodeGenerator = () => {
   const qrRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [socialMediaExpanded, setSocialMediaExpanded] = useState(false);
+  const [hideSocialMediaOnDarkCard, setHideSocialMediaOnDarkCard] = useState(true);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -309,30 +310,32 @@ URL:${website}`;
       yPosition += lineHeight - 5;
     }
 
-    // Social Media Links
-    if (instagram) {
-      ctx.fillText(`📷 instagram.com/${instagram}`, leftMargin, yPosition);
-      yPosition += lineHeight - 5;
-    }
+    // Social Media Links (conditionally shown)
+    if (!hideSocialMediaOnDarkCard) {
+      if (instagram) {
+        ctx.fillText(`📷 instagram.com/${instagram}`, leftMargin, yPosition);
+        yPosition += lineHeight - 5;
+      }
 
-    if (twitter) {
-      ctx.fillText(`🐦 twitter.com/${twitter}`, leftMargin, yPosition);
-      yPosition += lineHeight - 5;
-    }
+      if (twitter) {
+        ctx.fillText(`🐦 twitter.com/${twitter}`, leftMargin, yPosition);
+        yPosition += lineHeight - 5;
+      }
 
-    if (facebook) {
-      ctx.fillText(`📘 facebook.com/${facebook}`, leftMargin, yPosition);
-      yPosition += lineHeight - 5;
-    }
+      if (facebook) {
+        ctx.fillText(`📘 facebook.com/${facebook}`, leftMargin, yPosition);
+        yPosition += lineHeight - 5;
+      }
 
-    if (youtube) {
-      ctx.fillText(`🎬 youtube.com/${youtube}`, leftMargin, yPosition);
-      yPosition += lineHeight - 5;
-    }
+      if (youtube) {
+        ctx.fillText(`🎬 youtube.com/${youtube}`, leftMargin, yPosition);
+        yPosition += lineHeight - 5;
+      }
 
-    if (tiktok) {
-      ctx.fillText(`🎵 tiktok.com/@${tiktok}`, leftMargin, yPosition);
-      yPosition += lineHeight - 5;
+      if (tiktok) {
+        ctx.fillText(`🎵 tiktok.com/@${tiktok}`, leftMargin, yPosition);
+        yPosition += lineHeight - 5;
+      }
     }
 
     if (address) {
@@ -491,30 +494,32 @@ URL:${website}`;
       yPosition += lineHeight - 5;
     }
 
-    // Social Media Links
-    if (instagram) {
-      ctx.fillText(`📷 instagram.com/${instagram}`, leftMargin, yPosition);
-      yPosition += lineHeight - 5;
-    }
+    // Social Media Links (conditionally shown)
+    if (!hideSocialMediaOnDarkCard) {
+      if (instagram) {
+        ctx.fillText(`📷 instagram.com/${instagram}`, leftMargin, yPosition);
+        yPosition += lineHeight - 5;
+      }
 
-    if (twitter) {
-      ctx.fillText(`🐦 twitter.com/${twitter}`, leftMargin, yPosition);
-      yPosition += lineHeight - 5;
-    }
+      if (twitter) {
+        ctx.fillText(`🐦 twitter.com/${twitter}`, leftMargin, yPosition);
+        yPosition += lineHeight - 5;
+      }
 
-    if (facebook) {
-      ctx.fillText(`📘 facebook.com/${facebook}`, leftMargin, yPosition);
-      yPosition += lineHeight - 5;
-    }
+      if (facebook) {
+        ctx.fillText(`📘 facebook.com/${facebook}`, leftMargin, yPosition);
+        yPosition += lineHeight - 5;
+      }
 
-    if (youtube) {
-      ctx.fillText(`🎬 youtube.com/${youtube}`, leftMargin, yPosition);
-      yPosition += lineHeight - 5;
-    }
+      if (youtube) {
+        ctx.fillText(`🎬 youtube.com/${youtube}`, leftMargin, yPosition);
+        yPosition += lineHeight - 5;
+      }
 
-    if (tiktok) {
-      ctx.fillText(`🎵 tiktok.com/@${tiktok}`, leftMargin, yPosition);
-      yPosition += lineHeight - 5;
+      if (tiktok) {
+        ctx.fillText(`🎵 tiktok.com/@${tiktok}`, leftMargin, yPosition);
+        yPosition += lineHeight - 5;
+      }
     }
 
     if (address) {
@@ -1122,6 +1127,24 @@ URL:${website}`;
                 </div>
               </div>
             )}
+          </div>
+          
+          {/* Dark Card Social Media Option */}
+          <div style={{ marginTop: '1rem', padding: '1rem', backgroundColor: '#2a2a2a', borderRadius: '8px', border: '1px solid #444' }}>
+            <label style={{ display: 'flex', alignItems: 'center', color: 'white', cursor: 'pointer' }}>
+              <input
+                type="checkbox"
+                checked={hideSocialMediaOnDarkCard}
+                onChange={(e) => setHideSocialMediaOnDarkCard(e.target.checked)}
+                style={{ marginRight: '0.5rem', transform: 'scale(1.2)' }}
+              />
+              <span style={{ fontSize: '0.9rem' }}>
+                💳 Hide Social Media on Dark Card
+                <div style={{ fontSize: '0.8rem', color: '#aaa', marginTop: '0.2rem' }}>
+                  When checked, social media handles won't be shown on the Dark Card (but will still be in the QR code)
+                </div>
+              </span>
+            </label>
           </div>
           
           <div style={{ marginTop: '1rem' }}>
