@@ -14,7 +14,7 @@ const PrivacyPolicyClient = () => {
       content: [
         {
           subtitle: 'Personal Information',
-          text: 'We collect information you provide directly to us, such as when you create an account, contact us, or use our services. This may include your name, email address, phone number, company information, and project requirements.'
+          text: 'We collect information you provide directly to us via Contact Us page only. This may include your name, email address, phone number, company information, and project requirements.'
         },
         {
           subtitle: 'Usage Information',
@@ -22,7 +22,7 @@ const PrivacyPolicyClient = () => {
         },
         {
           subtitle: 'Cookies and Tracking',
-          text: 'We use cookies and similar tracking technologies to collect information about your browsing activities and to provide personalized experiences. You can control cookie preferences through your browser settings.'
+          text: 'We use Google analytics to collect information about your browsing activities and to provide more advanced experiences.'
         }
       ]
     },
