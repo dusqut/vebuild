@@ -979,7 +979,7 @@ URL:${website}`;
 
   return (
     <div style={{ padding: isMobile ? '6rem 1rem 2rem 1rem' : '6rem 2rem 2rem 2rem', maxWidth: '1000px', margin: 'auto', color: 'white' }}>
-      <h1 style={{ textAlign: 'center', marginBottom: '2rem', fontSize: isMobile ? '2.0rem' : '2.2rem', fontWeight: 'bold' }}>QR Code Business Profile Generator</h1>
+      <h1 style={{ textAlign: 'center', marginBottom: '2rem', fontSize: isMobile ? '2.0rem' : '2.2rem', fontWeight: 'bold' }}>Digital Business Card Generator</h1>
       <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: '2rem' }}>
         
         {/* Form Section */}
