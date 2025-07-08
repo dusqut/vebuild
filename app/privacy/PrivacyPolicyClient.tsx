@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { FaShieldAlt, FaUserShield, FaLock, FaEye, FaCookie, FaEnvelope } from 'react-icons/fa';
 import Footer from '@/components/Footer';
+import Navbar from '@/components/Navbar';
 
 const PrivacyPolicyClient = () => {
   const sections = [
@@ -111,12 +112,13 @@ const PrivacyPolicyClient = () => {
   const lastUpdated = "January 15, 2024";
   return (
     <div className="min-h-screen bg-black">
+      <Navbar />
       {/* Hero Section */}
-      <section className="relative py-20 bg-black text-white overflow-hidden">
+      <section className="relative page-hero pb-20 bg-black text-white overflow-hidden">
         <div className="absolute inset-0 bg-black opacity-10"></div>
-        <div className="relative container mx-auto px-6">
+        <div className="relative container mx-auto px-6 md:px-12">
           <motion.div 
-            className="max-w-4xl mx-auto text-center"
+            className="text-center"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -132,9 +134,8 @@ const PrivacyPolicyClient = () => {
         </div>
       </section>      {/* Table of Contents */}
       <section className="py-12 bg-gray-900 border-b border-gray-700">
-        <div className="container mx-auto px-6">
+        <div className="container mx-auto px-6 md:px-12">
           <motion.div 
-            className="max-w-4xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -155,17 +156,16 @@ const PrivacyPolicyClient = () => {
           </motion.div>
         </div>
       </section>      {/* Introduction */}
-      <section className="py-12 bg-black">
-        <div className="container mx-auto px-6">
+      <section className="py-20 bg-black">
+        <div className="container mx-auto px-6 md:px-12">
           <motion.div 
-            className="max-w-4xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            <div className="bg-gray-800 rounded-xl p-8 shadow-lg mb-8">
-              <h2 className="text-3xl font-bold text-white mb-6">Introduction</h2>
-              <div className="prose prose-lg text-gray-300">
+            <div className="bg-gray-800 rounded-xl p-8 shadow-lg mb-16">
+              <h2 className="text-3xl font-bold text-white mb-6 text-center">Introduction</h2>
+              <div className="prose prose-lg text-gray-300 text-justify">
                 <p className="mb-4">
                   Welcome to VeBuild. We are committed to protecting your personal information and your right to privacy. 
                   This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you 
@@ -187,25 +187,24 @@ const PrivacyPolicyClient = () => {
         </div>
       </section>      {/* Main Sections */}
       {sections.map((section, sectionIndex) => (
-        <section key={section.id} id={section.id} className="py-12 bg-black">
-          <div className="container mx-auto px-6">
+        <section key={section.id} id={section.id} className="py-20 bg-black">
+          <div className="container mx-auto px-6 md:px-12">
             <motion.div 
-              className="max-w-4xl mx-auto"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: sectionIndex * 0.1 }}
             >
-              <div className="bg-gray-800 rounded-xl p-8 shadow-lg mb-8">
-                <div className="flex items-center mb-6">
+              <div className="bg-gray-800 rounded-xl p-8 shadow-lg mb-16">
+                <div className="flex items-center mb-6 justify-center">
                   <div className="text-3xl mr-4">{section.icon}</div>
                   <h2 className="text-3xl font-bold text-white">{section.title}</h2>
                 </div>
                 
-                <div className="space-y-6">
+                <div className="space-y-8">
                   {section.content.map((item, itemIndex) => (
-                    <div key={itemIndex} className="border-l-4 border-blue-500 pl-6">
+                    <div key={itemIndex}>
                       <h3 className="text-xl font-semibold text-white mb-3">{item.subtitle}</h3>
-                      <p className="text-gray-300 leading-relaxed">{item.text}</p>
+                      <p className="text-gray-300 leading-relaxed text-justify">{item.text}</p>
                     </div>
                   ))}
                 </div>
@@ -214,17 +213,16 @@ const PrivacyPolicyClient = () => {
           </div>
         </section>
       ))}      {/* Data Retention */}
-      <section className="py-12 bg-gray-900">
-        <div className="container mx-auto px-6">
+      <section className="py-20 bg-gray-900">
+        <div className="container mx-auto px-6 md:px-12">
           <motion.div 
-            className="max-w-4xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="bg-gray-800 rounded-xl p-8 shadow-lg">
-              <h2 className="text-3xl font-bold text-white mb-6">Data Retention</h2>
-              <div className="prose prose-lg text-gray-300">
+            <div className="bg-gray-800 rounded-xl p-8 shadow-lg mb-16">
+              <h2 className="text-3xl font-bold text-white mb-6 text-center">Data Retention</h2>
+              <div className="prose prose-lg text-gray-300 text-justify">
                 <p className="mb-4">
                   We retain your personal information only for as long as necessary to fulfill the purposes for which 
                   it was collected, including for the purposes of satisfying any legal, accounting, or reporting requirements.
@@ -243,17 +241,16 @@ const PrivacyPolicyClient = () => {
           </motion.div>
         </div>
       </section>      {/* International Transfers */}
-      <section className="py-12 bg-black">
-        <div className="container mx-auto px-6">
+      <section className="py-20 bg-black">
+        <div className="container mx-auto px-6 md:px-12">
           <motion.div 
-            className="max-w-4xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="bg-gray-800 rounded-xl p-8 shadow-lg">
-              <h2 className="text-3xl font-bold text-white mb-6">International Data Transfers</h2>
-              <div className="prose prose-lg text-gray-300">
+            <div className="bg-gray-800 rounded-xl p-8 shadow-lg mb-16">
+              <h2 className="text-3xl font-bold text-white mb-6 text-center">International Data Transfers</h2>
+              <div className="prose prose-lg text-gray-300 text-justify">
                 <p className="mb-4">
                   Your information may be transferred to and processed in countries other than your own. These countries 
                   may have data protection laws that are different from the laws of your country.
@@ -271,17 +268,16 @@ const PrivacyPolicyClient = () => {
           </motion.div>
         </div>
       </section>      {/* Children's Privacy */}
-      <section className="py-12 bg-gray-900">
-        <div className="container mx-auto px-6">
+      <section className="py-20 bg-gray-900">
+        <div className="container mx-auto px-6 md:px-12">
           <motion.div 
-            className="max-w-4xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="bg-gray-800 rounded-xl p-8 shadow-lg">
-              <h2 className="text-3xl font-bold text-white mb-6">Children's Privacy</h2>
-              <div className="prose prose-lg text-gray-300">
+            <div className="bg-gray-800 rounded-xl p-8 shadow-lg mb-16">
+              <h2 className="text-3xl font-bold text-white mb-6 text-center">Children's Privacy</h2>
+              <div className="prose prose-lg text-gray-300 text-justify">
                 <p className="mb-4">
                   Our services are not intended for children under the age of 13. We do not knowingly collect personal 
                   information from children under 13. If you are a parent or guardian and believe that your child has 
@@ -296,17 +292,16 @@ const PrivacyPolicyClient = () => {
           </motion.div>
         </div>
       </section>      {/* Changes to Policy */}
-      <section className="py-12 bg-black">
-        <div className="container mx-auto px-6">
+      <section className="py-20 bg-black">
+        <div className="container mx-auto px-6 md:px-12">
           <motion.div 
-            className="max-w-4xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="bg-gray-800 rounded-xl p-8 shadow-lg">
-              <h2 className="text-3xl font-bold text-white mb-6">Changes to This Privacy Policy</h2>
-              <div className="prose prose-lg text-gray-300">
+            <div className="bg-gray-800 rounded-xl p-8 shadow-lg mb-16">
+              <h2 className="text-3xl font-bold text-white mb-6 text-center">Changes to This Privacy Policy</h2>
+              <div className="prose prose-lg text-gray-300 text-justify">
                 <p className="mb-4">
                   We may update this Privacy Policy from time to time. We will notify you of any changes by posting 
                   the new Privacy Policy on this page and updating the "Last updated" date.
@@ -325,9 +320,9 @@ const PrivacyPolicyClient = () => {
         </div>
       </section>      {/* Contact Section */}
       <section className="py-20 bg-gray-900 text-white">
-        <div className="container mx-auto px-6">
+        <div className="container mx-auto px-6 md:px-12">
           <motion.div 
-            className="max-w-4xl mx-auto text-center"
+            className="text-center"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -345,7 +340,7 @@ const PrivacyPolicyClient = () => {
                   href="mailto:legal@vebuild.com" 
                   className="text-blue-400 hover:text-blue-300 text-lg font-medium underline decoration-blue-400/50 hover:decoration-blue-300 transition-all duration-200 block"
                 >
-                  projects@vebuild.com
+                  legal@vebuild.com
                 </a>
               </div>              
               <div className="bg-gray-800 rounded-lg p-6">
