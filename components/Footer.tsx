@@ -1,8 +1,18 @@
-import React from 'react';
+'use client';
+
+import React, { useState } from 'react';
 import Link from 'next/link';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const [isDonatePopupOpen, setDonatePopupOpen] = useState(false);
+  const [showCrypto, setShowCrypto] = useState(false);
+
+  const handleCryptoClick = (address: string) => {
+    navigator.clipboard.writeText(address).then(() => {
+      alert(`Copied to clipboard: ${address}`);
+    });
+  };
 
   return (
     <footer className="footer">
@@ -76,13 +86,89 @@ export default function Footer() {
                     <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/>
                   </svg>
                 </Link>
-                <Link href="https://buymeacoffee.com/vebuild" target="_blank" rel="noopener noreferrer" aria-label="Buy Us a Coffee" className="social-link">
-                  <span>Buy Us a Coffee</span>
-                </Link>
+                <button onClick={() => setDonatePopupOpen(true)} aria-label="Donate Us" className="social-link">
+                  <span>Donate Us</span>
+                </button>
               </div>
             </div>
           </div>
         </div>
+
+        {isDonatePopupOpen && (
+          <div className="donate-popup-overlay">
+            <div className="donate-popup">
+              <button onClick={() => { setDonatePopupOpen(false); setShowCrypto(false); }} className="close-popup-button">&times;</button>
+              {!showCrypto ? (
+                <>
+                  <h2>Donate to VeBuild</h2>
+                  <p>Your support helps us continue to innovate and provide great services.</p>
+                  <div className="donate-options">
+                    <a href="https://buymeacoffee.com/vebuild" target="_blank" rel="noopener noreferrer" className="donate-option-button">
+                      Buy Us a Coffee
+                    </a>
+                    <button onClick={() => setShowCrypto(true)} className="donate-option-button">
+                      Crypto Currency
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h2>Crypto Donations</h2>
+                  <p>Click on an address to copy it.</p>
+                  <div className="crypto-wallets">
+                    <div className="wallet">
+                      <strong>USDT (Optimism):</strong>
+                      <button className="crypto-address" onClick={() => handleCryptoClick('0x6b185ec0e5d79816fdb07496b2e0149d1119677b')}>
+                        <span>0x6b18...677b</span>
+                        <svg fill="#ffffff" height="16px" width="16px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" 
+                          viewBox="0 0 488.3 488.3" xmlSpace="preserve">
+                        <g>
+                          <g>
+                            <path d="M314.25,85.4h-227c-21.3,0-38.6,17.3-38.6,38.6v325.7c0,21.3,17.3,38.6,38.6,38.6h227c21.3,0,38.6-17.3,38.6-38.6V124    C352.75,102.7,335.45,85.4,314.25,85.4z M325.75,449.6c0,6.4-5.2,11.6-11.6,11.6h-227c-6.4,0-11.6-5.2-11.6-11.6V124    c0-6.4,5.2-11.6,11.6-11.6h227c6.4,0,11.6,5.2,11.6,11.6V449.6z"/>
+                            <path d="M400.65,0h-227c-21.3,0-38.6,17.3-38.6,38.6c0,7.5,6,13.5,13.5,13.5s13.5-6,13.5-13.5c0-6.4,5.2-11.6,11.6-11.6h227    c6.4,0,11.6,5.2,11.6,11.6v325.7c0,6.4-5.2,11.6-11.6,11.6c-7.5,0-13.5,6,13.5-13.5s6,13.5,13.5,13.5c21.3,0,38.6-17.3,38.6-38.6    V38.6C439.15,17.3,421.85,0,400.65,0z"/>
+                          </g>
+                        </g>
+                        </svg>
+                      </button>
+                    </div>
+                    <div className="wallet">
+                      <strong>USDT (BEP20):</strong>
+                      <button className="crypto-address" onClick={() => handleCryptoClick('0x6b185ec0e5d79816fdb07496b2e0149d1119677b')}>
+                        <span>0x6b18...677b</span>
+                        <svg fill="#ffffff" height="16px" width="16px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" 
+                          viewBox="0 0 488.3 488.3" xmlSpace="preserve">
+                        <g>
+                          <g>
+                            <path d="M314.25,85.4h-227c-21.3,0-38.6,17.3-38.6,38.6v325.7c0,21.3,17.3,38.6,38.6,38.6h227c21.3,0,38.6-17.3,38.6-38.6V124    C352.75,102.7,335.45,85.4,314.25,85.4z M325.75,449.6c0,6.4-5.2,11.6-11.6,11.6h-227c-6.4,0-11.6-5.2-11.6-11.6V124    c0-6.4,5.2-11.6,11.6-11.6h227c6.4,0,11.6,5.2,11.6,11.6V449.6z"/>
+                            <path d="M400.65,0h-227c-21.3,0-38.6,17.3-38.6,38.6c0,7.5,6,13.5,13.5,13.5s13.5-6,13.5-13.5c0-6.4,5.2-11.6,11.6-11.6h227    c6.4,0,11.6,5.2,11.6,11.6v325.7c0,6.4-5.2,11.6-11.6,11.6c-7.5,0-13.5,6,13.5-13.5s6,13.5,13.5,13.5c21.3,0,38.6-17.3,38.6-38.6    V38.6C439.15,17.3,421.85,0,400.65,0z"/>
+                          </g>
+                        </g>
+                        </svg>
+                      </button>
+                    </div>
+                    <div className="wallet">
+                      <strong>USDC (Sui):</strong>
+                      <button className="crypto-address" onClick={() => handleCryptoClick('0xa23dc39e663e17c4c28d47c19450dc59d80d0036b01060757f0c9b13c7b080ec')}>
+                        <span>0xa23d...80ec</span>
+                        <svg fill="#ffffff" height="16px" width="16px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" 
+                          viewBox="0 0 488.3 488.3" xmlSpace="preserve">
+                        <g>
+                          <g>
+                            <path d="M314.25,85.4h-227c-21.3,0-38.6,17.3-38.6,38.6v325.7c0,21.3,17.3,38.6,38.6,38.6h227c21.3,0,38.6-17.3,38.6-38.6V124    C352.75,102.7,335.45,85.4,314.25,85.4z M325.75,449.6c0,6.4-5.2,11.6-11.6,11.6h-227c-6.4,0-11.6-5.2-11.6-11.6V124    c0-6.4,5.2-11.6,11.6-11.6h227c6.4,0,11.6,5.2,11.6,11.6V449.6z"/>
+                            <path d="M400.65,0h-227c-21.3,0-38.6,17.3-38.6,38.6c0,7.5,6,13.5,13.5,13.5s13.5-6,13.5-13.5c0-6.4,5.2-11.6,11.6-11.6h227    c6.4,0,11.6,5.2,11.6,11.6v325.7c0,6.4-5.2,11.6-11.6,11.6c-7.5,0-13.5,6,13.5-13.5s6,13.5,13.5,13.5c21.3,0,38.6-17.3,38.6-38.6    V38.6C439.15,17.3,421.85,0,400.65,0z"/>
+                          </g>
+                        </g>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                  <button onClick={() => setShowCrypto(false)} className="back-button">Back</button>
+                </>
+              )}
+            </div>
+          </div>
+        )}
+
 
         {/* Bottom Bar */}
         <div className="footer-bottom">
@@ -96,6 +182,138 @@ export default function Footer() {
           </div>
         </div>
       </div>
+
+      <style jsx>{`
+        .social-links {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-top: 10px;
+          flex-wrap: wrap;
+        }
+        .social-link {
+          color: #007bff;
+          transition: color 0.2s ease;
+          display: flex;
+          align-items: center;
+        }
+        .social-link:hover {
+          color: #0056b3;
+        }
+        .icon-link {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          background-color: rgba(255, 255, 255, 0.1);
+          transition: background-color 0.2s ease;
+        }
+        .icon-link:hover {
+          background-color: rgba(255, 255, 255, 0.2);
+        }
+        .donate-popup-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background-color: rgba(0, 0, 0, 0.7);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          z-index: 1000;
+        }
+        .donate-popup {
+          background: #1a1a1a;
+          padding: 30px;
+          border-radius: 10px;
+          width: 90%;
+          max-width: 500px;
+          text-align: center;
+          position: relative;
+          border: 1px solid #333;
+        }
+        .donate-popup h2 {
+          margin-bottom: 15px;
+          color: #fff;
+        }
+        .donate-popup p {
+          margin-bottom: 25px;
+          color: #ccc;
+        }
+        .donate-options {
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
+        }
+        .donate-option-button {
+          background-color: #007bff;
+          color: white;
+          border: none;
+          padding: 12px 20px;
+          border-radius: 5px;
+          cursor: pointer;
+          transition: background-color 0.2s ease;
+          text-decoration: none;
+          display: block;
+        }
+        .donate-option-button:hover {
+          background-color: #0056b3;
+        }
+        .close-popup-button {
+          position: absolute;
+          top: 10px;
+          right: 15px;
+          background: none;
+          border: none;
+          color: #fff;
+          font-size: 24px;
+          cursor: pointer;
+        }
+        .crypto-wallets {
+          text-align: left;
+          margin-bottom: 20px;
+        }
+        .wallet {
+          margin-bottom: 15px;
+        }
+        .wallet strong {
+          color: #fff;
+          display: block;
+          margin-bottom: 5px;
+        }
+        .crypto-address {
+          background: #333;
+          color: #eee;
+          border: 1px solid #555;
+          padding: 8px 12px;
+          border-radius: 4px;
+          cursor: pointer;
+          width: 100%;
+          text-align: left;
+          font-family: monospace;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+        .crypto-address:hover {
+          background: #444;
+        }
+        .back-button {
+          background: #555;
+          color: white;
+          border: none;
+          padding: 10px 20px;
+          border-radius: 5px;
+          cursor: pointer;
+          transition: background-color 0.2s ease;
+        }
+        .back-button:hover {
+          background: #666;
+        }
+      `}</style>
     </footer>
   );
 }
