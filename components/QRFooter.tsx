@@ -1,20 +1,40 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 
 export default function QRFooter() {
   const [isDonatePopupOpen, setDonatePopupOpen] = useState(false);
   const [showCrypto, setShowCrypto] = useState(false);
+  const [showUpiQR, setShowUpiQR] = useState(false);
+  const [qrImageUrl, setQrImageUrl] = useState('/qr-code-upi.jpg');
+
+  useEffect(() => {
+    // Handle different domains for QR code image
+    if (typeof window !== 'undefined') {
+      const hostname = window.location.hostname;
+      if (hostname.startsWith('qr.')) {
+        // For QR subdomain - use absolute URL to main site
+        setQrImageUrl('https://vebuild.com/qr-code-upi.jpg');
+      } else if (hostname === 'localhost' || hostname.includes('.localhost')) {
+        // For local development
+        setQrImageUrl('/qr-code-upi.jpg');
+      } else {
+        // For production main site
+        setQrImageUrl('/qr-code-upi.jpg');
+      }
+    }
+  }, []);
 
   const handleCryptoClick = (address: string) => {
     navigator.clipboard.writeText(address).then(() => {
       alert(`Copied to clipboard: ${address}`);
     });
   };
+  
   const currentYear = new Date().getFullYear();
   const mainSiteUrl = 'https://vebuild.com';
-
+  
   return (
     <footer className="footer">
       <div className="footer-container">
@@ -97,8 +117,8 @@ export default function QRFooter() {
         {isDonatePopupOpen && (
           <div className="donate-popup-overlay">
             <div className="donate-popup">
-              <button onClick={() => { setDonatePopupOpen(false); setShowCrypto(false); }} className="close-popup-button">&times;</button>
-              {!showCrypto ? (
+              <button onClick={() => { setDonatePopupOpen(false); setShowCrypto(false); setShowUpiQR(false); }} className="close-popup-button">&times;</button>
+              {!showCrypto && !showUpiQR ? (
                 <>
                   <h2>Donate to VeBuild</h2>
                   <p>Your support helps us continue to innovate and provide great services.</p>
@@ -109,9 +129,12 @@ export default function QRFooter() {
                     <button onClick={() => setShowCrypto(true)} className="donate-option-button">
                       Crypto Currency
                     </button>
+                    <button onClick={() => setShowUpiQR(true)} className="donate-option-button">
+                      UPI / QR Code
+                    </button>
                   </div>
                 </>
-              ) : (
+              ) : showCrypto ? (
                 <>
                   <h2>Crypto Donations</h2>
                   <p>Click on an address to copy it.</p>
@@ -163,6 +186,19 @@ export default function QRFooter() {
                     </div>
                   </div>
                   <button onClick={() => setShowCrypto(false)} className="back-button">Back</button>
+                </>
+              ) : (
+                <>
+                  <h2>UPI / Union Pay QR Payments</h2>
+                  <p>Scan this QR code to make a payment via UPI, Union Pay, or Lanka QR</p>
+                  <div className="qr-code-container">
+                    <img 
+                      src={qrImageUrl}
+                      alt="UPI QR Code" 
+                      className="qr-code-image" 
+                    />
+                  </div>
+                  <button onClick={() => setShowUpiQR(false)} className="back-button">Back</button>
                 </>
               )}
             </div>
@@ -311,6 +347,17 @@ export default function QRFooter() {
         }
         .back-button:hover {
           background: #666;
+        }
+        .qr-code-container {
+          display: flex;
+          justify-content: center;
+          margin: 20px 0;
+        }
+        .qr-code-image {
+          max-width: 220px;
+          height: auto;
+          border: 5px solid white;
+          border-radius: 8px;
         }
       `}</style>
     </footer>
