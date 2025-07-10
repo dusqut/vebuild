@@ -260,15 +260,15 @@ export default function ProjectsSection() {
                 </div>
               </div>
             </li>
-            <li data-url="http://jespera.com/">
-              <a href="http://jespera.com/" target="_blank">Jespera</a>
+            <li data-url="https://jespera.com/">
+              <a href="https://jespera.com/" target="_blank">Jespera</a>
               <div className="website-preview-popup">
                 <button className="close-btn" title="Close preview">×</button>
                 <div className="preview-header">Jespera</div>
                 <div className="preview-content">
-                  {loadedIframes.has('http://jespera.com/') ? (
+                  {loadedIframes.has('https://jespera.com/') ? (
                     <iframe 
-                      src="http://jespera.com/" 
+                      src="https://jespera.com/" 
                       title="Jespera Preview"
                       loading="lazy"
                       sandbox="allow-same-origin allow-scripts allow-forms"
@@ -283,7 +283,7 @@ export default function ProjectsSection() {
                   )}
                 </div>
                 <div className="preview-footer">
-                  <a href="http://jespera.com/" target="_blank" className="visit-site-btn">
+                  <a href="https://jespera.com/" target="_blank" className="visit-site-btn">
                     Visit jespera.com →
                   </a>
                 </div>
