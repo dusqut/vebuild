@@ -97,7 +97,7 @@ export default function Home() {
                   execution, delivering websites that don't just function flawlessly but also captivate and engage.
                 </p>
                 <p>
-                  Based in London with a global client base, our team of developers, designers, and digital 
+                  Based Sri Lanka with a global client base, our team of developers, designers, and digital 
                   strategists work collaboratively to push the boundaries of what's possible on the web. 
                   We believe in sustainable development practices, accessible design, and performance-first 
                   implementations that ensure your digital presence stands out in today's competitive landscape.

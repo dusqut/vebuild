@@ -112,7 +112,7 @@ export default function ProjectsSection() {
     <div className="third" id="projects">
       <div className="third-container">
         <div className="third-content">
-          <h1>Some of Our Projects</h1>
+          <h2>Some of Our Projects</h2>
           <p>Here are some of the projects we have worked on:</p>
           <ul>
             <li data-url="https://glenfallsrest.com/">
