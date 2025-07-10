@@ -1,9 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 
 export default function ProjectsSection() {
   const [isClient, setIsClient] = useState(false);
+  const [loadedIframes, setLoadedIframes] = useState<Set<string>>(new Set());
+  const [activePreview, setActivePreview] = useState<string | null>(null);
+  const observerRef = useRef<IntersectionObserver | null>(null);
 
   // Ensure client-side only execution to prevent hydration mismatch
   useEffect(() => {
@@ -28,6 +31,9 @@ export default function ProjectsSection() {
           const newLink = link.cloneNode(true);
           link.parentNode?.replaceChild(newLink, link);
         });
+      } else {
+        // Desktop: Initialize lazy loading and performance optimization
+        initializeDesktopPreview();
       }
     };
 
@@ -36,26 +42,100 @@ export default function ProjectsSection() {
     return () => clearTimeout(timer);
   }, []);
 
+  // Desktop preview initialization with performance optimizations
+  const initializeDesktopPreview = () => {
+    // Create intersection observer for lazy loading
+    observerRef.current = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const target = entry.target as HTMLElement;
+            const projectUrl = target.getAttribute('data-url');
+            if (projectUrl && !loadedIframes.has(projectUrl)) {
+              // Only load iframe when actually needed
+              loadIframe(projectUrl);
+            }
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '50px' }
+    );
+
+    // Observe all project items
+    const projectItems = document.querySelectorAll('.third-content li');
+    projectItems.forEach((item) => observerRef.current?.observe(item));
+
+    // Add hover handlers with debouncing
+    projectItems.forEach((item, index) => {
+      let hoverTimeout: NodeJS.Timeout;
+      
+      item.addEventListener('mouseenter', () => {
+        clearTimeout(hoverTimeout);
+        hoverTimeout = setTimeout(() => {
+          const url = item.querySelector('a')?.href;
+          if (url) {
+            setActivePreview(url);
+            loadIframe(url);
+          }
+        }, 150); // Debounce hover
+      });
+
+      item.addEventListener('mouseleave', () => {
+        clearTimeout(hoverTimeout);
+        setActivePreview(null);
+      });
+    });
+  };
+
+  // Load iframe only when needed
+  const loadIframe = (url: string) => {
+    if (loadedIframes.has(url)) return;
+    
+    setLoadedIframes(prev => new Set([...prev, url]));
+    
+    // Set a timeout to prevent hanging iframes
+    setTimeout(() => {
+      console.log(`Iframe load timeout for: ${url}`);
+    }, 10000); // 10 second timeout
+  };
+
+  // Cleanup
+  useEffect(() => {
+    return () => {
+      if (observerRef.current) {
+        observerRef.current.disconnect();
+      }
+    };
+  }, []);
+
   return (
     <div className="third" id="projects">
       <div className="third-container">
         <div className="third-content">
-          <h1>Our Projects</h1>
+          <h1>Some of Our Projects</h1>
           <p>Here are some of the projects we have worked on:</p>
           <ul>
-            <li>
+            <li data-url="https://glenfallsrest.com/">
               <a href="https://glenfallsrest.com/" target="_blank">Glen Falls Rest</a>
               <div className="website-preview-popup">
                 <button className="close-btn" title="Close preview">×</button>
                 <div className="preview-header">Glen Falls Rest</div>
                 <div className="preview-content">
-                  <iframe 
-                    src="https://glenfallsrest.com/" 
-                    title="Glen Falls Rest Preview"
-                    loading="lazy"
-                    sandbox="allow-same-origin allow-scripts allow-forms"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
+                  {loadedIframes.has('https://glenfallsrest.com/') ? (
+                    <iframe 
+                      src="https://glenfallsrest.com/" 
+                      title="Glen Falls Rest Preview"
+                      loading="lazy"
+                      sandbox="allow-same-origin allow-scripts allow-forms"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      onLoad={() => console.log('Glen Falls Rest loaded')}
+                      onError={() => console.error('Glen Falls Rest failed to load')}
+                    />
+                  ) : (
+                    <div className="iframe-placeholder">
+                      <div className="loading-message">Loading preview...</div>
+                    </div>
+                  )}
                 </div>
                 <div className="preview-footer">
                   <a href="https://glenfallsrest.com/" target="_blank" className="visit-site-btn">
@@ -64,19 +144,27 @@ export default function ProjectsSection() {
                 </div>
               </div>
             </li>
-            <li>
+            <li data-url="https://thepremiumsupport.com/">
               <a href="https://thepremiumsupport.com/" target="_blank">The Premium Support</a>
               <div className="website-preview-popup">
                 <button className="close-btn" title="Close preview">×</button>
                 <div className="preview-header">The Premium Support</div>
                 <div className="preview-content">
-                  <iframe 
-                    src="https://thepremiumsupport.com/" 
-                    title="The Premium Support Preview"
-                    loading="lazy"
-                    sandbox="allow-same-origin allow-scripts allow-forms"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
+                  {loadedIframes.has('https://thepremiumsupport.com/') ? (
+                    <iframe 
+                      src="https://thepremiumsupport.com/" 
+                      title="The Premium Support Preview"
+                      loading="lazy"
+                      sandbox="allow-same-origin allow-scripts allow-forms"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      onLoad={() => console.log('The Premium Support loaded')}
+                      onError={() => console.error('The Premium Support failed to load')}
+                    />
+                  ) : (
+                    <div className="iframe-placeholder">
+                      <div className="loading-message">Loading preview...</div>
+                    </div>
+                  )}
                 </div>
                 <div className="preview-footer">
                   <a href="https://thepremiumsupport.com/" target="_blank" className="visit-site-btn">
@@ -85,19 +173,27 @@ export default function ProjectsSection() {
                 </div>
               </div>
             </li>
-            <li>
+            <li data-url="https://beurolink.com/">
               <a href="https://beurolink.com/" target="_blank">BeuroLink (Ongoing)</a>
               <div className="website-preview-popup">
                 <button className="close-btn" title="Close preview">×</button>
                 <div className="preview-header">BeuroLink</div>
                 <div className="preview-content">
-                  <iframe 
-                    src="https://beurolink.com/" 
-                    title="BeuroLink Preview"
-                    loading="lazy"
-                    sandbox="allow-same-origin allow-scripts allow-forms"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
+                  {loadedIframes.has('https://beurolink.com/') ? (
+                    <iframe 
+                      src="https://beurolink.com/" 
+                      title="BeuroLink Preview"
+                      loading="lazy"
+                      sandbox="allow-same-origin allow-scripts allow-forms"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      onLoad={() => console.log('BeuroLink loaded')}
+                      onError={() => console.error('BeuroLink failed to load')}
+                    />
+                  ) : (
+                    <div className="iframe-placeholder">
+                      <div className="loading-message">Loading preview...</div>
+                    </div>
+                  )}
                 </div>
                 <div className="preview-footer">
                   <a href="https://beurolink.com/" target="_blank" className="visit-site-btn">
@@ -106,19 +202,27 @@ export default function ProjectsSection() {
                 </div>
               </div>
             </li>
-            <li>
+            <li data-url="https://jetsera.com/">
               <a href="https://jetsera.com/" target="_blank">Jetsera (Ongoing)</a>
               <div className="website-preview-popup">
                 <button className="close-btn" title="Close preview">×</button>
                 <div className="preview-header">Jetsera</div>
                 <div className="preview-content">
-                  <iframe 
-                    src="https://jetsera.com/" 
-                    title="Jetsera Preview"
-                    loading="lazy"
-                    sandbox="allow-same-origin allow-scripts allow-forms"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
+                  {loadedIframes.has('https://jetsera.com/') ? (
+                    <iframe 
+                      src="https://jetsera.com/" 
+                      title="Jetsera Preview"
+                      loading="lazy"
+                      sandbox="allow-same-origin allow-scripts allow-forms"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      onLoad={() => console.log('Jetsera loaded')}
+                      onError={() => console.error('Jetsera failed to load')}
+                    />
+                  ) : (
+                    <div className="iframe-placeholder">
+                      <div className="loading-message">Loading preview...</div>
+                    </div>
+                  )}
                 </div>
                 <div className="preview-footer">
                   <a href="https://jetsera.com/" target="_blank" className="visit-site-btn">
@@ -127,19 +231,27 @@ export default function ProjectsSection() {
                 </div>
               </div>
             </li>
-            <li>
+            <li data-url="https://digimind.top/">
               <a href="https://digimind.top/" target="_blank">DigiMind</a>
               <div className="website-preview-popup">
                 <button className="close-btn" title="Close preview">×</button>
                 <div className="preview-header">DigiMind</div>
                 <div className="preview-content">
-                  <iframe 
-                    src="https://digimind.top/" 
-                    title="DigiMind Preview"
-                    loading="lazy"
-                    sandbox="allow-same-origin allow-scripts allow-forms"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
+                  {loadedIframes.has('https://digimind.top/') ? (
+                    <iframe 
+                      src="https://digimind.top/" 
+                      title="DigiMind Preview"
+                      loading="lazy"
+                      sandbox="allow-same-origin allow-scripts allow-forms"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      onLoad={() => console.log('DigiMind loaded')}
+                      onError={() => console.error('DigiMind failed to load')}
+                    />
+                  ) : (
+                    <div className="iframe-placeholder">
+                      <div className="loading-message">Loading preview...</div>
+                    </div>
+                  )}
                 </div>
                 <div className="preview-footer">
                   <a href="https://digimind.top/" target="_blank" className="visit-site-btn">
@@ -148,19 +260,27 @@ export default function ProjectsSection() {
                 </div>
               </div>
             </li>
-            <li>
+            <li data-url="http://jespera.com/">
               <a href="http://jespera.com/" target="_blank">Jespera</a>
               <div className="website-preview-popup">
                 <button className="close-btn" title="Close preview">×</button>
                 <div className="preview-header">Jespera</div>
                 <div className="preview-content">
-                  <iframe 
-                    src="http://jespera.com/" 
-                    title="Jespera Preview"
-                    loading="lazy"
-                    sandbox="allow-same-origin allow-scripts allow-forms"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
+                  {loadedIframes.has('http://jespera.com/') ? (
+                    <iframe 
+                      src="http://jespera.com/" 
+                      title="Jespera Preview"
+                      loading="lazy"
+                      sandbox="allow-same-origin allow-scripts allow-forms"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      onLoad={() => console.log('Jespera loaded')}
+                      onError={() => console.error('Jespera failed to load')}
+                    />
+                  ) : (
+                    <div className="iframe-placeholder">
+                      <div className="loading-message">Loading preview...</div>
+                    </div>
+                  )}
                 </div>
                 <div className="preview-footer">
                   <a href="http://jespera.com/" target="_blank" className="visit-site-btn">

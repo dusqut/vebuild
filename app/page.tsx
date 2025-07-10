@@ -37,7 +37,7 @@ const testimonials = [
     position: "Director"
   },
   {
-    name: "Ravishan De Zoysa",
+    name: "Deemantha De Zoysa",
     company: "The Premium Support",
     text: "Working with VeBuild was a game-changer for our business. Their attention to detail and technical expertise delivered a website that not only looks amazing but performs exceptionally well.",
     position: "CEO"

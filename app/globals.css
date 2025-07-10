@@ -416,6 +416,44 @@ body {
   background: #fff;
 }
 
+/* Iframe placeholder for performance optimization */
+.iframe-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 75%, #1a1a1a 75%), 
+              linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 75%, #1a1a1a 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: shimmer 1.5s infinite ease-in-out;
+}
+
+.iframe-placeholder .loading-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #667eea;
+  font-size: 0.9rem;
+  z-index: 1002;
+  font-weight: 500;
+  pointer-events: none;
+  text-align: center;
+  background: rgba(26, 26, 26, 0.9);
+  padding: 10px 15px;
+  border-radius: 6px;
+  border: 1px solid rgba(102, 126, 234, 0.3);
+}
+
+@keyframes shimmer {
+  0% { opacity: 0.6; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0.6; }
+}
+
 .website-preview-popup .close-btn {
   position: absolute;
   top: 8px;
@@ -455,6 +493,14 @@ body {
   transform-origin: top left;
   width: 250%;
   height: 250%;
+  /* Performance optimizations */
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  /* Prevent excessive repaints */
+  contain: layout style paint;
 }
 
 .website-preview-popup .preview-header {
