@@ -3740,6 +3740,11 @@ body {
     padding: 60px 20px;
   }
 
+  .about-section p {
+    margin: 0 0 1.5rem 0;
+    text-align: left;
+  }
+
   .section-title {
     font-size: 2.5rem;
   }
@@ -3751,11 +3756,44 @@ body {
   .about-content {
     grid-template-columns: 1fr;
     gap: 40px;
+    text-align: left;
+  }
+
+  .about-text {
+    text-align: left;
+  }
+
+  .about-text p {
+    text-align: left;
+    margin-left: 0;
+    margin-right: auto;
   }
 
   .about-stats {
     flex-direction: row;
-    justify-content: space-around;
+    justify-content: flex-start;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+
+  .stat-item {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 8px;
+    max-width: calc(33.333% - 7px);
+  }
+
+  .stat-number {
+    font-size: 1.8rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .learn-more-btn {
+    margin-left: 0;
   }
 
   .testimonials-grid, .features-grid {

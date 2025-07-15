@@ -102,7 +102,7 @@ export default function Home() {
                   We believe in sustainable development practices, accessible design, and performance-first 
                   implementations that ensure your digital presence stands out in today's competitive landscape.
                 </p>
-                <Link href="/about" className="learn-more-btn">Learn more about our story</Link>
+                <Link href="/about" className="learn-more-btn">Learn more</Link>
               </div>
               <div className="about-stats">
                 <div className="stat-item">
