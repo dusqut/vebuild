@@ -24,6 +24,16 @@ export function middleware(request: NextRequest) {
     return NextResponse.rewrite(new URL(`/speed-app${pathname}`, request.url));
   }
 
+  // LLC subdomain routing - ONLY rewrites, absolutely NO redirects
+  if (hostname.startsWith('llc.')) {
+    // If already accessing llc paths, just continue
+    if (pathname.startsWith('/llc')) {
+      return NextResponse.next();
+    }
+    // For root or other paths, rewrite to llc
+    return NextResponse.rewrite(new URL(`/llc${pathname}`, request.url));
+  }
+
   // For main domain (vebuild.com), just continue normally - NO redirects to subdomains
   return NextResponse.next();
 }

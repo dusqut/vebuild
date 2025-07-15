@@ -1,6 +1,6 @@
 import ErrorBoundary from '../../../components/ErrorBoundary';
-import Navbar from '../../../components/Navbar';
-import Footer from '../../../components/Footer';
+import QRNavbar from '../../../components/QRNavbar';
+import QRFooter from '../../../components/QRFooter';
 import Link from 'next/link';
 
 // Complete state fees data
@@ -61,7 +61,7 @@ export default function LLCStatesPage() {
   return (
     <ErrorBoundary>
       <div className="llc-states-page">
-        <Navbar />
+        <QRNavbar />
         
         <div className="states-hero">
           <div className="container">
@@ -180,7 +180,7 @@ export default function LLCStatesPage() {
           </div>
         </div>
 
-        <Footer />
+        <QRFooter />
       </div>
     </ErrorBoundary>
   );

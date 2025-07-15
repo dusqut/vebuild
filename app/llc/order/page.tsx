@@ -1,13 +1,13 @@
 import ErrorBoundary from '../../../components/ErrorBoundary';
-import Navbar from '../../../components/Navbar';
-import Footer from '../../../components/Footer';
+import QRNavbar from '../../../components/QRNavbar';
+import QRFooter from '../../../components/QRFooter';
 import Link from 'next/link';
 
 export default function LLCOrderPage() {
   return (
     <ErrorBoundary>
       <div className="llc-order-page">
-        <Navbar />
+        <QRNavbar />
         
         <div className="order-hero">
           <div className="container">
@@ -188,7 +188,7 @@ export default function LLCOrderPage() {
           </div>
         </div>
 
-        <Footer />
+        <QRFooter />
       </div>
     </ErrorBoundary>
   );

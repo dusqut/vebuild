@@ -5,7 +5,7 @@ const nextConfig = {
   
   // Image optimization
   images: {
-    domains: ['vebuild.com', 'speed.vebuild.com', 'llc.vebuild.com'],
+    domains: ['vebuild.com', 'speed.vebuild.com', 'llc.vebuild.com', 'localhost'],
     formats: ['image/webp', 'image/avif'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
@@ -59,9 +59,11 @@ const nextConfig = {
     ]
   },
 
-  // Safe redirects - only short URLs to subdomains
+  // Safe redirects - conditional based on environment
   async redirects() {
-    return [
+    const isProduction = process.env.NODE_ENV === 'production';
+    
+    const baseRedirects = [
       // Basic redirects
       {
         source: '/home',
@@ -73,23 +75,30 @@ const nextConfig = {
         destination: '/',
         permanent: true,
       },
-      // Short URL redirects to subdomains (these are safe)
-      {
-        source: '/qr',
-        destination: 'https://qr.vebuild.com',
-        permanent: true,
-      },
-      {
-        source: '/speed',
-        destination: 'https://speed.vebuild.com',
-        permanent: true,
-      },
-      {
-        source: '/llc',
-        destination: 'https://llc.vebuild.com',
-        permanent: true,
-      },
-    ]
+    ];
+
+    // Only add subdomain redirects in production
+    if (isProduction) {
+      baseRedirects.push(
+        {
+          source: '/qr',
+          destination: 'https://qr.vebuild.com',
+          permanent: true,
+        },
+        {
+          source: '/speed',
+          destination: 'https://speed.vebuild.com',
+          permanent: true,
+        },
+        {
+          source: '/llc',
+          destination: 'https://llc.vebuild.com',
+          permanent: true,
+        }
+      );
+    }
+
+    return baseRedirects;
   },
 
   // Experimental features for better performance

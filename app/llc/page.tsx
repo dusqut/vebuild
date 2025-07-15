@@ -1,7 +1,7 @@
 import dynamic from 'next/dynamic';
 import ErrorBoundary from '../../components/ErrorBoundary';
-import Navbar from '../../components/Navbar';
-import Footer from '../../components/Footer';
+import QRNavbar from '../../components/QRNavbar';
+import QRFooter from '../../components/QRFooter';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -117,7 +117,7 @@ export default function LLCPage() {
   return (
     <ErrorBoundary>
       <div className="llc-page">
-        <Navbar />
+        <QRNavbar />
         
         {/* Hero Section */}
         <div className="llc-hero">
@@ -327,7 +327,7 @@ export default function LLCPage() {
           </div>
         </div>
 
-        <Footer />
+        <QRFooter />
       </div>
     </ErrorBoundary>
   );
