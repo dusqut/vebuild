@@ -40,7 +40,7 @@ const testimonials = [
     name: "Deemantha De Zoysa",
     company: "The Premium Support",
     text: "Working with VeBuild was a game-changer for our business. Their attention to detail and technical expertise delivered a website that not only looks amazing but performs exceptionally well.",
-    position: "CEO"
+    position: "Founder"
   },
   {
     name: "Elena Rodriguez",
@@ -125,7 +125,7 @@ export default function Home() {
         {/* Expanded Services Section */}
         <div className="services-overview homepage-section">
           <div className="container">
-            <h2 className="section-title">Our Comprehensive Services</h2>
+            <h2 className="section-title">Our Core Services</h2>
             <div className="services-grid">
               <div className="service-card">
                 <div className="service-icon">

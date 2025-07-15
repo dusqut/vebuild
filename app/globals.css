@@ -3436,12 +3436,11 @@ body {
   padding: 80px 40px;
   position: relative;
   z-index: 10;
-  background: #0a0a0a;
-  border-bottom: 1px solid #2a2a2a;
+  background: #000000;
 }
 
 .about-section:nth-child(odd), .services-overview:nth-child(odd), .testimonials-section:nth-child(odd), .why-choose-us:nth-child(odd) {
-  background: #101010;
+  background: #000000;
 }
 
 .about-section .container, .services-overview .container, .testimonials-section .container, .why-choose-us .container {
@@ -3496,7 +3495,6 @@ body {
   padding: 20px;
   background: rgba(255, 255, 255, 0.05);
   border-radius: 12px;
-  border: 1px solid #333;
 }
 
 .stat-number {
@@ -3543,7 +3541,6 @@ body {
   background: #1a1a1a;
   padding: 30px;
   border-radius: 12px;
-  border: 1px solid #333;
   transition: all 0.3s ease;
   text-align: left;
 }
@@ -3551,7 +3548,6 @@ body {
 .service-card:hover {
   transform: translateY(-10px);
   box-shadow: 0 10px 30px rgba(102, 126, 234, 0.1);
-  border-color: #667eea;
 }
 
 .service-icon {
