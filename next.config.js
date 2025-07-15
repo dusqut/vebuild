@@ -5,7 +5,7 @@ const nextConfig = {
   
   // Image optimization
   images: {
-    domains: ['vebuild.com', 'speed.vebuild.com'],
+    domains: ['vebuild.com', 'speed.vebuild.com', 'llc.vebuild.com'],
     formats: ['image/webp', 'image/avif'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
@@ -82,6 +82,11 @@ const nextConfig = {
       {
         source: '/speed',
         destination: 'https://speed.vebuild.com',
+        permanent: true,
+      },
+      {
+        source: '/llc',
+        destination: 'https://llc.vebuild.com',
         permanent: true,
       },
     ]

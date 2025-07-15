@@ -3809,3 +3809,44 @@ body {
     align-items: center;
   }
 }
+
+/* ===== LLC PAGE STYLES ===== */
+
+.llc-page {
+  min-height: 100vh;
+  background: #000;
+  color: #fff;
+}
+
+/* LLC Hero Section */
+.llc-hero {
+  padding: 150px 0 100px;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+  text-align: center;
+}
+
+.llc-hero-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.llc-hero h1 {
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.llc-hero p {
+  font-size: clamp(1.1rem, 3vw, 1.3rem);
+  color: #ccc;
+  margin-bottom: 3rem;
+  line-height: 1.6;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
