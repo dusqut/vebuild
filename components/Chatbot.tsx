@@ -62,6 +62,30 @@ const Chatbot: React.FC<ChatbotProps> = ({
         botResponse = 'How can I help you, Sir?';
         shouldRedirect = false; // Don't redirect for simple greetings
       }
+      // Check for LLC-related queries
+      else if (lowerCaseInput.includes('llc') || 
+               lowerCaseInput.includes('limited liability') ||
+               lowerCaseInput.includes('company formation') ||
+               lowerCaseInput.includes('business formation') ||
+               lowerCaseInput.includes('incorporate') ||
+               lowerCaseInput.includes('register company') ||
+               lowerCaseInput.includes('usa') ||
+               lowerCaseInput.includes('business registration')) {
+        botResponse = 'I\'ll redirect you to our LLC formation services where you can start your business today. Redirecting in 3 seconds...';
+        shouldRedirect = true;
+        redirectPath = 'https://llc.vebuild.com';
+      }
+      // Check for QR-related queries
+      else if (lowerCaseInput.includes('qr') || 
+               lowerCaseInput.includes('qr code') ||
+               lowerCaseInput.includes('generate qr') ||
+               lowerCaseInput.includes('qr generator') ||
+               lowerCaseInput.includes('create qr') ||
+               lowerCaseInput.includes('barcode')) {
+        botResponse = 'I\'ll redirect you to our QR code generator where you can create custom QR codes instantly. Redirecting in 3 seconds...';
+        shouldRedirect = true;
+        redirectPath = 'https://qr.vebuild.com';
+      }
       // Check for about/team-related queries
       else if (lowerCaseInput.includes('about') || 
           lowerCaseInput.includes('who are you') ||
@@ -189,31 +213,37 @@ const Chatbot: React.FC<ChatbotProps> = ({
       if (shouldRedirect) {
         setRedirecting(true);
         setTimeout(() => {
-          // Ensure we always redirect to the main domain
-          const currentHostname = typeof window !== 'undefined' ? window.location.hostname : '';
-          const currentPort = typeof window !== 'undefined' ? window.location.port : '';
-          const currentProtocol = typeof window !== 'undefined' ? window.location.protocol : '';
-          
-          // Check if we're on a subdomain (production or localhost)
-          const isProductionSubdomain = currentHostname !== 'vebuild.com' && 
-                                       currentHostname.endsWith('.vebuild.com');
-          const isLocalhostSubdomain = currentHostname.includes('.localhost') && 
-                                      currentHostname !== 'localhost';
-          
-          let redirectUrl;
-          if (isProductionSubdomain) {
-            // Production subdomain -> redirect to main domain
-            redirectUrl = `https://vebuild.com${redirectPath}`;
-          } else if (isLocalhostSubdomain) {
-            // Localhost subdomain -> redirect to main localhost
-            const portPart = currentPort ? `:${currentPort}` : '';
-            redirectUrl = `${currentProtocol}//localhost${portPart}${redirectPath}`;
+          // Check if redirectPath is an external URL (starts with http)
+          if (redirectPath.startsWith('http')) {
+            // Direct external redirect for subdomain services
+            window.location.href = redirectPath;
           } else {
-            // Already on main domain -> use relative path
-            redirectUrl = redirectPath;
-          }
+            // Handle internal redirects as before
+            const currentHostname = typeof window !== 'undefined' ? window.location.hostname : '';
+            const currentPort = typeof window !== 'undefined' ? window.location.port : '';
+            const currentProtocol = typeof window !== 'undefined' ? window.location.protocol : '';
             
-          window.location.href = redirectUrl;
+            // Check if we're on a subdomain (production or localhost)
+            const isProductionSubdomain = currentHostname !== 'vebuild.com' && 
+                                         currentHostname.endsWith('.vebuild.com');
+            const isLocalhostSubdomain = currentHostname.includes('.localhost') && 
+                                        currentHostname !== 'localhost';
+            
+            let redirectUrl;
+            if (isProductionSubdomain) {
+              // Production subdomain -> redirect to main domain
+              redirectUrl = `https://vebuild.com${redirectPath}`;
+            } else if (isLocalhostSubdomain) {
+              // Localhost subdomain -> redirect to main localhost
+              const portPart = currentPort ? `:${currentPort}` : '';
+              redirectUrl = `${currentProtocol}//localhost${portPart}${redirectPath}`;
+            } else {
+              // Already on main domain -> use relative path
+              redirectUrl = redirectPath;
+            }
+              
+            window.location.href = redirectUrl;
+          }
         }, 3000);
       }
     }, 1000);
