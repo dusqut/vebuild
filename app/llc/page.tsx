@@ -9,7 +9,7 @@ import Link from 'next/link';
 const packages = [
   {
     name: "Starter",
-    price: "$199",
+    price: "$119",
     originalPrice: "$299",
     popular: false,
     features: [
@@ -26,7 +26,7 @@ const packages = [
   },
   {
     name: "Professional",
-    price: "$299",
+    price: "$249",
     originalPrice: "$449",
     popular: true,
     features: [
@@ -44,7 +44,7 @@ const packages = [
   },
   {
     name: "Premium",
-    price: "$399",
+    price: "$349",
     originalPrice: "$599",
     popular: false,
     features: [
@@ -127,7 +127,7 @@ export default function LLCPage() {
               <p>Professional LLC formation services for all 50 US states. Get your business started with expert guidance, complete documentation, and ongoing support.</p>
               <div className="llc-hero-stats">
                 <div className="hero-stat">
-                  <span className="stat-number">10,000+</span>
+                  <span className="stat-number">100+</span>
                   <span className="stat-label">LLCs Formed</span>
                 </div>
                 <div className="hero-stat">
@@ -249,29 +249,42 @@ export default function LLCPage() {
         <div className="llc-process">
           <div className="container">
             <div className="section-header">
-              <h2>Simple 4-Step Process</h2>
-              <p>Get your LLC formed quickly and easily with our streamlined process</p>
+              <h2>How It Works - 4 Simple Steps</h2>
+              <p>From start to finish, we make LLC formation effortless. Here's exactly what happens when you work with us.</p>
             </div>
             <div className="process-steps">
               <div className="process-step">
                 <div className="step-number">1</div>
-                <h3>Choose Your Package</h3>
-                <p>Select the package that best fits your business needs and budget.</p>
+                <h3>📋 Pick Your Perfect Package</h3>
+                <p>Browse our three comprehensive packages and choose the one that matches your business goals. Whether you're just starting out or need premium features, we've got you covered.</p>
+                <div className="step-highlight">⏱️ Takes 2 minutes</div>
               </div>
               <div className="process-step">
                 <div className="step-number">2</div>
-                <h3>Provide Information</h3>
-                <p>Fill out our simple form with your business and personal details.</p>
+                <h3>✍️ Share Your Business Details</h3>
+                <p>Complete our user-friendly form with your business name, address, and owner information. Our guided questionnaire ensures we have everything needed for filing.</p>
+                <div className="step-highlight">⏱️ Takes 10-15 minutes</div>
               </div>
               <div className="process-step">
                 <div className="step-number">3</div>
-                <h3>We File Your LLC</h3>
-                <p>Our experts prepare and file all necessary documents with the state.</p>
+                <h3>🚀 We Handle Everything</h3>
+                <p>Our LLC specialists review your information, prepare all required documents, and file with your chosen state. You'll receive updates throughout the entire process.</p>
+                <div className="step-highlight">⏱️ 1-3 weeks processing</div>
               </div>
               <div className="process-step">
                 <div className="step-number">4</div>
-                <h3>Receive Documents</h3>
-                <p>Get your official LLC documents and start operating your business.</p>
+                <h3>🎉 Your LLC is Ready!</h3>
+                <p>Receive your complete LLC package including Articles of Organization, EIN, Operating Agreement, and formation certificate. Start running your business immediately!</p>
+                <div className="step-highlight">✅ Business officially formed</div>
+              </div>
+            </div>
+            <div className="process-guarantee">
+              <div className="guarantee-badge">
+                <span className="guarantee-icon">🛡️</span>
+                <div className="guarantee-text">
+                  <h4>100% Satisfaction Guarantee</h4>
+                  <p>If we can't form your LLC, you get your money back. No questions asked.</p>
+                </div>
               </div>
             </div>
           </div>

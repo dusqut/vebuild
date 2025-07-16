@@ -1,13 +1,20 @@
 /* ===== LLC PAGE STYLES ===== */
 
 .llc-hero-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  display: flex;
+  justify-content: center;
   gap: 2rem;
   margin: 3rem 0;
-  max-width: 600px;
+  max-width: 800px;
   margin-left: auto;
   margin-right: auto;
+  flex-wrap: nowrap;
+}
+
+@media (min-width: 1025px) {
+  .llc-hero-stats {
+    gap: 3rem;
+  }
 }
 
 .hero-stat {
@@ -18,6 +25,8 @@
   background: rgba(255, 255, 255, 0.05);
   border-radius: 15px;
   backdrop-filter: blur(10px);
+  min-width: 180px;
+  flex: 0 1 auto;
 }
 
 .hero-stat .stat-number {
@@ -411,6 +420,9 @@
 .process-step {
   text-align: center;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .step-number {
@@ -432,12 +444,83 @@
   font-size: 1.4rem;
   color: #fff;
   margin-bottom: 1rem;
+  margin-top: 1rem;
   font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  order: 1;
 }
 
 .process-step p {
   color: #ccc;
   line-height: 1.6;
+  order: 2;
+  margin-bottom: 1.5rem;
+}
+
+.step-highlight {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-block;
+  text-align: center;
+  order: 3;
+  margin-top: auto;
+}
+
+.process-guarantee {
+  margin-top: 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.guarantee-badge {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2rem;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  border: 2px solid #667eea;
+  max-width: 500px;
+  gap: 1.5rem;
+}
+
+.guarantee-icon {
+  font-size: 3rem;
+  flex-shrink: 0;
+}
+
+.guarantee-text h4 {
+  color: #667eea;
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.guarantee-text p {
+  color: #ccc;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .guarantee-badge {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+  
+  .guarantee-icon {
+    font-size: 2.5rem;
+  }
 }
 
 /* FAQ Section */
@@ -548,8 +631,14 @@
   }
 
   .llc-hero-stats {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: center;
     gap: 1rem;
+  }
+
+  .hero-stat {
+    min-width: 200px;
+    max-width: 280px;
   }
 
   .hero-cta {
@@ -929,11 +1018,18 @@
 }
 
 .hero-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  display: flex;
+  justify-content: center;
   gap: 2rem;
-  max-width: 600px;
+  max-width: 800px;
   margin: 0 auto;
+  flex-wrap: nowrap;
+}
+
+@media (min-width: 1025px) {
+  .hero-stats {
+    gap: 3rem;
+  }
 }
 
 .hero-stats .stat {
@@ -941,6 +1037,9 @@
   padding: 1.5rem;
   border-radius: 15px;
   backdrop-filter: blur(10px);
+  min-width: 180px;
+  flex: 0 1 auto;
+  text-align: center;
 }
 
 .hero-stats .number {
@@ -1149,7 +1248,14 @@
   }
 
   .hero-stats {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-stats .stat {
+    min-width: 200px;
+    max-width: 280px;
   }
 
   .states-cta .cta-buttons {
