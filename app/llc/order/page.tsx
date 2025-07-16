@@ -69,7 +69,7 @@ export default function LLCOrderPage() {
                       <label className="package-option">
                         <input type="radio" name="package" value="starter" />
                         <div className="package-option-content">
-                          <h4>Starter Package - $199</h4>
+                          <h4>Starter Package - $119</h4>
                           <p>Basic LLC formation with essential documents</p>
                         </div>
                       </label>
@@ -77,7 +77,7 @@ export default function LLCOrderPage() {
                       <label className="package-option recommended">
                         <input type="radio" name="package" value="professional" defaultChecked />
                         <div className="package-option-content">
-                          <h4>Professional Package - $299</h4>
+                          <h4>Professional Package - $249</h4>
                           <p>Most popular - includes expedited filing and custom operating agreement</p>
                           <span className="recommended-badge">Recommended</span>
                         </div>
@@ -86,7 +86,7 @@ export default function LLCOrderPage() {
                       <label className="package-option">
                         <input type="radio" name="package" value="premium" />
                         <div className="package-option-content">
-                          <h4>Premium Package - $399</h4>
+                          <h4>Premium Package - $349</h4>
                           <p>Complete package with same-day filing and tax consultation</p>
                         </div>
                       </label>
