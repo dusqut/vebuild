@@ -12,7 +12,7 @@ const QRNavbar = () => {
       <div className="navbar-container">
         <Link href={mainSiteUrl} className="navbar-logo">
           <span className="logo-text">VeBuild</span>
-          <span className="logo-tagline">Web Development Services</span>
+          <span className="logo-tagline">Tech & Business, Simplified</span>
         </Link>
 
         {/* Desktop Menu */}

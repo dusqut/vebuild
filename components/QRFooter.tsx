@@ -43,7 +43,7 @@ export default function QRFooter() {
           <div className="footer-section">
             <Link href={mainSiteUrl} className="footer-logo">
               <span className="footer-logo-text">VeBuild</span>
-              <span className="footer-logo-tagline">Web Development Studio</span>
+              <span className="footer-logo-tagline">Tech & Business, Simplified</span>
             </Link>
             <p className="footer-description">
               Empowering businesses with innovative web solutions. We create stunning, 
