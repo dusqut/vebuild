@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import BottomBar from './BottomBar';
 
 export default function QRFooter() {
   const [isDonatePopupOpen, setDonatePopupOpen] = useState(false);
@@ -206,17 +207,7 @@ export default function QRFooter() {
           </div>
         )}
 
-        {/* Bottom Bar */}
-        <div className="footer-bottom">
-          <div className="footer-bottom-content">
-            <p className="copyright">
-              © {currentYear} VeBuild LLC. All rights reserved.
-            </p>            <div className="footer-bottom-links">
-              <Link href={`${mainSiteUrl}/privacy`}>Privacy Policy</Link>
-              <Link href={`${mainSiteUrl}/terms`}>Terms of Service</Link>
-            </div>
-          </div>
-        </div>
+        <BottomBar mainSiteUrl={mainSiteUrl} />
       </div>
 
       <style jsx>{`
