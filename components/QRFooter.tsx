@@ -210,7 +210,7 @@ export default function QRFooter() {
         <div className="footer-bottom">
           <div className="footer-bottom-content">
             <p className="copyright">
-              © {currentYear} VeBuild. All rights reserved.
+              © {currentYear} VeBuild LLC. All rights reserved.
             </p>            <div className="footer-bottom-links">
               <Link href={`${mainSiteUrl}/privacy`}>Privacy Policy</Link>
               <Link href={`${mainSiteUrl}/terms`}>Terms of Service</Link>

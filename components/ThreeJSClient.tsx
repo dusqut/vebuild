@@ -330,13 +330,7 @@ export default function ThreeJSClient() {
       }}>
         <WebGLErrorBoundary
           fallback={
-            <div className="webgl-error">
-              <div className="webgl-error-content">
-                <h2>3D Visualization Unavailable</h2>
-                <p>We couldn't initialize the 3D content because WebGL is not available on your device.</p>
-                <p>You can still explore our website without the 3D effects.</p>
-              </div>
-            </div>
+            <div style={{ display: 'none' }}></div>
           }
         >
           <Canvas 
@@ -358,9 +352,17 @@ export default function ThreeJSClient() {
             scene={{ background: new Color('#000000') }} // Set scene background to black
             onCreated={({ gl }) => {
               // Additional WebGL context setup
-              if (gl.getContextAttributes) {
-                console.log('WebGL context attributes:', gl.getContextAttributes());
+              try {
+                if (gl.getContextAttributes) {
+                  console.log('WebGL context attributes:', gl.getContextAttributes());
+                }
+              } catch (e) {
+                console.warn('WebGL context setup warning:', e);
               }
+            }}
+            onError={(error) => {
+              console.warn('Canvas error caught and handled:', error);
+              // Silently handle errors without showing error UI
             }}
           >
             <Scene selectedService={selectedService} onIntroComplete={() => setIntroComplete(true)} />
@@ -368,7 +370,7 @@ export default function ThreeJSClient() {
         </WebGLErrorBoundary>
         {/* Header - updated for web development */}
         <header className={introComplete ? 'show' : ''}>
-          <div className="subtitle">Innovation through code</div>
+          <div className="subtitle">In Code, We Trust</div>
         </header>
         
         {/* Navigation - updated for services */}

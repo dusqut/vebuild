@@ -25,7 +25,7 @@ export default class ErrorBoundary extends React.Component<
     return { hasError: true, error }
   }
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    console.error('ErrorBoundary caught an error:', error, errorInfo)
+    console.warn('ErrorBoundary caught an error (handled silently):', error, errorInfo)
     
     // Check if this is a WebGL-related error
     const errorMessage = error.message?.toLowerCase() || '';
@@ -34,14 +34,17 @@ export default class ErrorBoundary extends React.Component<
       errorMessage.includes('webgl') || 
       errorMessage.includes('context') || 
       errorStack.includes('webgl') ||
-      errorMessage.includes('canvas') && errorMessage.includes('error');
+      errorMessage.includes('canvas') && errorMessage.includes('error') ||
+      errorMessage.includes('three') ||
+      errorMessage.includes('gl');
     
-    // Set a specific error message for WebGL errors
+    // For WebGL errors, just silently handle them without showing error UI
     if (isWebGLError) {
-      this.setState({ 
-        hasError: true, 
-        error: new Error('Error creating WebGL context.') 
-      });
+      console.warn('WebGL error detected and handled silently');
+      // Reset the error state immediately to prevent error UI from showing
+      setTimeout(() => {
+        this.setState({ hasError: false, error: undefined });
+      }, 100);
     }
   }
 

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import QRFooter from '@/components/QRFooter';
 import { 
   FaDownload, 
   FaUpload, 
@@ -1246,17 +1247,7 @@ Test your speed at: https://speed.vebuild.com`;
         </div>
       </div>
 
-      {/* Footer */}
-      <footer className="bg-black/20 backdrop-blur-lg border-t border-gray-700/50 mt-12">
-        <div className="container mx-auto px-6 py-6">
-          <div className="text-center text-gray-400">
-            <p>&copy; 2025 VeBuild. All rights reserved.</p>
-            <p className="text-sm mt-2">
-              Need a website? Visit <a href="https://vebuild.com" className="text-blue-400 hover:text-blue-300">vebuild.com</a>
-            </p>
-          </div>
-        </div>
-      </footer>
+      <QRFooter />
     </div>
   );
 }

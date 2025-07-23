@@ -24,13 +24,6 @@ export default function AboutPageClient() {
       skills: ["Agile", "Project Management", "Strategy"]
     },
     {
-      name: "Dulaj Jayamanna",
-      role: "Senior DevOps Engineer",
-      bio: "Infrastructure specialist ensuring optimal performance and security. Expert in CI/CD pipelines and cloud deployment.",
-      image: "/team/dulaj.webp",
-      skills: ["Docker", "Kubernetes", "Jenkins", "Security"]
-    },
-        {
       name: "Thilini Galagamage",
       role: "UI/UX Design Director",
       bio: "Creative visionary with expertise in user-centered design and modern web interfaces. Award-winning designer with 10+ years experience.",
