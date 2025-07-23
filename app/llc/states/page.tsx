@@ -169,13 +169,16 @@ export default function LLCStatesPage() {
           </div>
         </div>
 
-        <div className="states-cta">
+        {/* CTA Section */}
+        <div className="llc-cta">
           <div className="container">
-            <h2>Ready to Form Your LLC?</h2>
-            <p>Choose your state and get started with professional LLC formation services</p>
-            <div className="cta-buttons">
-              <Link href="/llc/order" className="primary-btn">Start Formation</Link>
-              <Link href="/contact" className="secondary-btn">Get Expert Advice</Link>
+            <div className="cta-content">
+              <h2>Ready to Start Your LLC?</h2>
+              <p>Join thousands of entrepreneurs who've successfully formed their LLCs with our expert guidance.</p>
+              <div className="cta-buttons">
+                <Link href="/llc/order" className="primary-btn cta-button">Start My LLC Now</Link>
+                <Link href="/llc/contact" className="secondary-btn cta-button">Speak with Expert</Link>
+              </div>
             </div>
           </div>
         </div>

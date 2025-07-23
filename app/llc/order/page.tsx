@@ -121,11 +121,6 @@ export default function LLCOrderPage() {
                   <div className="form-section">
                     <h3>Additional Services</h3>
                     <div className="checkbox-group">
-                      <label className="checkbox-option">
-                        <input type="checkbox" name="services" value="ein" />
-                        <span className="checkmark"></span>
-                        Federal EIN Number (+$75)
-                      </label>
                       
                       <label className="checkbox-option">
                         <input type="checkbox" name="services" value="banking" />
@@ -181,7 +176,7 @@ export default function LLCOrderPage() {
                 <div className="summary-card">
                   <h3>Need Help?</h3>
                   <p>Our business formation experts are here to help you every step of the way.</p>
-                  <Link href="/contact" className="help-btn">Contact Us</Link>
+                  <Link href="/llc/contact" className="help-btn">Contact Us</Link>
                 </div>
               </div>
             </div>
