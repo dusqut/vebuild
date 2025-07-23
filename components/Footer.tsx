@@ -47,8 +47,8 @@ export default function Footer() {
               <li><Link href="/about">About Us</Link></li>
               <li><Link href="/services">Services</Link></li>              
               <li><Link href="/about#process">Our Process</Link></li>
-              <li><Link href="/#projects">Testimonials</Link></li>
               <li><Link href="/about#team">Our Team</Link></li>
+              <li><a href="https://llc.vebuild.com" target="_blank" rel="noopener noreferrer">Create LLC</a></li>
               <li><a href="https://speed.vebuild.com" target="_blank" rel="noopener noreferrer">Internet Speed</a></li>
               <li><a href="https://qr.vebuild.com" target="_blank" rel="noopener noreferrer">QR Generator</a></li>
               <li><Link href="/blog">blog</Link></li>

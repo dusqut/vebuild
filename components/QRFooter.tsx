@@ -69,6 +69,7 @@ export default function QRFooter() {
               <li><Link href={`${mainSiteUrl}/about#process`}>Our Process</Link></li>
               <li><Link href={`${mainSiteUrl}/#projects`}>Testimonials</Link></li>
               <li><Link href={`${mainSiteUrl}/about#team`}>Our Team</Link></li>
+              <li><a href="https://llc.vebuild.com" target="_blank" rel="noopener noreferrer">Create LLC</a></li>
               <li><a href="https://speed.vebuild.com" target="_blank" rel="noopener noreferrer">Internet Speed</a></li>
               <li><Link href={`${mainSiteUrl}/blog`}>blog</Link></li>
             </ul>
