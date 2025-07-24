@@ -270,7 +270,7 @@ export default function ContactPage() {
                   <div className="recaptcha-container">
                     <ReCAPTCHA
                       ref={recaptchaRef}
-                      sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
+                      sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "6LfMB44rAAAAAGr1p1aQWTPGsXPudvivIKeYn4_w"}
                       onChange={handleRecaptchaChange}
                       theme="dark"
                     />

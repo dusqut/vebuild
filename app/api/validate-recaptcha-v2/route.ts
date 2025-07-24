@@ -10,8 +10,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, message: 'reCAPTCHA token is required.' }, { status: 400 });
     }
 
-    // Using Google's test secret key for development - replace with your actual secret key
-    const secretKey = process.env.RECAPTCHA_SECRET_KEY || '6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe';
+    // Use your production secret key
+    const secretKey = process.env.RECAPTCHA_SECRET_KEY || '6LfMB44rAAAAAMKjrCOt-YpekEJkw_nABzCImgt7';
 
     const verifyUrl = `https://www.google.com/recaptcha/api/siteverify`;
 

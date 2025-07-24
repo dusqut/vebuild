@@ -1,16 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
+import ReCAPTCHA from 'react-google-recaptcha';
 import QRNavbar from '../../../components/QRNavbar';
 import QRFooter from '../../../components/QRFooter';
-
-// Declare grecaptcha for TypeScript
-declare global {
-  interface Window {
-    grecaptcha: any;
-  }
-}
 
 export default function LLCContactPage() {
   const [formData, setFormData] = useState({
@@ -25,6 +19,8 @@ export default function LLCContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [emailError, setEmailError] = useState('');
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -47,6 +43,10 @@ export default function LLCContactPage() {
     }
   };
 
+  const handleRecaptchaChange = (token: string | null) => {
+    setRecaptchaToken(token);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -61,15 +61,17 @@ export default function LLCContactPage() {
     setSubmitStatus('idle');
 
     try {
-      await window.grecaptcha.enterprise.ready();
-      const token = await window.grecaptcha.enterprise.execute('6LeGBY0rAAAAABqoUJ3gqEdOPlJXEN0dJs2ZLpRU', {action: 'LLC_CONTACT_FORM'});
+      // Check if reCAPTCHA is completed
+      if (!recaptchaToken) {
+        throw new Error('Please complete the reCAPTCHA verification.');
+      }
 
-      const recaptchaResponse = await fetch('/api/validate-recaptcha', {
+      const recaptchaResponse = await fetch('/api/validate-recaptcha-v2', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ token, action: 'LLC_CONTACT_FORM' }),
+        body: JSON.stringify({ token: recaptchaToken }),
       });
 
       const recaptchaData = await recaptchaResponse.json();
@@ -112,6 +114,10 @@ export default function LLCContactPage() {
         urgency: ''
       });
       setEmailError('');
+      setRecaptchaToken(null);
+      if (recaptchaRef.current) {
+        recaptchaRef.current.reset();
+      }
     } catch (error) {
       console.error('Form submission error:', error);
       setSubmitStatus('error');
@@ -257,10 +263,13 @@ export default function LLCContactPage() {
                     />
                   </div>
 
-                  <div className="recaptcha-notice">
-                    This site is protected by reCAPTCHA and the Google
-                    <a href="https://policies.google.com/privacy"> Privacy Policy</a> and
-                    <a href="https://policies.google.com/terms"> Terms of Service</a> apply.
+                  <div className="recaptcha-container">
+                    <ReCAPTCHA
+                      ref={recaptchaRef}
+                      sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "6LfMB44rAAAAAGr1p1aQWTPGsXPudvivIKeYn4_w"}
+                      onChange={handleRecaptchaChange}
+                      theme="dark"
+                    />
                   </div>
 
                   <button 

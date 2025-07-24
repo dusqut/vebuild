@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { QRCodeCanvas } from 'qrcode.react';
+import ReCAPTCHA from 'react-google-recaptcha';
 const countryCodeLookup = require('country-code-lookup');
 import ReactCountryFlag from 'react-country-flag';
 
@@ -91,6 +92,8 @@ const QRCodeGenerator = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [socialMediaExpanded, setSocialMediaExpanded] = useState(false);
   const [hideSocialMediaOnDarkCard, setHideSocialMediaOnDarkCard] = useState(true);
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -124,6 +127,10 @@ const QRCodeGenerator = () => {
     } else {
       setCountryIso('');
     }
+  };
+
+  const handleRecaptchaChange = (token: string | null) => {
+    setRecaptchaToken(token);
   };
 
   const inputStyle: React.CSSProperties = {
@@ -185,31 +192,19 @@ URL:${website}`;
 
   const handleGenerate = async () => {
     try {
-      // Check if grecaptcha is loaded
-      if (!window.grecaptcha || !window.grecaptcha.enterprise) {
-        alert('reCAPTCHA is not loaded yet. Please wait and try again.');
+      // Check if reCAPTCHA is completed
+      if (!recaptchaToken) {
+        alert('Please complete the reCAPTCHA verification.');
         return;
       }
 
-      console.log('Starting reCAPTCHA verification...');
-      await window.grecaptcha.enterprise.ready();
-      console.log('reCAPTCHA ready, executing...');
-      
-      const token = await window.grecaptcha.enterprise.execute('6LeGBY0rAAAAABqoUJ3gqEdOPlJXEN0dJs2ZLpRU', {action: 'QR_GENERATE'});
-      console.log('reCAPTCHA token generated:', token ? 'Success' : 'Failed');
-
-      if (!token) {
-        alert('Failed to generate reCAPTCHA token. Please try again.');
-        return;
-      }
-
-      console.log('Sending token for validation...');
-      const recaptchaResponse = await fetch('/api/validate-recaptcha', {
+      console.log('Validating reCAPTCHA token...');
+      const recaptchaResponse = await fetch('/api/validate-recaptcha-v2', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ token, action: 'QR_GENERATE' }),
+        body: JSON.stringify({ token: recaptchaToken }),
       });
 
       const recaptchaData = await recaptchaResponse.json();
@@ -1181,18 +1176,13 @@ URL:${website}`;
             </label>
           </div>
           
-          <div style={{ marginTop: '1rem', padding: '1rem', backgroundColor: '#2a2a2a', borderRadius: '8px', border: '1px solid #444' }}>
-            <p style={{ fontSize: '0.85rem', color: '#aaa', margin: 0, lineHeight: '1.4' }}>
-              🔒 This site is protected by reCAPTCHA and the Google{' '}
-              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style={{ color: '#00aaff', textDecoration: 'none' }}>
-                Privacy Policy
-              </a>{' '}
-              and{' '}
-              <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" style={{ color: '#00aaff', textDecoration: 'none' }}>
-                Terms of Service
-              </a>{' '}
-              apply.
-            </p>
+          <div className="recaptcha-container">
+            <ReCAPTCHA
+              ref={recaptchaRef}
+              sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "6LfMB44rAAAAAGr1p1aQWTPGsXPudvivIKeYn4_w"}
+              onChange={handleRecaptchaChange}
+              theme="dark"
+            />
           </div>
           <button onClick={handleGenerate} style={{...buttonStyle, marginTop: '1rem'}}>
             Generate QR Code
