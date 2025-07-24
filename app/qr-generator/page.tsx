@@ -2,9 +2,15 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { QRCodeCanvas } from 'qrcode.react';
-import ReCAPTCHA from 'react-google-recaptcha';
 const countryCodeLookup = require('country-code-lookup');
 import ReactCountryFlag from 'react-country-flag';
+
+// Declare grecaptcha for TypeScript
+declare global {
+  interface Window {
+    grecaptcha: any;
+  }
+}
 
 // Function to test the minimal card download
 const testMinimalCardDownload = (name: string, position: string, qrRef: React.RefObject<HTMLDivElement>) => {
@@ -81,7 +87,6 @@ const QRCodeGenerator = () => {
   const [youtube, setYoutube] = useState('');
   const [tiktok, setTiktok] = useState('');
   const [qrCodeValue, setQrCodeValue] = useState('');
-  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
   const qrRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [socialMediaExpanded, setSocialMediaExpanded] = useState(false);
@@ -94,6 +99,18 @@ const QRCodeGenerator = () => {
     if (typeof window !== 'undefined') {
       checkMobile();
       window.addEventListener('resize', checkMobile);
+      
+      // Check if reCAPTCHA script is loaded
+      const checkRecaptcha = () => {
+        if (window.grecaptcha && window.grecaptcha.enterprise) {
+          console.log('reCAPTCHA Enterprise is loaded and ready');
+        } else {
+          console.log('reCAPTCHA Enterprise not yet loaded');
+          setTimeout(checkRecaptcha, 1000);
+        }
+      };
+      checkRecaptcha();
+      
       return () => window.removeEventListener('resize', checkMobile);
     }
   }, []);
@@ -167,30 +184,47 @@ URL:${website}`;
   };
 
   const handleGenerate = async () => {
-    if (!recaptchaToken) {
-      alert('Please complete the reCAPTCHA challenge.');
-      return;
-    }
-
     try {
-      const response = await fetch('/api/validate-recaptcha', {
+      // Check if grecaptcha is loaded
+      if (!window.grecaptcha || !window.grecaptcha.enterprise) {
+        alert('reCAPTCHA is not loaded yet. Please wait and try again.');
+        return;
+      }
+
+      console.log('Starting reCAPTCHA verification...');
+      await window.grecaptcha.enterprise.ready();
+      console.log('reCAPTCHA ready, executing...');
+      
+      const token = await window.grecaptcha.enterprise.execute('6LeGBY0rAAAAABqoUJ3gqEdOPlJXEN0dJs2ZLpRU', {action: 'QR_GENERATE'});
+      console.log('reCAPTCHA token generated:', token ? 'Success' : 'Failed');
+
+      if (!token) {
+        alert('Failed to generate reCAPTCHA token. Please try again.');
+        return;
+      }
+
+      console.log('Sending token for validation...');
+      const recaptchaResponse = await fetch('/api/validate-recaptcha', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ token: recaptchaToken }),
+        body: JSON.stringify({ token, action: 'QR_GENERATE' }),
       });
 
-      const data = await response.json();
+      const recaptchaData = await recaptchaResponse.json();
+      console.log('reCAPTCHA validation response:', recaptchaData);
 
-      if (data.success) {
+      if (recaptchaData.success) {
+        console.log('reCAPTCHA validation successful, generating QR code...');
         const vCardData = generateVCard();
         setQrCodeValue(vCardData);
       } else {
-        alert(`reCAPTCHA validation failed: ${data.message || 'Unknown error'}`);
+        alert(`reCAPTCHA validation failed: ${recaptchaData.message || 'Unknown error'}`);
       }
     } catch (error) {
       alert('An error occurred while validating reCAPTCHA.');
+      console.error('reCAPTCHA Error:', error);
     }
   };
 
@@ -1147,12 +1181,18 @@ URL:${website}`;
             </label>
           </div>
           
-          <div style={{ marginTop: '1rem' }}>
-            <ReCAPTCHA
-              sitekey="6LexxXArAAAAAH9tH9Wlzcj2CC0giST7JJS6KqGF"
-              onChange={(token) => setRecaptchaToken(token)}
-              theme="dark"
-            />
+          <div style={{ marginTop: '1rem', padding: '1rem', backgroundColor: '#2a2a2a', borderRadius: '8px', border: '1px solid #444' }}>
+            <p style={{ fontSize: '0.85rem', color: '#aaa', margin: 0, lineHeight: '1.4' }}>
+              🔒 This site is protected by reCAPTCHA and the Google{' '}
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style={{ color: '#00aaff', textDecoration: 'none' }}>
+                Privacy Policy
+              </a>{' '}
+              and{' '}
+              <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" style={{ color: '#00aaff', textDecoration: 'none' }}>
+                Terms of Service
+              </a>{' '}
+              apply.
+            </p>
           </div>
           <button onClick={handleGenerate} style={{...buttonStyle, marginTop: '1rem'}}>
             Generate QR Code

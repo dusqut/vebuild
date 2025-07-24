@@ -1,20 +1,14 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import QRNavbar from '../../../components/QRNavbar';
 import QRFooter from '../../../components/QRFooter';
-import Script from 'next/script';
 
 // Declare grecaptcha for TypeScript
 declare global {
   interface Window {
-    grecaptcha: {
-      enterprise: {
-        ready: (callback: () => void) => void;
-        execute: (siteKey: string, options: { action: string }) => Promise<string>;
-      };
-    };
+    grecaptcha: any;
   }
 }
 
@@ -31,7 +25,6 @@ export default function LLCContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [emailError, setEmailError] = useState('');
-  const [isRecaptchaLoaded, setIsRecaptchaLoaded] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -40,7 +33,6 @@ export default function LLCContactPage() {
       [name]: value
     }));
 
-    // Clear email error when user starts typing
     if (name === 'email' && emailError) {
       setEmailError('');
     }
@@ -55,32 +47,9 @@ export default function LLCContactPage() {
     }
   };
 
-  const handleRecaptchaChange = (token: string | null) => {
-    // This function is no longer needed for enterprise reCAPTCHA
-  };
-
-  const executeRecaptcha = async (action: string): Promise<string | null> => {
-    return new Promise((resolve) => {
-      if (typeof window !== 'undefined' && window.grecaptcha && window.grecaptcha.enterprise) {
-        window.grecaptcha.enterprise.ready(async () => {
-          try {
-            const token = await window.grecaptcha.enterprise.execute('6Lc_9owrAAAAAMFgtDeFkHxzS2sxZs4lG0FOLXf8', { action });
-            resolve(token);
-          } catch (error) {
-            console.error('reCAPTCHA error:', error);
-            resolve(null);
-          }
-        });
-      } else {
-        resolve(null);
-      }
-    });
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Check if email is valid
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (formData.email && !emailRegex.test(formData.email)) {
       setEmailError('Email is invalid');
@@ -89,16 +58,27 @@ export default function LLCContactPage() {
     }
     
     setIsSubmitting(true);
-    
+    setSubmitStatus('idle');
+
     try {
-      // Execute reCAPTCHA Enterprise
-      const recaptchaToken = await executeRecaptcha('CONTACT_FORM');
-      
-      if (!recaptchaToken) {
-        throw new Error('reCAPTCHA verification failed');
+      await window.grecaptcha.enterprise.ready();
+      const token = await window.grecaptcha.enterprise.execute('6LeGBY0rAAAAABqoUJ3gqEdOPlJXEN0dJs2ZLpRU', {action: 'LLC_CONTACT_FORM'});
+
+      const recaptchaResponse = await fetch('/api/validate-recaptcha', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ token, action: 'LLC_CONTACT_FORM' }),
+      });
+
+      const recaptchaData = await recaptchaResponse.json();
+
+      if (!recaptchaData.success) {
+        throw new Error('reCAPTCHA validation failed');
       }
 
-      // EmailJS configuration from environment variables
+      // EmailJS configuration
       const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
       const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
       const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
@@ -117,7 +97,6 @@ export default function LLCContactPage() {
         urgency: formData.urgency,
         to_email: 'reg@vebuild.com',
         subject: 'LLC Service Inquiry - ' + formData.service,
-        recaptcha_token: recaptchaToken
       };
 
       await emailjs.send(serviceId, templateId, templateParams, publicKey);
@@ -142,17 +121,10 @@ export default function LLCContactPage() {
   };
 
   return (
-    <>
-      <Script
-        src="https://www.google.com/recaptcha/enterprise.js?render=6Lc_9owrAAAAAMFgtDeFkHxzS2sxZs4lG0FOLXf8"
-        strategy="lazyOnload"
-        onLoad={() => setIsRecaptchaLoaded(true)}
-      />
-      <div className="contact-page llc-contact-page">
+    <div className="contact-page llc-contact-page">
       <QRNavbar />
       
       <main className="contact-main">
-        {/* Hero Section */}
         <section className="contact-hero">
           <div className="container">
             <div className="contact-hero-content">
@@ -162,11 +134,9 @@ export default function LLCContactPage() {
           </div>
         </section>
 
-        {/* Contact Form Section */}
         <section className="contact-form-section">
           <div className="container">
             <div className="contact-grid">
-              {/* Contact Form */}
               <div className="contact-form-container">
                 <h2>Get Expert LLC Assistance</h2>
                 <p>Fill out the form below and our LLC specialists will get back to you within 24 hours.</p>
@@ -287,6 +257,12 @@ export default function LLCContactPage() {
                     />
                   </div>
 
+                  <div className="recaptcha-notice">
+                    This site is protected by reCAPTCHA and the Google
+                    <a href="https://policies.google.com/privacy"> Privacy Policy</a> and
+                    <a href="https://policies.google.com/terms"> Terms of Service</a> apply.
+                  </div>
+
                   <button 
                     type="submit" 
                     className="submit-btn"
@@ -389,7 +365,18 @@ export default function LLCContactPage() {
       </main>
 
       <QRFooter />
+      <style jsx>{`
+        .recaptcha-notice {
+          font-size: 0.75rem;
+          color: #888;
+          text-align: center;
+          margin-top: 15px;
+        }
+        .recaptcha-notice a {
+          color: #aaa;
+          text-decoration: underline;
+        }
+      `}</style>
     </div>
-    </>
   );
 }

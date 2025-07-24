@@ -2,9 +2,15 @@
 
 import React, { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
-import ReCAPTCHA from 'react-google-recaptcha';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+
+// Define grecaptcha type for TypeScript
+declare global {
+  interface Window {
+    grecaptcha: any;
+  }
+}
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -18,16 +24,15 @@ export default function ContactPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
   const [emailError, setEmailError] = useState('');
-  const recaptchaRef = useRef<ReCAPTCHA>(null);  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
       [name]: value
     }));
 
-    // Clear email error when user starts typing (to remove previous errors)
     if (name === 'email' && emailError) {
       setEmailError('');
     }
@@ -42,19 +47,9 @@ export default function ContactPage() {
     }
   };
 
-  const handleRecaptchaChange = (token: string | null) => {
-    setRecaptchaToken(token);
-  };
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Check if reCAPTCHA is completed
-    if (!recaptchaToken) {
-      setSubmitStatus('error');
-      return;
-    }
-
-    // Check if email is valid
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (formData.email && !emailRegex.test(formData.email)) {
       setEmailError('Email is invalid');
@@ -63,8 +58,27 @@ export default function ContactPage() {
     }
     
     setIsSubmitting(true);
-      try {
-      // EmailJS configuration from environment variables
+    setSubmitStatus('idle');
+
+    try {
+      await window.grecaptcha.enterprise.ready();
+      const token = await window.grecaptcha.enterprise.execute('6LeGBY0rAAAAABqoUJ3gqEdOPlJXEN0dJs2ZLpRU', {action: 'CONTACT_FORM'});
+
+      const recaptchaResponse = await fetch('/api/validate-recaptcha', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ token, action: 'CONTACT_FORM' }),
+      });
+
+      const recaptchaData = await recaptchaResponse.json();
+
+      if (!recaptchaData.success) {
+        throw new Error('reCAPTCHA validation failed');
+      }
+
+      // EmailJS configuration
       const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
       const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
       const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
@@ -82,8 +96,11 @@ export default function ContactPage() {
         message: formData.message,
         budget: formData.budget,
         to_email: process.env.NEXT_PUBLIC_EMAILJS_TO_EMAIL
-      };      await emailjs.send(serviceId, templateId, templateParams, publicKey);
-        setSubmitStatus('success');
+      };
+
+      await emailjs.send(serviceId, templateId, templateParams, publicKey);
+      
+      setSubmitStatus('success');
       setFormData({
         name: '',
         email: '',
@@ -93,11 +110,9 @@ export default function ContactPage() {
         message: '',
         budget: ''
       });
-      setEmailError(''); // Clear email error on successful submission
-      setRecaptchaToken(null);
-      recaptchaRef.current?.reset();
+      setEmailError('');
     } catch (error) {
-      console.error('EmailJS Error:', error);
+      console.error('Submission Error:', error);
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -108,7 +123,7 @@ export default function ContactPage() {
     <div className="contact-page">
       <Navbar />
       
-      <main className="contact-main">        {/* Hero Section */}
+      <main className="contact-main">
         <section className="contact-hero">
           <div className="container">
             <div className="contact-hero-content">
@@ -118,16 +133,15 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* Contact Form Section */}
         <section className="contact-form-section">
           <div className="container">
             <div className="contact-grid">
-              {/* Contact Form */}
               <div className="contact-form-container">
                 <h2>Start Your Project</h2>
                 <p>Fill out the form below and we'll get back to you within 24 hours.</p>
                 
                 <form onSubmit={handleSubmit} className="contact-form">
+                  {/* Form fields remain the same */}
                   <div className="form-row">
                     <div className="form-group">
                       <label htmlFor="name">Full Name *</label>
@@ -140,8 +154,10 @@ export default function ContactPage() {
                         required
                         placeholder="John Doe"
                       />
-                    </div>                    <div className="form-group">
-                      <label htmlFor="email">Email Address *</label>                      <input
+                    </div>
+                    <div className="form-group">
+                      <label htmlFor="email">Email Address *</label>
+                      <input
                         type="email"
                         id="email"
                         name="email"
@@ -175,7 +191,8 @@ export default function ContactPage() {
                       />
                     </div>
                     <div className="form-group">
-                      <label htmlFor="phone">Phone Number</label>                      <input
+                      <label htmlFor="phone">Phone Number</label>
+                      <input
                         type="tel"
                         id="phone"
                         name="phone"
@@ -237,21 +254,19 @@ export default function ContactPage() {
                       required
                       rows={6}
                       placeholder="Tell us about your project, goals, timeline, and any specific requirements..."
-                    />                  </div>
-
-                  <div className="form-group recaptcha-container">
-                    <ReCAPTCHA
-                      ref={recaptchaRef}
-                      sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ''}
-                      onChange={handleRecaptchaChange}
-                      theme="dark"
                     />
+                  </div>
+
+                  <div className="recaptcha-notice">
+                    This site is protected by reCAPTCHA and the Google
+                    <a href="https://policies.google.com/privacy"> Privacy Policy</a> and
+                    <a href="https://policies.google.com/terms"> Terms of Service</a> apply.
                   </div>
 
                   <button 
                     type="submit" 
                     className="submit-btn"
-                    disabled={isSubmitting || !recaptchaToken}
+                    disabled={isSubmitting}
                   >
                     {isSubmitting ? 'Sending...' : 'Send Message'}
                   </button>
@@ -264,7 +279,7 @@ export default function ContactPage() {
 
                   {submitStatus === 'error' && (
                     <div className="form-message error">
-                      Sorry, there was an error sending your message. Please try again or contact us directly.
+                      Sorry, there was an error sending your message. This could be due to a network issue or reCAPTCHA validation failure. Please try again.
                     </div>
                   )}
                 </form>
@@ -273,7 +288,8 @@ export default function ContactPage() {
               {/* Contact Info */}
               <div className="contact-info">
                 <h3>Get in Touch</h3>
-                <div className="contact-methods">                  <div className="contact-method">
+                <div className="contact-methods">
+                  <div className="contact-method">
                     <div className="contact-icon">📧</div>
                     <div>
                       <h4>Email Us</h4>
@@ -335,6 +351,18 @@ export default function ContactPage() {
       </main>
 
       <Footer />
+      <style jsx>{`
+        .recaptcha-notice {
+          font-size: 0.75rem;
+          color: #888;
+          text-align: center;
+          margin-top: 15px;
+        }
+        .recaptcha-notice a {
+          color: #aaa;
+          text-decoration: underline;
+        }
+      `}</style>
     </div>
   );
 }
