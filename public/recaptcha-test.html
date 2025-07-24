@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>reCAPTCHA Test</title>
+    <script src="https://www.google.com/recaptcha/enterprise.js?render=6LeGBY0rAAAAABqoUJ3gqEdOPlJXEN0dJs2ZLpRU"></script>
+</head>
+<body>
+    <h2>reCAPTCHA Domain Test</h2>
+    <button onclick="testRecaptcha()">Test reCAPTCHA</button>
+    <div id="result"></div>
+
+    <script>
+        async function testRecaptcha() {
+            const resultDiv = document.getElementById('result');
+            
+            try {
+                resultDiv.innerHTML = 'Testing reCAPTCHA...';
+                
+                // Check if script loaded
+                if (!window.grecaptcha || !window.grecaptcha.enterprise) {
+                    resultDiv.innerHTML = '❌ reCAPTCHA script failed to load';
+                    return;
+                }
+                
+                resultDiv.innerHTML = '✅ reCAPTCHA script loaded. Executing...';
+                
+                await window.grecaptcha.enterprise.ready();
+                const token = await window.grecaptcha.enterprise.execute('6LeGBY0rAAAAABqoUJ3gqEdOPlJXEN0dJs2ZLpRU', {action: 'TEST'});
+                
+                if (!token) {
+                    resultDiv.innerHTML = '❌ Failed to generate token';
+                    return;
+                }
+                
+                resultDiv.innerHTML = `✅ Token generated successfully!<br>Length: ${token.length}<br>First 50 chars: ${token.substring(0, 50)}...`;
+                
+                // Test validation
+                const response = await fetch('/api/validate-recaptcha', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ token, action: 'TEST' }),
+                });
+                
+                const data = await response.json();
+                resultDiv.innerHTML += `<br><br>🔍 Validation Result:<br>${JSON.stringify(data, null, 2)}`;
+                
+            } catch (error) {
+                resultDiv.innerHTML = `❌ Error: ${error.message}`;
+                console.error('Test error:', error);
+            }
+        }
+    </script>
+</body>
+</html>

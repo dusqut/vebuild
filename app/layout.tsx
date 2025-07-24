@@ -85,7 +85,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <script src="https://www.google.com/recaptcha/enterprise.js?render=6LeGBY0rAAAAABqoUJ3gqEdOPlJXEN0dJs2ZLpRU" async defer></script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify({
