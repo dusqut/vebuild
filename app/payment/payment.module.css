@@ -1,0 +1,136 @@
+.paymentPage {
+  min-height: 80vh;
+  padding: 120px 0 80px;
+  background: black;
+}
+
+.paymentHeader {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.paymentTitle {
+  font-size: 3rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.paymentSubtitle {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.paymentContent {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.paymentInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.infoCard {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.infoCard h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.paymentFeatures {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1rem;
+  color: #555;
+}
+
+.featureIcon {
+  font-size: 1.2rem;
+}
+
+.supportLink {
+  display: inline-block;
+  background: #667eea;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s ease;
+  margin-top: 15px;
+}
+
+.supportLink:hover {
+  background: #5a6fd8;
+}
+
+.paymentFormContainer {
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.loadingSpinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  font-size: 1.1rem;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .paymentContent {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .paymentTitle {
+    font-size: 2.2rem;
+  }
+  
+  .paymentFormContainer,
+  .infoCard {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .payment-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .payment-title {
+    font-size: 2.2rem;
+  }
+  
+  .payment-form-container,
+  .info-card {
+    padding: 24px;
+  }
+}

@@ -1,0 +1,71 @@
+import Link from 'next/link';
+import ErrorBoundary from '../../../components/ErrorBoundary';
+import Navbar from '../../../components/Navbar';
+import Footer from '../../../components/Footer';
+import styles from './success.module.css';
+
+export default function PaymentSuccessPage() {
+  return (
+    <ErrorBoundary>
+      <div className="page">
+        <Navbar />
+        
+        {/* SEO H1 */}
+        <h1 style={{ 
+          position: 'absolute', 
+          left: '-9999px', 
+          width: '1px', 
+          height: '1px', 
+          overflow: 'hidden' 
+        }}>
+          Payment Successful - VeBuild
+        </h1>
+        
+        {/* Success Section */}
+        <div className={styles.successPage}>
+          <div className="container">
+            <div className={styles.successContent}>
+              <div className={styles.successIcon}>
+                <div className={styles.checkmark}>✓</div>
+              </div>
+              
+              <h2 className={styles.successTitle}>Payment Successful!</h2>
+              <p className={styles.successMessage}>
+                Thank you for your payment. Your transaction has been processed successfully.
+              </p>
+              
+              <div className={styles.successDetails}>
+                <div className={styles.detailItem}>
+                  <strong>What happens next?</strong>
+                  <ul>
+                    <li>You will receive a confirmation email shortly</li>
+                    <li>Our team will be in touch within 1-2 business days</li>
+                    <li>We'll schedule a consultation to discuss your project requirements</li>
+                  </ul>
+                </div>
+                
+                <div className={styles.detailItem}>
+                  <strong>Need immediate assistance?</strong>
+                  <p>
+                    If you have any questions or concerns, please don't hesitate to contact our support team.
+                  </p>
+                </div>
+              </div>
+              
+              <div className={styles.actionButtons}>
+                <Link href="/" className={styles.primaryBtn}>
+                  Back to Home
+                </Link>
+                <Link href="/contact" className={styles.secondaryBtn}>
+                  Contact Support
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <Footer />
+      </div>
+    </ErrorBoundary>
+  );
+}
