@@ -249,12 +249,8 @@ function CheckoutForm() {
 
   const handlePaymentMethodSelect = (method: PaymentMethod) => {
     setSelectedPaymentMethod(method);
-    if (method === 'crypto') {
-      setShowPaymentDetails(true);
-    } else {
-      // For other methods, we need to collect customer details first
-      setShowPaymentDetails(false);
-    }
+    // For all methods, we need to collect customer details first
+    setShowPaymentDetails(false);
   };
 
   const handleCustomerDetailsSubmit = () => {

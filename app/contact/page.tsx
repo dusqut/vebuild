@@ -332,6 +332,23 @@ export default function ContactPage() {
                     </div>
                   </div>
                 </div>
+
+                {/* Payment Section */}
+                <div className="payment-section">
+                  <h4>Make a Payment</h4>
+                  <p>Ready to get started? Make secure payments for your project.</p>
+                  <a href="/payment" className="payment-link">
+                    <div className="payment-method">
+                      <div className="contact-icon">💳</div>
+                      <div>
+                        <h4>Secure Payment Portal</h4>
+                        <p>Credit Card, PayPal, Apple Pay & Crypto</p>
+                        <p className="crypto-discount">💰 2% OFF with Cryptocurrency</p>
+                      </div>
+                      <div className="payment-arrow">→</div>
+                    </div>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -374,6 +391,80 @@ export default function ContactPage() {
         .recaptcha-notice a {
           color: #aaa;
           text-decoration: underline;
+        }
+        
+        .payment-section {
+          margin-top: 2rem;
+          padding-top: 2rem;
+          border-top: 1px solid #333;
+        }
+        
+        .payment-section h4 {
+          color: #fff;
+          margin-bottom: 0.5rem;
+          font-size: 1.2rem;
+        }
+        
+        .payment-section > p {
+          color: #ccc;
+          margin-bottom: 1rem;
+          font-size: 0.9rem;
+        }
+        
+        .payment-link {
+          text-decoration: none;
+          color: inherit;
+          display: block;
+        }
+        
+        .payment-link .payment-method {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          padding: 1rem;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          border-radius: 12px;
+          transition: all 0.3s ease;
+          cursor: pointer;
+        }
+        
+        .payment-link:hover .payment-method {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .payment-method .contact-icon {
+          font-size: 1.5rem;
+          min-width: 40px;
+        }
+        
+        .payment-method h4 {
+          color: #fff;
+          margin: 0 0 0.25rem 0;
+          font-size: 1rem;
+        }
+        
+        .payment-method p {
+          color: #e0e7ff;
+          margin: 0;
+          font-size: 0.85rem;
+        }
+        
+        .crypto-discount {
+          color: #fbbf24 !important;
+          font-weight: 600;
+          font-size: 0.8rem !important;
+        }
+        
+        .payment-arrow {
+          margin-left: auto;
+          font-size: 1.2rem;
+          color: #fff;
+          transition: transform 0.3s ease;
+        }
+        
+        .payment-link:hover .payment-arrow {
+          transform: translateX(4px);
         }
       `}</style>
     </div>
