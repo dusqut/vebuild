@@ -246,6 +246,57 @@ function CheckoutForm() {
   const [customerName, setCustomerName] = useState('');
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<PaymentMethod | null>(null);
   const [showPaymentDetails, setShowPaymentDetails] = useState(false);
+  const [hasLLCOrderData, setHasLLCOrderData] = useState(false);
+
+  // Load LLC order data and auto-populate fields
+  useEffect(() => {
+    const llcOrderData = localStorage.getItem('llcOrderData');
+    if (llcOrderData) {
+      try {
+        const orderData = JSON.parse(llcOrderData);
+        setHasLLCOrderData(true);
+        
+        // Calculate total amount based on package and services
+        let total = 0;
+        
+        // Package pricing
+        switch (orderData.package) {
+          case 'starter':
+            total = 119;
+            break;
+          case 'professional':
+            total = 149;
+            break;
+          case 'premium':
+            total = 349;
+            break;
+          default:
+            total = 149; // Default to professional
+        }
+        
+        // Add service costs
+        if (orderData.services.includes('banking')) {
+          total += 20;
+        }
+        if (orderData.services.includes('trademark')) {
+          total += 100;
+        }
+        
+        // Set the calculated amount (convert to cents for Stripe)
+        setAmount(total * 100);
+        
+        // Pre-populate customer information
+        setCustomerName(`${orderData.firstName} ${orderData.lastName}`);
+        setCustomerEmail(orderData.email);
+        
+        // Set description based on package
+        setDescription(`Missouri LLC Formation - ${orderData.package.charAt(0).toUpperCase() + orderData.package.slice(1)} Package for ${orderData.businessName}`);
+        
+      } catch (error) {
+        console.error('Error parsing LLC order data:', error);
+      }
+    }
+  }, []);
 
   const handlePaymentMethodSelect = (method: PaymentMethod) => {
     setSelectedPaymentMethod(method);
@@ -470,9 +521,17 @@ function CheckoutForm() {
                     value={amount / 100}
                     onChange={(e) => setAmount(Math.round(parseFloat(e.target.value) * 100))}
                     placeholder="0.00"
+                    readOnly={hasLLCOrderData}
+                    disabled={hasLLCOrderData}
+                    style={hasLLCOrderData ? { backgroundColor: '#f5f5f5', cursor: 'not-allowed' } : {}}
                     required
                   />
                 </div>
+                {hasLLCOrderData && (
+                  <small style={{ color: '#666', fontSize: '0.85rem' }}>
+                    Amount automatically calculated from your LLC order
+                  </small>
+                )}
               </div>
               <div className={styles['form-group']}>
                 <label htmlFor="description">Description (Optional)</label>
@@ -577,9 +636,17 @@ function CheckoutForm() {
                   value={amount / 100}
                   onChange={(e) => setAmount(Math.round(parseFloat(e.target.value) * 100))}
                   placeholder="0.00"
+                  readOnly={hasLLCOrderData}
+                  disabled={hasLLCOrderData}
+                  style={hasLLCOrderData ? { backgroundColor: '#f5f5f5', cursor: 'not-allowed' } : {}}
                   required
                 />
               </div>
+              {hasLLCOrderData && (
+                <small style={{ color: '#666', fontSize: '0.85rem' }}>
+                  Amount automatically calculated from your LLC order
+                </small>
+              )}
             </div>
             <div className={styles['form-group']}>
               <label htmlFor="description">Description (Optional)</label>
