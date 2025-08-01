@@ -122,7 +122,7 @@ export default function LLCPage() {
         <div className="llc-hero">
           <div className="container">
             <div className="llc-hero-content">
-              <h1>Start Your Missouri LLC Today</h1>
+              <h1>Start Your Missouri LLC as non-US resident</h1>
               <p>Professional LLC formation services for Missouri. Get your business started with expert guidance, complete documentation, and ongoing support in the Show-Me State.</p>
               <div className="llc-hero-stats">
                 <div className="hero-stat">
