@@ -48,8 +48,8 @@ const packages = [
   },
   {
     name: "Premium",
-    price: "$349",
-    originalPrice: "$599",
+    price: "$377",
+    originalPrice: "$799",
     popular: false,
     features: [
       "Everything in Professional package",
@@ -73,6 +73,7 @@ const stateFees = [
   { state: "Nevada", fee: "$75", processing: "1-2 weeks", popular: true, available: false },
   { state: "Florida", fee: "$125", processing: "1-2 weeks", popular: true, available: false },
   { state: "Texas", fee: "$300", processing: "2-3 weeks", popular: true, available: false },
+  { state: "New Mexico", fee: "$50", processing: "2-3 weeks", popular: false, available: false },
   { state: "California", fee: "$70", processing: "2-3 weeks", popular: true, available: false },
   { state: "New York", fee: "$200", processing: "2-3 weeks", popular: false, available: false },
   { state: "Illinois", fee: "$150", processing: "2-3 weeks", popular: false, available: false },
@@ -80,6 +81,7 @@ const stateFees = [
   { state: "North Carolina", fee: "$125", processing: "2-3 weeks", popular: false, available: false },
   { state: "Colorado", fee: "$50", processing: "1-2 weeks", popular: false, available: false },
   { state: "Arizona", fee: "$50", processing: "1-2 weeks", popular: false, available: false },
+  
 ];
 
 // Benefits data
