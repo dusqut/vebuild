@@ -1,9 +1,13 @@
+'use client';
+
 import dynamic from 'next/dynamic';
+import { useState, useEffect, useRef } from 'react';
 import ErrorBoundary from '../../components/ErrorBoundary';
 import QRNavbar from '../../components/QRNavbar';
 import QRFooter from '../../components/QRFooter';
 import Image from 'next/image';
 import Link from 'next/link';
+import './llc-styles.css';
 
 // Package data
 const packages = [
@@ -113,6 +117,24 @@ const benefits = [
 ];
 
 export default function LLCPage() {
+  const [selectedState, setSelectedState] = useState(stateFees[0]); // Default to Missouri
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
   return (
     <ErrorBoundary>
       <div className="llc-page">
@@ -261,17 +283,6 @@ export default function LLCPage() {
               <p>Currently offering LLC services in Missouri. Other states coming soon!</p>
             </div>
             <div className="state-fees-wrapper">
-              <div className="missouri-focus">
-                <h3>Available Now - Missouri LLC</h3>
-                <div className="missouri-highlight">
-                  <div className="state-card featured">
-                    <h4>Missouri</h4>
-                    <div className="state-fee">$50</div>
-                    <div className="state-processing">1-2 weeks</div>
-                    <div className="availability-badge available">✓ Available</div>
-                  </div>
-                </div>
-              </div>
               <div className="coming-soon-states">
                 <h3>Coming Soon - Other States</h3>
                 <div className="states-grid">
@@ -286,24 +297,88 @@ export default function LLCPage() {
                 </div>
               </div>
               <div className="all-states">
-                <h3>State Comparison Chart</h3>
-                <div className="states-table">
-                  <div className="table-header">
-                    <span>State</span>
-                    <span>Filing Fee</span>
-                    <span>Processing Time</span>
-                    <span>Status</span>
-                  </div>
-                  {stateFees.map((state, index) => (
-                    <div className={`table-row ${state.available ? 'available' : 'coming-soon'}`} key={index}>
-                      <span className="state-name">{state.state}</span>
-                      <span className="state-fee">{state.fee}</span>
-                      <span className="state-processing">{state.processing}</span>
-                      <span className="state-status">
-                        {state.available ? '✓ Available' : 'Coming Soon'}
+                <h3>State Comparison Tool</h3>
+                <div className="state-comparison-dropdown">
+                  <div className="dropdown-container" ref={dropdownRef}>
+                    <button 
+                      className={`dropdown-toggle ${isDropdownOpen ? 'open' : ''}`}
+                      onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                      type="button"
+                    >
+                      <span className="selected-state">
+                        <span className="state-name">{selectedState.state}</span>
+                        <span className={`state-status ${selectedState.available ? 'available' : 'coming-soon'}`}>
+                          {selectedState.available ? '✓ Available' : 'Coming Soon'}
+                        </span>
                       </span>
+                      <span className={`dropdown-arrow ${isDropdownOpen ? 'up' : 'down'}`}>
+                        {isDropdownOpen ? '▲' : '▼'}
+                      </span>
+                    </button>
+                    
+                    {isDropdownOpen && (
+                      <div className="dropdown-menu">
+                        {stateFees.map((state, index) => (
+                          <button
+                            key={index}
+                            className={`dropdown-item ${selectedState.state === state.state ? 'selected' : ''} ${state.available ? 'available' : 'coming-soon'}`}
+                            onClick={() => {
+                              setSelectedState(state);
+                              setIsDropdownOpen(false);
+                            }}
+                            type="button"
+                          >
+                            <span className="state-name">{state.state}</span>
+                            <span className={`state-status ${state.available ? 'available' : 'coming-soon'}`}>
+                              {state.available ? '✓ Available' : 'Coming Soon'}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  
+                  <div className="selected-state-details">
+                    <div className="state-detail-card">
+                      <h4>{selectedState.state} LLC Formation</h4>
+                      <div className="detail-grid">
+                        <div className="detail-item">
+                          <span className="detail-label">State Filing Fee</span>
+                          <span className="detail-value fee">{selectedState.fee}</span>
+                        </div>
+                        <div className="detail-item">
+                          <span className="detail-label">Processing Time</span>
+                          <span className="detail-value">{selectedState.processing}</span>
+                        </div>
+                        <div className="detail-item">
+                          <span className="detail-label">Availability</span>
+                          <span className={`detail-value status ${selectedState.available ? 'available' : 'coming-soon'}`}>
+                            {selectedState.available ? '✓ Available Now' : '🔄 Coming Soon'}
+                          </span>
+                        </div>
+                        {selectedState.popular && (
+                          <div className="detail-item">
+                            <span className="detail-label">Status</span>
+                            <span className="detail-value popular">⭐ Popular Choice</span>
+                          </div>
+                        )}
+                      </div>
+                      
+                      {selectedState.available ? (
+                        <div className="state-action">
+                          <Link href="/llc/order" className="primary-btn">
+                            Start {selectedState.state} LLC
+                          </Link>
+                        </div>
+                      ) : (
+                        <div className="state-action">
+                          <Link href="/contact" className="secondary-btn">
+                            Join Waitlist for {selectedState.state}
+                          </Link>
+                        </div>
+                      )}
                     </div>
-                  ))}
+                  </div>
                 </div>
                 <div className="expansion-note">
                   <p>📧 Want to be notified when other states become available? <Link href="/contact">Contact us</Link> to join our waitlist!</p>

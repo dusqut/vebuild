@@ -1,11 +1,12 @@
 'use client';
 
-import React, { Suspense, useState, useEffect, useRef } from 'react';
+import React, { Suspense, useState, useEffect, useRef, useCallback } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useGLTF, ContactShadows } from '@react-three/drei';
 import { Group, Vector3, Color, MeshPhongMaterial } from 'three';
 import * as TWEEN from '@tweenjs/tween.js';
 import WebGLErrorBoundary from './WebGLErrorBoundary';
+import { memoryManager, contextMonitor, useThreeCleanup } from '../utils/threeMemoryManager';
 
 // Initialize Draco decoder path and preload model
 if (typeof window !== 'undefined') {
@@ -19,18 +20,23 @@ useGLTF.preload('/models/gltf/graces-draco2.glb');
 function GracesModel() {
   const { scene } = useGLTF('/models/gltf/graces-draco2.glb');
   const clonedSceneRef = useRef<any>(null);
-    useEffect(() => {
+  const materialsRef = useRef<any[]>([]);
+
+  useEffect(() => {
     // Clone the scene to avoid conflicts with InteractiveStatue component
     const clonedScene = scene.clone();
     clonedScene.name = 'MainStatueScene'; // Add unique name
     clonedSceneRef.current = clonedScene;
+    
+    // Track materials for proper cleanup
+    const newMaterials: any[] = [];
     
     // Apply material modifications exactly like original - replace with MeshPhongMaterial
     clonedScene.traverse((obj: any) => {
       if (obj.isMesh) {
         const oldMaterial = obj.material;
         // Create new MeshPhongMaterial with same properties but lower shininess
-        obj.material = new MeshPhongMaterial({
+        const newMaterial = new MeshPhongMaterial({
           shininess: 45,
           color: oldMaterial.color || 0xffffff,
           map: oldMaterial.map || null,
@@ -38,24 +44,39 @@ function GracesModel() {
           transparent: oldMaterial.transparent || false,
           opacity: oldMaterial.opacity || 1
         });
+        
+        obj.material = newMaterial;
+        newMaterials.push(newMaterial);
+        
         // Dispose old material to prevent memory leaks
         if (oldMaterial.dispose) {
           oldMaterial.dispose();
         }
-      }    });    // Set the proper scale and position to match original - STATUE STAYS FIXED AT CENTER
+      }
+    });
+    
+    materialsRef.current = newMaterials;
+    
+    // Set the proper scale and position to match original - STATUE STAYS FIXED AT CENTER
     clonedScene.scale.set(1.3, 1.3, 1.3);
     clonedScene.position.set(0, -1.8, 0);
     
     return () => {
-      // Cleanup cloned scene
+      // Comprehensive cleanup to prevent memory leaks
       if (clonedSceneRef.current) {
         clonedSceneRef.current.traverse((obj: any) => {
           if (obj.isMesh) {
-            if (obj.material.dispose) obj.material.dispose();
             if (obj.geometry.dispose) obj.geometry.dispose();
+            if (obj.material.dispose) obj.material.dispose();
           }
         });
       }
+      
+      // Clean up tracked materials
+      materialsRef.current.forEach(material => {
+        if (material.dispose) material.dispose();
+      });
+      materialsRef.current = [];
     };
   }, [scene]);
 
@@ -260,6 +281,10 @@ export default function ThreeJSClient() {
   const [introComplete, setIntroComplete] = useState(false);
   const [loading, setLoading] = useState(true);
   const [isVisible, setIsVisible] = useState(true);
+  const [webglError, setWebglError] = useState(false);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const rafId = useRef<number>(null);
+  const cleanup = useThreeCleanup();
 
   const services = [
     { 
@@ -281,32 +306,125 @@ export default function ThreeJSClient() {
       description: 'We push boundaries with emerging technologies and creative solutions. Our innovation-driven approach ensures your project stays ahead of the curve, incorporating the latest trends in web development and AI integration.' 
     }
   ];
-  // Handle loading completion - simulate the original loading experience
+
+  // Handle loading completion with error checking
   useEffect(() => {
     const loadingTimer = setTimeout(() => {
       setLoading(false);
-    }, 2000); // 2 second loading time
+    }, 2000);
 
     return () => clearTimeout(loadingTimer);
-  }, []);  // Handle scroll-based visibility
+  }, []);
+
+  // Handle scroll-based visibility with performance optimization
   useEffect(() => {
+    let ticking = false;
+
     const handleScroll = () => {
-      const scrollY = window.scrollY;
-      // First section height = calc(100vh - 80px) + 100px margin = 100vh + 20px
-      const firstSectionHeight = window.innerHeight + 20;
-      
-      // Hide the first statue when scrolled past 50% of the first section for cleaner transition
-      const shouldBeVisible = scrollY < firstSectionHeight * 0.5;
-      console.log('First statue visibility:', { scrollY, firstSectionHeight, shouldBeVisible });
-      setIsVisible(shouldBeVisible);
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
+          const firstSectionHeight = window.innerHeight + 20;
+          const shouldBeVisible = scrollY < firstSectionHeight * 0.5;
+          
+          setIsVisible(shouldBeVisible);
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
 
     // Initial check
     handleScroll();
     
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Handle page visibility changes to prevent WebGL issues
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        // Page is hidden, pause animations
+        if (rafId.current) {
+          cancelAnimationFrame(rafId.current);
+        }
+      } else {
+        // Page is visible again, resume animations
+        // The Canvas will automatically restart its render loop
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+  }, []);
+
+  // Handle WebGL context loss
+  useEffect(() => {
+    const handleWebGLError = () => {
+      setWebglError(true);
+      console.error('WebGL context lost. 3D content disabled.');
+    };
+
+    // Listen for WebGL context loss on window
+    window.addEventListener('webglcontextlost', handleWebGLError);
+    
+    // Set up context monitoring
+    const unsubscribeContextLost = contextMonitor.onContextLost(() => {
+      setWebglError(true);
+    });
+    
+    const unsubscribeContextRestored = contextMonitor.onContextRestored(() => {
+      setWebglError(false);
+    });
+
+    return () => {
+      window.removeEventListener('webglcontextlost', handleWebGLError);
+      unsubscribeContextLost();
+      unsubscribeContextRestored();
+    };
+  }, []);
+
+  // Cleanup on component unmount
+  useEffect(() => {
+    return () => {
+      // Cancel any pending animation frames
+      if (rafId.current) {
+        cancelAnimationFrame(rafId.current);
+      }
+      
+      // Dispose all Three.js resources
+      cleanup.disposeAll();
+      
+      // Log final stats
+      cleanup.logStats();
+    };
+  }, [cleanup]);
+
+  // If WebGL error occurred, show fallback
+  if (webglError) {
+    return (
+      <div className="webgl-fallback" style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: 'linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%)',
+        color: 'white',
+        zIndex: 5
+      }}>
+        <div style={{ textAlign: 'center' }}>
+          <h2>3D Experience Unavailable</h2>
+          <p>WebGL is not supported or has encountered an error.</p>
+          <p>Please refresh the page or try a different browser.</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -334,6 +452,7 @@ export default function ThreeJSClient() {
           }
         >
           <Canvas 
+            ref={canvasRef}
             className="webgl"
             camera={{ position: [0, 2, 12], fov: 35 }} // Updated initial camera position
             shadows
@@ -342,7 +461,7 @@ export default function ThreeJSClient() {
             gl={{ 
               antialias: true,
               alpha: false, // Changed to false for darker background
-              preserveDrawingBuffer: true,
+              preserveDrawingBuffer: false, // Changed to false for better performance
               outputColorSpace: 'srgb',
               powerPreference: 'high-performance',
               stencil: false,
@@ -350,7 +469,22 @@ export default function ThreeJSClient() {
               failIfMajorPerformanceCaveat: false // Allow WebGL to run in software mode if hardware acceleration isn't available
             }}
             scene={{ background: new Color('#000000') }} // Set scene background to black
-            onCreated={({ gl }) => {
+            onCreated={({ gl, scene }) => {
+              // Set up WebGL context monitoring
+              const canvas = gl.domElement;
+              contextMonitor.setupContextMonitoring(canvas);
+              
+              canvas.addEventListener('webglcontextlost', (event) => {
+                event.preventDefault();
+                console.warn('WebGL context lost - preventing default behavior');
+                setWebglError(true);
+              });
+              
+              canvas.addEventListener('webglcontextrestored', () => {
+                console.log('WebGL context restored - resetting error state');
+                setWebglError(false);
+              });
+
               // Additional WebGL context setup
               try {
                 if (gl.getContextAttributes) {
@@ -359,10 +493,33 @@ export default function ThreeJSClient() {
               } catch (e) {
                 console.warn('WebGL context setup warning:', e);
               }
+
+              // Log initial memory stats
+              cleanup.logStats();
+
+              // Clean up function for component unmount
+              return () => {
+                try {
+                  console.log('Cleaning up Three.js scene...');
+                  
+                  // Dispose all tracked resources
+                  cleanup.disposeAll();
+                  
+                  // Clear scene
+                  scene.clear();
+                  
+                  // Dispose WebGL context
+                  gl.dispose();
+                  
+                  console.log('Three.js cleanup complete');
+                } catch (e) {
+                  console.warn('Cleanup warning:', e);
+                }
+              };
             }}
             onError={(error) => {
               console.warn('Canvas error caught and handled:', error);
-              // Silently handle errors without showing error UI
+              setWebglError(true);
             }}
           >
             <Scene selectedService={selectedService} onIntroComplete={() => setIntroComplete(true)} />
