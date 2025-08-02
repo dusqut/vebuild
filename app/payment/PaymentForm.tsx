@@ -286,13 +286,13 @@ function CheckoutForm() {
             total = 119;
             break;
           case 'professional':
-            total = 149;
+            total = 139;
             break;
           case 'premium':
-            total = 349;
+            total = 377;
             break;
           default:
-            total = 149; // Default to professional
+            total = 139; // Default to professional
         }
         
         // Add service costs
