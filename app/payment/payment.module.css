@@ -132,8 +132,8 @@
 
 .selector-header h2 {
   font-size: 2rem;
-  font-weight: 700;
-  color: #1a1a1a;
+  font-weight: 600; /* Reduced from 700 to make it lighter */
+  color: #fff; /* Changed to white for better visibility */
   margin-bottom: 8px;
   line-height: 1.2;
 }
@@ -853,5 +853,60 @@
   
   .success-message h3 {
     font-size: 1.6rem;
+  }
+}
+
+/* What happens after payment section */
+.after-payment-section {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.after-payment-section h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #7c7c7c;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.after-payment-section p {
+  color: #a8a5a5;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.after-payment-section ul {
+  color: #c2c2c2;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.after-payment-section li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.contact-highlight {
+  background: rgba(102, 126, 234, 0.1);
+  color: #667eea;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+  .after-payment-section {
+    padding: 20px;
+    margin-top: 24px;
+  }
+  
+  .after-payment-section h3 {
+    font-size: 1.2rem;
   }
 }

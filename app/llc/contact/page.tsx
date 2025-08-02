@@ -336,7 +336,7 @@ export default function LLCContactPage() {
                   <ul>
                     <li>✓ 100+ LLCs Successfully Formed</li>
                     <li>✓ Expert Legal Review</li>
-                    <li>✓ 99% State Approval Rate</li>
+                    <li>✓ 100% State Approval Rate</li>
                     <li>✓ Lifetime Customer Support</li>
                     <li>✓ Money-Back Guarantee</li>
                     <li>✓ Fast Processing Times</li>
