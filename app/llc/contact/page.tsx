@@ -158,7 +158,7 @@ export default function LLCContactPage() {
                         value={formData.name}
                         onChange={handleInputChange}
                         required
-                        placeholder="John Doe"
+                        placeholder="John Musk"
                       />
                     </div>
                     <div className="form-group">

@@ -67,8 +67,8 @@ const ServicesPageClient = () => {
         "Order tracking & management",
         "Multi-vendor marketplace"
       ],
-      technologies: ["WooCommerce", "Shopify", "Laravel", "Stripe", "PayPal"],
-      pricing: "Starting from $4,500",
+      technologies: ["NextJS", "Shopify", "Laravel", "Stripe", "PayPal", "PostgreSQL"],
+      pricing: "Starting from $6,500",
       timeline: "6-10 weeks"
     },
     {

@@ -162,7 +162,7 @@ export default function ContactPage() {
                         value={formData.name}
                         onChange={handleInputChange}
                         required
-                        placeholder="John Doe"
+                        placeholder="John Musk"
                       />
                     </div>
                     <div className="form-group">
@@ -232,6 +232,7 @@ export default function ContactPage() {
                         <option value="mobile-app">Mobile App Development</option>
                         <option value="seo-optimization">SEO Optimization</option>
                         <option value="consulting">Consulting</option>
+                        <option value="LLC">LLC Creation</option>
                         <option value="other">Other</option>
                       </select>
                     </div>
@@ -245,11 +246,11 @@ export default function ContactPage() {
                       >
                         <option value="">Select budget range</option>
                         <option value="under-250">Under $250</option>
-                        <option value="250-500">$250 - $500</option>
-                        <option value="500-1000">$500 - $1,000</option>
-                        <option value="1k-2k">$1,000 - $2,000</option>
-                        <option value="2k-5k">$2,000 - $5,000</option>
-                        <option value="over-5k">$5,000+</option>
+                        <option value="250-500">$250 - $1000</option>
+                        <option value="500-1000">$1,000 - $2,000</option>
+                        <option value="1k-2k">$2,000 - $5,000</option>
+                        <option value="2k-5k">$5,000 - $10,000</option>
+                        <option value="over-5k">$10,000+</option>
                       </select>
                     </div>
                   </div>
