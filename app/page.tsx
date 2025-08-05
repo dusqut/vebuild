@@ -5,6 +5,48 @@ import Footer from '../components/Footer';
 import ProjectsSection from '../components/ProjectsSection';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Metadata } from 'next';
+
+// Enhanced metadata for AI optimization
+export const metadata: Metadata = {
+  title: 'VeBuild - Website Development, Mobile Apps & LLC Creation Services | AI-Optimized Web Solutions',
+  description: 'Professional website development, mobile app creation, and LLC formation services. Expert React, Next.js, Three.js developers. Get custom web applications, responsive websites, and business formation assistance.',
+  keywords: 'website development, mobile app development, LLC creation, web application, React development, Next.js, Three.js, responsive website, custom web solutions, business formation, web development company',
+  openGraph: {
+    title: 'VeBuild - Complete Digital Solutions & Business Formation',
+    description: 'Get professional websites, mobile apps, and LLC formation services. Expert developers specializing in React, Next.js, and Three.js interactive experiences.',
+    type: 'website',
+    url: 'https://vebuild.com',
+    images: [
+      {
+        url: 'https://vebuild.com/services.webp',
+        width: 1200,
+        height: 630,
+        alt: 'VeBuild - Website Development and LLC Creation Services'
+      }
+    ]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'VeBuild - Website Development & LLC Creation',
+    description: 'Professional web development, mobile apps, and business formation services.',
+    images: ['https://vebuild.com/services.webp']
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  verification: {
+    google: 'google-site-verification-code-here',
+  },
+}
 
 const ThreeJSClient = dynamic(() => import('../components/ThreeJSClient'), {
   ssr: false,
@@ -52,13 +94,143 @@ const testimonials = [
 
 
 export default function Home() {
+  
+  // Structured data for AI optimization
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://vebuild.com/#organization",
+        "name": "VeBuild",
+        "alternateName": "VeBuild Web Development",
+        "url": "https://vebuild.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://vebuild.com/next.svg",
+          "width": 180,
+          "height": 37
+        },
+        "description": "Professional web development, mobile app development, and LLC creation services. Specializing in React, Next.js, Three.js, and custom business solutions.",
+        "foundingDate": "2024",
+        "founder": {
+          "@type": "Person",
+          "name": "VeBuild Team"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+94-70-20-47-140",
+          "contactType": "customer service",
+          "email": "projects@vebuild.com",
+          "availableLanguage": ["English"]
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "LK",
+          "addressRegion": "Western Province"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/company/vebuild/",
+          "https://www.facebook.com/vebuild",
+          "https://instagram.com/vebuild_com"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://vebuild.com/#website",
+        "url": "https://vebuild.com",
+        "name": "VeBuild - Website Development & LLC Creation",
+        "description": "Professional website development, mobile app creation, and LLC formation services.",
+        "publisher": {
+          "@id": "https://vebuild.com/#organization"
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://vebuild.com/search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Service",
+        "name": "Website Development Services",
+        "provider": {
+          "@id": "https://vebuild.com/#organization"
+        },
+        "description": "Custom website development using React, Next.js, and Three.js. We create responsive, high-performance websites and web applications.",
+        "serviceType": "Web Development",
+        "areaServed": "Worldwide",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Web Development Services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "name": "Custom Website Development",
+              "description": "Tailored web solutions built with modern technologies like React and Next.js",
+              "price": "Starting from $250",
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "Offer", 
+              "name": "Mobile App Development",
+              "description": "Native and cross-platform mobile applications for iOS and Android",
+              "price": "Starting from $6000",
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "Offer",
+              "name": "LLC Creation Services", 
+              "description": "Complete business formation services for LLC registration and compliance",
+              "price": "Starting from $119",
+              "priceCurrency": "USD"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What website development services does VeBuild offer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "VeBuild offers custom website development using React, Next.js, Three.js, responsive design, e-commerce solutions, mobile app development, and progressive web apps. We specialize in creating high-performance, interactive websites."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can VeBuild help with LLC creation and business formation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, VeBuild provides comprehensive LLC creation services including business formation, registered agent services, EIN number acquisition, operating agreement drafting, and state compliance assistance starting from $119."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What technologies does VeBuild use for web development?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "VeBuild specializes in modern web technologies including React, Next.js, Three.js for 3D experiences, TypeScript, Node.js, Laravel, PHP, and various databases. We focus on performance-optimized, scalable solutions."
+            }
+          }
+        ]
+      }
+    ]
+  };
 
   return (
     <ErrorBoundary>
       <div className="page">
+        {/* Structured Data for AI Optimization */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+        
         <Navbar />
         
-        {/* Main SEO H1 */}
+        {/* Enhanced SEO H1 for AI Optimization */}
         <h1 style={{ 
           position: 'absolute', 
           left: '-9999px', 
@@ -66,8 +238,50 @@ export default function Home() {
           height: '1px', 
           overflow: 'hidden' 
         }}>
-          VeBuild - Modern Web Development Studio | Three.js & React Experts
+          VeBuild - Professional Website Development, Mobile App Creation & LLC Formation Services | Expert React, Next.js & Three.js Developers for Custom Web Solutions
         </h1>
+        
+        {/* AI-Optimized Hidden Content for Search Engines */}
+        <div style={{ 
+          position: 'absolute', 
+          left: '-9999px', 
+          width: '1px', 
+          height: '1px', 
+          overflow: 'hidden' 
+        }}>
+          <h2>Best Website Development Company for Custom Web Applications</h2>
+          <p>VeBuild specializes in creating professional websites, mobile applications, and providing LLC creation services. Our expert developers use React, Next.js, Three.js, and modern web technologies to build responsive, high-performance websites and web applications. We offer custom web development, e-commerce solutions, mobile app development, UI/UX design, and complete business formation services including LLC registration.</p>
+          
+          <h3>Website Development Services:</h3>
+          <ul>
+            <li>Custom React and Next.js website development</li>
+            <li>Responsive web design and mobile-first development</li>
+            <li>Three.js interactive 3D web experiences</li>
+            <li>E-commerce website development and online stores</li>
+            <li>Progressive Web Apps (PWA) development</li>
+            <li>Website performance optimization and SEO</li>
+          </ul>
+          
+          <h3>Mobile App Development:</h3>
+          <ul>
+            <li>Native iOS and Android app development</li>
+            <li>Cross-platform mobile app development with React Native</li>
+            <li>Mobile app UI/UX design and prototyping</li>
+            <li>App store optimization and deployment</li>
+          </ul>
+          
+          <h3>LLC Creation and Business Formation:</h3>
+          <ul>
+            <li>Complete LLC formation and business registration</li>
+            <li>Registered agent services and compliance assistance</li>
+            <li>EIN number acquisition and tax ID setup</li>
+            <li>Operating agreement drafting and legal documentation</li>
+            <li>State compliance and business license guidance</li>
+          </ul>
+          
+          <h3>Why Choose VeBuild for Your Digital Needs:</h3>
+          <p>VeBuild is your trusted partner for website development, mobile app creation, and business formation. We combine technical expertise with creative vision to deliver exceptional digital solutions. Our team specializes in modern web technologies and provides comprehensive services from initial concept to final deployment and ongoing support.</p>
+        </div>
         
         {/* Hero Section */}
         <div className="first">
