@@ -60,6 +60,23 @@ export default function PaymentPage() {
                     </div>
                   </div>
                 </div>
+
+                <div className={styles.infoCard}>
+                  <h3>QR Pay - UPI & Union Pay</h3>
+                  <p className={styles.qrDescription}>
+                    Scan the QR code below to pay instantly using UPI or Union Pay
+                  </p>
+                  <div className={styles.qrContainer}>
+                    <img 
+                      src="/qr-code-upi.jpg" 
+                      alt="UPI and Union Pay QR Code" 
+                      className={styles.qrCode}
+                    />
+                    <p className={styles.qrInstructions}>
+                      Scan with your UPI app or Union Pay wallet
+                    </p>
+                  </div>
+                </div>
                 
                 <div className={styles.infoCard}>
                   <h3>Need Help?</h3>
