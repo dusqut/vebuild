@@ -9,7 +9,7 @@ import { Metadata } from 'next';
 
 // Enhanced metadata for AI optimization
 export const metadata: Metadata = {
-  title: 'VeBuild - Website Development, Mobile Apps & LLC Creation Services | AI-Optimized Web Solutions',
+  title: 'VeBuild - Web, Mobile Apps & LLC Creation Services | AI-Optimized Web Solutions',
   description: 'Professional website development, mobile app creation, and LLC formation services. Expert React, Next.js, Three.js developers. Get custom web applications, responsive websites, and business formation assistance.',
   keywords: 'website development, mobile app development, LLC creation, web application, React development, Next.js, Three.js, responsive website, custom web solutions, business formation, web development company',
   openGraph: {
@@ -28,8 +28,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'VeBuild - Website Development & LLC Creation',
-    description: 'Professional web development, mobile apps, and business formation services.',
+    title: 'VeBuild - Web, Mobile App Development & LLC Creation',
+    description: 'Professional web, mobile app development, and business formation services.',
     images: ['https://vebuild.com/services.webp']
   },
   robots: {
