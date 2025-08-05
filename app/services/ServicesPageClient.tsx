@@ -373,11 +373,11 @@ const ServicesPageClient = () => {
             animate={{ scale: 1, opacity: 1 }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-8">
+            <div className="p-4 sm:p-6 md:p-8">
               <div className="flex justify-between items-start mb-6">
                 <div className="flex items-center gap-4">
-                  {services[activeService].icon}
-                  <h3 className="text-3xl font-bold text-white">
+                  <div className="flex-shrink-0">{services[activeService].icon}</div>
+                  <h3 className="text-2xl sm:text-3xl font-bold text-white break-words">
                     {services[activeService].title}
                   </h3>
                 </div>
@@ -389,56 +389,57 @@ const ServicesPageClient = () => {
                 </button>
               </div>
 
-              <p className="text-lg text-gray-300 mb-8">{services[activeService].description}</p>
+              <p className="text-base sm:text-lg text-gray-300 mb-6 sm:mb-8 px-2 sm:px-0">{services[activeService].description}</p>
               
-              <div className="grid md:grid-cols-2 gap-8">
-                <div>
-                  <h4 className="text-xl font-bold text-white mb-4">Features Included</h4>
+              <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
+                <div className="px-2 sm:px-0">
+                  <h4 className="text-lg sm:text-xl font-bold text-white mb-4">Features Included</h4>
                   <div className="space-y-3">
                     {services[activeService].features.map((feature, idx) => (
-                      <div key={idx} className="flex items-center gap-3">
-                        <FaCheckCircle className="text-green-500 flex-shrink-0" />
-                        <span className="text-gray-300">{feature}</span>
+                      <div key={idx} className="flex items-start gap-3">
+                        <FaCheckCircle className="text-green-500 flex-shrink-0 mt-0.5" />
+                        <span className="text-gray-300 text-sm sm:text-base">{feature}</span>
                       </div>
                     ))}
                   </div>
                 </div>
                 
-                <div>
-                  <h4 className="text-xl font-bold text-white mb-4">Technologies Used</h4>
-                  <div className="flex flex-wrap gap-2 mb-6">
+                <div className="px-2 sm:px-0">
+                  <h4 className="text-lg sm:text-xl font-bold text-white mb-4">Technologies Used</h4>
+                  <div className="flex flex-wrap gap-2 mb-4 sm:mb-6">
                     {services[activeService].technologies.map((tech, idx) => (
                       <span 
                         key={idx}
-                        className="bg-gray-800 text-blue-400 px-3 py-1 rounded-full text-sm"
+                        className="bg-gray-800 text-blue-400 px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
 
-                  <div className="bg-gray-800 p-4 rounded-lg">
-                    <div className="flex justify-between items-center mb-2">
-                      <span className="font-semibold text-gray-300">Investment</span>
-                      <span className="text-xl font-bold text-blue-400 text-center">
+                  <div className="bg-gray-800 p-3 sm:p-4 rounded-lg">
+                    <div className="flex justify-start items-center mb-2">
+                      <span className="font-semibold text-gray-300 mr-2 sm:mr-3 text-sm sm:text-base">Investment :</span>
+                      <span className="text-lg sm:text-xl font-bold text-blue-400">
                         {services[activeService].pricing}
                       </span>
                     </div>
-                    <div className="flex justify-between items-center">
-                      <span className="font-semibold text-gray-300">Timeline</span>
-                      <span className="text-lg font-semibold text-gray-300 text-center">
+                    <div className="flex justify-start items-center">
+                      <span className="font-semibold text-gray-300 mr-2 sm:mr-3 text-sm sm:text-base">Timeline :</span>
+                      <span className="text-base sm:text-lg font-semibold text-blue-400">
                         {services[activeService].timeline}
                       </span>
                     </div>
                   </div>
                 </div>
-              </div>              
-              <div className="mt-8">
+              </div>
+              
+              <div style={{ marginTop: '3rem', paddingTop: '1.5rem', borderTop: '1px solid #374151' }} className="mx-2 sm:mx-0">
                 <Link 
                   href="/contact"
-                  className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 px-6 rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 text-center block"
+                  className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 px-4 sm:px-6 rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 text-center block text-sm sm:text-base"
                 >
-                  Get Quote
+                  Tell Us What You Need
                 </Link>
               </div>
             </div>
@@ -469,12 +470,12 @@ const ServicesPageClient = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
               >
-                <div className="relative mb-6">
-                  <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-xl font-bold mx-auto">
+                <div className="relative mb-3">
+                  <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-sm font-bold mx-auto">
                     {step.step}
                   </div>
                   {index < processSteps.length - 1 && (
-                    <div className="hidden lg:block absolute top-8 left-full w-full h-0.5 bg-gray-600"></div>
+                    <div className="hidden lg:block absolute top-4 left-full w-full h-0.5 bg-gray-600"></div>
                   )}
                 </div>
                 <h3 className="text-xl font-bold mb-3">{step.title}</h3>
@@ -503,13 +504,13 @@ const ServicesPageClient = () => {
             {whyChooseUs.map((item, index) => (
               <motion.div
                 key={index}
-                className="text-center p-6 bg-white/80 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+                className="text-center p-8 bg-white/80 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 whileHover={{ y: -5 }}
               >
-                <div className="mb-4">{item.icon}</div>
+                <div className="mb-6 flex justify-center items-center p-4">{item.icon}</div>
                 <h3 className="text-xl font-bold text-gray-800 mb-3">{item.title}</h3>
                 <p className="text-gray-600">{item.description}</p>
               </motion.div>
@@ -541,7 +542,7 @@ const ServicesPageClient = () => {
               Let's discuss your ideas and create something amazing together
             </p>
           </motion.div>
-          <div className="h-10"></div>
+          <div style={{ height: '5rem' }}></div>
           <motion.div 
             className="flex flex-col sm:flex-row gap-4 justify-center"
             initial={{ opacity: 0, y: 30 }}
