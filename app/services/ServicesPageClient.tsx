@@ -375,9 +375,9 @@ const ServicesPageClient = () => {
           >
             <div className="p-8">
               <div className="flex justify-between items-start mb-6">
-                <div className="flex items-center">
+                <div className="flex items-center gap-4">
                   {services[activeService].icon}
-                  <h3 className="text-3xl font-bold text-white ml-4">
+                  <h3 className="text-3xl font-bold text-white">
                     {services[activeService].title}
                   </h3>
                 </div>
@@ -396,8 +396,8 @@ const ServicesPageClient = () => {
                   <h4 className="text-xl font-bold text-white mb-4">Features Included</h4>
                   <div className="space-y-3">
                     {services[activeService].features.map((feature, idx) => (
-                      <div key={idx} className="flex items-center">
-                        <FaCheckCircle className="text-green-500 mr-3 flex-shrink-0" />
+                      <div key={idx} className="flex items-center gap-3">
+                        <FaCheckCircle className="text-green-500 flex-shrink-0" />
                         <span className="text-gray-300">{feature}</span>
                       </div>
                     ))}
@@ -420,13 +420,13 @@ const ServicesPageClient = () => {
                   <div className="bg-gray-800 p-4 rounded-lg">
                     <div className="flex justify-between items-center mb-2">
                       <span className="font-semibold text-gray-300">Investment</span>
-                      <span className="text-xl font-bold text-blue-400">
+                      <span className="text-xl font-bold text-blue-400 text-center">
                         {services[activeService].pricing}
                       </span>
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="font-semibold text-gray-300">Timeline</span>
-                      <span className="text-lg font-semibold text-gray-300">
+                      <span className="text-lg font-semibold text-gray-300 text-center">
                         {services[activeService].timeline}
                       </span>
                     </div>
