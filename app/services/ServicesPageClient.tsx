@@ -20,13 +20,26 @@ import {
   FaArrowRight
 } from 'react-icons/fa';
 
+interface Service {
+  id: number;
+  icon: JSX.Element;
+  title: string;
+  description: string;
+  features: string[];
+  technologies: string[];
+  pricing: string;
+  timeline: string;
+  isExternal?: boolean;
+  externalUrl?: string;
+}
+
 const ServicesPageClient = () => {
   const [activeService, setActiveService] = useState<number | null>(null);
 
-  const services = [
+  const services: Service[] = [
     {
       id: 1,
-      icon: <FaCode className="text-4xl text-blue-500" />,
+      icon: <FaCode className="text-3xl text-blue-500" />,
       title: "Custom Web Development",
       description: "Tailored web solutions built with modern technologies to meet your specific business needs.",
       features: [
@@ -43,7 +56,7 @@ const ServicesPageClient = () => {
     },
     {
       id: 2,
-      icon: <FaShoppingCart className="text-4xl text-green-500" />,
+      icon: <FaShoppingCart className="text-3xl text-green-500" />,
       title: "E-commerce Solutions",
       description: "Complete online store development with secure payment processing and inventory management.",
       features: [
@@ -60,7 +73,7 @@ const ServicesPageClient = () => {
     },
     {
       id: 3,
-      icon: <FaMobile className="text-4xl text-purple-500" />,
+      icon: <FaMobile className="text-3xl text-purple-500" />,
       title: "Mobile App Development",
       description: "Native and cross-platform mobile applications for iOS and Android devices.",
       features: [
@@ -77,7 +90,7 @@ const ServicesPageClient = () => {
     },
     {
       id: 4,
-      icon: <FaPaintBrush className="text-4xl text-pink-500" />,
+      icon: <FaPaintBrush className="text-3xl text-pink-500" />,
       title: "UI/UX Design",
       description: "User-centered design solutions that create engaging and intuitive digital experiences.",
       features: [
@@ -94,7 +107,7 @@ const ServicesPageClient = () => {
     },
     {
       id: 5,
-      icon: <FaSearch className="text-4xl text-orange-500" />,
+      icon: <FaSearch className="text-3xl text-orange-500" />,
       title: "SEO & Digital Marketing",
       description: "Comprehensive digital marketing strategies to increase your online visibility and reach.",
       features: [
@@ -111,7 +124,7 @@ const ServicesPageClient = () => {
     },
     {
       id: 6,
-      icon: <FaCloud className="text-4xl text-cyan-500" />,
+      icon: <FaCloud className="text-3xl text-cyan-500" />,
       title: "Cloud & DevOps",
       description: "Scalable cloud infrastructure and deployment solutions for modern applications.",
       features: [
@@ -125,6 +138,25 @@ const ServicesPageClient = () => {
       technologies: ["AWS", "Google Cloud", "Docker", "Jenkins", "Git"],
       pricing: "Starting from $1,200",
       timeline: "2-4 weeks"
+    },
+    {
+      id: 7,
+      icon: <FaCog className="text-3xl text-indigo-500" />,
+      title: "LLC Creation Services",
+      description: "Complete business formation services to help you establish your LLC quickly and legally.",
+      features: [
+        "LLC formation and registration",
+        "Registered agent services",
+        "EIN number acquisition",
+        "Operating agreement drafting",
+        "State compliance assistance",
+        "Business license guidance"
+      ],
+      technologies: ["Legal Documentation", "State Filing", "IRS Forms", "Compliance"],
+      pricing: "Starting from $119",
+      timeline: "1-2 weeks",
+      isExternal: true,
+      externalUrl: "https://llc.vebuild.com"
     }
   ];
 
@@ -274,13 +306,13 @@ const ServicesPageClient = () => {
               >
                 <div className="service-card-inner">
                   <div className="service-icon-wrapper">
-                    <div className="service-icon-bg">
+                    <div className="service-icon-bg-small">
                       {service.icon}
                     </div>
+                    <h3 className="service-title">{service.title}</h3>
                   </div>
                   
                   <div className="service-content">
-                    <h3 className="service-title">{service.title}</h3>
                     <p className="service-description">{service.description}</p>
                     
                     <div className="service-features">
@@ -305,7 +337,17 @@ const ServicesPageClient = () => {
                       </div>
                     </div>
 
-                    <button className="service-cta-button">
+                    <button 
+                      className="service-cta-button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (service.isExternal && service.externalUrl) {
+                          window.open(service.externalUrl, '_blank');
+                        } else {
+                          setActiveService(index);
+                        }
+                      }}
+                    >
                       <span>Learn More</span>
                       <FaArrowRight className="cta-arrow" />
                     </button>
@@ -318,7 +360,7 @@ const ServicesPageClient = () => {
       </section>
 
       {/* Service Details Modal */}
-      {activeService !== null && (
+      {activeService !== null && !services[activeService].isExternal && (
         <motion.div 
           className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50"
           initial={{ opacity: 0 }}
