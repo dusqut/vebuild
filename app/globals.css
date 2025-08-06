@@ -4366,15 +4366,22 @@ body {
   box-shadow: 0 10px 30px rgba(102, 126, 234, 0.1);
 }
 
-.service-icon {
+.service-header {
+  display: flex;
+  align-items: center;
   margin-bottom: 20px;
+  gap: 15px;
+}
+
+.service-icon {
+  margin-bottom: 0;
 }
 
 .service-card h3 {
   font-family: 'DM Serif Display', serif;
   font-size: 1.8rem;
   color: #667eea;
-  margin-bottom: 1rem;
+  margin-bottom: 0;
 }
 
 .service-card p {
@@ -4669,6 +4676,17 @@ body {
 
   .services-grid {
     grid-template-columns: 1fr;
+  }
+
+  .service-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+
+  .service-card h3 {
+    font-size: 1.5rem;
   }
 
   .cta-content h2 {

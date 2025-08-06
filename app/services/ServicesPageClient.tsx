@@ -253,11 +253,11 @@ const ServicesPageClient = () => {
             transition={{ duration: 0.8, delay: 0.4 }}
           >
             <div>
-              <div className="text-3xl font-bold">10+</div>
+              <div className="text-3xl font-bold">35+</div>
               <div className="text-blue-200">Projects Completed</div>
             </div>
             <div>
-              <div className="text-3xl font-bold">10+</div>
+              <div className="text-3xl font-bold">35+</div>
               <div className="text-blue-200">Happy Clients</div>
             </div>
             <div>

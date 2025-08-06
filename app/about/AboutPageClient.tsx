@@ -99,7 +99,7 @@ export default function AboutPageClient() {
             className="about-hero-stats"
           >
             <div className="stat">
-              <div className="stat-number">10+</div>
+              <div className="stat-number">35+</div>
               <div className="stat-label">Projects Completed</div>
             </div>
             <div className="stat">
@@ -253,7 +253,7 @@ export default function AboutPageClient() {
               <div className="feature-icon">🏆</div>
               <h3 className="feature-title">Proven Track Record</h3>
               <p className="feature-description">
-                Over 10+ successful projects with a 100% client satisfaction rate
+                Over 35+ successful projects with a 100% client satisfaction rate
               </p>
             </motion.div>
             

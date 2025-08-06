@@ -300,6 +300,71 @@ export default function Home() {
         {/* Services Section */}
         <ClientInteractions />
         
+        {/* Expanded Services Section */}
+        <div className="services-overview homepage-section">
+          <div className="container">
+            <h2 className="section-title">Our Core Services</h2>
+            <div className="services-grid">
+              <div className="service-card">
+                <div className="service-header">
+                  <div className="service-icon">
+                    <Image src="/globe.svg" alt="Web Development Icon" width={48} height={48} />
+                  </div>
+                  <h3>Web Development</h3>
+                </div>
+                <p>
+                  Custom website development using modern frameworks and libraries. We build responsive, 
+                  performant, and accessible websites that work flawlessly across all devices and platforms.
+                </p>
+                <ul className="service-features">
+                  <li>React & Next.js Applications</li>
+                  <li>E-commerce Solutions</li>
+                  <li>Progressive Web Apps</li>
+                </ul>
+              </div>
+              
+              <div className="service-card">
+                <div className="service-header">
+                  <div className="service-icon">
+                    <Image src="/file.svg" alt="LLC Creation Service Icon" width={48} height={48} />
+                  </div>
+                  <h3>LLC Creation Service</h3>
+                </div>
+                <p>
+                  Complete business formation services to help you establish your LLC. We handle all the 
+                  paperwork, compliance requirements, and legal documentation to get your business up and running.
+                </p>
+                <ul className="service-features">
+                  <li>Business Registration & Filing</li>
+                  <li>Registered Agent Services</li>
+                  <li>EIN & Tax ID Setup</li>
+                </ul>
+              </div>
+              
+              <div className="service-card">
+                <div className="service-header">
+                  <div className="service-icon">
+                    <Image src="/file.svg" alt="Digital Strategy Icon" width={48} height={48} />
+                  </div>
+                  <h3>Digital Strategy</h3>
+                </div>
+                <p>
+                  Strategic planning and execution for your digital presence. We help businesses define 
+                  their online strategy, improve conversion rates, and achieve tangible business results.
+                </p>
+                <ul className="service-features">
+                  <li>SEO Optimization</li>
+                  <li>Performance Audits</li>
+                  <li>Conversion Rate Optimization</li>
+                </ul>
+              </div>
+            </div>
+            <div className="service-cta">
+              <Link href="/services" className="services-btn">Explore all our services</Link>
+            </div>
+          </div>
+        </div>
+
         {/* About Us Section */}
         <div className="about-section homepage-section" id="about">
           <div className="container">
@@ -338,65 +403,7 @@ export default function Home() {
           </div>
         </div>
         
-        {/* Expanded Services Section */}
-        <div className="services-overview homepage-section">
-          <div className="container">
-            <h2 className="section-title">Our Core Services</h2>
-            <div className="services-grid">
-              <div className="service-card">
-                <div className="service-icon">
-                  <Image src="/globe.svg" alt="Web Development Icon" width={48} height={48} />
-                </div>
-                <h3>Web Development</h3>
-                <p>
-                  Custom website development using modern frameworks and libraries. We build responsive, 
-                  performant, and accessible websites that work flawlessly across all devices and platforms.
-                </p>
-                <ul className="service-features">
-                  <li>React & Next.js Applications</li>
-                  <li>E-commerce Solutions</li>
-                  <li>Progressive Web Apps</li>
-                </ul>
-              </div>
-              
-              <div className="service-card">
-                <div className="service-icon">
-                  <Image src="/window.svg" alt="3D Interactive Experiences Icon" width={48} height={48} />
-                </div>
-                <h3>3D Interactive Experiences</h3>
-                <p>
-                  Immersive 3D experiences that set your brand apart. Using Three.js and WebGL, we create 
-                  interactive 3D elements that enhance user engagement and create memorable digital journeys.
-                </p>
-                <ul className="service-features">
-                  <li>Three.js Implementations</li>
-                  <li>WebGL Animations</li>
-                  <li>Interactive 3D Models</li>
-                </ul>
-              </div>
-              
-              <div className="service-card">
-                <div className="service-icon">
-                  <Image src="/file.svg" alt="Digital Strategy Icon" width={48} height={48} />
-                </div>
-                <h3>Digital Strategy</h3>
-                <p>
-                  Strategic planning and execution for your digital presence. We help businesses define 
-                  their online strategy, improve conversion rates, and achieve tangible business results.
-                </p>
-                <ul className="service-features">
-                  <li>SEO Optimization</li>
-                  <li>Performance Audits</li>
-                  <li>Conversion Rate Optimization</li>
-                </ul>
-              </div>
-            </div>
-            <div className="service-cta">
-              <Link href="/services" className="services-btn">Explore all our services</Link>
-            </div>
-          </div>
-        </div>
-
+        
         {/* Projects Section */}
         <ProjectsSection />
         
