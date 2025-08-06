@@ -1,19 +1,204 @@
-import React from 'react';
+'use client';
+
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { FaSearch, FaTimes } from 'react-icons/fa';
+import { useRouter } from 'next/navigation';
+
+interface ServiceItem {
+  id: number;
+  title: string;
+  description: string;
+  keywords: string[];
+  url: string;
+  category: string;
+}
 
 export default function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [filteredServices, setFilteredServices] = useState<ServiceItem[]>([]);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+
+  // All available services with search keywords
+  const services: ServiceItem[] = [
+    {
+      id: 1,
+      title: "Custom Web Development",
+      description: "Tailored web solutions with modern technologies",
+      keywords: ["web", "development", "custom", "react", "nextjs", "javascript", "php", "laravel", "website", "coding"],
+      url: "/services#custom-web-development",
+      category: "Development"
+    },
+    {
+      id: 2,
+      title: "E-commerce Solutions",
+      description: "Complete online store development",
+      keywords: ["ecommerce", "e-commerce", "online store", "shopping", "cart", "payment", "shopify", "store", "marketplace"],
+      url: "/services#e-commerce-solutions",
+      category: "Development"
+    },
+    {
+      id: 3,
+      title: "Mobile App Development",
+      description: "Native and cross-platform mobile applications",
+      keywords: ["mobile", "app", "ios", "android", "react native", "flutter", "pwa", "progressive web app"],
+      url: "/services#mobile-app-development",
+      category: "Development"
+    },
+    {
+      id: 4,
+      title: "UI/UX Design",
+      description: "User-centered design solutions",
+      keywords: ["ui", "ux", "design", "user interface", "user experience", "figma", "wireframe", "prototype", "branding"],
+      url: "/services#uiux-design",
+      category: "Design"
+    },
+    {
+      id: 5,
+      title: "SEO & Digital Marketing",
+      description: "Comprehensive digital marketing strategies",
+      keywords: ["seo", "digital marketing", "search engine", "optimization", "google ads", "social media", "analytics"],
+      url: "/services#seo--digital-marketing",
+      category: "Marketing"
+    },
+    {
+      id: 6,
+      title: "Cloud & DevOps",
+      description: "Scalable cloud infrastructure solutions",
+      keywords: ["cloud", "devops", "aws", "google cloud", "docker", "deployment", "infrastructure", "server"],
+      url: "/services#cloud--devops",
+      category: "Infrastructure"
+    },
+    {
+      id: 7,
+      title: "LLC Creation Services",
+      description: "Complete business formation services",
+      keywords: ["llc", "business formation", "legal", "company", "registration", "ein", "business license"],
+      url: "/llc",
+      category: "Business"
+    }
+  ];
+
+  // Handle scroll to show/hide search icon
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrolled = window.scrollY > 100;
+      setIsScrolled(scrolled);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Filter services based on search query
+  useEffect(() => {
+    if (searchQuery.trim() === '') {
+      setFilteredServices([]);
+      return;
+    }
+
+    const query = searchQuery.toLowerCase();
+    const filtered = services.filter(service => 
+      service.title.toLowerCase().includes(query) ||
+      service.description.toLowerCase().includes(query) ||
+      service.keywords.some(keyword => keyword.toLowerCase().includes(query)) ||
+      service.category.toLowerCase().includes(query)
+    );
+
+    setFilteredServices(filtered);
+  }, [searchQuery]);
+
+  // Close search dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
+        setSearchQuery('');
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const handleServiceClick = (service: ServiceItem) => {
+    setSearchQuery('');
+    router.push(service.url);
+  };
+
+  const clearSearch = () => {
+    setSearchQuery('');
+  };
+
   return (
-    <nav className="navbar">
+    <nav className={`navbar ${isScrolled ? 'navbar-scrolled' : ''}`}>
       <div className="navbar-container">
         <Link href="/" className="navbar-logo">
           <span className="logo-text">VeBuild</span>
           <span className="logo-tagline">Tech & Business, Simplified</span>
         </Link>
-        <ul className="nav-links">
-          <li><Link href="/about">About</Link></li>
-          <li><Link href="/services">Services</Link></li>
-          <li><Link href="/contact" className="contact-btn">Contact Us</Link></li>
-        </ul>
+        
+        {/* Search Bar - appears in center when scrolled */}
+        {isScrolled && (
+          <div className="navbar-search-center" ref={searchRef}>
+            <div className="navbar-search-input-wrapper">
+              <FaSearch className="navbar-search-input-icon" />
+              <input
+                type="text"
+                placeholder="Search services..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="navbar-search-input"
+                autoFocus
+              />
+              {searchQuery && (
+                <button onClick={clearSearch} className="navbar-search-clear">
+                  <FaTimes />
+                </button>
+              )}
+            </div>
+
+            {/* Search Results Dropdown */}
+            {searchQuery && (
+              <div className="navbar-search-results-dropdown">
+                {filteredServices.length > 0 ? (
+                  <>
+                    <div className="navbar-search-results-header">
+                      Found {filteredServices.length} service{filteredServices.length !== 1 ? 's' : ''}
+                    </div>
+                    {filteredServices.map((service) => (
+                      <div
+                        key={service.id}
+                        className="navbar-search-result-item"
+                        onClick={() => handleServiceClick(service)}
+                      >
+                        <div className="navbar-search-result-title">{service.title}</div>
+                        <div className="navbar-search-result-description">{service.description}</div>
+                        <div className="navbar-search-result-category">{service.category}</div>
+                      </div>
+                    ))}
+                  </>
+                ) : (
+                  <div className="navbar-search-no-results">
+                    <div className="navbar-search-no-results-message">No services found for "{searchQuery}"</div>
+                    <div className="navbar-search-suggestions">
+                      Try: web development, e-commerce, mobile app, UI/UX, SEO, cloud, or LLC
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        <div className="navbar-right">
+          <ul className="nav-links">
+            <li><Link href="/about">About</Link></li>
+            <li><Link href="/services">Services</Link></li>
+            <li><Link href="/contact" className="contact-btn">Contact Us</Link></li>
+          </ul>
+        </div>
       </div>
     </nav>
   );

@@ -16,9 +16,21 @@ interface ServiceItem {
 const SearchBar = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [filteredServices, setFilteredServices] = useState<ServiceItem[]>([]);
   const searchRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
+
+  // Handle scroll to hide search bar
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrolled = window.scrollY > 100;
+      setIsScrolled(scrolled);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   // All available services with search keywords
   const services: ServiceItem[] = [
@@ -122,61 +134,65 @@ const SearchBar = () => {
   };
 
   return (
-    <div className="search-bar-container" ref={searchRef}>
-      <div className="search-bar">
-        <div className="search-input-wrapper">
-          <FaSearch className="search-icon" />
-          <input
-            type="text"
-            placeholder="Search services (e.g., web development, e-commerce, SEO...)"
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setIsOpen(true);
-            }}
-            onFocus={() => setIsOpen(true)}
-            className="search-input"
-          />
-          {searchQuery && (
-            <button onClick={clearSearch} className="clear-button">
-              <FaTimes />
-            </button>
-          )}
-        </div>
-      </div>
+    <>
+      {!isScrolled && (
+        <div className="search-bar-container" ref={searchRef}>
+          <div className="search-bar">
+            <div className="search-input-wrapper">
+              <FaSearch className="search-icon" />
+              <input
+                type="text"
+                placeholder="Search services (e.g., Web Development, LLC, SEO...)"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setIsOpen(true);
+                }}
+                onFocus={() => setIsOpen(true)}
+                className="search-input"
+              />
+              {searchQuery && (
+                <button onClick={clearSearch} className="clear-button">
+                  <FaTimes />
+                </button>
+              )}
+            </div>
+          </div>
 
-      {isOpen && searchQuery && (
-        <div className="search-dropdown">
-          {filteredServices.length > 0 ? (
-            <div className="search-results">
-              <div className="results-header">
-                Found {filteredServices.length} service{filteredServices.length !== 1 ? 's' : ''}
-              </div>
-              {filteredServices.map((service) => (
-                <div
-                  key={service.id}
-                  className="search-result-item"
-                  onClick={() => handleServiceClick(service)}
-                >
-                  <div className="result-content">
-                    <div className="result-title">{service.title}</div>
-                    <div className="result-description">{service.description}</div>
-                    <div className="result-category">{service.category}</div>
+          {isOpen && searchQuery && (
+            <div className="search-dropdown">
+              {filteredServices.length > 0 ? (
+                <div className="search-results">
+                  <div className="results-header">
+                    Found {filteredServices.length} service{filteredServices.length !== 1 ? 's' : ''}
+                  </div>
+                  {filteredServices.map((service) => (
+                    <div
+                      key={service.id}
+                      className="search-result-item"
+                      onClick={() => handleServiceClick(service)}
+                    >
+                      <div className="result-content">
+                        <div className="result-title">{service.title}</div>
+                        <div className="result-description">{service.description}</div>
+                        <div className="result-category">{service.category}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="no-results">
+                  <div className="no-results-message">No services found for "{searchQuery}"</div>
+                  <div className="suggestions">
+                    Try searching for: web development, e-commerce, mobile app, UI/UX, SEO, cloud, or LLC
                   </div>
                 </div>
-              ))}
-            </div>
-          ) : (
-            <div className="no-results">
-              <div className="no-results-message">No services found for "{searchQuery}"</div>
-              <div className="suggestions">
-                Try searching for: web development, e-commerce, mobile app, UI/UX, SEO, cloud, or LLC
-              </div>
+              )}
             </div>
           )}
         </div>
       )}
-    </div>
+    </>
   );
 };
 

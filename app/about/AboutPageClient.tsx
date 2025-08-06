@@ -86,7 +86,7 @@ export default function AboutPageClient() {
             transition={{ duration: 0.8 }}
             className="hero-content"
           >
-            <h1 className="hero-title">VeBuild ~ Next Level Web</h1>
+            
             <p className="hero-subtitle">
               Transforming ideas into exceptional digital experiences since 2023
             </p>

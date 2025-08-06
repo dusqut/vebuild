@@ -1441,6 +1441,179 @@ header.show {
   box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
 }
 
+/* Navbar Search Styles */
+.navbar-scrolled {
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Search bar in center of navbar */
+.navbar-search-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  z-index: 2002;
+}
+
+.navbar-search-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.navbar-search-input {
+  width: 100%;
+  padding: 0.6rem 2.5rem 0.6rem 2.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+  color: #fff;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.85rem;
+  outline: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.navbar-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.navbar-search-input:focus {
+  border-color: rgba(102, 126, 234, 0.5);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+}
+
+.navbar-search-input-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.8rem;
+}
+
+.navbar-search-clear {
+  position: absolute;
+  right: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.navbar-search-clear:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Search results dropdown */
+.navbar-search-results-dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  z-index: 2003;
+  overflow: hidden;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.navbar-search-results-header {
+  padding: 0.75rem 1rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-family: 'Josefin Sans', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.navbar-search-result-item {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.navbar-search-result-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.navbar-search-result-item:last-child {
+  border-bottom: none;
+}
+
+.navbar-search-result-title {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.9rem;
+  color: #fff;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.navbar-search-result-description {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.4;
+  margin-bottom: 0.25rem;
+}
+
+.navbar-search-result-category {
+  font-size: 0.7rem;
+  color: rgba(102, 126, 234, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+.navbar-search-no-results {
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.navbar-search-no-results-message {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 0.5rem;
+  font-family: 'Josefin Sans', sans-serif;
+}
+
+.navbar-search-suggestions {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.4;
+}
+
 /* Adjust body padding to account for fixed navbar */
 body {
   padding-top: 0; /* Remove padding since we'll adjust individual sections */
@@ -1457,10 +1630,16 @@ body {
     gap: 1rem;
   }
   
+  .navbar-right {
+    width: 100%;
+    justify-content: center;
+  }
+  
   .nav-links {
     gap: 1rem;
     flex-wrap: wrap;
     justify-content: center;
+    flex: 1;
   }
   
   .logo-text {
@@ -1483,7 +1662,71 @@ body {
   
   .webgl {
     top: 120px;
-  height: calc(100vh - 120px);
+    height: calc(100vh - 120px);
+  }
+
+  /* Mobile navbar search styles */
+  .navbar-search-center {
+    position: static;
+    transform: none;
+    width: 100%;
+    margin-top: 1rem;
+    order: 3;
+  }
+  
+  .navbar-container {
+    position: relative;
+  }
+  
+  .navbar-search-input {
+    font-size: 0.85rem;
+    padding: 0.55rem 2.25rem 0.55rem 2.25rem;
+  }
+  
+  .navbar-search-input-icon {
+    left: 0.75rem;
+    font-size: 0.75rem;
+  }
+  
+  .navbar-search-clear {
+    right: 0.75rem;
+  }
+  
+  .navbar-search-results-dropdown {
+    width: 100%;
+  }
+  
+  .navbar-search-results-header {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+  
+  .navbar-search-result-item {
+    padding: 0.6rem 0.75rem;
+  }
+  
+  .navbar-search-result-title {
+    font-size: 0.85rem;
+  }
+  
+  .navbar-search-result-description {
+    font-size: 0.75rem;
+  }
+  
+  .navbar-search-result-category {
+    font-size: 0.65rem;
+  }
+  
+  .navbar-search-no-results {
+    padding: 1rem 0.75rem;
+  }
+  
+  .navbar-search-no-results-message {
+    font-size: 0.85rem;
+  }
+  
+  .navbar-search-suggestions {
+    font-size: 0.75rem;
   }
 }
 
