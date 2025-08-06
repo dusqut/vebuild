@@ -20,7 +20,7 @@ const cryptoWallets = {
 };
 
 // Payment method selection component
-function PaymentMethodSelector({ onMethodSelect }: { onMethodSelect: (method: PaymentMethod) => void }) {
+function PaymentMethodSelector({ onMethodSelect, isLLCPayment = false }: { onMethodSelect: (method: PaymentMethod) => void; isLLCPayment?: boolean }) {
   return (
     <div className={styles['payment-method-selector']}>
       <div className={styles['selector-header']}>
@@ -149,27 +149,6 @@ function PaymentMethodSelector({ onMethodSelect }: { onMethodSelect: (method: Pa
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
         </svg>
         <span>All payments are secured with 256-bit SSL encryption</span>
-      </div>
-
-      <div className={styles['after-payment-section']}>
-        <h3>
-          <span>📋</span>
-          What will happen after the payment?
-        </h3>
-        <p>
-          Once your payment is processed, you'll receive regular updates about your LLC formation progress via <span className={styles['contact-highlight']}>reg@vebuild.com</span>. We'll keep you informed every step of the way:
-        </p>
-        <ul>
-          <li><strong>Immediate confirmation:</strong> Payment receipt and order details</li>
-          <li><strong>Document preparation:</strong> We'll prepare your LLC formation documents</li>
-          <li><strong>State filing:</strong> Updates on submission to Missouri Secretary of State</li>
-          <li><strong>Processing updates:</strong> Real-time status of your application</li>
-          <li><strong>Document delivery:</strong> Your complete LLC package upon approval</li>
-          <li><strong>Ongoing support:</strong> Continued assistance even after delivery</li>
-        </ul>
-        <p>
-          Our team at <span className={styles['contact-highlight']}>reg@vebuild.com</span> will be your dedicated point of contact throughout the entire process and beyond.
-        </p>
       </div>
     </div>
   );
@@ -301,6 +280,16 @@ function CheckoutForm() {
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<PaymentMethod | null>(null);
   const [showPaymentDetails, setShowPaymentDetails] = useState(false);
   const [hasLLCOrderData, setHasLLCOrderData] = useState(false);
+  const [isLLCPayment, setIsLLCPayment] = useState(false);
+
+  // Detect if we're on the LLC payment page
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const hostname = window.location.hostname;
+      const isLLC = hostname === 'llc.vebuild.com' || hostname.includes('llc.vebuild.com');
+      setIsLLCPayment(isLLC);
+    }
+  }, []);
 
   // Load LLC order data and auto-populate fields
   useEffect(() => {
@@ -506,7 +495,7 @@ function CheckoutForm() {
 
   // Step 1: Payment method selection
   if (!selectedPaymentMethod) {
-    return <PaymentMethodSelector onMethodSelect={handlePaymentMethodSelect} />;
+    return <PaymentMethodSelector onMethodSelect={handlePaymentMethodSelect} isLLCPayment={isLLCPayment} />;
   }
 
   // Step 2: Crypto payment flow

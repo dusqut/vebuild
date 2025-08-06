@@ -6,6 +6,7 @@ import QRFooter from '../../../components/QRFooter';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import '../llc-styles.css';
 
 interface FormData {
   businessName: string;
@@ -318,6 +319,29 @@ export default function LLCOrderPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        <div className="after-order-section">
+          <div className="container">
+            <h3>
+              <span>📋</span>
+              What will happen after you place your order?
+            </h3>
+            <p>
+              Once you submit your order and complete payment, you'll receive regular updates about your LLC formation progress via <span className="contact-highlight">reg@vebuild.com</span>. We'll keep you informed every step of the way:
+            </p>
+            <ul>
+              <li><strong>Immediate confirmation:</strong> Order receipt and acknowledgment</li>
+              <li><strong>Document preparation:</strong> We'll prepare your LLC formation documents</li>
+              <li><strong>State filing:</strong> Updates on submission to Missouri Secretary of State</li>
+              <li><strong>Processing updates:</strong> Real-time status of your application</li>
+              <li><strong>Document delivery:</strong> Your complete LLC package upon approval</li>
+              <li><strong>Ongoing support:</strong> Continued assistance even after delivery</li>
+            </ul>
+            <p>
+              Our team at <span className="contact-highlight">reg@vebuild.com</span> will be your dedicated point of contact throughout the entire process and beyond.
+            </p>
           </div>
         </div>
 
