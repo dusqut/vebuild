@@ -66,8 +66,6 @@ export default function PaymentPage() {
                     </div>
                   </div>
                 </div>
-
-                <QRPayment />
                 
                 <div className={styles.infoCard}>
                   <h3>Need Help?</h3>

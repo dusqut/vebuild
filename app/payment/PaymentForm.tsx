@@ -4,12 +4,13 @@ import React, { useState, useEffect } from 'react';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements, CardElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import styles from './payment.module.css';
+import QRPayment from './QRPayment';
 
 // Initialize Stripe
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
 // Payment method types
-type PaymentMethod = 'card' | 'apple-pay' | 'google-pay' | 'crypto';
+type PaymentMethod = 'card' | 'apple-pay' | 'google-pay' | 'crypto' | 'qr-pay';
 
 // Crypto wallet addresses (from Footer.tsx)
 const cryptoWallets = {
@@ -109,6 +110,38 @@ function PaymentMethodSelector({ onMethodSelect }: { onMethodSelect: (method: Pa
             </svg>
           </div>
         </button>
+        
+        <button 
+          className={styles['payment-method-option']}
+          onClick={() => onMethodSelect('qr-pay')}
+        >
+          <div className={`${styles['payment-method-icon']} ${styles['qr-pay-icon']}`}>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="3" width="5" height="5"/>
+              <rect x="16" y="3" width="5" height="5"/>
+              <rect x="3" y="16" width="5" height="5"/>
+              <path d="M21 16h-3a2 2 0 0 0-2 2v3"/>
+              <path d="M21 21v.01"/>
+              <path d="M12 7v3a2 2 0 0 1-2 2H7"/>
+              <path d="M3 12h.01"/>
+              <path d="M12 3h.01"/>
+              <path d="M12 16v.01"/>
+              <path d="M16 12h1"/>
+              <path d="M21 12v.01"/>
+              <path d="M12 21v-1"/>
+            </svg>
+          </div>
+          <div className={styles['payment-method-info']}>
+            <h4>QR Pay - UPI & Union Pay</h4>
+            <p>Scan QR code to pay with UPI, Union Pay, or Lanka QR</p>
+          </div>
+          <div className={styles['payment-method-arrow']}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9,18 15,12 9,6"/>
+            </svg>
+          </div>
+        </button>
+
       </div>
       
       <div className={styles['security-badge']}>
@@ -579,6 +612,118 @@ function CheckoutForm() {
 
     return (
       <CryptoPayment
+        amount={amount}
+        description={description}
+        customerName={customerName}
+        customerEmail={customerEmail}
+        onBack={() => setShowPaymentDetails(false)}
+      />
+    );
+  }
+
+  // Step 2.5: QR Pay payment flow
+  if (selectedPaymentMethod === 'qr-pay') {
+    if (!showPaymentDetails) {
+      // Show customer details form for QR Pay
+      return (
+        <div className={styles['customer-details-form']}>
+          <div className={styles['form-header']}>
+            <button 
+              onClick={() => setSelectedPaymentMethod(null)} 
+              className={styles['back-button']}
+            >
+              ← Back to Payment Methods
+            </button>
+            <h3>Payment Details</h3>
+          </div>
+
+          {error && (
+            <div className={styles['error-message']}>
+              <span className={styles['error-icon']}>⚠️</span>
+              {error}
+            </div>
+          )}
+
+          <div className={styles['form-section']}>
+            <h4>Customer Information</h4>
+            <div className={styles['form-row']}>
+              <div className={styles['form-group']}>
+                <label htmlFor="customerName">Full Name *</label>
+                <input
+                  id="customerName"
+                  type="text"
+                  value={customerName}
+                  onChange={(e) => setCustomerName(e.target.value)}
+                  placeholder="Enter your full name"
+                  required
+                />
+              </div>
+              <div className={styles['form-group']}>
+                <label htmlFor="customerEmail">Email Address *</label>
+                <input
+                  id="customerEmail"
+                  type="email"
+                  value={customerEmail}
+                  onChange={(e) => setCustomerEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className={styles['form-section']}>
+            <h4>Payment Details</h4>
+            <div className={styles['form-row']}>
+              <div className={styles['form-group']}>
+                <label htmlFor="amount">Amount (USD) *</label>
+                <div className={styles['amount-input']}>
+                  <span className={styles['currency-symbol']}>$</span>
+                  <input
+                    id="amount"
+                    type="number"
+                    min="0.50"
+                    step="0.01"
+                    value={amount / 100}
+                    onChange={(e) => setAmount(Math.round(parseFloat(e.target.value) * 100))}
+                    placeholder="0.00"
+                    readOnly={hasLLCOrderData}
+                    disabled={hasLLCOrderData}
+                    style={hasLLCOrderData ? { backgroundColor: '#f5f5f5', cursor: 'not-allowed' } : {}}
+                    required
+                  />
+                </div>
+                {hasLLCOrderData && (
+                  <small style={{ color: '#666', fontSize: '0.85rem' }}>
+                    Amount automatically calculated from your LLC order
+                  </small>
+                )}
+              </div>
+              <div className={styles['form-group']}>
+                <label htmlFor="description">Description (Optional)</label>
+                <input
+                  id="description"
+                  type="text"
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="What is this payment for?"
+                />
+              </div>
+            </div>
+          </div>
+
+          <button
+            onClick={handleCustomerDetailsSubmit}
+            className={styles['continue-button']}
+          >
+            Continue to QR Payment
+          </button>
+        </div>
+      );
+    }
+
+    return (
+      <QRPayment
         amount={amount}
         description={description}
         customerName={customerName}

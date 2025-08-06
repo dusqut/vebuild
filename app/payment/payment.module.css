@@ -107,6 +107,31 @@
   .paymentContent {
     grid-template-columns: 1fr;
     gap: 30px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .paymentFormContainer {
+    order: 1;
+  }
+  
+  .paymentInfo {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Reorder info cards in mobile */
+  .paymentInfo .infoCard:nth-child(1) {
+    order: 1; /* Payment Details first */
+  }
+  
+  .paymentInfo > div:nth-child(2) {
+    order: 3; /* QR Payment third */
+  }
+  
+  .paymentInfo .infoCard:nth-child(3) {
+    order: 2; /* Need Help second (right after payment form) */
   }
   
   .paymentTitle {
@@ -133,7 +158,7 @@
 .selector-header h2 {
   font-size: 2rem;
   font-weight: 600; /* Reduced from 700 to make it lighter */
-  color: #fff; /* Changed to white for better visibility */
+  color: #333; /* Changed to dark color for better readability */
   margin-bottom: 8px;
   line-height: 1.2;
 }
@@ -216,6 +241,14 @@
 }
 
 .payment-method-option:hover .crypto-icon {
+  color: white;
+}
+
+.qr-pay-icon {
+  color: #6366f1;
+}
+
+.payment-method-option:hover .qr-pay-icon {
   color: white;
 }
 
@@ -984,4 +1017,20 @@
 
 .qrToggleButton:active {
   transform: translateY(0);
+}
+
+/* QR Payment Note */
+.qr-payment-note {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f8f9ff;
+  border: 1px solid #e0e7ff;
+  border-radius: 8px;
+  color: #4c51bf;
+}
+
+.qr-payment-note p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
 }

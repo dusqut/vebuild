@@ -126,9 +126,9 @@ export default function QRFooter() {
                   <h2>Donate to VeBuild</h2>
                   <p>Your support helps us continue to innovate and provide great services.</p>
                   <div className="donate-options">
-                    <Link href="/payment" className="donate-option-button">
+                    <button onClick={() => window.open('/payment', '_blank')} className="donate-option-button">
                       Donate via Card
-                    </Link>
+                    </button>
                     <button onClick={() => setShowCrypto(true)} className="donate-option-button">
                       Crypto Currency
                     </button>
