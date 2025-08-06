@@ -1656,8 +1656,9 @@ header.show {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.95);
-  backdrop-filter: blur(20px);
+  background: rgba(0, 0, 0, 0.99); /* Reduced transparency to prevent text showing through */
+  backdrop-filter: blur(30px); /* Increased blur for better text blocking */
+  -webkit-backdrop-filter: blur(30px); /* Safari support */
   z-index: 1500; /* Lower than navbar z-index */
   display: flex;
   flex-direction: column;
@@ -1668,7 +1669,7 @@ header.show {
 /* Close button for mobile search overlay */
 .mobile-search-overlay-close {
   position: absolute;
-  top: 1rem;
+  top: -0.5rem; /* Move close button above the overlay to prevent overlap */
   right: 2rem;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -1676,7 +1677,7 @@ header.show {
   color: rgba(255, 255, 255, 0.8);
   width: 40px;
   height: 40px;
-  display: flex;
+  display: none; /* Hide this close button since there's another one in the search interface */
   align-items: center;
   justify-content: center;
   cursor: pointer;
@@ -1696,10 +1697,12 @@ header.show {
   top: auto !important;
   left: auto !important;
   right: auto !important;
-  background: transparent !important;
-  border-bottom: none !important;
+  background: rgba(0, 0, 0, 0.95) !important; /* Solid background for search container */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
   padding: 1rem 2rem !important;
   z-index: auto !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
 }
 
 /* Ensure search input in mobile overlay has proper styling */
@@ -1929,6 +1932,11 @@ body {
     flex-shrink: 0;
   }
   
+  /* Hide About button when navbar is scrolled on mobile */
+  .navbar-scrolled .nav-links li a[href*="about"] {
+    display: none;
+  }
+  
   /* Reduce navbar logo for very small screens */
   @media (max-width: 480px) {
     .logo-text {
@@ -1990,7 +1998,7 @@ body {
   right: 0;
   z-index: 1999; /* Just below navbar but above content */
   padding: 0 2rem;
-  background: rgba(0, 0, 0, 0.95);
+  background: rgba(0, 0, 0, 0.98); /* Reduced transparency to prevent text showing through */
   backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -4539,6 +4547,20 @@ body {
     text-align: left;
     margin-left: 0;
     margin-right: auto;
+  }
+
+  /* Our Story section mobile layout - image first, then text */
+  .our-story .section-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .our-story .story-content {
+    order: 2;
+  }
+
+  .our-story .story-image {
+    order: 1;
   }
 
   .about-stats {
