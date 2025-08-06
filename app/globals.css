@@ -1263,7 +1263,7 @@ header.show {
 /* Responsive design for interactive section */
 @media (max-width: 768px) {  header {
     padding: 20px 25px;
-    top: 120px; /* Position below mobile navbar */
+    top: 80px; /* Position below optimized mobile navbar */
   }
   
   .logo {
@@ -1949,20 +1949,20 @@ body {
       width: 28px;
       height: 28px;
     }
-  }  /* Adjust for taller mobile navbar */
+  }  /* Adjust for optimized mobile navbar spacing */
   .first {
-    margin-top: 120px; /* Proper gap for mobile */
-    height: calc(100vh - 120px);
+    margin-top: 80px; /* Reduced gap for mobile - matches navbar height */
+    height: calc(100vh - 80px);
   }
   
   #canvas-container {
-    top: 120px;
-    height: calc(100vh - 120px);
+    top: 80px;
+    height: calc(100vh - 80px);
   }
   
   .webgl {
-    top: 120px;
-    height: calc(100vh - 120px);
+    top: 80px;
+    height: calc(100vh - 80px);
   }
 
   /* Hide desktop search on mobile */
@@ -2154,7 +2154,7 @@ body {
 /* Mobile responsive search bar */
 @media (max-width: 768px) {
   .search-bar-container {
-    top: 120px; /* Position below mobile navbar */
+    top: 80px; /* Reduced gap - position closer to mobile navbar */
     padding: 0 1rem;
   }
   
@@ -2221,24 +2221,24 @@ body {
 @media (max-width: 768px) {
   .services-page .first,
   .about-page .first {
-    margin-top: 180px; /* Mobile navbar (120px) + Search bar (~60px) */
-    height: calc(100vh - 180px);
+    margin-top: 140px; /* Mobile navbar (80px) + Search bar (~60px) */
+    height: calc(100vh - 140px);
   }
   
   .services-page #canvas-container,
   .about-page #canvas-container {
-    top: 180px;
-    height: calc(100vh - 180px);
+    top: 140px;
+    height: calc(100vh - 140px);
   }
   
   .services-page .webgl,
   .about-page .webgl {
-    top: 180px;
-    height: calc(100vh - 180px);
+    top: 140px;
+    height: calc(100vh - 140px);
   }
   
   .about-page .about-hero {
-    padding-top: 240px; /* Account for mobile navbar + search bar */
+    padding-top: 200px; /* Account for optimized mobile navbar + search bar */
   }
 }
 
