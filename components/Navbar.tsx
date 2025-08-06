@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { FaSearch, FaTimes } from 'react-icons/fa';
 import { useRouter } from 'next/navigation';
+import SearchBar from './SearchBar';
 
 interface ServiceItem {
   id: number;
@@ -18,6 +19,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredServices, setFilteredServices] = useState<ServiceItem[]>([]);
+  const [showMobileSearch, setShowMobileSearch] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
@@ -115,6 +117,7 @@ export default function Navbar() {
     const handleClickOutside = (event: MouseEvent) => {
       if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
         setSearchQuery('');
+        setShowMobileSearch(false);
       }
     };
 
@@ -124,11 +127,19 @@ export default function Navbar() {
 
   const handleServiceClick = (service: ServiceItem) => {
     setSearchQuery('');
+    setShowMobileSearch(false);
     router.push(service.url);
   };
 
   const clearSearch = () => {
     setSearchQuery('');
+  };
+
+  const toggleMobileSearch = () => {
+    setShowMobileSearch(!showMobileSearch);
+    if (showMobileSearch) {
+      setSearchQuery('');
+    }
   };
 
   return (
@@ -139,57 +150,60 @@ export default function Navbar() {
           <span className="logo-tagline">Tech & Business, Simplified</span>
         </Link>
         
-        {/* Search Bar - appears in center when scrolled */}
+        {/* Desktop Search Bar - appears in center when scrolled */}
         {isScrolled && (
-          <div className="navbar-search-center" ref={searchRef}>
-            <div className="navbar-search-input-wrapper">
-              <FaSearch className="navbar-search-input-icon" />
-              <input
-                type="text"
-                placeholder="Search services..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="navbar-search-input"
-                autoFocus
-              />
-              {searchQuery && (
-                <button onClick={clearSearch} className="navbar-search-clear">
-                  <FaTimes />
-                </button>
-              )}
-            </div>
-
-            {/* Search Results Dropdown */}
-            {searchQuery && (
-              <div className="navbar-search-results-dropdown">
-                {filteredServices.length > 0 ? (
-                  <>
-                    <div className="navbar-search-results-header">
-                      Found {filteredServices.length} service{filteredServices.length !== 1 ? 's' : ''}
-                    </div>
-                    {filteredServices.map((service) => (
-                      <div
-                        key={service.id}
-                        className="navbar-search-result-item"
-                        onClick={() => handleServiceClick(service)}
-                      >
-                        <div className="navbar-search-result-title">{service.title}</div>
-                        <div className="navbar-search-result-description">{service.description}</div>
-                        <div className="navbar-search-result-category">{service.category}</div>
-                      </div>
-                    ))}
-                  </>
-                ) : (
-                  <div className="navbar-search-no-results">
-                    <div className="navbar-search-no-results-message">No services found for "{searchQuery}"</div>
-                    <div className="navbar-search-suggestions">
-                      Try: web development, e-commerce, mobile app, UI/UX, SEO, cloud, or LLC
-                    </div>
-                  </div>
+          <>
+            {/* Desktop Search */}
+            <div className="navbar-search-center desktop-search" ref={searchRef}>
+              <div className="navbar-search-input-wrapper">
+                <FaSearch className="navbar-search-input-icon" />
+                <input
+                  type="text"
+                  placeholder="Search services..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="navbar-search-input"
+                  autoFocus
+                />
+                {searchQuery && (
+                  <button onClick={clearSearch} className="navbar-search-clear">
+                    <FaTimes />
+                  </button>
                 )}
               </div>
-            )}
-          </div>
+
+              {/* Search Results Dropdown */}
+              {searchQuery && (
+                <div className="navbar-search-results-dropdown">
+                  {filteredServices.length > 0 ? (
+                    <>
+                      <div className="navbar-search-results-header">
+                        Found {filteredServices.length} service{filteredServices.length !== 1 ? 's' : ''}
+                      </div>
+                      {filteredServices.map((service) => (
+                        <div
+                          key={service.id}
+                          className="navbar-search-result-item"
+                          onClick={() => handleServiceClick(service)}
+                        >
+                          <div className="navbar-search-result-title">{service.title}</div>
+                          <div className="navbar-search-result-description">{service.description}</div>
+                          <div className="navbar-search-result-category">{service.category}</div>
+                        </div>
+                      ))}
+                    </>
+                  ) : (
+                    <div className="navbar-search-no-results">
+                      <div className="navbar-search-no-results-message">No services found for "{searchQuery}"</div>
+                      <div className="navbar-search-suggestions">
+                        Try: web development, e-commerce, mobile app, UI/UX, SEO, cloud, or LLC
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </>
         )}
 
         <div className="navbar-right">
@@ -198,7 +212,27 @@ export default function Navbar() {
             <li><Link href="/services">Services</Link></li>
             <li><Link href="/contact" className="contact-btn">Contact Us</Link></li>
           </ul>
+
+          {/* Mobile Search Icon - appears when scrolled */}
+          {isScrolled && (
+            <div className="mobile-search-container">
+              <button
+                onClick={toggleMobileSearch}
+                className={`mobile-search-icon ${showMobileSearch ? 'active' : ''}`}
+                aria-label="Search services"
+              >
+                {showMobileSearch ? <FaTimes /> : <FaSearch />}
+              </button>
+            </div>
+          )}
         </div>
+
+        {/* Mobile Search Bar - appears when mobile search icon is clicked */}
+        {isScrolled && showMobileSearch && (
+          <div className="mobile-search-overlay">
+            <SearchBar />
+          </div>
+        )}
       </div>
     </nav>
   );
