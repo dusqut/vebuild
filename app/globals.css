@@ -1878,34 +1878,77 @@ body {
 /* Mobile responsive navbar */
 @media (max-width: 768px) {
   .navbar {
-    padding: 1rem;
+    padding: 0.8rem 1rem;
   }
   
   .navbar-container {
-    flex-direction: column;
-    gap: 1rem;
+    flex-direction: row; /* Keep horizontal layout */
+    gap: 0;
+    align-items: center;
+    justify-content: space-between;
   }
   
   .navbar-right {
-    width: 100%;
-    justify-content: space-between;
+    display: flex;
     align-items: center;
+    gap: 0.8rem;
+    flex-shrink: 0;
   }
   
   .nav-links {
-    gap: 1rem;
-    flex-wrap: wrap;
-    justify-content: center;
-    flex: 1;
+    gap: 0.5rem;
+    flex-wrap: nowrap; /* Prevent wrapping */
+    justify-content: flex-end;
+    margin: 0;
+    padding: 0;
   }
   
   .logo-text {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
+  }
+  
+  .logo-tagline {
+    font-size: 0.6rem;
   }
   
   .nav-links li a {
-    font-size: 0.9rem;
-    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    padding: 0.3rem 0.6rem;
+    white-space: nowrap; /* Prevent text wrapping */
+  }
+  
+  .nav-links li a.contact-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+  }
+  
+  /* Ensure mobile search icon fits properly */
+  .mobile-search-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+  
+  /* Reduce navbar logo for very small screens */
+  @media (max-width: 480px) {
+    .logo-text {
+      font-size: 1.2rem;
+    }
+    
+    .nav-links li a {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.4rem;
+    }
+    
+    .nav-links li a.contact-btn {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.7rem;
+    }
+    
+    .mobile-search-icon {
+      width: 28px;
+      height: 28px;
+    }
   }  /* Adjust for taller mobile navbar */
   .first {
     margin-top: 120px; /* Proper gap for mobile */
