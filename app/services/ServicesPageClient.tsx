@@ -291,19 +291,27 @@ const ServicesPageClient = () => {
           </div>
 
           <div className="services-grid">
-            {services.map((service, index) => (
-              <motion.div
-                key={service.id}
-                className="service-card"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: index * 0.15 }}
-                whileHover={{ 
-                  y: -8,
-                  transition: { duration: 0.3 }
-                }}
-                onClick={() => setActiveService(index)}
-              >
+            {services.map((service, index) => {
+              // Create anchor ID based on service title
+              const anchorId = service.title.toLowerCase()
+                .replace(/&/g, '')
+                .replace(/\s+/g, '-')
+                .replace(/[^\w-]/g, '');
+              
+              return (
+                <motion.div
+                  id={anchorId}
+                  key={service.id}
+                  className="service-card"
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: index * 0.15 }}
+                  whileHover={{ 
+                    y: -8,
+                    transition: { duration: 0.3 }
+                  }}
+                  onClick={() => setActiveService(index)}
+                >
                 <div className="service-card-inner">
                   <div className="service-icon-wrapper">
                     <div className="service-icon-bg-small">
@@ -354,7 +362,8 @@ const ServicesPageClient = () => {
                   </div>
                 </div>
               </motion.div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

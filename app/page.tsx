@@ -6,6 +6,7 @@ import ProjectsSection from '../components/ProjectsSection';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Metadata } from 'next';
+import SearchBar from '@/components/SearchBar';
 
 // Enhanced metadata for AI optimization
 export const metadata: Metadata = {
@@ -282,6 +283,7 @@ export default function Home() {
           <h3>Why Choose VeBuild for Your Digital Needs:</h3>
           <p>VeBuild is your trusted partner for website development, mobile app creation, and business formation. We combine technical expertise with creative vision to deliver exceptional digital solutions. Our team specializes in modern web technologies and provides comprehensive services from initial concept to final deployment and ongoing support.</p>
         </div>
+        <SearchBar />
         
         {/* Hero Section */}
         <div className="first">
