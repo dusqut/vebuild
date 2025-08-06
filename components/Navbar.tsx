@@ -94,6 +94,20 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Handle escape key to close mobile search
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && showMobileSearch) {
+        setShowMobileSearch(false);
+      }
+    };
+
+    if (showMobileSearch) {
+      document.addEventListener('keydown', handleEscape);
+      return () => document.removeEventListener('keydown', handleEscape);
+    }
+  }, [showMobileSearch]);
+
   // Filter services based on search query
   useEffect(() => {
     if (searchQuery.trim() === '') {
@@ -229,8 +243,23 @@ export default function Navbar() {
 
         {/* Mobile Search Bar - appears when mobile search icon is clicked */}
         {isScrolled && showMobileSearch && (
-          <div className="mobile-search-overlay">
-            <SearchBar />
+          <div 
+            className="mobile-search-overlay"
+            onClick={(e) => {
+              // Close when clicking on the overlay background
+              if (e.target === e.currentTarget) {
+                toggleMobileSearch();
+              }
+            }}
+          >
+            <button 
+              onClick={toggleMobileSearch}
+              className="mobile-search-overlay-close"
+              aria-label="Close search"
+            >
+              <FaTimes />
+            </button>
+            <SearchBar forceVisible={true} onClose={toggleMobileSearch} />
           </div>
         )}
       </div>

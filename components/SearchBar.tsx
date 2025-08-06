@@ -13,7 +13,12 @@ interface ServiceItem {
   category: string;
 }
 
-const SearchBar = () => {
+interface SearchBarProps {
+  forceVisible?: boolean;
+  onClose?: () => void;
+}
+
+const SearchBar = ({ forceVisible = false, onClose }: SearchBarProps) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -21,8 +26,10 @@ const SearchBar = () => {
   const searchRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
-  // Handle scroll to hide search bar
+  // Handle scroll to hide search bar (unless forced to be visible)
   useEffect(() => {
+    if (forceVisible) return; // Skip scroll detection if forced visible
+    
     const handleScroll = () => {
       const scrolled = window.scrollY > 100;
       setIsScrolled(scrolled);
@@ -30,7 +37,7 @@ const SearchBar = () => {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [forceVisible]);
 
   // All available services with search keywords
   const services: ServiceItem[] = [
@@ -110,8 +117,24 @@ const SearchBar = () => {
     setFilteredServices(filtered);
   }, [searchQuery]);
 
-  // Close search dropdown when clicking outside
+  // Auto-focus and open when forced visible (mobile overlay)
   useEffect(() => {
+    if (forceVisible) {
+      setIsOpen(true);
+      // Small delay to ensure the input is rendered
+      setTimeout(() => {
+        const input = searchRef.current?.querySelector('input');
+        if (input) {
+          input.focus();
+        }
+      }, 100);
+    }
+  }, [forceVisible]);
+
+  // Close search dropdown when clicking outside (but not when forceVisible)
+  useEffect(() => {
+    if (forceVisible) return; // Skip click-outside detection when forced visible
+    
     const handleClickOutside = (event: MouseEvent) => {
       if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
         setIsOpen(false);
@@ -120,12 +143,13 @@ const SearchBar = () => {
 
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  }, [forceVisible]);
 
   const handleServiceClick = (service: ServiceItem) => {
     setSearchQuery('');
     setIsOpen(false);
     router.push(service.url);
+    onClose?.(); // Close the mobile overlay if provided
   };
 
   const clearSearch = () => {
@@ -135,8 +159,17 @@ const SearchBar = () => {
 
   return (
     <>
-      {!isScrolled && (
-        <div className="search-bar-container" ref={searchRef}>
+      {(forceVisible || !isScrolled) && (
+        <div 
+          className="search-bar-container" 
+          ref={searchRef}
+          onClick={(e) => {
+            // Prevent event bubbling when forceVisible (mobile overlay)
+            if (forceVisible) {
+              e.stopPropagation();
+            }
+          }}
+        >
           <div className="search-bar">
             <div className="search-input-wrapper">
               <FaSearch className="search-icon" />
