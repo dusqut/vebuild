@@ -76,7 +76,7 @@ const testimonials = [
   {
     name: "Yogan Vigneshan",
     company: "Glen Falls Rest",
-    text: "VeBuild completely transformed our online presence. Their Three.js implementation brought our vision to life in ways we couldn't have imagined. Professional, responsive, and incredibly talented team.",
+    text: "VeBuild completely transformed our online presence. Their creative approach and technical expertise brought our vision to life with elegance and functionality. A professional, responsive, and incredibly talented team.",
     position: "Director"
   },
   {

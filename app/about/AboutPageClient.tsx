@@ -508,68 +508,104 @@ export default function AboutPageClient() {
       </section>
 
       {/* Customer Service Section */}
-      <section className="customer-service">
+      <section className="customer-service-excellence">
         <div className="container">
-          <div className="service-grid">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              className="service-content"
-            >
-              <h2 className="section-title">Customer Service Excellence</h2>
-              <p className="service-text">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="section-header"
+          >
+            <h2 className="section-title">Customer Service Excellence</h2>
+            <p className="section-subtitle">
+              Exceptional support that exceeds expectations and builds lasting partnerships
+            </p>
+          </motion.div>
+          
+          {/* Service Promise Banner */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8 }}
+            className="service-promise-banner"
+          >
+            <div className="promise-content">
+              <h3>Our Service Promise</h3>
+              <p>
                 At VeBuild, exceptional customer service isn't just a promise—it's our commitment. 
                 We believe that great projects are built on great relationships, and we're dedicated 
                 to providing support that exceeds your expectations.
               </p>
-              
-              <div className="service-features">
-                <div className="service-feature">
-                  <span className="feature-icon">🕐</span>
-                  <div>
-                    <h4>24/7 Support</h4>
-                    <p>Round-the-clock assistance for critical issues</p>
-                  </div>
-                </div>
-                <div className="service-feature">
-                  <span className="feature-icon">⚡</span>
-                  <div>
-                    <h4>Rapid Response</h4>
-                    <p>Average response time of &lt; 2h during business hours</p>
-                  </div>
-                </div>
-                <div className="service-feature">
-                  <span className="feature-icon">👥</span>
-                  <div>
-                    <h4>Dedicated Team</h4>
-                    <p>Assigned project manager for personalized service</p>
-                  </div>
-                </div>
+            </div>
+          </motion.div>
+          
+          {/* Service Features Grid */}
+          <div className="service-excellence-grid">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="service-card"
+            >
+              <div className="service-card-icon">🕐</div>
+              <h4 className="service-card-title">24/7 Support</h4>
+              <p className="service-card-description">
+                Round-the-clock assistance for critical issues. Our team is always ready to help when you need us most.
+              </p>
+              <div className="service-card-stat">
+                <span className="card-stat-number">24/7</span>
+                <span className="card-stat-label">Availability</span>
               </div>
             </motion.div>
             
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="service-stats"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="service-card"
             >
-              <div className="service-stat">
-                <div className="stat-number">100%</div>
-                <div className="stat-label">Client Satisfaction Rate</div>
+              <div className="service-card-icon">⚡</div>
+              <h4 className="service-card-title">Rapid Response</h4>
+              <p className="service-card-description">
+                Lightning-fast response times ensure your business never misses a beat. We prioritize urgent matters.
+              </p>
+              <div className="service-card-stat">
+                <span className="card-stat-number">&lt; 2h</span>
+                <span className="card-stat-label">Response Time</span>
               </div>
-              <div className="service-stat">
-                <div className="stat-number">&lt; 2h</div>
-                <div className="stat-label">Average Response Time</div>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="service-card"
+            >
+              <div className="service-card-icon">👥</div>
+              <h4 className="service-card-title">Dedicated Team</h4>
+              <p className="service-card-description">
+                Your assigned project manager provides personalized service and becomes your trusted partner.
+              </p>
+              <div className="service-card-stat">
+                <span className="card-stat-number">100%</span>
+                <span className="card-stat-label">Satisfaction</span>
               </div>
-              <div className="service-stat">
-                <div className="stat-number">24/7</div>
-                <div className="stat-label">Support Availability</div>
-              </div>
-              <div className="service-stat">
-                <div className="stat-number">100%</div>
-                <div className="stat-label">Project Completion Rate</div>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="service-card"
+            >
+              <div className="service-card-icon">🎯</div>
+              <h4 className="service-card-title">Quality Assurance</h4>
+              <p className="service-card-description">
+                Rigorous testing and quality checks ensure every project meets our high standards and your expectations.
+              </p>
+              <div className="service-card-stat">
+                <span className="card-stat-number">100%</span>
+                <span className="card-stat-label">Quality Rate</span>
               </div>
             </motion.div>
           </div>

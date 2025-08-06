@@ -3851,92 +3851,124 @@ body {
   font-weight: 500;
 }
 
-/* Customer Service Section */
-.customer-service {
+/* Customer Service Excellence Section */
+.customer-service-excellence {
   padding: 100px 0;
-  background: #111;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
 }
 
-.service-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 4rem;
-  align-items: center;
-}
-
-.service-content h2 {
-  margin-bottom: 2rem;
-  text-align: left;
-}
-
-.service-text {
-  font-size: 1.1rem;
-  line-height: 1.8;
-  color: #ccc;
-  margin-bottom: 2rem;
-}
-
-.service-features {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.service-feature {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.service-feature-icon {
-  font-size: 1.5rem;
-  margin-top: 0.2rem;
-}
-
-.service-feature h4 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  color: #fff;
-}
-
-.service-feature p {
-  color: #aaa;
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-.service-stats {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.stat-card {
-  padding: 2rem;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 15px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+.service-promise-banner {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  border-radius: 20px;
+  padding: 3rem;
+  margin: 3rem 0;
   text-align: center;
   backdrop-filter: blur(10px);
 }
 
-.stat-card .stat-number {
+.promise-content h3 {
   font-family: "DM Serif Display", serif;
-  font-size: 2.5rem;
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.promise-content p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #ccc;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.service-excellence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+.service-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(102, 126, 234, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.service-card-icon {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.service-card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+  color: #fff;
+}
+
+.service-card-description {
+  color: #aaa;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+.service-card-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.8rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  margin-top: auto;
+}
+
+.card-stat-number {
+  font-family: "DM Serif Display", serif;
+  font-size: 1.6rem;
   font-weight: 700;
   color: #fff;
   display: block;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.3rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.stat-card .stat-label {
+.card-stat-label {
   color: #aaa;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 /* Call to Action Section */
@@ -4561,6 +4593,47 @@ body {
 
   .our-story .story-image {
     order: 1;
+  }
+
+  /* Customer Service Excellence mobile styles */
+  .service-promise-banner {
+    padding: 2rem;
+    margin: 2rem 0;
+  }
+
+  .promise-content h3 {
+    font-size: 1.5rem;
+  }
+
+  .promise-content p {
+    font-size: 1rem;
+  }
+
+  .service-excellence-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .service-card {
+    padding: 1.2rem;
+  }
+
+  .service-card-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .service-card-title {
+    font-size: 1.1rem;
+  }
+
+  .service-card-description {
+    font-size: 0.85rem;
+  }
+
+  .card-stat-number {
+    font-size: 1.4rem;
   }
 
   .about-stats {
