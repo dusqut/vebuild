@@ -245,8 +245,8 @@ export default function ContactPage() {
                         onChange={handleInputChange}
                       >
                         <option value="">Select budget range</option>
-                        <option value="under-250">Under $250</option>
-                        <option value="250-500">$250 - $1000</option>
+                        <option value="under-250">Under $350</option>
+                        <option value="250-500">$350 - $1000</option>
                         <option value="500-1000">$1,000 - $2,000</option>
                         <option value="1k-2k">$2,000 - $5,000</option>
                         <option value="2k-5k">$5,000 - $10,000</option>

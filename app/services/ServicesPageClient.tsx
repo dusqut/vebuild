@@ -51,7 +51,7 @@ const ServicesPageClient = () => {
         "Performance optimization"
       ],
       technologies: ["React", "Next.js", "Laravel", "PHP", "JavaScript", "MySQL"],
-      pricing: "Starting from $250",
+      pricing: "Starting from $350",
       timeline: "1-8 weeks"
     },
     {

@@ -516,6 +516,30 @@
   color: #9ca3af;
 }
 
+/* Additional mobile form improvements */
+@media (max-width: 480px) {
+  .customer-details-form,
+  .payment-form,
+  .crypto-payment {
+    padding: 16px;
+    margin: 0 8px;
+  }
+  
+  .form-group input {
+    padding: 12px 14px;
+    font-size: 16px;
+  }
+  
+  .form-section h4 {
+    font-size: 1rem;
+  }
+  
+  .continue-button {
+    padding: 14px 20px;
+    font-size: 1rem;
+  }
+}
+
 .amount-input {
   position: relative;
   display: flex;
@@ -871,12 +895,39 @@
   .payment-form,
   .crypto-payment,
   .crypto-success {
-    padding: 24px;
-    margin: 0 16px;
+    padding: 20px;
+    margin: 0 12px;
   }
   
   .form-header h3 {
     font-size: 1.5rem;
+  }
+  
+  .form-group {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  
+  .form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  .amount-input input {
+    padding-left: 40px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .form-section {
+    margin-bottom: 24px;
+  }
+  
+  .form-section h4 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
   }
   
   .success-message {
