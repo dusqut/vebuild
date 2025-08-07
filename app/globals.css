@@ -3282,39 +3282,59 @@ body {
 
 @media (max-width: 768px) {
   .hero-title-section {
-    padding: 60px 20px 40px;
+    padding: 40px 20px 20px; /* Reduced top padding to move titles up */
     /* Stronger gradient for better text visibility over particle image */
     background: linear-gradient(0deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0.3) 100%);
+    /* Move the section higher to avoid chatbox overlap */
+    bottom: 60px; /* Move up from bottom */
   }
   
   .hero-main-title {
-    font-size: 2.5rem;
+    font-size: 2.2rem; /* Slightly smaller for better fit */
   }
   
   .hero-subtitle {
-    font-size: 1rem;
+    font-size: 0.95rem; /* Slightly smaller */
     letter-spacing: 1.5px;
   }
   
   .hero-description {
     font-size: 0.95rem;
   }
+
+  /* Make "Our Core Services" smaller on mobile to fit on one line */
+  .services-overview .section-title {
+    font-size: 1.8rem !important; /* Smaller to fit on one line */
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
 }
 
 @media (max-width: 480px) {
   .hero-main-title {
-    font-size: 2rem;
+    font-size: 1.8rem; /* Even smaller for very small screens */
     line-height: 1.2;
   }
   
   .hero-subtitle {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     letter-spacing: 1px;
   }
   
   .hero-description {
     font-size: 0.9rem;
     line-height: 1.5;
+  }
+
+  /* Ensure "Our Core Services" fits on one line for small phones */
+  .services-overview .section-title {
+    font-size: 1.5rem !important;
+  }
+
+  /* Move hero titles even higher on very small screens */
+  .hero-title-section {
+    bottom: 80px;
+    padding: 30px 15px 15px;
   }
 }
 
@@ -4594,7 +4614,7 @@ body {
   }
 
   .section-title {
-    font-size: 2.5rem;
+    font-size: 2rem; /* Reduced from 2.5rem for better mobile fit */
   }
 
   .section-subtitle {
