@@ -323,23 +323,25 @@ export default function Home() {
                 </ul>
               </div>
               
-              <div className="service-card">
-                <div className="service-header">
-                  <div className="service-icon">
-                    <Image src="/file.svg" alt="LLC Creation Service Icon" width={48} height={48} />
+              <Link href="https://llc.vebuild.com" className="service-card-link">
+                <div className="service-card">
+                  <div className="service-header">
+                    <div className="service-icon">
+                      <Image src="/file.svg" alt="LLC Creation Service Icon" width={48} height={48} />
+                    </div>
+                    <h3>LLC Creation Service</h3>
                   </div>
-                  <h3>LLC Creation Service</h3>
+                  <p>
+                    Complete business formation services to help you establish your LLC. We handle all the 
+                    paperwork, compliance requirements, and legal documentation to get your business up and running.
+                  </p>
+                  <ul className="service-features">
+                    <li>Business Registration & Filing</li>
+                    <li>Registered Agent Services</li>
+                    <li>EIN & Tax ID Setup</li>
+                  </ul>
                 </div>
-                <p>
-                  Complete business formation services to help you establish your LLC. We handle all the 
-                  paperwork, compliance requirements, and legal documentation to get your business up and running.
-                </p>
-                <ul className="service-features">
-                  <li>Business Registration & Filing</li>
-                  <li>Registered Agent Services</li>
-                  <li>EIN & Tax ID Setup</li>
-                </ul>
-              </div>
+              </Link>
               
               <div className="service-card">
                 <div className="service-header">
