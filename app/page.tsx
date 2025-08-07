@@ -325,6 +325,7 @@ export default function Home() {
                 <ul className="service-features">
                   <li>React & Next.js Applications</li>
                   <li>E-commerce Solutions</li>
+                  <li>AI integration</li>
                   <li>Progressive Web Apps</li>
                 </ul>
               </div>
@@ -361,7 +362,7 @@ export default function Home() {
                   their online strategy, improve conversion rates, and achieve tangible business results.
                 </p>
                 <ul className="service-features">
-                  <li>SEO Optimization</li>
+                  <li>SEO & AEO Optimization</li>
                   <li>Performance Audits</li>
                   <li>Conversion Rate Optimization</li>
                 </ul>

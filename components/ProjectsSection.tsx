@@ -261,7 +261,7 @@ export default function ProjectsSection() {
               </div>
             </li>
             <li data-url="https://jespera.com/">
-              <a href="https://jespera.com/" target="_blank">Jespera</a>
+              <a href="https://jespera.com/" target="_blank">Jespera (Ongoing)</a>
               <div className="website-preview-popup">
                 <button className="close-btn" title="Close preview">×</button>
                 <div className="preview-header">Jespera</div>
