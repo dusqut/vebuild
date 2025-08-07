@@ -1961,16 +1961,20 @@ body {
   .first {
     margin-top: 80px; /* Reduced gap for mobile - matches navbar height */
     height: calc(100vh - 80px);
+    /* Show particle image instead of Three.js on mobile */
+    background-image: url('/regl_particles.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
   }
   
+  /* Hide Three.js canvas on mobile to improve performance */
   #canvas-container {
-    top: 80px;
-    height: calc(100vh - 80px);
+    display: none !important;
   }
   
   .webgl {
-    top: 80px;
-    height: calc(100vh - 80px);
+    display: none !important;
   }
 
   /* Hide desktop search on mobile */
@@ -3279,6 +3283,8 @@ body {
 @media (max-width: 768px) {
   .hero-title-section {
     padding: 60px 20px 40px;
+    /* Stronger gradient for better text visibility over particle image */
+    background: linear-gradient(0deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0.3) 100%);
   }
   
   .hero-main-title {

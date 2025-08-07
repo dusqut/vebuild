@@ -54,6 +54,12 @@ const ThreeJSClient = dynamic(() => import('../components/ThreeJSClient'), {
   loading: () => <div></div>
 });
 
+// Responsive hero background that conditionally loads Three.js
+const ResponsiveHeroBackground = dynamic(() => import('../components/ResponsiveHeroBackground'), {
+  ssr: false,
+  loading: () => <div></div>
+});
+
 const InteractiveStatue = dynamic(() => import('../components/InteractiveStatue'), {
   ssr: false,
   loading: () => <div></div>
@@ -287,7 +293,7 @@ export default function Home() {
         
         {/* Hero Section */}
         <div className="first">
-          <ThreeJSClient key="main-statue" />
+          <ResponsiveHeroBackground />
           <div className="hero-title-section">
             <div className="hero-title-container">
               <h2 className="hero-main-title">Build Tomorrow, Today</h2>
