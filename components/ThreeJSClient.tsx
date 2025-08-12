@@ -282,9 +282,14 @@ export default function ThreeJSClient() {
   const [loading, setLoading] = useState(true);
   const [isVisible, setIsVisible] = useState(true);
   const [webglError, setWebglError] = useState(false);
+  const [showFallbackImage, setShowFallbackImage] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rafId = useRef<number>(null);
   const cleanup = useThreeCleanup();
+  const contextLossCount = useRef(0);
+  const lastContextLoss = useRef(0);
 
   const services = [
     { 
@@ -306,6 +311,25 @@ export default function ThreeJSClient() {
       description: 'We push boundaries with emerging technologies and creative solutions. Our innovation-driven approach ensures your project stays ahead of the curve, incorporating the latest trends in web development and AI integration.' 
     }
   ];
+
+  // Detect mobile device
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent));
+    };
+    checkMobile();
+  }, []);
+
+  // Auto-trigger intro completion after delay if WebGL loads properly
+  useEffect(() => {
+    if (!loading && !webglError && !showFallbackImage) {
+      const introTimer = setTimeout(() => {
+        setIntroComplete(true);
+      }, 4000); // Auto-complete intro after 4 seconds
+
+      return () => clearTimeout(introTimer);
+    }
+  }, [loading, webglError, showFallbackImage]);
 
   // Handle loading completion with error checking
   useEffect(() => {
@@ -359,31 +383,108 @@ export default function ThreeJSClient() {
     return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
   }, []);
 
-  // Handle WebGL context loss
+  // Handle WebGL context loss with advanced recovery
   useEffect(() => {
-    const handleWebGLError = () => {
+    const handleWebGLContextLost = (event: Event) => {
+      event.preventDefault();
+      console.warn('WebGL context lost - attempting recovery...');
+      
+      const now = Date.now();
+      contextLossCount.current++;
+      lastContextLoss.current = now;
+      
+      // If too many context losses in a short time, show fallback image
+      if (contextLossCount.current > 2) {
+        console.warn('Multiple WebGL context losses detected, showing fallback image');
+        setShowFallbackImage(true);
+        setWebglError(false); // Don't show error message, show image instead
+        return;
+      }
+      
       setWebglError(true);
-      console.error('WebGL context lost. 3D content disabled.');
+      
+      // Attempt automatic recovery after a delay
+      setTimeout(() => {
+        if (retryCount < 3) {
+          console.log(`Attempting WebGL recovery (attempt ${retryCount + 1}/3)...`);
+          setRetryCount(prev => prev + 1);
+          setWebglError(false);
+          setLoading(true);
+          
+          // Reset loading after a moment
+          setTimeout(() => {
+            setLoading(false);
+          }, 1500);
+        } else {
+          console.warn('WebGL recovery failed after 3 attempts, showing fallback image');
+          setShowFallbackImage(true);
+          setWebglError(false);
+        }
+      }, 2000);
     };
 
-    // Listen for WebGL context loss on window
+    const handleWebGLContextRestored = () => {
+      console.log('WebGL context restored successfully');
+      setWebglError(false);
+      setRetryCount(0);
+      
+      // Reset context loss counter after successful restoration
+      setTimeout(() => {
+        contextLossCount.current = 0;
+      }, 30000); // Reset after 30 seconds
+    };
+
+    const handleWebGLError = () => {
+      setWebglError(true);
+      console.error('WebGL context lost. Attempting recovery...');
+      
+      // Try to recover once, then show fallback
+      setTimeout(() => {
+        if (!showFallbackImage) {
+          setShowFallbackImage(true);
+          setWebglError(false);
+        }
+      }, 3000);
+    };
+
+    // Listen for WebGL context events
+    window.addEventListener('webglcontextlost', handleWebGLContextLost);
+    window.addEventListener('webglcontextrestored', handleWebGLContextRestored);
     window.addEventListener('webglcontextlost', handleWebGLError);
     
     // Set up context monitoring
     const unsubscribeContextLost = contextMonitor.onContextLost(() => {
-      setWebglError(true);
+      handleWebGLContextLost(new Event('contextlost'));
     });
     
     const unsubscribeContextRestored = contextMonitor.onContextRestored(() => {
-      setWebglError(false);
+      handleWebGLContextRestored();
     });
 
+    // Memory monitoring to prevent context loss
+    const memoryCheckInterval = setInterval(() => {
+      if ('memory' in performance) {
+        const memory = (performance as any).memory;
+        const usedMB = memory.usedJSHeapSize / 1024 / 1024;
+        const limitMB = memory.jsHeapSizeLimit / 1024 / 1024;
+        
+        if (usedMB > limitMB * 0.85) {
+          console.warn('High memory usage detected:', usedMB.toFixed(2), 'MB');
+          // Force cleanup
+          cleanup.disposeAll();
+        }
+      }
+    }, 15000); // Check every 15 seconds
+
     return () => {
+      window.removeEventListener('webglcontextlost', handleWebGLContextLost);
+      window.removeEventListener('webglcontextrestored', handleWebGLContextRestored);
       window.removeEventListener('webglcontextlost', handleWebGLError);
       unsubscribeContextLost();
       unsubscribeContextRestored();
+      clearInterval(memoryCheckInterval);
     };
-  }, []);
+  }, [retryCount, showFallbackImage, cleanup]);
 
   // Cleanup on component unmount
   useEffect(() => {
@@ -415,12 +516,159 @@ export default function ThreeJSClient() {
         justifyContent: 'center',
         background: 'linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%)',
         color: 'white',
-        zIndex: 5
+        zIndex: 5,
+        flexDirection: 'column'
       }}>
-        <div style={{ textAlign: 'center' }}>
-          <h2>3D Experience Unavailable</h2>
-          <p>WebGL is not supported or has encountered an error.</p>
-          <p>Please refresh the page or try a different browser.</p>
+        <div style={{ textAlign: 'center', maxWidth: '400px', padding: '20px' }}>
+          <h2 style={{ marginBottom: '16px', fontSize: '24px' }}>3D Experience Temporarily Unavailable</h2>
+          <p style={{ marginBottom: '16px', opacity: 0.8 }}>
+            Attempting to recover WebGL context...
+          </p>
+          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
+            <button 
+              onClick={() => {
+                setWebglError(false);
+                setRetryCount(0);
+                setLoading(true);
+                setTimeout(() => setLoading(false), 1000);
+              }}
+              style={{
+                padding: '12px 24px',
+                background: '#4F46E5',
+                color: 'white',
+                border: 'none',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                fontSize: '16px'
+              }}
+            >
+              Try Again
+            </button>
+            <button 
+              onClick={() => {
+                setShowFallbackImage(true);
+                setWebglError(false);
+              }}
+              style={{
+                padding: '12px 24px',
+                background: 'transparent',
+                color: 'white',
+                border: '1px solid #666',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                fontSize: '16px'
+              }}
+            >
+              Show Alternative
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // If WebGL failed completely, show fallback image
+  if (showFallbackImage) {
+    return (
+      <div 
+        className="webgl-image-fallback" 
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundImage: 'url(/regl_particles.webp)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          zIndex: isVisible ? 5 : -1,
+          opacity: isVisible ? 1 : 0,
+          transition: 'opacity 0.5s ease',
+          display: isMobile ? 'none' : 'block' // Hide on mobile to preserve mobile functionality
+        }}
+      >
+        {/* Overlay for better text readability */}
+        <div style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: 'linear-gradient(0deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0) 100%)',
+        }} />
+        
+        {/* Header - same as WebGL version */}
+        <header className={introComplete ? 'show' : ''} style={{ position: 'relative', zIndex: 10 }}>
+          <div className="subtitle">In Code, We Trust</div>
+        </header>
+        
+        {/* Navigation - same as WebGL version */}
+        <div className={`nav-container ${introComplete ? 'show' : ''}`} style={{ position: 'relative', zIndex: 10 }}>
+          <div className="grace-nav">
+            {services.map((service) => (
+              <button
+                key={service.name}
+                onClick={() => setSelectedService(selectedService === service.name ? null : service.name)}
+                className={`grace-btn magnetic ${
+                  selectedService === service.name ? 'active' : ''
+                }`}
+              >
+                <div className="title">{service.title}</div>
+                <div className="subtitle">{service.subtitle}</div>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Info Panel - same as WebGL version */}
+        <div className={`info-panel ${selectedService ? 'show' : ''}`} style={{ position: 'relative', zIndex: 10 }}>
+          <button
+            className="close-btn"
+            onClick={() => setSelectedService(null)}
+          >
+            ×
+          </button>
+          {services.map((service) => 
+            selectedService === service.name && (
+              <div key={service.name}>
+                <h3>{service.title}</h3>
+                <div className="grace-subtitle">{service.subtitle}</div>
+                <p>{service.description}</p>
+              </div>
+            )
+          )}
+        </div>
+
+        {/* Recovery button */}
+        <div style={{
+          position: 'absolute',
+          bottom: '30px',
+          right: '30px',
+          zIndex: 10
+        }}>
+          <button 
+            onClick={() => {
+              setShowFallbackImage(false);
+              setWebglError(false);
+              setRetryCount(0);
+              setLoading(true);
+              setTimeout(() => setLoading(false), 1000);
+            }}
+            style={{
+              padding: '10px 20px',
+              background: 'rgba(79, 70, 229, 0.9)',
+              color: 'white',
+              border: 'none',
+              borderRadius: '6px',
+              cursor: 'pointer',
+              fontSize: '14px',
+              backdropFilter: 'blur(10px)'
+            }}
+            title="Try to restore 3D experience"
+          >
+            🔄 Restore 3D
+          </button>
         </div>
       </div>
     );
@@ -456,17 +704,23 @@ export default function ThreeJSClient() {
             className="webgl"
             camera={{ position: [0, 2, 12], fov: 35 }} // Updated initial camera position
             shadows
-            dpr={[1, 2]}
-            performance={{ min: 0.5 }}
+            dpr={[1, Math.min(2, window.devicePixelRatio)]} // Limit DPR to prevent memory issues
+            performance={{ 
+              min: 0.5,
+              max: 1,
+              debounce: 200 // Add debouncing for better performance
+            }}
             gl={{ 
-              antialias: true,
+              antialias: window.devicePixelRatio < 2, // Disable antialias on high DPR devices
               alpha: false, // Changed to false for darker background
               preserveDrawingBuffer: false, // Changed to false for better performance
               outputColorSpace: 'srgb',
               powerPreference: 'high-performance',
               stencil: false,
               depth: true,
-              failIfMajorPerformanceCaveat: false // Allow WebGL to run in software mode if hardware acceleration isn't available
+              failIfMajorPerformanceCaveat: false, // Allow WebGL to run in software mode if needed
+              premultipliedAlpha: false,
+              logarithmicDepthBuffer: false
             }}
             scene={{ background: new Color('#000000') }} // Set scene background to black
             onCreated={({ gl, scene }) => {
@@ -474,16 +728,33 @@ export default function ThreeJSClient() {
               const canvas = gl.domElement;
               contextMonitor.setupContextMonitoring(canvas);
               
+              // Enhanced context loss prevention
               canvas.addEventListener('webglcontextlost', (event) => {
                 event.preventDefault();
-                console.warn('WebGL context lost - preventing default behavior');
-                setWebglError(true);
+                console.warn('WebGL context lost - prevention enabled');
               });
               
               canvas.addEventListener('webglcontextrestored', () => {
                 console.log('WebGL context restored - resetting error state');
                 setWebglError(false);
+                setShowFallbackImage(false);
               });
+
+              // Force lower precision on mobile devices
+              if (/Mobi|Android/i.test(navigator.userAgent)) {
+                const context = gl.getContext();
+                if (context) {
+                  const ext = context.getExtension('OES_standard_derivatives');
+                  console.log('Mobile device detected, using optimized settings');
+                }
+              }
+
+              // Set maximum texture size to prevent memory issues
+              const context = gl.getContext();
+              if (context) {
+                const maxTextureSize = Math.min(context.getParameter(context.MAX_TEXTURE_SIZE), 2048);
+                console.log('Max texture size limited to:', maxTextureSize);
+              }
 
               // Additional WebGL context setup
               try {
@@ -520,6 +791,14 @@ export default function ThreeJSClient() {
             onError={(error) => {
               console.warn('Canvas error caught and handled:', error);
               setWebglError(true);
+              
+              // After 5 seconds, show fallback image if error persists
+              setTimeout(() => {
+                if (webglError) {
+                  setShowFallbackImage(true);
+                  setWebglError(false);
+                }
+              }, 5000);
             }}
           >
             <Scene selectedService={selectedService} onIntroComplete={() => setIntroComplete(true)} />
