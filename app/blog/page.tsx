@@ -90,6 +90,9 @@ export default function BlogPage() {
                     </time>
                     <span className="read-time">{post.readTime}</span>
                   </div>
+                  <Link href={`/blog/${post.slug}`} className="read-more featured-read-more">
+                    Read Full Article →
+                  </Link>
                 </div>
               </article>
             ))}

@@ -311,24 +311,26 @@ export default function Home() {
           <div className="container">
             <h2 className="section-title">Our Core Services</h2>
             <div className="services-grid">
-              <div className="service-card">
-                <div className="service-header">
-                  <div className="service-icon">
-                    <Image src="/globe.svg" alt="Web Development Icon" width={48} height={48} />
+              <Link href="/contact">
+                <div className="service-card">
+                  <div className="service-header">
+                    <div className="service-icon">
+                      <Image src="/globe.svg" alt="Web Development Icon" width={48} height={48} />
+                    </div>
+                    <h3>Web Development</h3>
                   </div>
-                  <h3>Web Development</h3>
+                  <p>
+                    Custom website development using modern frameworks and libraries. We build responsive, 
+                    performant, and accessible websites that work flawlessly across all devices and platforms.
+                  </p>
+                  <ul className="service-features">
+                    <li>React & Next.js Applications</li>
+                    <li>E-commerce Solutions</li>
+                    <li>AI integration</li>
+                    <li>Progressive Web Apps</li>
+                  </ul>
                 </div>
-                <p>
-                  Custom website development using modern frameworks and libraries. We build responsive, 
-                  performant, and accessible websites that work flawlessly across all devices and platforms.
-                </p>
-                <ul className="service-features">
-                  <li>React & Next.js Applications</li>
-                  <li>E-commerce Solutions</li>
-                  <li>AI integration</li>
-                  <li>Progressive Web Apps</li>
-                </ul>
-              </div>
+              </Link>
               
               <Link href="https://llc.vebuild.com" className="service-card-link">
                 <div className="service-card">
@@ -349,25 +351,27 @@ export default function Home() {
                   </ul>
                 </div>
               </Link>
-              
-              <div className="service-card">
-                <div className="service-header">
-                  <div className="service-icon">
-                    <Image src="/file.svg" alt="Digital Strategy Icon" width={48} height={48} />
+              <Link href="/contact">
+                <div className="service-card">
+                  <div className="service-header">
+                    <div className="service-icon">
+                      <Image src="/file.svg" alt="Digital Strategy Icon" width={48} height={48} />
+                    </div>
+                    <h3>Digital Strategy</h3>
                   </div>
-                  <h3>Digital Strategy</h3>
+                  <p>
+                    Strategic planning and execution for your digital presence. We help businesses define 
+                    their online strategy, improve conversion rates, and achieve tangible business results.
+                  </p>
+                  <ul className="service-features">
+                    <li>SEO & AEO Optimization</li>
+                    <li>Performance Audits</li>
+                    <li>Conversion Rate Optimization</li>
+                  </ul>
                 </div>
-                <p>
-                  Strategic planning and execution for your digital presence. We help businesses define 
-                  their online strategy, improve conversion rates, and achieve tangible business results.
-                </p>
-                <ul className="service-features">
-                  <li>SEO & AEO Optimization</li>
-                  <li>Performance Audits</li>
-                  <li>Conversion Rate Optimization</li>
-                </ul>
-              </div>
+              </Link>
             </div>
+            
             <div className="service-cta">
               <Link href="/services" className="services-btn">Explore all our services</Link>
             </div>
