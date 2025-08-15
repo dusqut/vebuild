@@ -1,10 +1,32 @@
+'use client';
+
+import { useEffect } from 'react';
 import Link from 'next/link';
 import ErrorBoundary from '../../../components/ErrorBoundary';
 import Navbar from '../../../components/Navbar';
 import Footer from '../../../components/Footer';
+import { trackPurchaseComplete } from '../../../utils/metaPixel';
 import styles from './success.module.css';
 
 export default function PaymentSuccessPage() {
+  useEffect(() => {
+    // Track successful payment conversion
+    // You might want to get the actual payment amount from URL params or session storage
+    const urlParams = new URLSearchParams(window.location.search);
+    const amount = urlParams.get('amount');
+    const currency = urlParams.get('currency') || 'USD';
+    const service = urlParams.get('service') || 'VeBuild Service';
+    
+    // Track the purchase completion
+    trackPurchaseComplete(
+      amount ? parseFloat(amount) : 100, // Default amount if not provided
+      currency,
+      service
+    );
+    
+    console.log('Meta Pixel: Tracked successful payment conversion');
+  }, []);
+
   return (
     <ErrorBoundary>
       <div className="page">

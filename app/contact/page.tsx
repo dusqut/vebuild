@@ -5,6 +5,7 @@ import emailjs from '@emailjs/browser';
 import ReCAPTCHA from 'react-google-recaptcha';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+import { trackContactForm, trackEvent, META_EVENTS } from '../../utils/metaPixel';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -105,6 +106,17 @@ export default function ContactPage() {
       };
 
       await emailjs.send(serviceId, templateId, templateParams, publicKey);
+      
+      // Track successful contact form submission with Meta Pixel
+      trackContactForm('Contact Form');
+      
+      // Track as a lead event with additional details
+      trackEvent(META_EVENTS.LEAD, {
+        content_name: 'Contact Form Submission',
+        content_category: formData.service || 'General Inquiry',
+        value: formData.budget || 'Not specified',
+        currency: 'USD'
+      });
       
       setSubmitStatus('success');
       setFormData({

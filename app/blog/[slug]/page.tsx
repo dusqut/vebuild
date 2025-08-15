@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Navbar from '../../../components/Navbar';
 import Footer from '../../../components/Footer';
+import BlogTracking from '../../../components/BlogTracking';
 
 // Sample blog post data (in production, this would come from a CMS)
 const blogPosts = {
@@ -2910,6 +2911,10 @@ export default function BlogPost({ params }: Props) {
   return (
     <>
       <Navbar />
+      <BlogTracking 
+        title={post.title}
+        category={post.category}
+      />
       <article className="blog-post-page">
         {/* Article Header */}
         <header className="article-header">

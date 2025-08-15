@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+import BlogTracking from '../../components/BlogTracking';
 
 export const metadata: Metadata = {
   title: 'Blog | VeBuild - Web Development Insights & Tutorials',
@@ -57,6 +58,10 @@ export default function BlogPage() {
   return (
     <div className="blog-page">
       <Navbar />
+      <BlogTracking 
+        title="Blog Listing"
+        category="Blog"
+      />
       {/* Hero Section */}
       <section className="blog-hero">
         <div className="container">
