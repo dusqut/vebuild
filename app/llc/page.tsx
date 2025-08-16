@@ -14,12 +14,12 @@ const packages = [
   {
     name: "Starter",
     price: "$119",
-    originalPrice: "$299",
+    originalPrice: "$267",
     popular: false,
     features: [
       "LLC Formation in Missouri",
       "Articles of Organization filing",
-      "Registered Agent (1st year FREE)",
+      "Registered Agent (1st year FREE, then $79/year)",
       "Basic Operating Agreement template",
       "Business formation guide",
       "Email support"
@@ -30,7 +30,7 @@ const packages = [
   {
     name: "Professional",
     price: "$139",
-    originalPrice: "$449",
+    originalPrice: "$349",
     popular: true,
     features: [
       "Everything in Starter package",
@@ -48,7 +48,7 @@ const packages = [
   },
   {
     name: "Premium",
-    price: "$377",
+    price: "$477",
     originalPrice: "$799",
     popular: false,
     features: [

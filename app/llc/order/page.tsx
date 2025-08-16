@@ -183,7 +183,7 @@ export default function LLCOrderPage() {
                           onChange={handleInputChange}
                         />
                         <div className="package-option-content">
-                          <h4>Premium Package - $349</h4>
+                          <h4>Premium Package - $477</h4>
                           <p>Complete package with basic website + .com domain (1 year) and tax consultation</p>
                         </div>
                       </label>

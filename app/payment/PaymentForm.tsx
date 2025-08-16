@@ -311,7 +311,7 @@ function CheckoutForm() {
             total = 139;
             break;
           case 'premium':
-            total = 377;
+            total = 477;
             break;
           default:
             total = 139; // Default to professional
