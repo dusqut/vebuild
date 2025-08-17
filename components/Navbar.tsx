@@ -20,7 +20,9 @@ export default function Navbar() {
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredServices, setFilteredServices] = useState<ServiceItem[]>([]);
   const [showMobileSearch, setShowMobileSearch] = useState(false);
+  const [showServicesDropdown, setShowServicesDropdown] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
+  const servicesRef = useRef<HTMLLIElement>(null);
   const router = useRouter();
 
   // All available services with search keywords
@@ -133,6 +135,10 @@ export default function Navbar() {
         setSearchQuery('');
         setShowMobileSearch(false);
       }
+      // Close services dropdown when clicking outside
+      if (servicesRef.current && !servicesRef.current.contains(event.target as Node)) {
+        setShowServicesDropdown(false);
+      }
     };
 
     document.addEventListener('mousedown', handleClickOutside);
@@ -142,8 +148,12 @@ export default function Navbar() {
   const handleServiceClick = (service: ServiceItem) => {
     setSearchQuery('');
     setShowMobileSearch(false);
+    setShowServicesDropdown(false);
     router.push(service.url);
   };
+
+  // Get main services for dropdown (exclude LLC services)
+  const mainServices = services.filter(service => service.category !== 'Business');
 
   const clearSearch = () => {
     setSearchQuery('');
@@ -223,7 +233,57 @@ export default function Navbar() {
         <div className="navbar-right">
           <ul className="nav-links">
             <li><Link href="/about">About</Link></li>
-            <li><Link href="/services">Services</Link></li>
+            <li 
+              ref={servicesRef}
+              className="services-dropdown-container"
+              onMouseEnter={() => setShowServicesDropdown(true)}
+              onMouseLeave={() => setShowServicesDropdown(false)}
+            >
+              <Link href="/services" className="services-link">
+                Services
+                <svg 
+                  className={`dropdown-arrow ${showServicesDropdown ? 'rotated' : ''}`}
+                  width="12" 
+                  height="8" 
+                  viewBox="0 0 12 8" 
+                  fill="none"
+                >
+                  <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </Link>
+              
+              {/* Services Dropdown - Desktop Only */}
+              {showServicesDropdown && (
+                <div className="services-dropdown">
+                  <div className="services-dropdown-content">
+                    <div className="services-dropdown-grid">
+                      {mainServices.map((service) => (
+                        <Link
+                          key={service.id}
+                          href={service.url}
+                          className="service-dropdown-item"
+                          onClick={() => setShowServicesDropdown(false)}
+                        >
+                          <div className="service-item-content">
+                            <h4>{service.title}</h4>
+                            <p>{service.description}</p>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                    <div className="services-dropdown-footer">
+                      <Link 
+                        href="/services" 
+                        className="view-all-services"
+                        onClick={() => setShowServicesDropdown(false)}
+                      >
+                        View All Services →
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </li>
             <li><Link href="/contact" className="contact-btn">Contact Us</Link></li>
           </ul>
 

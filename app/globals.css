@@ -1600,6 +1600,157 @@ header.show {
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
+/* Services Dropdown Styles */
+.services-dropdown-container {
+  position: relative;
+}
+
+.services-link {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.dropdown-arrow {
+  transition: transform 0.3s ease;
+  opacity: 0.7;
+}
+
+.dropdown-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+.services-dropdown {
+  position: absolute !important;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 450px;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  z-index: 2010;
+  overflow: hidden;
+  animation: dropdownFadeIn 0.3s ease;
+  display: block !important;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.services-dropdown-content {
+  padding: 0;
+}
+
+.services-dropdown-header {
+  padding: 1.25rem 1.5rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.services-dropdown-header h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem;
+  color: #fff;
+  margin: 0 0 0.5rem 0;
+  font-weight: 600;
+}
+
+.services-dropdown-header p {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+.services-dropdown-grid {
+  padding: 0.5rem 0;
+}
+
+.service-dropdown-item {
+  display: block;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.9);
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.service-dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  transform: translateX(4px);
+}
+
+.service-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.service-item-content h4 {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: inherit;
+  margin: 0 0 0.25rem 0;
+  line-height: 1.3;
+}
+
+.service-item-content p {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.services-dropdown-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.view-all-services {
+  display: inline-block;
+  text-decoration: none;
+  color: rgba(102, 126, 234, 0.9);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid rgba(102, 126, 234, 0.3);
+}
+
+.view-all-services:hover {
+  color: #fff;
+  background: rgba(102, 126, 234, 0.2);
+  border-color: rgba(102, 126, 234, 0.5);
+  transform: translateY(-1px);
+}
+
+/* Mobile: Hide services dropdown on small screens */
+@media (max-width: 768px) {
+  .services-dropdown {
+    display: none !important;
+  }
+  
+  .dropdown-arrow {
+    display: none;
+  }
+}
+
 .mobile-search-result-item:hover {
   background: rgba(255, 255, 255, 0.08);
 }
