@@ -3,17 +3,33 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import BottomBar from './BottomBar';
+import WaveformPlayer from './WaveformPlayer';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const [isDonatePopupOpen, setDonatePopupOpen] = useState(false);
   const [showCrypto, setShowCrypto] = useState(false);
   const [showUpiQR, setShowUpiQR] = useState(false);
+  const [showMusicPlayer, setShowMusicPlayer] = useState(false);
+  const [currentTrackCredits, setCurrentTrackCredits] = useState("Bombay Jayashri, Harris Jayaraj, Thamarai");
 
   const handleCryptoClick = (address: string) => {
     navigator.clipboard.writeText(address).then(() => {
       alert(`Copied to clipboard: ${address}`);
     });
+  };
+
+  const handleTrackChange = (track: any) => {
+    // Extract artist names from the full artist string
+    let credits = "";
+    if (track.title === "Vaseegara") {
+      credits = "Bombay Jayashri, Harris Jayaraj, Thamarai";
+    } else if (track.title === "Alizee") {
+      credits = "Alizée, Farmer & Boutonnat";
+    } else if (track.title === "Despacito") {
+      credits = "Luis Fonsi, Daddy Yankee";
+    }
+    setCurrentTrackCredits(credits);
   };
 
   return (
@@ -89,10 +105,54 @@ export default function Footer() {
                     <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/>
                   </svg>
                 </Link>
+                
+                {/* Music Button */}
+                <button 
+                  onClick={() => setShowMusicPlayer(!showMusicPlayer)} 
+                  aria-label="Toggle Music Player" 
+                  className={`social-link icon-link ${showMusicPlayer ? 'active' : ''}`}
+                >
+                  🎵
+                </button>
+                
                 <button onClick={() => setDonatePopupOpen(true)} aria-label="Donate Us" className="social-link">
                   <span>Donate Us</span>
                 </button>
               </div>
+              
+              {/* Music Player - Only show when music button is clicked */}
+              {showMusicPlayer && (
+                <div className="music-player-container">
+                  <WaveformPlayer 
+                    tracks={[
+                      {
+                        id: "1",
+                        title: "Vaseegara",
+                        artist: "Bombay Jayashri / Harris Jayaraj / Thamarai (Sony Music India)",
+                        url: "https://www.dropbox.com/scl/fi/kxflmhs7a37ajv8wbzpzc/Vaseegara.MP3?rlkey=y0aoyv3dya0acbr1f50z0kg48&st=q35dckpr&dl=1"
+                      },
+                      {
+                        id: "2", 
+                        title: "Alizee",
+                        artist: "Alizée / Farmer & Boutonnat (Universal Music France)",
+                        url: "https://www.dropbox.com/scl/fi/acpb8e7k0ajsf9912og9l/Alizee.MP3?rlkey=39zwrf0ftsfbhysic5w9jojxl&st=xyznt9bb&dl=1"
+                      },
+                      {
+                        id: "3",
+                        title: "Despacito", 
+                        artist: "Luis Fonsi & Daddy Yankee (Universal Music Latin)",
+                        url: "https://www.dropbox.com/scl/fi/y8xd8dsfhbjk5i66jbjgb/Despacito.MP3?rlkey=p20wi1amy5ry86wn1c63ocwd7&st=hobhf6qm&dl=1"
+                      }
+                    ]}
+                    autoPlay={false}
+                    className="footer-music"
+                    onTrackChange={handleTrackChange}
+                  />
+                  <div className="music-credits-line">
+                    Credits: {currentTrackCredits}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
