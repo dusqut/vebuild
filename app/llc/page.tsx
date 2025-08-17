@@ -17,12 +17,13 @@ const packages = [
     originalPrice: "$267",
     popular: false,
     features: [
-      "LLC Formation in Missouri",
+      "Domestic LLC Formation in Missouri",
       "Articles of Organization filing",
-      "Registered Agent (1st year FREE, then $79/year)",
+      "Registered Agent (1st year FREE, then $95/year)",
       "Basic Operating Agreement template",
       "Business formation guide",
-      "Email support"
+      "Email support",
+      "No Renewal fees"
     ],
     cta: "Get Started",
     recommended: false
@@ -73,7 +74,7 @@ const stateFees = [
   { state: "Nevada", fee: "$75", processing: "1-2 weeks", popular: true, available: false },
   { state: "Florida", fee: "$125", processing: "1-2 weeks", popular: true, available: false },
   { state: "Texas", fee: "$300", processing: "2-3 weeks", popular: true, available: false },
-  { state: "New Mexico", fee: "$50", processing: "2-3 weeks", popular: false, available: false },
+  { state: "New Mexico", fee: "$52", processing: "2-3 weeks", popular: false, available: false },
   { state: "California", fee: "$70", processing: "2-3 weeks", popular: true, available: false },
   { state: "New York", fee: "$200", processing: "2-3 weeks", popular: false, available: false },
   { state: "Illinois", fee: "$150", processing: "2-3 weeks", popular: false, available: false },
@@ -204,7 +205,7 @@ export default function LLCPage() {
                 <div className="benefit-card">
                   <div className="benefit-icon">💰</div>
                   <h3>Lowest Filing Fee</h3>
-                  <p>Just $50 state filing fee - significantly lower than most states that charge $100-$500 for LLC formation.</p>
+                  <p>$50 state filing fee (First time Only) - significantly lower than most states that charge $100-$500 for LLC formation.</p>
                 </div>
                 <div className="benefit-card">
                   <div className="benefit-icon">🏛️</div>
