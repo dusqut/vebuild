@@ -14,7 +14,7 @@ const statePackages = {
   "Missouri": [
     {
       name: "Starter",
-      price: "$119",
+      price: "$124",
       originalPrice: "$267",
       popular: false,
       features: [
@@ -69,7 +69,7 @@ const statePackages = {
   "New Mexico": [
     {
       name: "Starter",
-      price: "$121",
+      price: "$126",
       originalPrice: "$269",
       popular: false,
       features: [

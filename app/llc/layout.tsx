@@ -138,7 +138,7 @@ export default function LLCLayout({
                 "EIN Application",
                 "Operating Agreement"
               ],
-              "priceRange": "$119-$399",
+              "priceRange": "$124-$399",
               "aggregateRating": {
                 "@type": "AggregateRating",
                 "ratingValue": "4.9",

@@ -153,7 +153,7 @@ const ServicesPageClient = () => {
         "Business license guidance"
       ],
       technologies: ["Legal Documentation", "State Filing", "IRS Forms", "Compliance"],
-      pricing: "Starting from $119",
+      pricing: "Starting from $124",
       timeline: "1-2 weeks",
       isExternal: true,
       externalUrl: "https://llc.vebuild.com"

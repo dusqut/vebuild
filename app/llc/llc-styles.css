@@ -1836,13 +1836,15 @@
   top: 100%;
   left: 0;
   right: 0;
-  background: white;
+  background: rgba(30, 30, 30, 0.98);
+  border: 2px solid #667eea;
   border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
   z-index: 1000;
   margin-top: 0.5rem;
   overflow: hidden;
   animation: slideDown 0.3s ease;
+  backdrop-filter: blur(10px);
 }
 
 @keyframes slideDown {
@@ -1867,7 +1869,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
 }
 
 .state-option:last-child {
@@ -1875,11 +1878,11 @@
 }
 
 .state-option:hover {
-  background: #f8f9ff;
+  background: rgba(102, 126, 234, 0.1);
 }
 
 .state-option.selected {
-  background: #667eea;
+  background: rgba(102, 126, 234, 0.2);
   color: white;
 }
 
@@ -1891,12 +1894,14 @@
 .state-name {
   font-weight: 600;
   font-size: 1rem;
+  color: inherit;
 }
 
 .state-details {
   display: flex;
   gap: 1rem;
   align-items: center;
+  color: inherit;
 }
 
 .state-fee {
@@ -1906,7 +1911,7 @@
 
 .state-processing {
   font-size: 0.85rem;
-  color: #666;
+  color: #aaa;
 }
 
 /* Responsive State Selector */

@@ -188,7 +188,7 @@ export default function Home() {
               "@type": "Offer",
               "name": "LLC Creation Services", 
               "description": "Complete business formation services for LLC registration and compliance",
-              "price": "Starting from $119",
+              "price": "Starting from $124",
               "priceCurrency": "USD"
             }
           ]
@@ -210,7 +210,7 @@ export default function Home() {
             "name": "Can VeBuild help with LLC creation and business formation?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, VeBuild provides comprehensive LLC creation services including business formation, registered agent services, EIN number acquisition, operating agreement drafting, and state compliance assistance starting from $119."
+              "text": "Yes, VeBuild provides comprehensive LLC creation services including business formation, registered agent services, EIN number acquisition, operating agreement drafting, and state compliance assistance starting from $124."
             }
           },
           {

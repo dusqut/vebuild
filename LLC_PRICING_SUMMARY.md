@@ -3,14 +3,14 @@
 ## Missouri LLC Packages
 | Package | Price | Original Price | Savings |
 |---------|-------|----------------|---------|
-| Starter | $119 | $267 | $148 |
+| Starter | $124 | $267 | $148 |
 | Professional | $139 | $349 | $210 |
 | Premium | $477 | $799 | $322 |
 
 ## New Mexico LLC Packages  
 | Package | Price | Original Price | Savings |
 |---------|-------|----------------|---------|
-| Starter | $121 | $269 | $148 |
+| Starter | $126 | $269 | $148 |
 | Professional | $141 | $351 | $210 |
 | Premium | $479 | $801 | $322 |
 

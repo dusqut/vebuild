@@ -154,7 +154,7 @@ export default function LLCOrderPage() {
                           onChange={handleInputChange}
                         />
                         <div className="package-option-content">
-                          <h4>Starter Package - $119</h4>
+                          <h4>Starter Package - $124</h4>
                           <p>Basic LLC formation with essential documents</p>
                         </div>
                       </label>

@@ -305,7 +305,7 @@ function CheckoutForm() {
         // Package pricing
         switch (orderData.package) {
           case 'starter':
-            total = 119;
+            total = 124;
             break;
           case 'professional':
             total = 139;
