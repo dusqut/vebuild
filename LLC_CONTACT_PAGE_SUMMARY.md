@@ -52,7 +52,7 @@
 - Email: `reg@vebuild.com`
 - Phone: `+94 (70) 204-7140`
 - Business Formation highlights
-- Benefits list (100+ LLCs formed, 99% approval rate, etc.)
+- Benefits list (10+ LLCs formed, 99% approval rate, etc.)
 
 ### 7. **FAQ Section**
 - LLC formation timeline

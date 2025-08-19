@@ -4,7 +4,7 @@ import AboutPageClient from './AboutPageClient';
 // Metadata for SEO
 export const metadata: Metadata = {
   title: 'About Us - VeBuild | Professional Web Development Services',
-  description: 'Learn about VeBuild\'s experienced team, our values, and why we\'re the trusted choice for modern web development solutions. 100+ successful projects delivered.',
+  description: 'Learn about VeBuild\'s experienced team, our values, and why we\'re the trusted choice for modern web development solutions. 10+ successful projects delivered.',
   keywords: 'web development team, about vebuild, web design company, professional developers, custom websites',
   openGraph: {
     title: 'About VeBuild - Your Web Development Partner',

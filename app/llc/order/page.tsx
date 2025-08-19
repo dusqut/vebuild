@@ -289,7 +289,7 @@ export default function LLCOrderPage() {
                 <div className="summary-card">
                   <h3>Why Choose VeBuild?</h3>
                   <ul className="benefits-list">
-                    <li>✓ 100+ LLCs Successfully Formed</li>
+                    <li>✓ 10+ LLCs Successfully Formed</li>
                     <li>✓ Expert Legal Review</li>
                     <li>✓ 100% State Approval Rate</li>
                     <li>✓ Lifetime Customer Support</li>

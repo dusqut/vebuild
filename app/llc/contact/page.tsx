@@ -334,7 +334,7 @@ export default function LLCContactPage() {
                 <div className="contact-benefits">
                   <h4>Why Choose VeBuild LLC Services?</h4>
                   <ul>
-                    <li>✓ 100+ LLCs Successfully Formed</li>
+                    <li>✓ 10+ LLCs Successfully Formed</li>
                     <li>✓ Expert Legal Review</li>
                     <li>✓ 100% State Approval Rate</li>
                     <li>✓ Lifetime Customer Support</li>
