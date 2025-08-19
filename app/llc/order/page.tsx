@@ -20,6 +20,20 @@ interface FormData {
   services: string[];
 }
 
+// State-specific pricing
+const statePricing = {
+  MO: {
+    starter: 124,
+    professional: 139,
+    premium: 477
+  },
+  NM: {
+    starter: 126,
+    professional: 141,
+    premium: 479
+  }
+};
+
 export default function LLCOrderPage() {
   const router = useRouter();
   const [formData, setFormData] = useState<FormData>({
@@ -33,6 +47,12 @@ export default function LLCOrderPage() {
     phone: '',
     services: []
   });
+
+  // Get pricing for selected state
+  const getPrice = (packageType: keyof typeof statePricing.MO): number => {
+    const stateCode = formData.state as keyof typeof statePricing;
+    return statePricing[stateCode]?.[packageType] || statePricing.MO[packageType];
+  };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -106,12 +126,12 @@ export default function LLCOrderPage() {
                         >
                           <option value="">Select State</option>
                           <option value="MO">Missouri (Available Now)</option>
+                          <option value="NM">New Mexico (Available Now)</option>
                           <optgroup label="Coming Soon">
                             <option value="DE" disabled>Delaware - Coming Soon</option>
                             <option value="WY" disabled>Wyoming - Coming Soon</option>
                             <option value="NV" disabled>Nevada - Coming Soon</option>
                             <option value="FL" disabled>Florida - Coming Soon</option>
-                            <option value="TX" disabled>Texas - Coming Soon</option>
                             <option value="CA" disabled>California - Coming Soon</option>
                             <option value="NY" disabled>New York - Coming Soon</option>
                             <option value="IL" disabled>Illinois - Coming Soon</option>
@@ -154,7 +174,7 @@ export default function LLCOrderPage() {
                           onChange={handleInputChange}
                         />
                         <div className="package-option-content">
-                          <h4>Starter Package - $124</h4>
+                          <h4>Starter Package - ${getPrice('starter')}</h4>
                           <p>Basic LLC formation with essential documents</p>
                         </div>
                       </label>
@@ -168,7 +188,7 @@ export default function LLCOrderPage() {
                           onChange={handleInputChange}
                         />
                         <div className="package-option-content">
-                          <h4>Professional Package - $139</h4>
+                          <h4>Professional Package - ${getPrice('professional')}</h4>
                           <p>Most popular - includes Federal EIN, BOI filing, expedited filing and custom operating agreement</p>
                           <span className="recommended-badge">Recommended</span>
                         </div>
@@ -183,7 +203,7 @@ export default function LLCOrderPage() {
                           onChange={handleInputChange}
                         />
                         <div className="package-option-content">
-                          <h4>Premium Package - $477</h4>
+                          <h4>Premium Package - ${getPrice('premium')}</h4>
                           <p>Complete package with basic website + .com domain (1 year) and tax consultation</p>
                         </div>
                       </label>

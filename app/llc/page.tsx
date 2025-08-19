@@ -131,7 +131,6 @@ const stateFees = [
   { state: "Wyoming", fee: "$100", processing: "1-2 weeks", popular: true, available: false },
   { state: "Nevada", fee: "$75", processing: "1-2 weeks", popular: true, available: false },
   { state: "Florida", fee: "$125", processing: "1-2 weeks", popular: true, available: false },
-  { state: "Texas", fee: "$300", processing: "2-3 weeks", popular: true, available: false },
   { state: "California", fee: "$70", processing: "2-3 weeks", popular: true, available: false },
   { state: "New York", fee: "$200", processing: "2-3 weeks", popular: false, available: false },
   { state: "Illinois", fee: "$150", processing: "2-3 weeks", popular: false, available: false }
