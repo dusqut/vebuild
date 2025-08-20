@@ -2414,7 +2414,7 @@ body {
 
 /* Services Hero Section */
 .services-hero {
-  padding: 200px 0 100px; /* Increased top padding to account for navbar + search bar */
+  padding: 150px 0 100px; /* Increased top padding to account for navbar + search bar */
   background: #000;
   text-align: center;
 }
@@ -2442,7 +2442,7 @@ body {
 
 /* What We Offer Section */
 .what-we-offer-section {
-  padding: 120px 0;
+  padding: 80px 0;
   background: linear-gradient(180deg, #000000 0%, #111111 50%, #000000 100%);
   position: relative;
 }
@@ -2743,7 +2743,7 @@ body {
 /* Mobile Responsive */
 @media (max-width: 768px) {
   .services-hero {
-    padding: 280px 0 40px; /* Increased top padding to 180px for better navbar clearance */
+    padding: 120px 0 40px; /* Increased top padding to 180px for better navbar clearance */
   }
     .services-hero-title {
     font-size: clamp(2.5rem, 10vw, 4rem);

@@ -157,6 +157,25 @@ const ServicesPageClient = () => {
       timeline: "1-2 weeks",
       isExternal: true,
       externalUrl: "https://llc.vebuild.com"
+    },
+    {
+      id: 8,
+      icon: <FaSearch className="text-3xl text-blue-600" />,
+      title: "LinkedIn Profile Optimization",
+      description: "Expert consultation to transform your LinkedIn profile into a job magnet that attracts recruiters.",
+      features: [
+        "Complete profile audit & review",
+        "Headline optimization strategy",
+        "About section enhancement",
+        "Keyword optimization for search",
+        "Content strategy development",
+        "Step-by-step action plan"
+      ],
+      technologies: ["LinkedIn Strategy", "SEO Optimization", "Personal Branding", "Content Planning"],
+      pricing: "Starting from $29",
+      timeline: "15 minutes consultation",
+      isExternal: true,
+      externalUrl: "/services/linkedin-optimization"
     }
   ];
 
@@ -457,7 +476,7 @@ const ServicesPageClient = () => {
       )}
 
       {/* Process Section */}
-      <section className="py-10 bg-gradient-to-r from-gray-800 to-gray-900 text-white">
+      <section className="py-10 text-white">
         <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-black/30 pointer-events-none"></div>
         <div className="container mx-auto px-6">
           <div className="text-center mb-20">
@@ -479,12 +498,12 @@ const ServicesPageClient = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
               >
-                <div className="relative mb-3">
-                  <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-sm font-bold mx-auto">
+                <div className="relative mb-3 flex justify-center">
+                  <div className="w-12 h-12 bg-gradient-to-r from-gray-900 to-gray-900 rounded-lg flex items-center justify-center text-lg font-bold border border-gray-500">
                     {step.step}
                   </div>
                   {index < processSteps.length - 1 && (
-                    <div className="hidden lg:block absolute top-4 left-full w-full h-0.5 bg-gray-600"></div>
+                    <div className="hidden lg:block absolute top-6 left-full w-full h-0.5 bg-gray-600"></div>
                   )}
                 </div>
                 <h3 className="text-xl font-bold mb-3">{step.title}</h3>
@@ -513,15 +532,16 @@ const ServicesPageClient = () => {
             {whyChooseUs.map((item, index) => (
               <motion.div
                 key={index}
-                className="text-center p-8 bg-white/80 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+                className="text-center p-8 bg-gray-900/80 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 whileHover={{ y: -5 }}
               >
-                <div className="mb-6 flex justify-center items-center p-4">{item.icon}</div>
-                <h3 className="text-xl font-bold text-gray-800 mb-3">{item.title}</h3>
-                <p className="text-gray-600">{item.description}</p>
+                <div className="mb-6 flex justify-center items-center p-4 ">
+                  {item.icon}<h3 className="text-xl font-bold text-white-800 mb-3"><br/> {item.title}</h3>
+                </div>
+                <p className="text-gray-400">{item.description}</p>
               </motion.div>
             ))}
           </div>
@@ -529,7 +549,7 @@ const ServicesPageClient = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="relative py-20 bg-gradient-to-r from-blue-600 to-purple-700 text-white overflow-hidden">
+      <section className="relative py-20 bg-gradient-to-r from-blue-900 to-purple-900 text-white overflow-hidden">
         {/* Fade overlays for left and right sides */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-transparent to-black/30 pointer-events-none"></div>
         <div className="container mx-auto px-6 text-center relative z-10">
