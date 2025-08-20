@@ -174,7 +174,7 @@ export default function Home() {
               "@type": "Offer",
               "name": "Custom Website Development",
               "description": "Tailored web solutions built with modern technologies like React and Next.js",
-              "price": "Starting from $350",
+              "price": "Starting from $500",
               "priceCurrency": "USD"
             },
             {
