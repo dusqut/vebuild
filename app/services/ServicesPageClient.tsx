@@ -549,7 +549,7 @@ const ServicesPageClient = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="relative py-20 bg-gradient-to-r from-blue-900 to-purple-900 text-white overflow-hidden">
+      <section className="relative py-20 bg-gradient-to-r from-blue-900 to-gray-900 text-white overflow-hidden">
         {/* Fade overlays for left and right sides */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-transparent to-black/30 pointer-events-none"></div>
         <div className="container mx-auto px-6 text-center relative z-10">

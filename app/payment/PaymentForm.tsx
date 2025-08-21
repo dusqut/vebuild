@@ -293,6 +293,28 @@ function CheckoutForm() {
 
   // Load LLC order data and auto-populate fields
   useEffect(() => {
+    // Check for amount and description query params (e.g., /payment?amount=29&description=...)
+    if (typeof window !== 'undefined') {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const amt = params.get('amount');
+        if (amt) {
+          const parsed = parseFloat(amt);
+          if (!isNaN(parsed) && parsed > 0) {
+            // Only set if not already overridden by LLC order data later
+            setAmount(Math.round(parsed * 100));
+          }
+        }
+        const desc = params.get('description');
+        if (desc) {
+          // Only set description here; LLC flow will override description later if present
+          setDescription(desc);
+        }
+      } catch (err) {
+        // ignore malformed query
+      }
+    }
+
     const llcOrderData = localStorage.getItem('llcOrderData');
     if (llcOrderData) {
       try {

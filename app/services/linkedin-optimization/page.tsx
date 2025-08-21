@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import Link from 'next/link';
 import {
   Card,
   CardContent,
@@ -40,20 +40,20 @@ export default function LinkedInOptimizationPage() {
                 Into a Job Magnet
               </h1>
               
-              <p className="text-xl text-gray-300 leading-relaxed">
+              <p className="text-sm sm:text-base md:text-xl text-gray-300 leading-relaxed">
                 Get personalized LinkedIn optimization advice from industry experts. 
                 Boost your visibility, attract recruiters, and land your dream job 
                 with our focused 15-minute Google Meet consultation.
               </p>
-              <div className="h-4 sm:h-6" />
+              <div className="h-3 sm:h-6" />
 
               <div className="flex flex-col sm:flex-row sm:gap-4 mt-6 mb-6 sm:mt-8 sm:mb-8">
                 <div className="mb-4 sm:mb-0">
-                  <Button size="lg" className="bg-blue-400 hover:bg-yellow-500 text-white shadow-lg transition-colors duration-300 w-full">
-                    <Calendar className="mr-2 h-5 w-5" />
-                    Book Your Session - $29
-                  </Button>
-                </div>
+                    <Link href="/payment?amount=29&description=LinkedIn%20Profile%20Optimisation" className="inline-flex items-center justify-center px-4 py-2 bg-blue-400 hover:bg-yellow-500 text-white shadow-lg transition-colors duration-300 w-full text-lg rounded-md">
+                      <Calendar className="mr-2 h-5 w-5" />
+                      Book Your Session - $29
+                    </Link>
+                  </div>
               </div>
 
               <div className="h-4 sm:h-6" />
@@ -162,7 +162,7 @@ export default function LinkedInOptimizationPage() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 mt-8">
+        <div className="grid md:grid-cols-3 gap-6 mt-6">
           {[
             {
               metric: "3x",
@@ -181,14 +181,14 @@ export default function LinkedInOptimizationPage() {
             }
           ].map((stat, index) => (
             <Card key={index} className="text-center bg-gray-900/50 border-gray-700">
-              <CardContent className="pt-8 pb-6">
-                <div className="text-4xl lg:text-5xl font-bold text-blue-400 mb-2">
+              <CardContent className="py-4">
+                <div className="text-4xl lg:text-5xl font-bold text-blue-400 mb-1">
                   {stat.metric}
                 </div>
-                <div className="text-xl font-semibold mb-2 text-white">
+                <div className="text-lg font-semibold mb-1 text-white">
                   {stat.label}
                 </div>
-                <p className="text-gray-400">
+                <p className="text-gray-400 text-sm">
                   {stat.description}
                 </p>
               </CardContent>
@@ -197,7 +197,7 @@ export default function LinkedInOptimizationPage() {
         </div>
       </section>
 
-      <div style={{ height: '6rem' }} />
+      <div style={{ height: '4rem' }} />
 
       {/* Testimonials */}
       <section className="bg-black text-white py-16">
@@ -247,7 +247,7 @@ export default function LinkedInOptimizationPage() {
         </div>
       </section>
 
-      <div style={{ height: '6rem' }} />
+      <div style={{ height: '2rem' }} />
 
       {/* CTA Section */}
       <section className="bg-black container mx-auto px-4 py-24">
@@ -261,12 +261,12 @@ export default function LinkedInOptimizationPage() {
               Book your 15-minute consultation today.
             </p>
             
-            <div className="space-y-2">
+              <div className="space-y-2">
               <div className="h-2 sm:h-4" />
-              <Button size="lg" className="bg-blue-500 hover:bg-blue-600 text-white shadow-lg text-lg px-8 py-2">
+              <Link href="/payment?amount=29&description=LinkedIn%20Profile%20Optimisation" className="inline-flex items-center justify-center bg-blue-500 hover:bg-blue-600 text-white shadow-lg text-lg px-8 py-2 rounded-md mx-auto w-full max-w-lg sm:w-auto">
                 <Calendar className="mr-2 h-5 w-5" />
                 Book Your 15-Minute Session - $29
-              </Button>
+              </Link>
               <div className="h-2 sm:h-4" />
               <div className="flex items-center justify-center space-x-4 text-sm text-gray-500">
                 <span className="flex items-center space-x-1">
