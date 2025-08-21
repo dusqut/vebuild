@@ -37,10 +37,7 @@ export default function PaymentPage() {
         <div className={styles.paymentPage}>
           <div className="container">
             <div className={styles.paymentHeader}>
-              <h2 className={styles.paymentTitle}>Complete Your Payment</h2>
-              <p className={styles.paymentSubtitle}>
-                Secure payment processing powered by Stripe
-              </p>
+              <h2 className={styles.paymentTitle}>Confirm & Pay</h2>
             </div>
             
             <div className={styles.paymentContent}>

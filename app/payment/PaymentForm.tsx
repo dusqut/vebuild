@@ -25,7 +25,6 @@ function PaymentMethodSelector({ onMethodSelect, isLLCPayment = false }: { onMet
     <div className={styles['payment-method-selector']}>
       <div className={styles['selector-header']}>
         <h2>Choose Your Payment Method</h2>
-        <p>Select how you'd like to complete your payment</p>
       </div>
       
       <div className={styles['payment-methods-grid']}>

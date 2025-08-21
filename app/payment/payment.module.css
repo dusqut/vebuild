@@ -104,6 +104,12 @@
 }
 
 @media (max-width: 768px) {
+  /* Reduce outer container gutters inside the payment page on mobile */
+  .paymentPage :global(.container) {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    max-width: 100% !important;
+  }
   .paymentContent {
     grid-template-columns: 1fr;
     gap: 30px;
@@ -141,6 +147,22 @@
   .paymentFormContainer,
   .infoCard {
     padding: 24px;
+  }
+
+  /* Make payment form use full horizontal space on small screens */
+  .paymentContent {
+    max-width: 100%;
+    padding-left: 8px;
+    padding-right: 8px;
+    box-sizing: border-box;
+  }
+
+  .paymentFormContainer {
+    width: 100%;
+    margin: 0 auto;
+    padding-left: 16px;
+    padding-right: 16px;
+    border-radius: 12px;
   }
 }
 
@@ -537,6 +559,42 @@
   .continue-button {
     padding: 14px 20px;
     font-size: 1rem;
+  }
+}
+
+/* Stronger mobile overrides to remove side white gaps and let the form fill available width */
+@media (max-width: 768px) {
+  /* handle both camelCase and kebab-case class names */
+  .paymentFormContainer,
+  .payment-form-container,
+  .paymentFormContainer,
+  .payment-form,
+  .payment-form,
+  .paymentForm,
+  .customer-details-form,
+  .customer-details-form {
+    max-width: none !important;
+    width: calc(100% - 16px) !important;
+    margin: 0 auto !important;
+    border-radius: 10px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Ensure the inner payment form element uses full width */
+  .payment-form {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 16px !important;
+  }
+
+  /* Reduce outer container horizontal padding so white card reaches edges more */
+  .paymentContent,
+  .payment-content {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
   }
 }
 
