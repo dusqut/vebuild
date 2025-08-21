@@ -45,18 +45,18 @@ export default function LinkedInOptimizationPage() {
                 Boost your visibility, attract recruiters, and land your dream job 
                 with our focused 15-minute Google Meet consultation.
               </p>
-            
-              <div className="flex flex-col sm:flex-row sm:gap-4">
-                <div className="pb-8 sm:pb-0">
+              <div className="h-4 sm:h-6" />
+
+              <div className="flex flex-col sm:flex-row sm:gap-4 mt-6 mb-6 sm:mt-8 sm:mb-8">
+                <div className="mb-4 sm:mb-0">
                   <Button size="lg" className="bg-blue-400 hover:bg-yellow-500 text-white shadow-lg transition-colors duration-300 w-full">
                     <Calendar className="mr-2 h-5 w-5" />
                     Book Your Session - $29
                   </Button>
                 </div>
-                <Button variant="outline" size="lg" className="border-gray-300 text-white hover:bg-yellow-500 hover:border-yellow-500 transition-colors duration-300 w-full sm:w-auto">
-                  View Sample Results
-                </Button>
               </div>
+
+              <div className="h-4 sm:h-6" />
 
               <div className="flex items-center space-x-8 text-sm text-gray-400 mt-8">
                 <div className="flex items-center space-x-2">
@@ -85,17 +85,18 @@ export default function LinkedInOptimizationPage() {
         </div>
       </section>
 
-      <div style={{ height: '6rem' }} />
+      <div style={{ height: '4rem' }} />
 
       {/* What's Included Section */}
-      <section className="bg-black text-white container mx-auto px-4 py-24">
+      <section className="bg-black text-white container mx-auto px-4 py-12">
         <div className="text-center space-y-6 mb-12">
           <h2 className="text-3xl lg:text-4xl font-bold">
             What's Included in Your 15-Minute Session
           </h2>
-          <p className="text-xl text-gray-400 text-center md:text-left max-w-none md:max-w-full">
+          <p className="text-xl text-gray-400 text-center max-w-none md:max-w-full">
             Every minute counts. Here's exactly what we'll cover to maximize your LinkedIn impact.
           </p>
+          <div className="h-2 sm:h-2" />
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
@@ -156,7 +157,7 @@ export default function LinkedInOptimizationPage() {
           <h2 className="text-3xl lg:text-4xl font-bold">
             Real Results from Real Job Seekers
           </h2>
-          <p className="text-xl text-gray-400 text-center md:text-left max-w-none md:max-w-full">
+          <p className="text-xl text-gray-400 text-center max-w-none md:max-w-full">
             See how our 15-minute consultations have transformed careers.
           </p>
         </div>
@@ -199,7 +200,7 @@ export default function LinkedInOptimizationPage() {
       <div style={{ height: '6rem' }} />
 
       {/* Testimonials */}
-      <section className="bg-black text-white py-32">
+      <section className="bg-black text-white py-16">
         <div className="container mx-auto px-4">
           <div className="text-center space-y-6 mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold">What Our Clients Say</h2>
@@ -255,17 +256,18 @@ export default function LinkedInOptimizationPage() {
             <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-white">
               Ready to Transform Your LinkedIn Profile?
             </h2>
-            <p className="text-xl text-gray-400 text-center md:text-left max-w-none md:max-w-full">
+            <p className="text-xl text-gray-400 text-center max-w-none md:max-w-full">
               Join 1,200+ professionals who've accelerated their job search with our expert guidance. 
               Book your 15-minute consultation today.
             </p>
             
-            <div className="space-y-4">
-              <Button size="lg" className="bg-blue-500 hover:bg-blue-600 text-white shadow-lg text-lg px-8 py-4">
+            <div className="space-y-2">
+              <div className="h-2 sm:h-4" />
+              <Button size="lg" className="bg-blue-500 hover:bg-blue-600 text-white shadow-lg text-lg px-8 py-2">
                 <Calendar className="mr-2 h-5 w-5" />
                 Book Your 15-Minute Session - $29
               </Button>
-              
+              <div className="h-2 sm:h-4" />
               <div className="flex items-center justify-center space-x-4 text-sm text-gray-500">
                 <span className="flex items-center space-x-1">
                   <CheckCircle className="h-4 w-4 text-blue-400" />
