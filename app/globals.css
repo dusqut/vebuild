@@ -2542,6 +2542,28 @@ body {
 
 /* Mobile optimization for letter animation */
 @media (max-width: 768px) {
+  .services-hero {
+    padding: 120px 0 80px; /* Adjusted for mobile navbar */
+    min-height: auto;
+  }
+  
+  .services-hero-title {
+    font-size: 2.5rem !important;
+    color: #ffffff !important;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background-clip: unset !important;
+    margin-bottom: 1.5rem !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 10 !important;
+  }
+  
   .transform-letter-container {
     width: 1em;
     height: 1em;
@@ -2550,6 +2572,17 @@ body {
   .letter-w,
   .letter-v {
     font-size: 0.9em;
+    color: #667eea !important;
+    background: none !important;
+    -webkit-text-fill-color: #667eea !important;
+  }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 480px) {
+  .services-hero-title {
+    font-size: 2rem !important;
+    padding: 0 1rem !important;
   }
 }
 
