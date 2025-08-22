@@ -2429,6 +2429,130 @@ body {
   background-clip: text;
 }
 
+/* Letter transformation animation */
+.transform-letter-container {
+  position: relative;
+  display: inline-block;
+  width: 1.0em;
+  height: 1em;
+  overflow: hidden;
+  vertical-align: baseline;
+  line-height: 1;
+  margin-right: -0.1em;
+}
+
+.letter-w,
+.letter-v {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.letter-w {
+  opacity: 1;
+  transform: translateY(0) rotateX(0deg) scale(1);
+  animation: letterWAnimation 4s ease-in-out infinite;
+}
+
+.letter-v {
+  opacity: 0;
+  transform: translateY(100%) rotateX(-90deg) scale(0.8);
+  animation: letterVAnimation 4s ease-in-out infinite;
+}
+
+@keyframes letterWAnimation {
+  0% { 
+    opacity: 1; 
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+  25% { 
+    opacity: 1; 
+    transform: translateY(0) rotateX(0deg) scale(1.05);
+  }
+  45% { 
+    opacity: 0.5; 
+    transform: translateY(-50%) rotateX(45deg) scale(0.9);
+  }
+  50% { 
+    opacity: 0; 
+    transform: translateY(-100%) rotateX(90deg) scale(0.8);
+  }
+  75% { 
+    opacity: 0; 
+    transform: translateY(-100%) rotateX(90deg) scale(0.8);
+  }
+  95% { 
+    opacity: 0.8; 
+    transform: translateY(-20%) rotateX(15deg) scale(0.95);
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes letterVAnimation {
+  0% { 
+    opacity: 0; 
+    transform: translateY(100%) rotateX(-90deg) scale(0.8);
+  }
+  25% { 
+    opacity: 0; 
+    transform: translateY(100%) rotateX(-90deg) scale(0.8);
+  }
+  45% { 
+    opacity: 0.5; 
+    transform: translateY(50%) rotateX(-45deg) scale(0.9);
+  }
+  50% { 
+    opacity: 1; 
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+  75% { 
+    opacity: 1; 
+    transform: translateY(0) rotateX(0deg) scale(1.05);
+  }
+  95% { 
+    opacity: 0.5; 
+    transform: translateY(50%) rotateX(-45deg) scale(0.9);
+  }
+  100% { 
+    opacity: 0; 
+    transform: translateY(100%) rotateX(-90deg) scale(0.8);
+  }
+}
+
+/* Hover effect to pause animation */
+.services-hero-title:hover .letter-w,
+.services-hero-title:hover .letter-v {
+  animation-play-state: paused;
+}
+
+/* Mobile optimization for letter animation */
+@media (max-width: 768px) {
+  .transform-letter-container {
+    width: 1em;
+    height: 1em;
+  }
+  
+  .letter-w,
+  .letter-v {
+    font-size: 0.9em;
+  }
+}
+
 .services-hero-subtitle {
   font-size: clamp(1.1rem, 3vw, 1.5rem);
   color: #ccc;
