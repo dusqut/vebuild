@@ -525,22 +525,23 @@ const ServicesPageClient = () => {
                 We deliver exceptional results through expertise, dedication, and innovation
               </p>
             </div>
-            <div className="h-10"></div>
+            <div className="h-4"></div>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {whyChooseUs.map((item, index) => (
               <motion.div
                 key={index}
-                className="text-center p-8 bg-gray-900/80 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+                className="text-center p-6 bg-gray-900/80 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 whileHover={{ y: -5 }}
               >
-                <div className="mb-6 flex justify-center items-center p-4 ">
-                  {item.icon}<h3 className="text-xl font-bold text-white-800 mb-3"><br/> {item.title}</h3>
+                <div className="mb-4 flex justify-center">
+                  {item.icon}
                 </div>
+                <h3 className="text-xl font-bold text-white mb-3">{item.title}</h3>
                 <p className="text-gray-400">{item.description}</p>
               </motion.div>
             ))}
