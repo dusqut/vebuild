@@ -513,7 +513,7 @@ const ServicesPageClient = () => {
                 A proven methodology that ensures successful project delivery
               </p>
             </div>
-            <div className="h-5"></div>
+            <div className="h-3"></div>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -552,7 +552,7 @@ const ServicesPageClient = () => {
                 We deliver exceptional results through expertise, dedication, and innovation
               </p>
             </div>
-            <div className="h-4"></div>
+            <div className="h-2"></div>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -576,49 +576,18 @@ const ServicesPageClient = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="relative py-20 bg-gradient-to-r from-blue-900 to-gray-900 text-white overflow-hidden">
-        {/* Fade overlays for left and right sides */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-transparent to-black/30 pointer-events-none"></div>
-        <div className="container mx-auto px-6 text-center relative z-10">
-          <motion.h2 
-            className="text-4xl font-bold mb-6"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            Ready to Start Your Project?
-          </motion.h2>
-          <motion.div
-            className="flex justify-center mb-8"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <p className="text-xl max-w-2xl text-center text-gray-200">
-              Let's discuss your ideas and create something amazing together
-            </p>
-          </motion.div>
-          <div style={{ height: '1rem' }}></div>
-          <motion.div 
-            className="flex flex-col sm:flex-row gap-4 justify-center"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
-            <Link 
-              href="/contact"
-              className="get-free-quote-button group relative bg-gradient-to-r from-blue-400 to-purple-600 text-white rounded-2xl font-bold text-xl sm:text-2xl hover:from-purple-500 hover:to-blue-800 transition-all duration-500 inline-flex items-center justify-center shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform hover:-translate-y-2 border-2 border-white/20 hover:border-white/40"
-              style={{ padding: "0.5em 1.5em" }}
-            >
-              <span className="relative z-10 text-white">Get Free Quote</span>
-              <FaArrowRight className="ml-4 text-white group-hover:translate-x-1 transition-transform duration-300" />
-              <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-white/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            </Link>
-          </motion.div>
+      {/* Call to Action Section */}
+        <div className="cta-section">
+          <div className="container">
+            <div className="cta-content">
+              <h2>Let's discuss your ideas and create something amazing together</h2>
+              <div className="cta-buttons">
+                <Link href="/contact" className="primary-btn cta-button">Send us a message</Link>
+              </div>
+            </div>
+          </div>
         </div>
-      </section>
-      
+
       <Footer />
     </div>
   );
