@@ -17,7 +17,8 @@ import {
   FaShieldAlt,
   FaCog,
   FaCheckCircle,
-  FaArrowRight
+  FaArrowRight,
+  FaPlaneDeparture
 } from 'react-icons/fa';
 
 interface Service {
@@ -51,7 +52,7 @@ const ServicesPageClient = () => {
         "Performance optimization"
       ],
       technologies: ["React", "Next.js", "Laravel", "PHP", "JavaScript", "MySQL"],
-      pricing: "Starting from $500",
+      pricing: "$500",
       timeline: "1-8 weeks"
     },
     {
@@ -68,7 +69,7 @@ const ServicesPageClient = () => {
         "Multi-vendor marketplace"
       ],
       technologies: ["NextJS", "Shopify", "Laravel", "Stripe", "PayPal", "PostgreSQL"],
-      pricing: "Starting from $6,500",
+      pricing: "$6,500",
       timeline: "6-10 weeks"
     },
     {
@@ -85,7 +86,7 @@ const ServicesPageClient = () => {
         "Push notifications"
       ],
       technologies: ["React Native", "Flutter", "Swift", "Kotlin", "PWA"],
-      pricing: "Starting from $6,000",
+      pricing: "$6,000",
       timeline: "8-12 weeks"
     },
     {
@@ -102,7 +103,7 @@ const ServicesPageClient = () => {
         "Responsive design"
       ],
       technologies: ["Figma", "Adobe XD", "Sketch", "InVision", "Principle"],
-      pricing: "Starting from $1,000",
+      pricing: "$1,000",
       timeline: "3-6 weeks"
     },
     {
@@ -119,7 +120,7 @@ const ServicesPageClient = () => {
         "Conversion optimization"
       ],
       technologies: ["Google Analytics", "SEMrush", "Google Ads", "Facebook Ads"],
-      pricing: "Starting from $800/month",
+      pricing: "$800/month",
       timeline: "Ongoing service"
     },
     {
@@ -136,7 +137,7 @@ const ServicesPageClient = () => {
         "Monitoring & maintenance"
       ],
       technologies: ["AWS", "Google Cloud", "Docker", "Jenkins", "Git"],
-      pricing: "Starting from $1,200",
+      pricing: "$1,200",
       timeline: "2-4 weeks"
     },
     {
@@ -153,7 +154,7 @@ const ServicesPageClient = () => {
         "Business license guidance"
       ],
       technologies: ["Legal Documentation", "State Filing", "IRS Forms", "Compliance"],
-      pricing: "Starting from $124",
+      pricing: "$124",
       timeline: "1-2 weeks",
       isExternal: true,
       externalUrl: "https://llc.vebuild.com"
@@ -172,10 +173,29 @@ const ServicesPageClient = () => {
         "Step-by-step action plan"
       ],
       technologies: ["LinkedIn Strategy", "SEO Optimization", "Personal Branding", "Content Planning"],
-      pricing: "Starting from $29",
-      timeline: "15 minutes consultation",
+      pricing: "$29",
+      timeline: "1 day",
       isExternal: true,
       externalUrl: "/services/linkedin-optimization"
+    },
+    {
+      id: 9,
+      icon: <FaPlaneDeparture className="text-3xl text-indigo-500" />,
+      title: "Travel Planning",
+      description: "Comprehensive travel planning services to help you organize your perfect trip.",
+      features: [
+        "Destination research and selection",
+        "Itinerary planning and optimization",
+        "Accommodation booking assistance",
+        "Transportation arrangement",
+        "Activity and experience planning",
+        "Travel documentation assistance"
+      ],
+      technologies: ["Travel Planning", "Destination Management", "Itinerary Optimization", "Booking Systems"],
+      pricing: "Free",
+      timeline: "Instantly",
+      isExternal: true,
+      externalUrl: "https://jetsera.com"
     }
   ];
 
@@ -269,26 +289,30 @@ const ServicesPageClient = () => {
           </div>
           
           <motion.div 
-            className="flex flex-wrap justify-center gap-8 text-center"
+            className="services-stats-container"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            <div>
-              <div className="text-3xl font-bold">35+</div>
-              <div className="text-blue-200">Projects Completed</div>
+            <div className="services-stat-card">
+              <div className="stat-number">35+</div>
+              <div className="stat-label">services-stat-card</div>
+              <div className="stat-description">Successfully delivered</div>
             </div>
-            <div>
-              <div className="text-3xl font-bold">35+</div>
-              <div className="text-blue-200">Happy Clients</div>
+            <div className="services-stat-card">
+              <div className="stat-number">35+</div>
+              <div className="stat-label">Happy Clients</div>
+              <div className="stat-description">Satisfied worldwide</div>
             </div>
-            <div>
-              <div className="text-3xl font-bold">2+</div>
-              <div className="text-blue-200">Years Experience</div>
+            <div className="services-stat-card">
+              <div className="stat-number">2+</div>
+              <div className="stat-label">Years Experience</div>
+              <div className="stat-description">In the industry</div>
             </div>
-            <div>
-              <div className="text-3xl font-bold">24/7</div>
-              <div className="text-blue-200">Support Available</div>
+            <div className="services-stat-card">
+              <div className="stat-number">24/7</div>
+              <div className="stat-label">Support Available</div>
+              <div className="stat-description">Always here to help</div>
             </div>
           </motion.div>
         </div>
@@ -489,7 +513,7 @@ const ServicesPageClient = () => {
                 A proven methodology that ensures successful project delivery
               </p>
             </div>
-            <div className="h-10"></div>
+            <div className="h-5"></div>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -575,7 +599,7 @@ const ServicesPageClient = () => {
               Let's discuss your ideas and create something amazing together
             </p>
           </motion.div>
-          <div style={{ height: '5rem' }}></div>
+          <div style={{ height: '1rem' }}></div>
           <motion.div 
             className="flex flex-col sm:flex-row gap-4 justify-center"
             initial={{ opacity: 0, y: 30 }}
@@ -584,8 +608,8 @@ const ServicesPageClient = () => {
           >
             <Link 
               href="/contact"
-              className="group relative bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-2xl font-bold text-xl sm:text-2xl hover:from-purple-600 hover:to-blue-500 transition-all duration-500 inline-flex items-center justify-center shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform hover:-translate-y-2 border-2 border-white/20 hover:border-white/40"
-              style={{ padding: "0.75em 1.5em" }}
+              className="get-free-quote-button group relative bg-gradient-to-r from-blue-400 to-purple-600 text-white rounded-2xl font-bold text-xl sm:text-2xl hover:from-purple-500 hover:to-blue-800 transition-all duration-500 inline-flex items-center justify-center shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform hover:-translate-y-2 border-2 border-white/20 hover:border-white/40"
+              style={{ padding: "0.5em 1.5em" }}
             >
               <span className="relative z-10 text-white">Get Free Quote</span>
               <FaArrowRight className="ml-4 text-white group-hover:translate-x-1 transition-transform duration-300" />
