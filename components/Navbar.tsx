@@ -23,6 +23,7 @@ export default function Navbar() {
   const [showServicesDropdown, setShowServicesDropdown] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
   const servicesRef = useRef<HTMLLIElement>(null);
+  const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const router = useRouter();
 
   // All available services with search keywords
@@ -166,6 +167,32 @@ export default function Navbar() {
     }
   };
 
+  // Handle services dropdown with delay
+  const handleServicesMouseEnter = () => {
+    // Clear any existing timeout
+    if (dropdownTimeoutRef.current) {
+      clearTimeout(dropdownTimeoutRef.current);
+      dropdownTimeoutRef.current = null;
+    }
+    setShowServicesDropdown(true);
+  };
+
+  const handleServicesMouseLeave = () => {
+    // Set timeout for 0.5 seconds delay
+    dropdownTimeoutRef.current = setTimeout(() => {
+      setShowServicesDropdown(false);
+    }, 300);
+  };
+
+  // Cleanup timeout on component unmount
+  useEffect(() => {
+    return () => {
+      if (dropdownTimeoutRef.current) {
+        clearTimeout(dropdownTimeoutRef.current);
+      }
+    };
+  }, []);
+
   return (
     <nav className={`navbar ${isScrolled ? 'navbar-scrolled' : ''}`}>
       <div className="navbar-container">
@@ -236,8 +263,8 @@ export default function Navbar() {
             <li 
               ref={servicesRef}
               className="services-dropdown-container"
-              onMouseEnter={() => setShowServicesDropdown(true)}
-              onMouseLeave={() => setShowServicesDropdown(false)}
+              onMouseEnter={handleServicesMouseEnter}
+              onMouseLeave={handleServicesMouseLeave}
             >
               <Link href="/services" className="services-link">
                 Services
