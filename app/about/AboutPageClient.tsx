@@ -33,7 +33,7 @@ export default function AboutPageClient() {
     {
       name: "Thilini Galagamage",
       role: "UI/UX Design Director",
-      bio: "Creative visionary with expertise in user-centered design and modern web interfaces. Award-winning designer with 10+ years experience.",
+      bio: "Creative visionary with expertise in user-centered design and modern web interfaces. Award-winning designer with 4+ years experience.",
       image: "/team/thilini.webp",
       skills: ["Figma", "Sketch", "Prototyping", "User Research"]
     },
