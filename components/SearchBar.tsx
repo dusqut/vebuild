@@ -96,6 +96,22 @@ const SearchBar = ({ forceVisible = false, onClose }: SearchBarProps) => {
       keywords: ["llc", "business formation", "legal", "company", "registration", "ein", "business license"],
       url: "/llc",
       category: "Business"
+    },
+    {
+      id: 8,
+      title: "LinkedIn Profile Optimization",
+      description: "Transform your LinkedIn profile into a job magnet",
+      keywords: ["linkedin", "profile", "optimization", "job search", "career", "resume", "professional", "recruiting", "networking"],
+      url: "/services/linkedin-optimization",
+      category: "Career"
+    },
+    {
+      id: 9,
+      title: "Travel Itinerary Planning",
+      description: "Comprehensive travel planning services via Jetsera",
+      keywords: ["travel", "trip", "vacation", "itinerary", "planning", "destination", "holiday", "jetsera", "tourism"],
+      url: "https://jetsera.com",
+      category: "Travel"
     }
   ];
 
@@ -217,7 +233,7 @@ const SearchBar = ({ forceVisible = false, onClose }: SearchBarProps) => {
                 <div className="no-results">
                   <div className="no-results-message">No services found for "{searchQuery}"</div>
                   <div className="suggestions">
-                    Try searching for: web development, e-commerce, mobile app, UI/UX, SEO, cloud, or LLC
+                    Try searching for: web development, e-commerce, mobile app, UI/UX, SEO, cloud, LLC, LinkedIn, or travel
                   </div>
                 </div>
               )}

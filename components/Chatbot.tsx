@@ -129,6 +129,31 @@ const Chatbot: React.FC<ChatbotProps> = ({
           redirectPath = '/contact';
         }
       }
+      // Check for LinkedIn-related queries
+      else if (lowerCaseInput.includes('linkedin') || 
+               lowerCaseInput.includes('profile optimization') ||
+               lowerCaseInput.includes('job search') ||
+               lowerCaseInput.includes('resume') ||
+               lowerCaseInput.includes('career') ||
+               lowerCaseInput.includes('job hunting') ||
+               lowerCaseInput.includes('professional profile')) {
+        botResponse = 'I\'ll redirect you to our LinkedIn Profile Optimization service where we can help transform your profile into a job magnet. Starting at just $29! Redirecting in 3 seconds...';
+        shouldRedirect = true;
+        redirectPath = '/services/linkedin-optimization';
+      }
+      // Check for travel-related queries
+      else if (lowerCaseInput.includes('travel') || 
+               lowerCaseInput.includes('trip') ||
+               lowerCaseInput.includes('vacation') ||
+               lowerCaseInput.includes('itinerary') ||
+               lowerCaseInput.includes('planning') ||
+               lowerCaseInput.includes('destination') ||
+               lowerCaseInput.includes('holiday') ||
+               lowerCaseInput.includes('jetsera')) {
+        botResponse = 'I\'ll redirect you to Jetsera, our travel planning platform where you can plan your perfect trip for free! Redirecting in 3 seconds...';
+        shouldRedirect = true;
+        redirectPath = 'https://jetsera.com';
+      }
       // Check for services-related queries
       else if (lowerCaseInput.includes('services') || 
                lowerCaseInput.includes('offer') || 
@@ -137,7 +162,7 @@ const Chatbot: React.FC<ChatbotProps> = ({
                lowerCaseInput.includes('capabilities') ||
                lowerCaseInput.includes('projects') ||
                lowerCaseInput.includes('portfolio')) {
-        botResponse = 'I\'ll show you our services page where you can explore all our offerings in detail. Redirecting in 3 seconds...';
+        botResponse = 'I\'ll show you our services page where you can explore all our offerings including web development, LLC formation, LinkedIn optimization, travel planning, and more. Redirecting in 3 seconds...';
         shouldRedirect = true;
         redirectPath = '/services';
       }
