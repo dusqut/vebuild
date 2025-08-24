@@ -24,6 +24,13 @@ export default function AboutPageClient() {
       skills: ["Agile", "Project Management", "Strategy"]
     },
     {
+      name: "Waruna Priyadarshana",
+      role: "Business Development Manager",
+      bio: "Experienced in driving business growth and building strategic partnerships. Skilled in market analysis and Amazon E-commerce strategies.",
+      image: "/team/waruna.webp",
+      skills: ["Business Development", "Strategic Partnerships", "Market Analysis", "Amazon E-commerce"]
+    },
+    {
       name: "Thilini Galagamage",
       role: "UI/UX Design Director",
       bio: "Creative visionary with expertise in user-centered design and modern web interfaces. Award-winning designer with 10+ years experience.",
