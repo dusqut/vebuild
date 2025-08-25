@@ -4081,8 +4081,46 @@ body {
 
 .values-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
   gap: 2rem;
+}
+
+/* Mobile - Single column layout with optimized spacing */
+@media (max-width: 767px) {
+  .values-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 350px;
+    margin: 0 auto;
+  }
+  
+  .value-card {
+    padding: 1.5rem;
+    text-align: left;
+  }
+  
+  .value-icon {
+    font-size: 2.5rem !important;
+    margin-bottom: 0 !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    margin-right: 1rem !important;
+  }
+  
+  .value-title {
+    font-size: 1.3rem !important;
+    margin-bottom: 1rem !important;
+    font-weight: 700 !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+  }
+  
+  .value-description {
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    margin-top: 1rem !important;
+    clear: both !important;
+  }
 }
 
 /* Medium screens and up - 3 columns */
@@ -4120,6 +4158,14 @@ body {
   font-size: 3rem;
   margin-bottom: 1rem;
   display: block;
+  filter: grayscale(50%);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.value-card:hover .value-icon,
+.value-card:active .value-icon {
+  filter: grayscale(0%);
+  transform: scale(1.1);
 }
 
 .value-title {
@@ -4370,9 +4416,48 @@ body {
 
 .service-excellence-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
   gap: 2rem;
   margin-top: 4rem;
+}
+
+/* Mobile - Single column layout with optimized spacing */
+@media (max-width: 767px) {
+  .service-excellence-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 350px;
+    margin: 2rem auto 0;
+  }
+  
+  .service-card {
+    padding: 1.5rem !important;
+    text-align: left;
+  }
+  
+  .service-card-icon {
+    font-size: 2.5rem !important;
+    margin-bottom: 0 !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    margin-right: 1rem !important;
+  }
+  
+  .service-card-title {
+    font-size: 1.3rem !important;
+    margin-bottom: 1rem !important;
+    font-weight: 700 !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+  }
+  
+  .service-card-description {
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    margin-top: 1rem !important;
+    margin-bottom: 1.5rem !important;
+    clear: both !important;
+  }
 }
 
 /* Medium screens and up - 3 columns */
@@ -4421,6 +4506,14 @@ body {
   font-size: 2.2rem;
   margin-bottom: 1rem;
   display: block;
+  filter: grayscale(50%);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.service-card:hover .service-card-icon,
+.service-card:active .service-card-icon {
+  filter: grayscale(0%);
+  transform: scale(1.1);
 }
 
 .service-card-title {
@@ -6432,4 +6525,73 @@ body {
   text-rendering: optimizeLegibility !important;
   -webkit-font-smoothing: antialiased !important;
   -moz-osx-font-smoothing: grayscale !important;
+}
+
+/* Why Choose VeBuild Section - Mobile Layout */
+.why-choose-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+/* Mobile - Icon and title on same line */
+@media (max-width: 767px) {
+  .why-choose-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .why-choose-card {
+    text-align: left !important;
+    padding: 1.5rem !important;
+  }
+  
+  .why-choose-card .icon-wrapper {
+    display: inline-block !important;
+    vertical-align: middle !important;
+    margin-right: 1rem !important;
+    margin-bottom: 0 !important;
+  }
+  
+  .why-choose-card .icon-wrapper svg,
+  .why-choose-card .icon-wrapper .text-3xl {
+    font-size: 2.5rem !important;
+    filter: grayscale(70%);
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+  
+  .why-choose-card:hover .icon-wrapper svg,
+  .why-choose-card:hover .icon-wrapper .text-3xl,
+  .why-choose-card:active .icon-wrapper svg,
+  .why-choose-card:active .icon-wrapper .text-3xl {
+    filter: grayscale(0%);
+    transform: scale(1.1);
+  }
+  
+  .why-choose-card h3 {
+    display: inline-block !important;
+    vertical-align: middle !important;
+    font-size: 1.3rem !important;
+    margin-bottom: 0 !important;
+  }
+  
+  .why-choose-card p {
+    margin-top: 1rem !important;
+    clear: both !important;
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+  }
+}
+
+/* Medium screens and up - 2 columns */
+@media (min-width: 768px) {
+  .why-choose-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Large screens and up - 4 columns */
+@media (min-width: 1024px) {
+  .why-choose-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }

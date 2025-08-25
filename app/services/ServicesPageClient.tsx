@@ -233,7 +233,7 @@ const ServicesPageClient = () => {
       description: "Quick turnaround times without compromising quality"
     },
     {
-      icon: <FaChartLine className="text-3xl text-purple-500" />,
+      icon: <FaChartLine className="text-3xl text-blue-500" />,
       title: "Proven Results",
       description: "Track record of successful projects and satisfied clients"
     },
@@ -243,7 +243,7 @@ const ServicesPageClient = () => {
       description: "Enterprise-grade security in all our implementations"
     },
     {
-      icon: <FaCog className="text-3xl text-purple-500" />,
+      icon: <FaCog className="text-3xl text-blue-500" />,
       title: "Ongoing Support",
       description: "Comprehensive maintenance and support services"
     }
@@ -520,21 +520,24 @@ const ServicesPageClient = () => {
             {processSteps.map((step, index) => (
               <motion.div
                 key={index}
-                className="text-center"
+                className="text-left"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
               >
-                <div className="relative mb-3 flex justify-center">
-                  <div className="w-12 h-12 bg-gradient-to-r from-gray-900 to-gray-900 rounded-lg flex items-center justify-center text-lg font-bold border border-gray-500">
+                {/* Mobile: Number and title on same line */}
+                <div className="flex md:flex-col items-center justify-start md:justify-start gap-3 mb-3">
+                  <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg flex items-center justify-center text-lg font-bold border border-gray-500 flex-shrink-0 text-white relative">
                     {step.step}
+                    {/* Desktop connection line */}
+                    {index < processSteps.length - 1 && (
+                      <div className="hidden lg:block absolute top-6 left-full w-full h-0.5 bg-gray-600"></div>
+                    )}
                   </div>
-                  {index < processSteps.length - 1 && (
-                    <div className="hidden lg:block absolute top-6 left-full w-full h-0.5 bg-gray-600"></div>
-                  )}
+                  <h3 className="text-xl font-bold md:mt-3">{step.title}</h3>
                 </div>
-                <h3 className="text-xl font-bold mb-3">{step.title}</h3>
-                <p className="text-gray-300 mb-3">{step.description}</p>
+                
+                <p className="text-gray-300 mb-3 text-left">{step.description}</p>
                 <span className="text-blue-400 font-semibold">{step.duration}</span>
               </motion.div>
             ))}
@@ -555,17 +558,17 @@ const ServicesPageClient = () => {
             <div className="h-2"></div>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="why-choose-grid">
             {whyChooseUs.map((item, index) => (
               <motion.div
                 key={index}
-                className="text-center p-6 bg-gray-900/80 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+                className="why-choose-card text-center p-6 bg-gray-900/80 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 whileHover={{ y: -5 }}
               >
-                <div className="mb-4 flex justify-center">
+                <div className="icon-wrapper mb-4 flex justify-center">
                   {item.icon}
                 </div>
                 <h3 className="text-xl font-bold text-white mb-3">{item.title}</h3>
