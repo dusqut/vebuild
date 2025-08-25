@@ -83,7 +83,6 @@ export default function Footer() {
                 <span className="contact-label">WhatsApp:</span>
                 <a href="https://wa.me/94702047140">+94 (70) 20-47-140</a>
                 <a href="https://wa.me/31687269540">+31 (6) 872-69-540</a>
-                <a href="https://wa.me/14504239536">+1 (450) 423-95-36</a>
               </p>
               <p>
                 <span className="contact-label">Phone:</span>
@@ -127,22 +126,30 @@ export default function Footer() {
                     tracks={[
                       {
                         id: "1",
+                        title: "Despacito", 
+                        artist: "Luis Fonsi & Daddy Yankee (Universal Music Latin)",
+                        url: "https://www.dropbox.com/scl/fi/y8xd8dsfhbjk5i66jbjgb/Despacito.MP3?rlkey=p20wi1amy5ry86wn1c63ocwd7&st=hobhf6qm&dl=1"
+                      },
+
+                      {
+                        id: "2",
+                        title: "Bella Ciao",
+                        artist: "Hatsune Miku (Vocaloid)",
+                        url: "https://www.dropbox.com/scl/fi/76rbkug2j86vlhwnu4187/Bella-Ciao.MP3?rlkey=5h0i0cso7w0dahxgc01i3p0nh&st=ipr1cqdh&dl=1"
+                      },
+                      {
+                        id: "3",
                         title: "Vaseegara",
                         artist: "Bombay Jayashri / Harris Jayaraj / Thamarai (Sony Music India)",
                         url: "https://www.dropbox.com/scl/fi/kxflmhs7a37ajv8wbzpzc/Vaseegara.MP3?rlkey=y0aoyv3dya0acbr1f50z0kg48&st=q35dckpr&dl=1"
                       },
                       {
-                        id: "2", 
+                        id: "4", 
                         title: "Alizee",
                         artist: "Alizée / Farmer & Boutonnat (Universal Music France)",
                         url: "https://www.dropbox.com/scl/fi/acpb8e7k0ajsf9912og9l/Alizee.MP3?rlkey=39zwrf0ftsfbhysic5w9jojxl&st=xyznt9bb&dl=1"
-                      },
-                      {
-                        id: "3",
-                        title: "Despacito", 
-                        artist: "Luis Fonsi & Daddy Yankee (Universal Music Latin)",
-                        url: "https://www.dropbox.com/scl/fi/y8xd8dsfhbjk5i66jbjgb/Despacito.MP3?rlkey=p20wi1amy5ry86wn1c63ocwd7&st=hobhf6qm&dl=1"
                       }
+                      
                     ]}
                     autoPlay={false}
                     className="footer-music"

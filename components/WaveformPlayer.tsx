@@ -70,6 +70,11 @@ export default function WaveformPlayer({ tracks, autoPlay = false, className = "
     setIsLoading(true);
     setHasError(false);
     
+    // Pause current audio before switching
+    audio.pause();
+    audio.currentTime = 0;
+    setCurrentTime(0);
+    
     audio.src = currentTrack.url;
 
     const handleLoadedData = () => {
@@ -85,8 +90,22 @@ export default function WaveformPlayer({ tracks, autoPlay = false, className = "
     const handleEnded = () => {
       console.log('Track ended, moving to next track');
       if (currentTrackIndex < tracks.length - 1) {
-        setCurrentTrackIndex(prev => prev + 1);
-        setIsPlaying(true); // Continue playing the next track
+        const nextIndex = currentTrackIndex + 1;
+        setCurrentTrackIndex(nextIndex);
+        
+        // Ensure next track plays automatically
+        setTimeout(() => {
+          const audio = audioRef.current;
+          if (audio) {
+            audio.play().then(() => {
+              setIsPlaying(true);
+              console.log('Next track started playing automatically');
+            }).catch((error) => {
+              console.error('Failed to auto-play next track:', error);
+              setIsPlaying(false);
+            });
+          }
+        }, 100);
       } else {
         console.log('Reached end of playlist');
         setIsPlaying(false);
@@ -104,6 +123,17 @@ export default function WaveformPlayer({ tracks, autoPlay = false, className = "
     const handleCanPlay = () => {
       setIsLoading(false);
       console.log('Audio can play:', currentTrack.title);
+      
+      // Auto-play if this is initial autoPlay or if music was already playing
+      if (autoPlay || isPlaying) {
+        audio.play().then(() => {
+          setIsPlaying(true);
+          console.log('Track auto-played successfully');
+        }).catch((error) => {
+          console.log('Autoplay prevented by browser:', error);
+          setIsPlaying(false);
+        });
+      }
     };
 
     audio.addEventListener('loadeddata', handleLoadedData);
@@ -112,13 +142,6 @@ export default function WaveformPlayer({ tracks, autoPlay = false, className = "
     audio.addEventListener('error', handleError);
     audio.addEventListener('canplay', handleCanPlay);
 
-    if (autoPlay && !isPlaying) {
-      audio.play().catch((error) => {
-        console.log('Autoplay prevented by browser:', error);
-      });
-      setIsPlaying(true);
-    }
-
     return () => {
       audio.removeEventListener('loadeddata', handleLoadedData);
       audio.removeEventListener('timeupdate', handleTimeUpdate);
@@ -126,7 +149,24 @@ export default function WaveformPlayer({ tracks, autoPlay = false, className = "
       audio.removeEventListener('error', handleError);
       audio.removeEventListener('canplay', handleCanPlay);
     };
-  }, [currentTrackIndex, autoPlay]);
+  }, [currentTrackIndex, tracks.length]); // Removed isPlaying and autoPlay from dependencies
+
+  // Separate effect for initial autoplay
+  useEffect(() => {
+    if (autoPlay && currentTrackIndex === 0 && !isPlaying) {
+      const audio = audioRef.current;
+      if (audio) {
+        setTimeout(() => {
+          audio.play().then(() => {
+            setIsPlaying(true);
+            console.log('Initial autoplay started');
+          }).catch((error) => {
+            console.log('Initial autoplay prevented by browser:', error);
+          });
+        }, 500); // Wait for track to load
+      }
+    }
+  }, [autoPlay]);
 
   // Call onTrackChange when current track changes
   useEffect(() => {
@@ -156,18 +196,56 @@ export default function WaveformPlayer({ tracks, autoPlay = false, className = "
   };
 
   const nextTrack = () => {
+    const wasPlaying = isPlaying;
+    console.log('Next track clicked, wasPlaying:', wasPlaying);
+    
     if (currentTrackIndex < tracks.length - 1) {
       setCurrentTrackIndex(prev => prev + 1);
     } else {
       setCurrentTrackIndex(0); // Loop back to first track
     }
+    
+    // If music was playing, ensure the next track plays
+    if (wasPlaying) {
+      setIsPlaying(true);
+      setTimeout(() => {
+        const audio = audioRef.current;
+        if (audio) {
+          audio.play().then(() => {
+            console.log('Manual next track started playing');
+          }).catch((error) => {
+            console.error('Failed to play next track:', error);
+            setIsPlaying(false);
+          });
+        }
+      }, 200); // Slightly longer delay for manual track changes
+    }
   };
 
   const prevTrack = () => {
+    const wasPlaying = isPlaying;
+    console.log('Previous track clicked, wasPlaying:', wasPlaying);
+    
     if (currentTrackIndex > 0) {
       setCurrentTrackIndex(prev => prev - 1);
     } else {
       setCurrentTrackIndex(tracks.length - 1); // Loop to last track
+    }
+    
+    // If music was playing, ensure the previous track plays
+    if (wasPlaying) {
+      setIsPlaying(true);
+      setTimeout(() => {
+        const audio = audioRef.current;
+        if (audio) {
+          audio.play().then(() => {
+            console.log('Manual previous track started playing');
+          }).catch((error) => {
+            console.error('Failed to play previous track:', error);
+            setIsPlaying(false);
+          });
+        }
+      }, 200); // Slightly longer delay for manual track changes
     }
   };
 

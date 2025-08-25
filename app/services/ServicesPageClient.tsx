@@ -233,12 +233,12 @@ const ServicesPageClient = () => {
       description: "Quick turnaround times without compromising quality"
     },
     {
-      icon: <FaChartLine className="text-3xl text-green-500" />,
+      icon: <FaChartLine className="text-3xl text-purple-500" />,
       title: "Proven Results",
       description: "Track record of successful projects and satisfied clients"
     },
     {
-      icon: <FaShieldAlt className="text-3xl text-red-500" />,
+      icon: <FaShieldAlt className="text-3xl text-blue-500" />,
       title: "Secure Solutions",
       description: "Enterprise-grade security in all our implementations"
     },

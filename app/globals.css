@@ -4081,8 +4081,22 @@ body {
 
 .values-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 2rem;
+}
+
+/* Medium screens and up - 3 columns */
+@media (min-width: 768px) {
+  .values-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Large screens and up - 4 columns */
+@media (min-width: 1024px) {
+  .values-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .value-card {
@@ -4356,9 +4370,23 @@ body {
 
 .service-excellence-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 2rem;
   margin-top: 4rem;
+}
+
+/* Medium screens and up - 3 columns */
+@media (min-width: 768px) {
+  .service-excellence-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Large screens and up - 4 columns */
+@media (min-width: 1024px) {
+  .service-excellence-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .service-card {
@@ -5108,7 +5136,6 @@ body {
   }
 
   .service-excellence-grid {
-    grid-template-columns: 1fr;
     gap: 1.5rem;
     margin-top: 2rem;
   }
