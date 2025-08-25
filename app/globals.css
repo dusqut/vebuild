@@ -4214,6 +4214,13 @@ body {
   margin-bottom: 1.5rem;
 }
 
+/* Hide feature icons on mobile */
+@media (max-width: 768px) {
+  .feature-icon {
+    display: none;
+  }
+}
+
 .feature-title {
   font-size: 1.4rem;
   font-weight: 600;
@@ -4758,6 +4765,45 @@ body {
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.9);
   margin: 0;
+}
+
+/* Mobile responsive styles for process timeline */
+@media (max-width: 768px) {
+  .process-timeline {
+    max-width: 100%;
+    margin: 0;
+    padding: 0 1rem;
+  }
+  
+  .process-step {
+    margin-bottom: 2rem;
+  }
+  
+  .process-content {
+    margin-right: 0;
+    margin-left: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .process-step.reverse .process-content {
+    margin-left: 1rem;
+    margin-right: 0;
+  }
+  
+  .process-timeline::before {
+    left: 2.5rem;
+    transform: none;
+  }
+  
+  .process-number {
+    margin-right: 1rem;
+    margin-left: 0;
+  }
+  
+  .process-step.reverse .process-number {
+    margin-left: 1rem;
+    margin-right: 0;
+  }
 }
 
 /* WebGL Error Boundary Styles */

@@ -527,7 +527,7 @@ const ServicesPageClient = () => {
               >
                 {/* Mobile: Number and title on same line */}
                 <div className="flex md:flex-col items-center justify-start md:justify-start gap-3 mb-3">
-                  <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg flex items-center justify-center text-lg font-bold border border-gray-500 flex-shrink-0 text-white relative">
+                  <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center text-lg font-bold border border-gray-500 flex-shrink-0 text-white relative">
                     {step.step}
                     {/* Desktop connection line */}
                     {index < processSteps.length - 1 && (
