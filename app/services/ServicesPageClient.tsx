@@ -267,6 +267,22 @@ const ServicesPageClient = () => {
     }
   ];
 
+  // Map display titles to the form values used on the contact page select
+  const mapServiceTitleToValue = (title: string) => {
+    const t = title.toLowerCase();
+    if (t.includes('web')) return 'web-development';
+    if (t.includes('e-commerce') || t.includes('ecommerce')) return 'e-commerce';
+    if (t.includes('mobile')) return 'mobile-app';
+    if (t.includes('ui/ux') || t.includes('ui ux') || t.includes('design')) return 'ui-ux-design';
+    if (t.includes('seo')) return 'seo-optimization';
+    if (t.includes('llc')) return 'LLC';
+    if (t.includes('visit visa') || t.includes('visa')) return 'visit-visa';
+    if (t.includes('digital work') || t.includes('general digital')) return 'digital-work';
+    if (t.includes('consult')) return 'consulting';
+    if (t.includes('travel')) return 'other';
+    return 'other';
+  };
+
   const processSteps = [
     {
       step: "01",
@@ -341,8 +357,10 @@ const ServicesPageClient = () => {
           // Only redirect if modal still open and this timer wasn't cleared/replaced
           if (activeServiceRef.current !== null && redirectTimerRef.current === currentRedirectId) {
             // close modal (clears timers) then redirect
+            const svc = services[activeServiceRef.current!];
+            const svcParam = mapServiceTitleToValue(svc.title);
             closeModal();
-            window.location.href = '/contact';
+            window.location.href = `/contact?service=${encodeURIComponent(svcParam)}`;
           }
         }, 2000);
       }, 5000);
@@ -601,7 +619,7 @@ const ServicesPageClient = () => {
                   <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 hue-anim" style={{ opacity: 0.95 }} />
                   {/* dark inner button */}
                   <Link
-                    href="/contact"
+                    href={`/contact?service=${encodeURIComponent(mapServiceTitleToValue(services[activeService].title))}`}
                     className="relative z-10 block w-full bg-gray-800 text-white py-2 px-4 sm:px-5 rounded-lg text-center text-sm sm:text-base border border-gray-700 hover:opacity-95 transition-all duration-200"
                   >
                     {buttonText}

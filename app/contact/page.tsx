@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import emailjs from '@emailjs/browser';
 import ReCAPTCHA from 'react-google-recaptcha';
 import Navbar from '../../components/Navbar';
@@ -13,7 +13,7 @@ export default function ContactPage() {
     email: '',
     company: '',
     phone: '',
-    service: '',
+  service: '',
     message: '',
     budget: ''
   });
@@ -47,6 +47,19 @@ export default function ContactPage() {
   const handleRecaptchaChange = (token: string | null) => {
     setRecaptchaToken(token);
   };
+
+  // Prefill service from query param if present (use window search to avoid SSR hook issues)
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const svc = params.get('service');
+      if (svc) {
+        setFormData(prev => ({ ...prev, service: svc }));
+      }
+    } catch (e) {
+      // ignore when not available
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
