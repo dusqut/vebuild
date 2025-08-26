@@ -196,6 +196,41 @@ const ServicesPageClient = () => {
       timeline: "Instantly",
       isExternal: true,
       externalUrl: "https://jetsera.com"
+    },
+    {
+      id: 10,
+      icon: <FaPlaneDeparture className="text-3xl text-red-500" />,
+      title: "Visit Visa Processing",
+      description: "Streamlined visa processing services, currently available for India only.",
+      features: [
+        "Consultation on visa requirements",
+        "Application form assistance",
+        "Document verification and submission",
+        "Appointment scheduling",
+        "Status tracking and updates",
+        "Currently for India only"
+      ],
+      technologies: ["Visa Portals", "Government Regulations", "Document Management"],
+      pricing: "Starting at $40",
+      timeline: "2 weeks"
+    },
+    {
+      id: 11,
+      icon: <FaCog className="text-3xl text-gray-500" />,
+      title: "General Digital Work",
+      description: "Flexible digital services at a standard hourly rate for any custom tasks.",
+      features: [
+        "Custom scripting and automation",
+        "Data analysis and processing",
+        "Website maintenance and updates",
+        "Technical support",
+        "Content management",
+        "Consultation and troubleshooting",
+        "Or Anything Else"
+      ],
+      technologies: ["Various", "As per task requirements"],
+      pricing: "$15/hr",
+      timeline: "1 day"
     }
   ];
 
