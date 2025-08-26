@@ -463,8 +463,8 @@ const ServicesPageClient = () => {
             animate={{ scale: 1, opacity: 1 }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-4 sm:p-6 md:p-8">
-              <div className="flex justify-between items-start mb-6">
+            <div className="p-2 sm:p-3 md:p-4">
+              <div className="flex justify-between items-start mb-2 md:mb-4">
                 <div className="flex items-center gap-4">
                   <div className="flex-shrink-0">{services[activeService].icon}</div>
                   <h3 className="text-2xl sm:text-3xl font-bold text-white break-words">
@@ -479,12 +479,12 @@ const ServicesPageClient = () => {
                 </button>
               </div>
 
-              <p className="text-base sm:text-lg text-gray-300 mb-6 sm:mb-8 px-2 sm:px-0">{services[activeService].description}</p>
+              <p className="text-base sm:text-lg text-gray-300 mb-2 sm:mb-3 px-2 sm:px-0">{services[activeService].description}</p>
               
-              <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
+              <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
                 <div className="px-2 sm:px-0">
-                  <h4 className="text-lg sm:text-xl font-bold text-white mb-4">Features Included</h4>
-                  <div className="space-y-3">
+                  <h4 className="text-lg sm:text-xl font-bold text-white mb-2 md:mb-3">Features Included</h4>
+                  <div className="space-y-2 md:space-y-3">
                     {services[activeService].features.map((feature, idx) => (
                       <div key={idx} className="flex items-start gap-3">
                         <FaCheckCircle className="text-green-500 flex-shrink-0 mt-0.5" />
@@ -495,8 +495,8 @@ const ServicesPageClient = () => {
                 </div>
                 
                 <div className="px-2 sm:px-0">
-                  <h4 className="text-lg sm:text-xl font-bold text-white mb-4">Technologies Used</h4>
-                  <div className="flex flex-wrap gap-2 mb-4 sm:mb-6">
+                  <h4 className="text-lg sm:text-xl font-bold text-white mb-2 md:mb-3">Technologies Used</h4>
+                  <div className="flex flex-wrap gap-2 mb-2 md:mb-4">
                     {services[activeService].technologies.map((tech, idx) => (
                       <span 
                         key={idx}
@@ -508,9 +508,9 @@ const ServicesPageClient = () => {
                   </div>
 
                   <div className="bg-gray-800 p-3 sm:p-4 rounded-lg">
-                    <div className="flex justify-start items-center mb-2">
-                      <span className="font-semibold text-gray-300 mr-2 sm:mr-3 text-sm sm:text-base">Investment :</span>
-                      <span className="text-lg sm:text-xl font-bold text-blue-400">
+                    <div className="flex justify-start items-center mb-1 md:mb-2">
+                      <span className="font-semibold text-gray-300 mr-2 sm:mr-3 text-sm sm:text-base">Starting From :</span>
+                      <span className="text-base sm:text-xl font-semibold text-blue-400">
                         {services[activeService].pricing}
                       </span>
                     </div>
@@ -524,10 +524,10 @@ const ServicesPageClient = () => {
                 </div>
               </div>
               
-              <div style={{ marginTop: '3rem', paddingTop: '1.5rem', borderTop: '1px solid #374151' }} className="mx-2 sm:mx-0">
+              <div style={{ marginTop: '1rem', paddingTop: '0.5rem', borderTop: '1px solid #374151' }} className="mx-2 sm:mx-0">
                 <Link 
                   href="/contact"
-                  className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 px-4 sm:px-6 rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 text-center block text-sm sm:text-base"
+                  className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-2 px-4 sm:px-5 rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 text-center block text-sm sm:text-base"
                 >
                   Tell Us What You Need
                 </Link>
