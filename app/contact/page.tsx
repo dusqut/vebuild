@@ -237,15 +237,17 @@ export default function ContactPage() {
                         onChange={handleInputChange}
                         required
                       >
-                        <option value="">Select a service</option>
-                        <option value="web-development">Web Development</option>
-                        <option value="ui-ux-design">UI/UX Design</option>
-                        <option value="e-commerce">E-commerce Solutions</option>
-                        <option value="mobile-app">Mobile App Development</option>
-                        <option value="seo-optimization">SEO Optimization</option>
-                        <option value="consulting">Consulting</option>
-                        <option value="LLC">LLC Creation</option>
-                        <option value="other">Other</option>
+                          <option value="">Select a service</option>
+                          <option value="web-development">Web Development</option>
+                          <option value="ui-ux-design">UI/UX Design</option>
+                          <option value="e-commerce">E-commerce Solutions</option>
+                          <option value="mobile-app">Mobile App Development</option>
+                          <option value="seo-optimization">SEO Optimization</option>
+                          <option value="consulting">Consulting</option>
+                          <option value="LLC">LLC Creation</option>
+                          <option value="visit-visa">Visit Visa Processing (India only)</option>
+                          <option value="digital-work">Any Digital Work ($15/hr)</option>
+                          <option value="other">Other</option>
                       </select>
                     </div>
                     <div className="form-group">

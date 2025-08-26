@@ -107,15 +107,29 @@ const Chatbot: React.FC<ChatbotProps> = ({
           lowerCaseInput.includes('reach') ||
           lowerCaseInput.includes('get in touch')) {        // If already on contact page, show contact methods instead of redirecting
         if (isOnContactPage) {
-          botResponse = '<div style="display:flex;flex-direction:column;gap:10px;font-size:14px;">' +
-                        '<p style="margin:0 0 10px 0;font-weight:500;">How would you like to contact us? Please choose one of the following options:</p>' +
-                        '<div>1. Fill out our <a href="#contact-form" style="color:#0066cc;text-decoration:underline;font-weight:500;">Contact Form</a> on this page</div>' +
-                        '<div>2. Email: <a href="mailto:projects@vebuild.com" style="color:#0066cc;text-decoration:underline;">projects@vebuild.com</a></div>' +
-                        '<div>3. Phone: <a href="tel:+94702047140" style="color:#0066cc;text-decoration:underline;">+94 (70) 204-7140</a></div>' +
-                        '<div>4. WhatsApp: <a href="https://wa.me/94702047140" target="_blank" style="color:#0066cc;text-decoration:underline;">+94 (70) 204-7140</a></div>' +
-                        '<div>5. Viber: <a href="viber://chat?number=%2B94702047140" style="color:#0066cc;text-decoration:underline;">+94 (70) 204-7140</a></div>' +
-                        '<div>6. WeChat: <a href="weixin://dl/chat?wxid_3nnmr8evqfd822" style="color:#0066cc;text-decoration:underline;">wxid_3nnmr8evqfd822</a></div>' +
-                        '</div>';
+            botResponse = '<div style="display:flex;flex-direction:column;gap:10px;font-size:14px;">' +
+                          '<p style="margin:0 0 10px 0;font-weight:500;">How would you like to contact us? Please choose one of the following options:</p>' +
+                          '<div>1. Fill out our <a href="#contact-form" style="color:#0066cc;text-decoration:underline;font-weight:500;">Contact Form</a> on this page</div>' +
+                          '<div style="margin-top:10px;font-weight:500;">Service Interest *</div>' +
+                          '<select style="margin-bottom:10px;padding:5px;max-width:300px;">' +
+                          '<option value="">Select a service</option>' +
+                          '<option value="web-development">Web Development</option>' +
+                          '<option value="ui-ux-design">UI/UX Design</option>' +
+                          '<option value="e-commerce">E-commerce Solutions</option>' +
+                          '<option value="mobile-app">Mobile App Development</option>' +
+                          '<option value="seo-optimization">SEO Optimization</option>' +
+                          '<option value="consulting">Consulting</option>' +
+                          '<option value="LLC">LLC Creation</option>' +
+                          '<option value="visit-visa">Visit Visa Processing (India only)</option>' +
+                          '<option value="digital-work">Any Digital Work ($15/hr)</option>' +
+                          '<option value="other">Other</option>' +
+                          '</select>' +
+                          '<div>2. Email: <a href="mailto:projects@vebuild.com" style="color:#0066cc;text-decoration:underline;">projects@vebuild.com</a></div>' +
+                          '<div>3. Phone: <a href="tel:+94702047140" style="color:#0066cc;text-decoration:underline;">+94 (70) 204-7140</a></div>' +
+                          '<div>4. WhatsApp: <a href="https://wa.me/94702047140" target="_blank" style="color:#0066cc;text-decoration:underline;">+94 (70) 204-7140</a></div>' +
+                          '<div>5. Viber: <a href="viber://chat?number=%2B94702047140" style="color:#0066cc;text-decoration:underline;">+94 (70) 204-7140</a></div>' +
+                          '<div>6. WeChat: <a href="weixin://dl/chat?wxid_3nnmr8evqfd822" style="color:#0066cc;text-decoration:underline;">wxid_3nnmr8evqfd822</a></div>' +
+                          '</div>';
           shouldRedirect = false;
           // Set isHTML flag to true for this response
           setMessages(prev => [...prev, { text: botResponse, sender: 'bot', isHTML: true, timestamp: new Date() }]);

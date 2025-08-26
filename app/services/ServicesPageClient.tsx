@@ -211,7 +211,7 @@ const ServicesPageClient = () => {
         "Currently for India only"
       ],
       technologies: ["Visa Portals", "Government Regulations", "Document Management"],
-      pricing: "Starting at $40",
+      pricing: "From $40",
       timeline: "2 weeks"
     },
     {
@@ -229,7 +229,7 @@ const ServicesPageClient = () => {
         "Or Anything Else"
       ],
       technologies: ["Various", "As per task requirements"],
-      pricing: "$15/hr",
+      pricing: "From $15/hr",
       timeline: "1 day"
     }
   ];
