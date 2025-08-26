@@ -62,6 +62,14 @@ const ServicesPageClient = () => {
   setActiveService(null);
   };
 
+  // Cancel any pending transfer and reset button text (keeps modal open)
+  const cancelTransfer = () => {
+    clearTimers();
+    setButtonText('Tell Us What You Need');
+    // ensure activeServiceRef remains the same (modal still open)
+    activeServiceRef.current = activeService;
+  };
+
   const services: Service[] = [
     {
       id: 1,
@@ -599,6 +607,18 @@ const ServicesPageClient = () => {
                     {buttonText}
                   </Link>
                 </div>
+                {/* show a secondary 'No, Wait' button when transfer is pending */}
+                {buttonText.toLowerCase().includes('transferring') && (
+                  <div className="mt-2 text-center">
+                    <button
+                      type="button"
+                      onClick={cancelTransfer}
+                      className="text-sm bg-transparent border border-gray-600 text-gray-300 px-3 py-1 rounded-md hover:bg-gray-800 transition-colors"
+                    >
+                      No, Wait
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
           </motion.div>
