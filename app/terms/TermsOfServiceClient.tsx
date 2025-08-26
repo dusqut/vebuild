@@ -563,7 +563,7 @@ const TermsOfServiceClient = () => {
           transition={{ duration: 0.1 }}
         />
       </div>      {/* Hero Section */}
-      <section className="relative pt-96 pb-48 bg-black text-white overflow-hidden">
+      <section className="relative pt-32 pb-24 bg-black text-white overflow-hidden">
         <div className="absolute inset-0 bg-black"></div>
         <div className="relative container mx-auto px-6">
           <motion.div 
@@ -575,7 +575,7 @@ const TermsOfServiceClient = () => {
               initial={{ scale: 0, rotate: -180 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ duration: 1, delay: 0.3, type: "spring", stiffness: 260, damping: 20 }}
-              className="mb-20"
+              className="mb-12"
             >
               <div className="relative inline-block">
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full blur-xl opacity-30 animate-pulse"></div>
@@ -585,7 +585,7 @@ const TermsOfServiceClient = () => {
             </motion.div>
             
             <motion.h1 
-              className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-16 bg-gradient-to-r from-white via-blue-200 to-purple-200 bg-clip-text text-transparent leading-tight"
+              className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-8 bg-gradient-to-r from-white via-blue-200 to-purple-200 bg-clip-text text-transparent leading-tight"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.5 }}
@@ -595,11 +595,11 @@ const TermsOfServiceClient = () => {
               initial={{ width: 0 }}
               animate={{ width: "100%" }}
               transition={{ duration: 1, delay: 0.7 }}
-              className="h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent mx-auto mb-12 max-w-md"
+              className="h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent mx-auto mb-8 max-w-md"
             />
             
             <motion.p 
-              className="text-lg md:text-xl lg:text-2xl mb-16 text-gray-300 leading-relaxed max-w-5xl mx-auto"
+              className="text-lg md:text-xl lg:text-2xl mb-8 text-gray-300 leading-relaxed max-w-5xl mx-auto"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.7 }}
@@ -629,7 +629,7 @@ const TermsOfServiceClient = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1.2 }}
-              className="mt-24"
+              className="mt-12"
             >
               <motion.div
                 animate={{ y: [0, 10, 0] }}
