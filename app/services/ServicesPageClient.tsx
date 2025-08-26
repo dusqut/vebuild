@@ -326,7 +326,7 @@ const ServicesPageClient = () => {
       clearTimers();
 
       inactivityTimerRef.current = window.setTimeout(() => {
-        setButtonText('Transferring you to contact page in 2s');
+        setButtonText('Transferring to Contact page in 2s');
 
         redirectTimerRef.current = window.setTimeout(() => {
           const currentRedirectId = redirectTimerRef.current;
@@ -586,12 +586,19 @@ const ServicesPageClient = () => {
               </div>
               
               <div style={{ marginTop: '1rem', paddingTop: '0.5rem', borderTop: '1px solid #374151' }} className="mx-2 sm:mx-0">
-                <Link 
-                  href="/contact"
-                  className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-2 px-4 sm:px-5 rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 text-center block text-sm sm:text-base"
-                >
-                  {buttonText}
-                </Link>
+                {/* keyframes for hue rotation - only affects the gradient colors */}
+                <style>{`@keyframes hueRotate { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } } .hue-anim { animation: hueRotate 4s linear infinite; }`}</style>
+                <div className="relative w-full rounded-lg p-[2px] overflow-hidden">
+                  {/* gradient outline where only colors rotate (hue), not the shape */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 hue-anim" style={{ opacity: 0.95 }} />
+                  {/* dark inner button */}
+                  <Link
+                    href="/contact"
+                    className="relative z-10 block w-full bg-gray-800 text-white py-2 px-4 sm:px-5 rounded-lg text-center text-sm sm:text-base border border-gray-700 hover:opacity-95 transition-all duration-200"
+                  >
+                    {buttonText}
+                  </Link>
+                </div>
               </div>
             </div>
           </motion.div>
