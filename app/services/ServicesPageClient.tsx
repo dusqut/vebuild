@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Navbar from '../../components/Navbar';
@@ -36,6 +36,31 @@ interface Service {
 
 const ServicesPageClient = () => {
   const [activeService, setActiveService] = useState<number | null>(null);
+  const [buttonText, setButtonText] = useState('Tell Us What You Need');
+  // Refs to track timers and current activeService to avoid stale closures
+  const inactivityTimerRef = useRef<number | null>(null);
+  const redirectTimerRef = useRef<number | null>(null);
+  const activeServiceRef = useRef<number | null>(null);
+
+  // Helper to clear both timers
+  const clearTimers = () => {
+    if (inactivityTimerRef.current != null) {
+      window.clearTimeout(inactivityTimerRef.current);
+      inactivityTimerRef.current = null;
+    }
+    if (redirectTimerRef.current != null) {
+      window.clearTimeout(redirectTimerRef.current);
+      redirectTimerRef.current = null;
+    }
+  };
+
+  // Centralized close handler for the modal that also clears timers
+  const closeModal = () => {
+  // mark modal closed immediately (synchronous) so any running timers see latest state
+  activeServiceRef.current = null;
+  clearTimers();
+  setActiveService(null);
+  };
 
   const services: Service[] = [
     {
@@ -284,6 +309,42 @@ const ServicesPageClient = () => {
     }
   ];
 
+  // Keep a ref of the current active service so timeouts can check latest value
+  useEffect(() => {
+    activeServiceRef.current = activeService;
+    // If modal was closed, reset button text and clear timers
+    if (activeService === null) {
+      setButtonText('Tell Us What You Need');
+      clearTimers();
+    }
+  }, [activeService]);
+
+  // Start inactivity -> transfer timers when modal opens
+  useEffect(() => {
+    if (activeService !== null) {
+      // Ensure any previous timers are cleared first
+      clearTimers();
+
+      inactivityTimerRef.current = window.setTimeout(() => {
+        setButtonText('Transferring you to contact page in 2s');
+
+        redirectTimerRef.current = window.setTimeout(() => {
+          const currentRedirectId = redirectTimerRef.current;
+          // Only redirect if modal still open and this timer wasn't cleared/replaced
+          if (activeServiceRef.current !== null && redirectTimerRef.current === currentRedirectId) {
+            // close modal (clears timers) then redirect
+            closeModal();
+            window.location.href = '/contact';
+          }
+        }, 2000);
+      }, 5000);
+
+      return () => {
+        clearTimers();
+      };
+    }
+  }, [activeService]);
+
   return (
     <div className="services-page">
       <Navbar />
@@ -455,7 +516,7 @@ const ServicesPageClient = () => {
           className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          onClick={() => setActiveService(null)}
+          onClick={closeModal}
         >
           <motion.div 
             className="bg-gray-900 rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
@@ -472,7 +533,7 @@ const ServicesPageClient = () => {
                   </h3>
                 </div>
                 <button 
-                  onClick={() => setActiveService(null)}
+                  onClick={closeModal}
                   className="text-gray-400 hover:text-white text-2xl"
                 >
                   ×
@@ -529,7 +590,7 @@ const ServicesPageClient = () => {
                   href="/contact"
                   className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-2 px-4 sm:px-5 rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 text-center block text-sm sm:text-base"
                 >
-                  Tell Us What You Need
+                  {buttonText}
                 </Link>
               </div>
             </div>
