@@ -1432,6 +1432,11 @@ header.show {
   transform: rotate(180deg);
 }
 
+.language-switcher-container {
+  position: relative;
+  display: inline-block;
+}
+
 .language-dropdown {
   position: absolute;
   top: 100%;
