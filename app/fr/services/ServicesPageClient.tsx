@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import Navbar from '../../../components/Navbar';
+import Navbar from '../../../components/NavbarFR';
 import Footer from '../../../components/Footer';
 import {
   FaCode,

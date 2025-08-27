@@ -1,6 +1,6 @@
 import dynamicImport from 'next/dynamic';
 import ErrorBoundary from '@/components/ErrorBoundary';
-import Navbar from '@/components/Navbar';
+import Navbar from '@/components/NavbarFR';
 import Footer from '@/components/Footer';
 import ProjectsSection from '@/components/ProjectsSection';
 import Image from 'next/image';

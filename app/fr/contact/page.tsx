@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import emailjs from '@emailjs/browser';
 import ReCAPTCHA from 'react-google-recaptcha';
-import Navbar from '../../../components/Navbar';
+import Navbar from '../../../components/NavbarFR';
 import Footer from '../../../components/Footer';
 import { trackContactForm, trackEvent, META_EVENTS } from '../../../utils/metaPixel';
 

@@ -502,66 +502,107 @@ export default function ThreeJSClient() {
     };
   }, [cleanup]);
 
-  // If WebGL error occurred, show fallback
+  // If WebGL error occurred, show fallback image
   if (webglError) {
     return (
-      <div className="webgl-fallback" style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: 'linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%)',
-        color: 'white',
-        zIndex: 5,
-        flexDirection: 'column'
-      }}>
-        <div style={{ textAlign: 'center', maxWidth: '400px', padding: '20px' }}>
-          <h2 style={{ marginBottom: '16px', fontSize: '24px' }}>VeBuild</h2>
-          <p style={{ marginBottom: '16px', opacity: 0.8 }}>
-            Attempting to recover WebGL context...
-          </p>
-          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
-            <button 
-              onClick={() => {
-                setWebglError(false);
-                setRetryCount(0);
-                setLoading(true);
-                setTimeout(() => setLoading(false), 1000);
-              }}
-              style={{
-                padding: '12px 24px',
-                background: '#4F46E5',
-                color: 'white',
-                border: 'none',
-                borderRadius: '6px',
-                cursor: 'pointer',
-                fontSize: '16px'
-              }}
-            >
-              Try Again
-            </button>
-            <button 
-              onClick={() => {
-                setShowFallbackImage(true);
-                setWebglError(false);
-              }}
-              style={{
-                padding: '12px 24px',
-                background: 'transparent',
-                color: 'white',
-                border: '1px solid #666',
-                borderRadius: '6px',
-                cursor: 'pointer',
-                fontSize: '16px'
-              }}
-            >
-              Show Alternative
-            </button>
+      <div 
+        className="webgl-image-fallback" 
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundImage: 'url(/regl_particles.webp)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          zIndex: isVisible ? 5 : -1,
+          opacity: isVisible ? 1 : 0,
+          transition: 'opacity 0.5s ease',
+          display: isMobile ? 'none' : 'block' // Hide on mobile to preserve mobile functionality
+        }}
+      >
+        {/* Overlay for better text readability */}
+        <div style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: 'linear-gradient(0deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0) 100%)',
+        }} />
+        
+        {/* Header - same as WebGL version */}
+        <header className={introComplete ? 'show' : ''} style={{ position: 'relative', zIndex: 10 }}>
+          <div className="subtitle">In Code, We Trust</div>
+        </header>
+        
+        {/* Navigation - same as WebGL version */}
+        <div className={`nav-container ${introComplete ? 'show' : ''}`} style={{ position: 'relative', zIndex: 10 }}>
+          <div className="grace-nav">
+            {services.map((service) => (
+              <button
+                key={service.name}
+                onClick={() => setSelectedService(selectedService === service.name ? null : service.name)}
+                className={`grace-btn magnetic ${
+                  selectedService === service.name ? 'active' : ''
+                }`}
+              >
+                <div className="title">{service.title}</div>
+                <div className="subtitle">{service.subtitle}</div>
+              </button>
+            ))}
           </div>
+        </div>
+
+        {/* Info Panel - same as WebGL version */}
+        <div className={`info-panel ${selectedService ? 'show' : ''}`} style={{ position: 'relative', zIndex: 10 }}>
+          <button
+            className="close-btn"
+            onClick={() => setSelectedService(null)}
+          >
+            ×
+          </button>
+          {services.map((service) => 
+            selectedService === service.name && (
+              <div key={service.name}>
+                <h3>{service.title}</h3>
+                <div className="grace-subtitle">{service.subtitle}</div>
+                <p>{service.description}</p>
+              </div>
+            )
+          )}
+        </div>
+
+        {/* Recovery button */}
+        <div style={{
+          position: 'absolute',
+          bottom: '30px',
+          right: '30px',
+          zIndex: 10
+        }}>
+          <button 
+            onClick={() => {
+              setWebglError(false);
+              setRetryCount(0);
+              setLoading(true);
+              setTimeout(() => setLoading(false), 1000);
+            }}
+            style={{
+              padding: '10px 20px',
+              background: 'rgba(79, 70, 229, 0.9)',
+              color: 'white',
+              border: 'none',
+              borderRadius: '6px',
+              cursor: 'pointer',
+              fontSize: '14px',
+              backdropFilter: 'blur(10px)'
+            }}
+            title="Try to restore 3D experience"
+          >
+            🔄 Restore 3D
+          </button>
         </div>
       </div>
     );
