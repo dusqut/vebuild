@@ -204,7 +204,7 @@ function HomePageContent() {
             </div>
             
             <div className="service-cta">
-              <Link href="/services" className="services-btn">Explorer Tous les Services</Link>
+              <Link href="/fr/services" className="services-btn">Explorer Tous les Services</Link>
             </div>
           </div>
         </div>
@@ -221,7 +221,7 @@ function HomePageContent() {
                 <p>
                   Nous combinons créativité, expertise technique et approche centrée sur le client pour livrer des solutions qui non seulement répondent à vos besoins actuels, mais anticipent également votre croissance future.
                 </p>
-                <Link href="/about" className="learn-more-btn">En Savoir Plus</Link>
+                <Link href="/fr/about" className="learn-more-btn">En Savoir Plus</Link>
               </div>
               <div className="about-stats">
                 <div className="stat-item">
@@ -305,8 +305,8 @@ function HomePageContent() {
               <h2>Prêt à Commencer Votre Projet ?</h2>
               <p>Contactez-nous aujourd'hui pour discuter de vos besoins et découvrir comment nous pouvons vous aider à atteindre vos objectifs digitaux.</p>
               <div className="cta-buttons">
-                <Link href="/contact" className="primary-btn cta-button">Nous Contacter</Link>
-                <Link href="/services" className="secondary-btn cta-button" style={{background: 'transparent', border: '2px solid #fff', color: '#fff'}}>Voir les Services</Link>
+                <Link href="/fr/contact" className="primary-btn cta-button">Nous Contacter</Link>
+                <Link href="/fr/services" className="secondary-btn cta-button" style={{background: 'transparent', border: '2px solid #fff', color: '#fff'}}>Voir les Services</Link>
               </div>
             </div>
           </div>
