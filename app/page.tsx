@@ -304,7 +304,7 @@ export default function Home() {
         </div>
 
         {/* Services Section */}
-        <ClientInteractions />
+        <ClientInteractions serviceData={serviceData} />
         
         {/* Expanded Services Section */}
         <div className="services-overview homepage-section">

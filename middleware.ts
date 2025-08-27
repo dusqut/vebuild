@@ -4,6 +4,17 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const hostname = request.headers.get('host') || '';
 
+  // Language detection and redirection
+  if (pathname === '/' && !hostname.startsWith('qr.') && !hostname.startsWith('speed.') && !hostname.startsWith('llc.')) {
+    const acceptLanguage = request.headers.get('accept-language') || '';
+    const preferredLanguage = acceptLanguage.split(',')[0]?.split('-')[0]?.toLowerCase();
+
+    // If French is the preferred language, redirect to /fr
+    if (preferredLanguage === 'fr') {
+      return NextResponse.redirect(new URL('/fr', request.url));
+    }
+  }
+
   // QR subdomain routing - ONLY rewrites, absolutely NO redirects
   if (hostname.startsWith('qr.')) {
     // If already accessing qr-generator paths, just continue
