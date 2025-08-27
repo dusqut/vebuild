@@ -374,58 +374,100 @@ const ServicesPageClient = () => {
     <div className="services-page">
       <NavbarFR />
 
-      {/* Hero Section */}
-      <section className="services-hero">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="hero-content"
-          >
-            <h1>Nos Services</h1>
-            <p>Découvrez notre gamme complète de solutions digitales conçues pour propulser votre entreprise vers l'avenir.</p>
-          </motion.div>
-        </div>
-      </section>
-
+      
       {/* Services Grid */}
-      <section className="services-grid-section">
-        <div className="container">
+      <section className="what-we-offer-section">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-20">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <h2 className="what-we-offer-title">Ce Que Nous Offrons</h2>
+              <div className="what-we-offer-subtitle-wrapper">
+                <p className="what-we-offer-subtitle">
+                  Du concept au déploiement, nous fournissons des solutions digitales complètes
+                  qui transforment votre entreprise et élèvent votre présence en ligne
+                </p>
+              </div>
+            </motion.div>
+          </div>
+
           <div className="services-grid">
-            {services.map((service, index) => (
-              <motion.div
-                key={service.id}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="service-card"
-                onClick={() => handleServiceClick(service.id)}
-              >
-                <div className="service-icon">
-                  {service.icon}
-                </div>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <div className="service-details">
-                  <div className="pricing-info">À partir de {service.pricing}</div>
-                  <div className="timeline-info">{service.timeline}</div>
-                </div>
-                <button 
-                  className="learn-more-btn"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (service.isExternal && service.externalUrl) {
-                      window.open(service.externalUrl, '_blank');
-                    } else {
-                      setActiveService(index);
-                    }
+            {services.map((service, index) => {
+              // Create anchor ID based on service title
+              const anchorId = service.title.toLowerCase()
+                .replace(/&/g, '')
+                .replace(/\s+/g, '-')
+                .replace(/[^\w-]/g, '');
+
+              return (
+                <motion.div
+                  id={anchorId}
+                  key={service.id}
+                  className="service-card"
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: index * 0.15 }}
+                  whileHover={{
+                    y: -8,
+                    transition: { duration: 0.3 }
                   }}
+                  onClick={() => setActiveService(index)}
                 >
-                  En savoir plus <FaArrowRight />
-                </button>
+                <div className="service-card-inner">
+                  <div className="service-icon-wrapper">
+                    <div className="service-icon-bg-small">
+                      {service.icon}
+                    </div>
+                    <h3 className="service-title">{service.title}</h3>
+                  </div>
+
+                  <div className="service-content">
+                    <p className="service-description">{service.description}</p>
+
+                    <div className="service-features">
+                      {service.features.slice(0, 3).map((feature, idx) => (
+                        <div key={idx} className="service-feature-item">
+                          <FaCheckCircle className="feature-check-icon" />
+                          <span className="feature-text">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="service-card-footer">
+                    <div className="service-pricing-info">
+                      <div className="pricing-row">
+                        <span className="pricing-label">À partir de</span>
+                        <span className="pricing-value">{service.pricing}</span>
+                      </div>
+                      <div className="pricing-row">
+                        <span className="pricing-label">Délai</span>
+                        <span className="timeline-value">{service.timeline}</span>
+                      </div>
+                    </div>
+
+                    <button
+                      className="service-cta-button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (service.isExternal && service.externalUrl) {
+                          window.open(service.externalUrl, '_blank');
+                        } else {
+                          setActiveService(index);
+                        }
+                      }}
+                    >
+                      <span>En savoir plus</span>
+                      <FaArrowRight className="cta-arrow" />
+                    </button>
+                  </div>
+                </div>
               </motion.div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -538,31 +580,42 @@ const ServicesPageClient = () => {
       )}
 
       {/* Process Section */}
-      <section className="process-section">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="process-header"
-          >
-            <h2>Notre Processus de Travail</h2>
-            <p>Nous suivons une approche méthodique pour garantir des résultats exceptionnels.</p>
-          </motion.div>
+      <section className="py-10 text-white">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-black/30 pointer-events-none"></div>
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl font-bold mb-4">Notre Processus</h2>
+            <div className="flex justify-center">
+              <p className="text-xl text-gray-300 text-center max-w-2xl">
+                Une méthodologie éprouvée qui garantit la livraison réussie des projets
+              </p>
+            </div>
+            <div className="h-3"></div>
+          </div>
 
-          <div className="process-steps">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {processSteps.map((step, index) => (
               <motion.div
-                key={step.step}
+                key={index}
+                className="text-left"
                 initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="process-step"
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.2 }}
               >
-                <div className="step-number">{step.step}</div>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-                <div className="step-duration">{step.duration}</div>
+                {/* Mobile: Number and title on same line */}
+                <div className="flex md:flex-col items-center justify-start md:justify-start gap-3 mb-3">
+                  <div className="w-12 h-12 bg-gray-700 rounded-lg flex items-center justify-center text-lg font-bold border border-gray-500 flex-shrink-0 text-white relative">
+                    {step.step}
+                    {/* Desktop connection line */}
+                    {index < processSteps.length - 1 && (
+                      <div className="hidden lg:block absolute top-6 left-full w-full h-0.5 bg-gray-600"></div>
+                    )}
+                  </div>
+                  <h3 className="text-xl font-bold md:mt-3">{step.title}</h3>
+                </div>
+                
+                <p className="text-gray-300 mb-3 text-left">{step.description}</p>
+                <span className="text-blue-400 font-semibold">{step.duration}</span>
               </motion.div>
             ))}
           </div>
@@ -650,48 +703,6 @@ const ServicesPageClient = () => {
         </div>
       )}
 
-      {/* Process Section */}
-      <section className="py-10 text-white">
-        <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-black/30 pointer-events-none"></div>
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-20">
-            <h2 className="text-4xl font-bold mb-4">Notre Processus</h2>
-            <div className="flex justify-center">
-              <p className="text-xl text-gray-300 text-center max-w-2xl">
-                Une méthodologie éprouvée qui garantit la livraison réussie des projets
-              </p>
-            </div>
-            <div className="h-3"></div>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {processSteps.map((step, index) => (
-              <motion.div
-                key={index}
-                className="text-left"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-              >
-                {/* Mobile: Number and title on same line */}
-                <div className="flex md:flex-col items-center justify-start md:justify-start gap-3 mb-3">
-                  <div className="w-12 h-12 bg-gray-700 rounded-lg flex items-center justify-center text-lg font-bold border border-gray-500 flex-shrink-0 text-white relative">
-                    {step.step}
-                    {/* Desktop connection line */}
-                    {index < processSteps.length - 1 && (
-                      <div className="hidden lg:block absolute top-6 left-full w-full h-0.5 bg-gray-600"></div>
-                    )}
-                  </div>
-                  <h3 className="text-xl font-bold md:mt-3">{step.title}</h3>
-                </div>
-                
-                <p className="text-gray-300 mb-3 text-left">{step.description}</p>
-                <span className="text-blue-400 font-semibold">{step.duration}</span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Why Choose Us */}
       <section className="py-10">
@@ -728,23 +739,17 @@ const ServicesPageClient = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="services-cta">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="cta-content"
-          >
-            <h2>Prêt à Commencer Votre Projet ?</h2>
-            <p>Contactez-nous aujourd'hui pour discuter de vos besoins spécifiques et obtenir un devis personnalisé.</p>
-            <div className="cta-buttons">
-              <Link href="/fr/contact" className="primary-btn">Nous Contacter</Link>
-              <Link href="/fr" className="secondary-btn">Retour à l'accueil</Link>
+      {/* Call to Action Section */}
+        <div className="cta-section">
+          <div className="container">
+            <div className="cta-content">
+              <h2>Discutons de vos idées et créons quelque chose d'amazing ensemble</h2>
+              <div className="cta-buttons">
+                <Link href="/fr/contact" className="primary-btn cta-button">Envoyez-nous un message</Link>
+              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
-      </section>
 
       <Footer />
     </div>
