@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import Navbar from '../../../components/NavbarFR';
+import NavbarFR from '../../../components/NavbarFR';
 import Footer from '../../../components/Footer';
 import {
   FaCode,
@@ -56,10 +56,10 @@ const ServicesPageClient = () => {
 
   // Centralized close handler for the modal that also clears timers
   const closeModal = () => {
-  // mark modal closed immediately (synchronous) so any running timers see latest state
-  activeServiceRef.current = null;
-  clearTimers();
-  setActiveService(null);
+    // mark modal closed immediately (synchronous) so any running timers see latest state
+    activeServiceRef.current = null;
+    clearTimers();
+    setActiveService(null);
   };
 
   // Cancel any pending transfer and reset button text (keeps modal open)
@@ -85,7 +85,7 @@ const ServicesPageClient = () => {
         "Optimisation des performances"
       ],
       technologies: ["React", "Next.js", "Laravel", "PHP", "JavaScript", "MySQL"],
-      pricing: "500€",
+      pricing: "$500",
       timeline: "1-8 semaines"
     },
     {
@@ -102,7 +102,7 @@ const ServicesPageClient = () => {
         "Place de marché multi-vendeurs"
       ],
       technologies: ["NextJS", "Shopify", "Laravel", "Stripe", "PayPal", "PostgreSQL"],
-      pricing: "6 500€",
+      pricing: "$6,500",
       timeline: "6-10 semaines"
     },
     {
@@ -119,7 +119,7 @@ const ServicesPageClient = () => {
         "Notifications push"
       ],
       technologies: ["React Native", "Flutter", "Swift", "Kotlin", "PWA"],
-      pricing: "6 000€",
+      pricing: "$6,000",
       timeline: "8-12 semaines"
     },
     {
@@ -136,7 +136,7 @@ const ServicesPageClient = () => {
         "Design responsive"
       ],
       technologies: ["Figma", "Adobe XD", "Sketch", "InVision", "Principle"],
-      pricing: "1 000€",
+      pricing: "$1,000",
       timeline: "3-6 semaines"
     },
     {
@@ -153,7 +153,7 @@ const ServicesPageClient = () => {
         "Optimisation des conversions"
       ],
       technologies: ["Google Analytics", "SEMrush", "Google Ads", "Facebook Ads"],
-      pricing: "800€/mois",
+      pricing: "$800/mois",
       timeline: "Service continu"
     },
     {
@@ -170,7 +170,7 @@ const ServicesPageClient = () => {
         "Surveillance & maintenance"
       ],
       technologies: ["AWS", "Google Cloud", "Docker", "Jenkins", "Git"],
-      pricing: "1 200€",
+      pricing: "$1,200",
       timeline: "2-4 semaines"
     },
     {
@@ -187,7 +187,7 @@ const ServicesPageClient = () => {
         "Conseils pour licences d'entreprise"
       ],
       technologies: ["Documentation Juridique", "Dépôt État", "Formulaires IRS", "Conformité"],
-      pricing: "124€",
+      pricing: "$124",
       timeline: "1-2 semaines",
       isExternal: true,
       externalUrl: "https://llc.vebuild.com"
@@ -198,16 +198,144 @@ const ServicesPageClient = () => {
       title: "Optimisation de Profil LinkedIn",
       description: "Consultation d'expert pour transformer votre profil LinkedIn en aimant à emplois qui attire les recruteurs.",
       features: [
-        "Audit complet du profil LinkedIn",
-        "Réécriture optimisée du résumé",
-        "Stratégie de mots-clés ciblés",
-        "Optimisation de l'expérience professionnelle",
-        "Amélioration de la visibilité réseau",
-        "Conseils de croissance professionnelle"
+        "Audit complet du profil & révision",
+        "Stratégie d'optimisation du titre",
+        "Amélioration de la section À propos",
+        "Optimisation des mots-clés pour la recherche",
+        "Développement de stratégie de contenu",
+        "Plan d'action étape par étape"
       ],
-      technologies: ["LinkedIn", "SEO LinkedIn", "Réseautage", "Stratégie Carrière"],
-      pricing: "150€",
-      timeline: "3-5 jours"
+      technologies: ["Stratégie LinkedIn", "Optimisation SEO", "Branding Personnel", "Planification de Contenu"],
+      pricing: "$29",
+      timeline: "1 jour",
+      isExternal: true,
+      externalUrl: "/fr/services/linkedin-optimization"
+    },
+    {
+      id: 9,
+      icon: <FaPlaneDeparture className="text-3xl text-indigo-500" />,
+      title: "Planification de Voyage",
+      description: "Services complets de planification de voyage pour vous aider à organiser votre voyage parfait.",
+      features: [
+        "Recherche et sélection de destination",
+        "Planification et optimisation d'itinéraire",
+        "Assistance à la réservation d'hébergement",
+        "Organisation des transports",
+        "Planification d'activités et d'expériences",
+        "Assistance aux documents de voyage"
+      ],
+      technologies: ["Planification de Voyage", "Gestion de Destination", "Optimisation d'Itinéraire", "Systèmes de Réservation"],
+      pricing: "Gratuit",
+      timeline: "Instantanément",
+      isExternal: true,
+      externalUrl: "https://jetsera.com"
+    },
+    {
+      id: 10,
+      icon: <FaPlaneDeparture className="text-3xl text-red-500" />,
+      title: "Traitement de Visa de Visite",
+      description: "Services simplifiés de traitement de visa, actuellement disponibles pour l'Inde uniquement.",
+      features: [
+        "Consultation sur les exigences de visa",
+        "Assistance au formulaire de demande",
+        "Vérification et soumission de documents",
+        "Planification de rendez-vous",
+        "Suivi du statut et mises à jour",
+        "Actuellement pour l'Inde uniquement"
+      ],
+      technologies: ["Portails Visa", "Réglementations Gouvernementales", "Gestion de Documents"],
+      pricing: "À partir de $40",
+      timeline: "2 semaines"
+    },
+    {
+      id: 11,
+      icon: <FaCog className="text-3xl text-gray-500" />,
+      title: "Travail Numérique Général",
+      description: "Services numériques flexibles à taux horaire standard pour toute tâche personnalisée.",
+      features: [
+        "Scripting personnalisé et automatisation",
+        "Analyse et traitement de données",
+        "Maintenance et mises à jour de sites web",
+        "Support technique",
+        "Gestion de contenu",
+        "Consultation et dépannage",
+        "Ou Toute Autre Chose"
+      ],
+      technologies: ["Divers", "Selon les exigences de la tâche"],
+      pricing: "À partir de $15/heure",
+      timeline: "1 jour"
+    }
+  ];
+
+  // Map display titles to the form values used on the contact page select
+  const mapServiceTitleToValue = (title: string) => {
+    const t = title.toLowerCase();
+    if (t.includes('web')) return 'web-development';
+    if (t.includes('e-commerce') || t.includes('ecommerce')) return 'e-commerce';
+    if (t.includes('mobile')) return 'mobile-app';
+    if (t.includes('ui/ux') || t.includes('ui ux') || t.includes('design')) return 'ui-ux-design';
+    if (t.includes('seo')) return 'seo-optimization';
+    if (t.includes('llc')) return 'LLC';
+    if (t.includes('visit visa') || t.includes('visa')) return 'visit-visa';
+    if (t.includes('digital work') || t.includes('general digital')) return 'digital-work';
+    if (t.includes('consult')) return 'consulting';
+    if (t.includes('travel')) return 'other';
+    return 'other';
+  };
+
+  const processSteps = [
+    {
+      step: "01",
+      title: "Découverte & Planification",
+      description: "Nous analysons vos exigences, recherchons votre marché, et créons une feuille de route détaillée du projet.",
+      duration: "1-2 semaines"
+    },
+    {
+      step: "02",
+      title: "Design & Prototypage",
+      description: "Notre équipe de design crée des wireframes, des maquettes, et des prototypes interactifs pour votre approbation.",
+      duration: "2-3 semaines"
+    },
+    {
+      step: "03",
+      title: "Développement & Intégration",
+      description: "Nous développons votre solution en utilisant les meilleures pratiques et les technologies les plus récentes.",
+      duration: "4-8 semaines"
+    },
+    {
+      step: "04",
+      title: "Tests & Déploiement",
+      description: "Tests rigoureux, optimisation des performances, et déploiement en production avec surveillance continue.",
+      duration: "1-2 semaines"
+    },
+    {
+      step: "05",
+      title: "Maintenance & Support",
+      description: "Support continu, mises à jour de sécurité, et optimisation basée sur les retours utilisateurs.",
+      duration: "Service continu"
+    }
+  ];
+
+  const whyChooseUs = [
+    {
+      icon: <FaRocket className="text-3xl text-blue-500" />,
+      title: "Livraison Rapide",
+      description: "Délais d'exécution rapides sans compromettre la qualité"
+    },
+    {
+      icon: <FaChartLine className="text-3xl text-blue-500" />,
+      title: "Résultats Prouvés",
+      description: "Historique de projets réussis et de clients satisfaits"
+    },
+    {
+      icon: <FaShieldAlt className="text-3xl text-blue-500" />,
+      title: "Solutions Sécurisées",
+      description: "Sécurité de niveau entreprise dans toutes nos implémentations"
+    },
+    {
+      icon: <FaCog className="text-3xl text-blue-500" />,
+      title: "Support Continu",
+      description: "Services complets de maintenance et de support"
     }
   ];
 
@@ -223,7 +351,7 @@ const ServicesPageClient = () => {
       // Set redirect timer (10 seconds)
       redirectTimerRef.current = window.setTimeout(() => {
         if (activeServiceRef.current === serviceId) {
-          window.location.href = '/contact';
+          window.location.href = '/fr/contact';
         }
       }, 10000);
     }, 30000);
@@ -232,7 +360,7 @@ const ServicesPageClient = () => {
   // Handle contact button click
   const handleContactClick = () => {
     clearTimers();
-    window.location.href = '/contact';
+    window.location.href = '/fr/contact';
   };
 
   // Cleanup timers on unmount
@@ -244,7 +372,7 @@ const ServicesPageClient = () => {
 
   return (
     <div className="services-page">
-      <Navbar />
+      <NavbarFR />
 
       {/* Hero Section */}
       <section className="services-hero">
@@ -280,12 +408,161 @@ const ServicesPageClient = () => {
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
                 <div className="service-details">
-                  <span className="pricing">À partir de {service.pricing}</span>
-                  <span className="timeline">{service.timeline}</span>
+                  <div className="pricing-info">À partir de {service.pricing}</div>
+                  <div className="timeline-info">{service.timeline}</div>
                 </div>
-                <button className="learn-more-btn">
+                <button 
+                  className="learn-more-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (service.isExternal && service.externalUrl) {
+                      window.open(service.externalUrl, '_blank');
+                    } else {
+                      setActiveService(index);
+                    }
+                  }}
+                >
                   En savoir plus <FaArrowRight />
                 </button>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Service Details Modal */}
+      {activeService !== null && !services[activeService].isExternal && (
+        <motion.div 
+          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          onClick={closeModal}
+        >
+          <motion.div 
+            className="bg-gray-900 rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="p-2 sm:p-3 md:p-4">
+              <div className="flex justify-between items-start mb-2 md:mb-4">
+                <div className="flex items-center gap-4">
+                  <div className="flex-shrink-0">{services[activeService].icon}</div>
+                  <h3 className="text-2xl sm:text-3xl font-bold text-white break-words">
+                    {services[activeService].title}
+                  </h3>
+                </div>
+                <button 
+                  onClick={closeModal}
+                  className="text-gray-400 hover:text-white text-2xl"
+                >
+                  ×
+                </button>
+              </div>
+
+              <p className="text-base sm:text-lg text-gray-300 mb-2 sm:mb-3 px-2 sm:px-0">{services[activeService].description}</p>
+              
+              <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
+                <div className="px-2 sm:px-0">
+                  <h4 className="text-lg sm:text-xl font-bold text-white mb-2 md:mb-3">Fonctionnalités Incluses</h4>
+                  <div className="space-y-2 md:space-y-3">
+                    {services[activeService].features.map((feature, idx) => (
+                      <div key={idx} className="flex items-start gap-3">
+                        <FaCheckCircle className="text-green-500 flex-shrink-0 mt-0.5" />
+                        <span className="text-gray-300 text-sm sm:text-base">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                
+                <div className="px-2 sm:px-0">
+                  <h4 className="text-lg sm:text-xl font-bold text-white mb-2 md:mb-3">Technologies Utilisées</h4>
+                  <div className="flex flex-wrap gap-2 mb-2 md:mb-4">
+                    {services[activeService].technologies.map((tech, idx) => (
+                      <span 
+                        key={idx}
+                        className="bg-gray-800 text-blue-400 px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="bg-gray-800 p-3 sm:p-4 rounded-lg">
+                    <div className="flex justify-start items-center mb-1 md:mb-2">
+                      <span className="font-semibold text-gray-300 mr-2 sm:mr-3 text-sm sm:text-base">À partir de :</span>
+                      <span className="text-base sm:text-xl font-semibold text-blue-400">
+                        {services[activeService].pricing}
+                      </span>
+                    </div>
+                    <div className="flex justify-start items-center">
+                      <span className="font-semibold text-gray-300 mr-2 sm:mr-3 text-sm sm:text-base">Délai :</span>
+                      <span className="text-base sm:text-lg font-semibold text-blue-400">
+                        {services[activeService].timeline}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div style={{ marginTop: '1rem', paddingTop: '0.5rem', borderTop: '1px solid #374151' }} className="mx-2 sm:mx-0">
+                {/* keyframes for hue rotation - only affects the gradient colors */}
+                <style>{`@keyframes hueRotate { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } } .hue-anim { animation: hueRotate 20s linear infinite; }`}</style>
+                <div className="relative w-full rounded-lg p-[2px] overflow-hidden">
+                  {/* gradient outline where only colors rotate (hue), not the shape */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 hue-anim" style={{ opacity: 0.95 }} />
+                  {/* dark inner button */}
+                  <Link
+                    href={`/fr/contact?service=${encodeURIComponent(mapServiceTitleToValue(services[activeService].title))}`}
+                    className="relative z-10 block w-full bg-gray-800 text-white py-2 px-4 sm:px-5 rounded-lg text-center text-sm sm:text-base border border-gray-700 hover:opacity-95 transition-all duration-200"
+                  >
+                    {buttonText}
+                  </Link>
+                </div>
+                {/* show a secondary 'No, Wait' button when transfer is pending */}
+                {buttonText.toLowerCase().includes('transferring') && (
+                  <div className="mt-2 text-center">
+                    <button
+                      type="button"
+                      onClick={cancelTransfer}
+                      className="text-sm bg-transparent border border-gray-600 text-gray-300 px-3 py-1 rounded-md hover:bg-gray-800 transition-colors"
+                    >
+                      Non, Attendez
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+
+      {/* Process Section */}
+      <section className="process-section">
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="process-header"
+          >
+            <h2>Notre Processus de Travail</h2>
+            <p>Nous suivons une approche méthodique pour garantir des résultats exceptionnels.</p>
+          </motion.div>
+
+          <div className="process-steps">
+            {processSteps.map((step, index) => (
+              <motion.div
+                key={step.step}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                className="process-step"
+              >
+                <div className="step-number">{step.step}</div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+                <div className="step-duration">{step.duration}</div>
               </motion.div>
             ))}
           </div>
@@ -372,6 +649,83 @@ const ServicesPageClient = () => {
           </motion.div>
         </div>
       )}
+
+      {/* Process Section */}
+      <section className="py-10 text-white">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-black/30 pointer-events-none"></div>
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl font-bold mb-4">Notre Processus</h2>
+            <div className="flex justify-center">
+              <p className="text-xl text-gray-300 text-center max-w-2xl">
+                Une méthodologie éprouvée qui garantit la livraison réussie des projets
+              </p>
+            </div>
+            <div className="h-3"></div>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {processSteps.map((step, index) => (
+              <motion.div
+                key={index}
+                className="text-left"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.2 }}
+              >
+                {/* Mobile: Number and title on same line */}
+                <div className="flex md:flex-col items-center justify-start md:justify-start gap-3 mb-3">
+                  <div className="w-12 h-12 bg-gray-700 rounded-lg flex items-center justify-center text-lg font-bold border border-gray-500 flex-shrink-0 text-white relative">
+                    {step.step}
+                    {/* Desktop connection line */}
+                    {index < processSteps.length - 1 && (
+                      <div className="hidden lg:block absolute top-6 left-full w-full h-0.5 bg-gray-600"></div>
+                    )}
+                  </div>
+                  <h3 className="text-xl font-bold md:mt-3">{step.title}</h3>
+                </div>
+                
+                <p className="text-gray-300 mb-3 text-left">{step.description}</p>
+                <span className="text-blue-400 font-semibold">{step.duration}</span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us */}
+      <section className="py-10">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl font-bold text-gray-100 mb-4">Pourquoi Choisir VeBuild ?</h2>
+            <div className="flex justify-center">
+              <p className="text-xl text-gray-300 text-center max-w-2xl">
+                Nous livrons des résultats exceptionnels grâce à l'expertise, au dévouement et à l'innovation
+              </p>
+            </div>
+            <div className="h-2"></div>
+          </div>
+
+          <div className="why-choose-grid">
+            {whyChooseUs.map((item, index) => (
+              <motion.div
+                key={index}
+                className="why-choose-card text-center p-6 bg-gray-900/80 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                whileHover={{ y: -5 }}
+              >
+                <div className="icon-wrapper mb-4 flex justify-center">
+                  {item.icon}
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3">{item.title}</h3>
+                <p className="text-gray-400">{item.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* CTA Section */}
       <section className="services-cta">

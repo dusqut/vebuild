@@ -84,6 +84,14 @@ export default function NavbarFR() {
       keywords: ["llc", "formation d'entreprise", "juridique", "société", "enregistrement", "ein", "licence commerciale"],
       url: "/fr/llc",
       category: "Entreprise"
+    },
+    {
+      id: 8,
+      title: "Optimisation de Profil LinkedIn",
+      description: "Consultation d'expert pour transformer votre profil LinkedIn",
+      keywords: ["linkedin", "profil", "optimisation", "recrutement", "emploi", "carrière", "réseau professionnel", "cv"],
+      url: "/fr/services/linkedin-optimization",
+      category: "Marketing"
     }
   ];
 
@@ -310,7 +318,7 @@ export default function NavbarFR() {
                 </div>
               )}
             </li>
-            <li><Link href="/fr/contact" className="contact-btn">Nous contacter</Link></li>
+            <li><Link href="/fr/contact" className="contact-btn">Contact</Link></li>
           </ul>
 
           {/* Mobile Search Icon - appears when scrolled */}

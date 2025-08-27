@@ -84,6 +84,14 @@ export default function Navbar() {
       keywords: ["llc", "business formation", "legal", "company", "registration", "ein", "business license"],
       url: "/llc",
       category: "Business"
+    },
+    {
+      id: 8,
+      title: "LinkedIn Profile Optimization",
+      description: "Expert consultation to transform your LinkedIn profile",
+      keywords: ["linkedin", "profile", "optimization", "recruitment", "job", "career", "networking", "resume"],
+      url: "/services/linkedin-optimization",
+      category: "Marketing"
     }
   ];
 
