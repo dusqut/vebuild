@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { FaSearch, FaTimes } from 'react-icons/fa';
 import { useRouter } from 'next/navigation';
 import SearchBar from './SearchBar';
+import LanguageSwitcher from './LanguageSwitcher';
 
 interface ServiceItem {
   id: number;
@@ -184,22 +185,20 @@ export default function Navbar() {
     }, 300);
   };
 
-  // Cleanup timeout on component unmount
-  useEffect(() => {
-    return () => {
-      if (dropdownTimeoutRef.current) {
-        clearTimeout(dropdownTimeoutRef.current);
-      }
-    };
-  }, []);
-
   return (
     <nav className={`navbar ${isScrolled ? 'navbar-scrolled' : ''}`}>
       <div className="navbar-container">
         <Link href="/" className="navbar-logo">
-          <span className="logo-text">VeBuild</span>
+          <div className="navbar-logo-content">
+            <span className="logo-text">VeBuild</span>
+          </div>
           <span className="logo-tagline">Tech & Business, Simplified</span>
         </Link>
+
+        {/* Language Switcher - positioned separately from logo link */}
+        <div className="navbar-language-switcher">
+          <LanguageSwitcher />
+        </div>
         
         {/* Desktop Search Bar - appears in center when scrolled */}
         {isScrolled && (

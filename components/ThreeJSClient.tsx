@@ -520,7 +520,7 @@ export default function ThreeJSClient() {
         flexDirection: 'column'
       }}>
         <div style={{ textAlign: 'center', maxWidth: '400px', padding: '20px' }}>
-          <h2 style={{ marginBottom: '16px', fontSize: '24px' }}>3D Experience Temporarily Unavailable</h2>
+          <h2 style={{ marginBottom: '16px', fontSize: '24px' }}>VeBuild</h2>
           <p style={{ marginBottom: '16px', opacity: 0.8 }}>
             Attempting to recover WebGL context...
           </p>

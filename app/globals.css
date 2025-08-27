@@ -1383,6 +1383,138 @@ header.show {
   color: white;
 }
 
+.navbar-logo-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-language-switcher {
+  margin-left: auto;
+  margin-right: 1rem;
+}
+
+.language-switcher {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Josefin Sans', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: -2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.language-switcher:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.language-switcher:active {
+  transform: translateY(0);
+}
+
+.dropdown-arrow {
+  transition: transform 0.3s ease;
+  margin-left: 2px;
+}
+
+.dropdown-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+.language-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 8px;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 8px 0;
+  min-width: 120px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+.language-option {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: left;
+  cursor: pointer;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+  border-radius: 0;
+}
+
+.language-option:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.language-option.active {
+  background: rgba(102, 126, 234, 0.2);
+  color: #667eea;
+  font-weight: 600;
+}
+
+.language-option.active::before {
+  content: '✓ ';
+  margin-right: 8px;
+  color: #667eea;
+}
+
+/* Mobile responsiveness for language switcher */
+@media (max-width: 768px) {
+  .navbar-logo-content {
+    gap: 8px;
+  }
+
+  .navbar-language-switcher {
+    margin-left: auto;
+    margin-right: 0.5rem;
+  }
+
+  .language-switcher {
+    font-size: 0.65rem;
+    padding: 3px 6px;
+    margin-top: -1px;
+  }
+
+  .language-dropdown {
+    min-width: 110px;
+    margin-top: 6px;
+  }
+
+  .language-option {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+
+  .logo-text {
+    font-size: 1.5rem;
+  }
+
+  .logo-tagline {
+    font-size: 0.65rem;
+  }
+}
+
 .logo-text {
   font-family: 'DM Serif Display', serif;
   font-size: 1.8rem;
