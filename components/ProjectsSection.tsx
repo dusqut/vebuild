@@ -1,12 +1,17 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 
 export default function ProjectsSection() {
   const [isClient, setIsClient] = useState(false);
   const [loadedIframes, setLoadedIframes] = useState<Set<string>>(new Set());
   const [activePreview, setActivePreview] = useState<string | null>(null);
   const observerRef = useRef<IntersectionObserver | null>(null);
+  const pathname = usePathname();
+
+  // Determine if we're on the French page
+  const isFrench = pathname.startsWith('/fr');
 
   // Ensure client-side only execution to prevent hydration mismatch
   useEffect(() => {
@@ -112,8 +117,8 @@ export default function ProjectsSection() {
     <div className="third" id="projects">
       <div className="third-container">
         <div className="third-content">
-          <h2>Some of Our Projects</h2>
-          <p>Here are some of the projects we have worked on:</p>
+          <h2>{isFrench ? 'Quelques-uns de Nos Projets' : 'Some of Our Projects'}</h2>
+          <p>{isFrench ? 'Voici quelques-uns des projets sur lesquels nous avons travaillé :' : 'Here are some of the projects we have worked on:'}</p>
           <ul>
             <li data-url="https://glenfallsrest.com/">
               <a href="https://glenfallsrest.com/" target="_blank">Glen Falls Rest</a>
@@ -133,13 +138,13 @@ export default function ProjectsSection() {
                     />
                   ) : (
                     <div className="iframe-placeholder">
-                      <div className="loading-message">Loading preview...</div>
+                      <div className="loading-message">{isFrench ? 'Chargement de l\'aperçu...' : 'Loading preview...'}</div>
                     </div>
                   )}
                 </div>
                 <div className="preview-footer">
                   <a href="https://glenfallsrest.com/" target="_blank" className="visit-site-btn">
-                    Visit glenfallsrest.com →
+                    {isFrench ? 'Visiter glenfallsrest.com →' : 'Visit glenfallsrest.com →'}
                   </a>
                 </div>
               </div>
@@ -162,19 +167,19 @@ export default function ProjectsSection() {
                     />
                   ) : (
                     <div className="iframe-placeholder">
-                      <div className="loading-message">Loading preview...</div>
+                      <div className="loading-message">{isFrench ? 'Chargement de l\'aperçu...' : 'Loading preview...'}</div>
                     </div>
                   )}
                 </div>
                 <div className="preview-footer">
                   <a href="https://thepremiumsupport.com/" target="_blank" className="visit-site-btn">
-                    Visit thepremiumsupport.com →
+                    {isFrench ? 'Visiter thepremiumsupport.com →' : 'Visit thepremiumsupport.com →'}
                   </a>
                 </div>
               </div>
             </li>
             <li data-url="https://beurolink.com/">
-              <a href="https://beurolink.com/" target="_blank">BeuroLink (Ongoing)</a>
+              <a href="https://beurolink.com/" target="_blank">{isFrench ? 'BeuroLink (En cours)' : 'BeuroLink (Ongoing)'}</a>
               <div className="website-preview-popup">
                 <button className="close-btn" title="Close preview">×</button>
                 <div className="preview-header">BeuroLink</div>
@@ -191,19 +196,19 @@ export default function ProjectsSection() {
                     />
                   ) : (
                     <div className="iframe-placeholder">
-                      <div className="loading-message">Loading preview...</div>
+                      <div className="loading-message">{isFrench ? 'Chargement de l\'aperçu...' : 'Loading preview...'}</div>
                     </div>
                   )}
                 </div>
                 <div className="preview-footer">
                   <a href="https://beurolink.com/" target="_blank" className="visit-site-btn">
-                    Visit beurolink.com →
+                    {isFrench ? 'Visiter beurolink.com →' : 'Visit beurolink.com →'}
                   </a>
                 </div>
               </div>
             </li>
             <li data-url="https://jetsera.com/">
-              <a href="https://jetsera.com/" target="_blank">Jetsera (Ongoing)</a>
+              <a href="https://jetsera.com/" target="_blank">{isFrench ? 'Jetsera (En cours)' : 'Jetsera (Ongoing)'}</a>
               <div className="website-preview-popup">
                 <button className="close-btn" title="Close preview">×</button>
                 <div className="preview-header">Jetsera</div>
@@ -220,13 +225,13 @@ export default function ProjectsSection() {
                     />
                   ) : (
                     <div className="iframe-placeholder">
-                      <div className="loading-message">Loading preview...</div>
+                      <div className="loading-message">{isFrench ? 'Chargement de l\'aperçu...' : 'Loading preview...'}</div>
                     </div>
                   )}
                 </div>
                 <div className="preview-footer">
                   <a href="https://jetsera.com/" target="_blank" className="visit-site-btn">
-                    Visit jetsera.com →
+                    {isFrench ? 'Visiter jetsera.com →' : 'Visit jetsera.com →'}
                   </a>
                 </div>
               </div>
@@ -249,19 +254,19 @@ export default function ProjectsSection() {
                     />
                   ) : (
                     <div className="iframe-placeholder">
-                      <div className="loading-message">Loading preview...</div>
+                      <div className="loading-message">{isFrench ? 'Chargement de l\'aperçu...' : 'Loading preview...'}</div>
                     </div>
                   )}
                 </div>
                 <div className="preview-footer">
                   <a href="https://digimind.top/" target="_blank" className="visit-site-btn">
-                    Visit digimind.top →
+                    {isFrench ? 'Visiter digimind.top →' : 'Visit digimind.top →'}
                   </a>
                 </div>
               </div>
             </li>
             <li data-url="https://jespera.com/">
-              <a href="https://jespera.com/" target="_blank">Jespera (Ongoing)</a>
+              <a href="https://jespera.com/" target="_blank">{isFrench ? 'Jespera (En cours)' : 'Jespera (Ongoing)'}</a>
               <div className="website-preview-popup">
                 <button className="close-btn" title="Close preview">×</button>
                 <div className="preview-header">Jespera</div>
@@ -278,20 +283,20 @@ export default function ProjectsSection() {
                     />
                   ) : (
                     <div className="iframe-placeholder">
-                      <div className="loading-message">Loading preview...</div>
+                      <div className="loading-message">{isFrench ? 'Chargement de l\'aperçu...' : 'Loading preview...'}</div>
                     </div>
                   )}
                 </div>
                 <div className="preview-footer">
                   <a href="https://jespera.com/" target="_blank" className="visit-site-btn">
-                    Visit jespera.com →
+                    {isFrench ? 'Visiter jespera.com →' : 'Visit jespera.com →'}
                   </a>
                 </div>
               </div>
             </li>
           </ul>
           <div className="footer">
-            <p>Empowering businesses with innovative web solutions</p>
+            <p>{isFrench ? 'Autonomiser les entreprises avec des solutions web innovantes' : 'Empowering businesses with innovative web solutions'}</p>
           </div>
         </div>
       </div>

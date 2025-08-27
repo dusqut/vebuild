@@ -1490,6 +1490,11 @@ header.show {
     margin-right: 0.5rem;
   }
 
+  /* Hide language switcher on mobile when scrolled */
+  .navbar-scrolled .navbar-language-switcher {
+    display: none;
+  }
+
   .language-switcher {
     font-size: 0.65rem;
     padding: 3px 6px;
