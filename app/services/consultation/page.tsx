@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Navbar from '../../../components/Navbar';
@@ -22,6 +22,8 @@ import {
 const ConsultationPage = () => {
   // Pre-select the Standard package to nudge users toward best value
   const [selectedPackage, setSelectedPackage] = useState<string | null>('standard');
+  const bookNowRef = useRef<HTMLDivElement>(null);
+  const [previousPackage, setPreviousPackage] = useState<string | null>(null);
 
   const packages = [
     {
@@ -128,8 +130,24 @@ const ConsultationPage = () => {
   ];
 
   const handlePackageSelect = (packageId: string) => {
+    setPreviousPackage(selectedPackage);
     setSelectedPackage(packageId);
   };
+
+  // Scroll to Book Now button when package is selected (only on actual change)
+  useEffect(() => {
+    if (selectedPackage && previousPackage !== selectedPackage && bookNowRef.current) {
+      // Small delay to ensure the element is rendered
+      setTimeout(() => {
+        if (bookNowRef.current) {
+          bookNowRef.current.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+          });
+        }
+      }, 100);
+    }
+  }, [selectedPackage, previousPackage]);
 
   // Helpers to build payment link with amount (in dollars) and description
   const formatAmount = (pkgId?: string | null) => {
@@ -295,6 +313,7 @@ const ConsultationPage = () => {
 
           {selectedPackage && (
             <motion.div
+              ref={bookNowRef}
               className="selected-package-cta"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
