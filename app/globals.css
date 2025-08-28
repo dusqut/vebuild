@@ -1615,6 +1615,13 @@ header.show {
   z-index: 2002;
 }
 
+/* Tablet Search bar - reduced width when scrolled */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .navbar-search-center.desktop-search.tablet-search {
+    width: 200px; /* Reduced width for tablet view */
+  }
+}
+
 /* Mobile Search Container */
 .mobile-search-container {
   position: relative;

@@ -22,6 +22,7 @@ export default function Navbar() {
   const [filteredServices, setFilteredServices] = useState<ServiceItem[]>([]);
   const [showMobileSearch, setShowMobileSearch] = useState(false);
   const [showServicesDropdown, setShowServicesDropdown] = useState(false);
+  const [isTablet, setIsTablet] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
   const servicesRef = useRef<HTMLLIElement>(null);
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -104,6 +105,18 @@ export default function Navbar() {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Detect tablet screen size
+  useEffect(() => {
+    const checkTablet = () => {
+      const width = window.innerWidth;
+      setIsTablet(width >= 768 && width < 1024);
+    };
+
+    checkTablet();
+    window.addEventListener('resize', checkTablet);
+    return () => window.removeEventListener('resize', checkTablet);
   }, []);
 
   // Handle escape key to close mobile search
@@ -212,7 +225,10 @@ export default function Navbar() {
         {isScrolled && (
           <>
             {/* Desktop Search */}
-            <div className="navbar-search-center desktop-search" ref={searchRef}>
+            <div 
+              className={`navbar-search-center desktop-search ${isTablet ? 'tablet-search' : ''}`} 
+              ref={searchRef}
+            >
               <div className="navbar-search-input-wrapper">
                 <FaSearch className="navbar-search-input-icon" />
                 <input
@@ -266,7 +282,7 @@ export default function Navbar() {
 
         <div className="navbar-right">
           <ul className="nav-links">
-            <li><Link href="/about">About</Link></li>
+            {!(isScrolled && isTablet) && <li><Link href="/about">About</Link></li>}
             <li 
               ref={servicesRef}
               className="services-dropdown-container"
