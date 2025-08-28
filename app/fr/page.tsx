@@ -5,7 +5,7 @@ import Footer from '@/components/FooterFR';
 import ProjectsSection from '@/components/ProjectsSection';
 import Image from 'next/image';
 import Link from 'next/link';
-import SearchBar from '@/components/SearchBar';
+import SearchBar from '@/components/SearchBarFR';
 
 // Force dynamic rendering to avoid build issues
 export const dynamic = 'force-dynamic';
