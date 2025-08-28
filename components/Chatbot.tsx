@@ -86,6 +86,24 @@ const Chatbot: React.FC<ChatbotProps> = ({
         shouldRedirect = true;
         redirectPath = 'https://qr.vebuild.com';
       }
+      // Check for consultation-related queries
+      else if (lowerCaseInput.includes('consultation') ||
+               lowerCaseInput.includes('consult') ||
+               lowerCaseInput.includes('advice') ||
+               lowerCaseInput.includes('guidance') ||
+               lowerCaseInput.includes('counseling') ||
+               lowerCaseInput.includes('coaching') ||
+               lowerCaseInput.includes('mentor') ||
+               lowerCaseInput.includes('listening') ||
+               lowerCaseInput.includes('listen') ||
+               lowerCaseInput.includes('problem') ||
+               lowerCaseInput.includes('story') ||
+               lowerCaseInput.includes('help with') ||
+               lowerCaseInput.includes('talk to someone')) {
+        botResponse = 'I\'ll redirect you to our consultation services where you can get personalized advice and guidance. Redirecting in 3 seconds...';
+        shouldRedirect = true;
+        redirectPath = '/services/consultation';
+      }
       // Check for about/team-related queries
       else if (lowerCaseInput.includes('about') || 
           lowerCaseInput.includes('who are you') ||
