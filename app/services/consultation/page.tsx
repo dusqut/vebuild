@@ -243,40 +243,6 @@ const ConsultationPage = () => {
             </motion.p>
           </div>
 
-          {/* Quick comparison to help users choose */}
-          <div className="packages-comparison mb-8">
-            <div className="comparison-row header">
-              <div className="cell"></div>
-              <div className="cell">Economy</div>
-              <div className="cell">Standard</div>
-              <div className="cell">Premium</div>
-            </div>
-            <div className="comparison-row">
-              <div className="cell label">Price</div>
-              <div className="cell">$30</div>
-              <div className="cell">$50/hr</div>
-              <div className="cell">$80</div>
-            </div>
-            <div className="comparison-row">
-              <div className="cell label">Duration</div>
-              <div className="cell">30 mins</div>
-              <div className="cell">1 hour</div>
-              <div className="cell">1 hour + revision</div>
-            </div>
-            <div className="comparison-row">
-              <div className="cell label">Revision</div>
-              <div className="cell">—</div>
-              <div className="cell">Email follow-up</div>
-              <div className="cell">1 × 30 mins within 30 days</div>
-            </div>
-            <div className="comparison-row">
-              <div className="cell label">Best for</div>
-              <div className="cell">Quick questions</div>
-              <div className="cell">Most users — recommended</div>
-              <div className="cell">Deep problems & follow-up</div>
-            </div>
-          </div>
-
           <div className="packages-grid">
             {packages.map((pkg, index) => (
               <motion.div
