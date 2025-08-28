@@ -325,7 +325,7 @@ const ConsultationPage = () => {
                 <h3>Ready to book your consultation?</h3>
                 <p>You've selected the <strong>{packages.find(p => p.id === selectedPackage)?.name}</strong> package</p>
                 <Link
-                  href={`/contact?service=consultation&package=${selectedPackage}`}
+                  href={`/payment?service=consultation&package=${selectedPackage}`}
                   className="book-now-btn"
                 >
                   Book Now
@@ -345,12 +345,6 @@ const ConsultationPage = () => {
               <div className="testimonial-text">“I chose the Standard package and got a clear plan that saved weeks of work.”</div>
               <div className="testimonial-author">— J. Rivera, Product Manager</div>
             </div>
-          </div>
-
-          {/* Sticky booking summary */}
-          <div className="sticky-booking">
-            <div className="summary">Selected: <strong>{packages.find(p => p.id === selectedPackage)?.name}</strong> — {packages.find(p => p.id === selectedPackage)?.price}</div>
-            <Link href={`/contact?service=consultation&package=${selectedPackage}`} className="book-btn">Book Now</Link>
           </div>
         </div>
       </section>
@@ -422,7 +416,7 @@ const ConsultationPage = () => {
             <h2>Ready to Get Started?</h2>
             <p>Book your consultation session today and let's work together on your challenges</p>
             <div className="cta-buttons">
-              <Link href="/contact?service=consultation" className="primary-cta-btn">
+              <Link href="/payment?service=consultation" className="primary-cta-btn">
                 Book Consultation
               </Link>
               <Link href="/services" className="secondary-cta-btn">
