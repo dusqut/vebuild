@@ -264,6 +264,25 @@ const ServicesPageClient = () => {
       technologies: ["Various", "As per task requirements"],
       pricing: "From $15/hr",
       timeline: "1 day"
+    },
+    {
+      id: 12,
+      icon: <FaRocket className="text-3xl text-emerald-500" />,
+      title: "Consultation Service",
+      description: "Active listening to your story and providing verbal solutions tailored to your unique needs.",
+      features: [
+        "Active listening to your challenges",
+        "Verbal solution recommendations",
+        "Strategic advice and guidance",
+        "Problem-solving discussions",
+        "Personalized action plans",
+        "Follow-up support"
+      ],
+      technologies: ["Communication", "Strategy", "Problem Solving", "Active Listening"],
+      pricing: "From $30",
+      timeline: "30 mins - 1 hour",
+      isExternal: true,
+      externalUrl: "/services/consultation"
     }
   ];
 
@@ -278,7 +297,7 @@ const ServicesPageClient = () => {
     if (t.includes('llc')) return 'LLC';
     if (t.includes('visit visa') || t.includes('visa')) return 'visit-visa';
     if (t.includes('digital work') || t.includes('general digital')) return 'digital-work';
-    if (t.includes('consult')) return 'consulting';
+    if (t.includes('consult')) return 'consultation';
     if (t.includes('travel')) return 'other';
     return 'other';
   };

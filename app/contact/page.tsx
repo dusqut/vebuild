@@ -260,6 +260,7 @@ export default function ContactPage() {
                           <option value="LLC">LLC Creation</option>
                           <option value="visit-visa">Visit Visa Processing (India only)</option>
                           <option value="digital-work">Any Digital Work ($15/hr)</option>
+                          <option value="consultation&package">consultation</option> 
                           <option value="other">Other</option>
                       </select>
                     </div>
