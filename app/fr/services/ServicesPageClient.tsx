@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import NavbarFR from '../../../components/NavbarFR';
-import Footer from '../../../components/Footer';
+import Footer from '../../../components/FooterFR';
 import {
   FaCode,
   FaShoppingCart,

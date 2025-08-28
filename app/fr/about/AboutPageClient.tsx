@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Navbar from '@/components/NavbarFR';
-import Footer from '@/components/Footer';
+import Footer from '@/components/FooterFR';
 
 export default function AboutPageClient() {
   const [selectedTeamMember, setSelectedTeamMember] = useState<number | null>(null);
