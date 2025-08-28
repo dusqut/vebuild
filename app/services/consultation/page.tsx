@@ -131,6 +131,21 @@ const ConsultationPage = () => {
     setSelectedPackage(packageId);
   };
 
+  // Helpers to build payment link with amount (in dollars) and description
+  const formatAmount = (pkgId?: string | null) => {
+    const pkg = packages.find(p => p.id === pkgId);
+    if (!pkg) return '';
+    const m = pkg.price.match(/[0-9]+(?:\.[0-9]+)?/);
+    return m ? m[0] : '';
+  };
+
+  const getPaymentHref = (pkgId?: string | null) => {
+    const amt = formatAmount(pkgId || selectedPackage);
+    const name = packages.find(p => p.id === (pkgId || selectedPackage))?.name || 'Consultation';
+    const desc = encodeURIComponent(`Consultation - ${name}`);
+    return `/payment?amount=${amt}&description=${desc}`;
+  };
+
   return (
     <div className="consultation-page">
       <Navbar />
@@ -157,7 +172,7 @@ const ConsultationPage = () => {
       {/* Process Section (moved up so users see flow before packages) */}
       <section className="consultation-process">
         <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
+          <div className="text-center mb-6">
             <h2 className="process-title">How It Works</h2>
             <p className="process-subtitle">A straightforward, three-step process so you know exactly what to expect</p>
           </div>
@@ -169,11 +184,11 @@ const ConsultationPage = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
               >
-                <div className="step-number">01</div>
+                
                 <div>
+                  <div className="step-number">01</div>
                   <h3 className="step-title-top">Book Your Session</h3>
                   <p>Select your package and schedule a convenient time — quick, secure booking.</p>
-                  <h3 className="step-title-bottom">Book Your Session</h3>
                 </div>
               </motion.div>
 
@@ -183,11 +198,10 @@ const ConsultationPage = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.15 }}
               >
-                <div className="step-number">02</div>
                 <div>
+                    <div className="step-number">02</div>
                   <h3 className="step-title-top">Share Your Story</h3>
                   <p>Tell us about your goals and challenges — we'll actively listen and take notes.</p>
-                  <h3 className="step-title-bottom">Share Your Story</h3>
                 </div>
               </motion.div>
 
@@ -197,11 +211,10 @@ const ConsultationPage = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
               >
-                <div className="step-number">03</div>
                 <div>
+                  <div className="step-number">03</div>
                   <h3 className="step-title-top">Receive Solutions</h3>
                   <p>Get clear, actionable recommendations and follow-up support when needed.</p>
-                  <h3 className="step-title-bottom">Receive Solutions</h3>
                 </div>
               </motion.div>
           </div>
@@ -325,7 +338,7 @@ const ConsultationPage = () => {
                 <h3>Ready to book your consultation?</h3>
                 <p>You've selected the <strong>{packages.find(p => p.id === selectedPackage)?.name}</strong> package</p>
                 <Link
-                  href={`/payment?service=consultation&package=${selectedPackage}`}
+                  href={getPaymentHref(selectedPackage)}
                   className="book-now-btn"
                 >
                   Book Now
@@ -352,7 +365,7 @@ const ConsultationPage = () => {
       {/* Additional Services Section */}
       <section className="additional-services-section">
         <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <motion.h2
               className="additional-services-title"
               initial={{ opacity: 0, y: 20 }}
@@ -416,7 +429,7 @@ const ConsultationPage = () => {
             <h2>Ready to Get Started?</h2>
             <p>Book your consultation session today and let's work together on your challenges</p>
             <div className="cta-buttons">
-              <Link href="/payment?service=consultation" className="primary-cta-btn">
+              <Link href={getPaymentHref(selectedPackage || 'standard')} className="primary-cta-btn">
                 Book Consultation
               </Link>
               <Link href="/services" className="secondary-cta-btn">
