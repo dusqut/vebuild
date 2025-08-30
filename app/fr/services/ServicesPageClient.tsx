@@ -37,10 +37,13 @@ interface Service {
 const ServicesPageClient = () => {
   const [activeService, setActiveService] = useState<number | null>(null);
   const [buttonText, setButtonText] = useState('Dites-nous ce dont vous avez besoin');
+  const [videoBuffered, setVideoBuffered] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(false);
   // Refs to track timers and current activeService to avoid stale closures
   const inactivityTimerRef = useRef<number | null>(null);
   const redirectTimerRef = useRef<number | null>(null);
   const activeServiceRef = useRef<number | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   // Helper to clear both timers
   const clearTimers = () => {
@@ -370,6 +373,37 @@ const ServicesPageClient = () => {
     };
   }, []);
 
+  // Video buffering and playback logic
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const handleCanPlayThrough = () => {
+      setVideoBuffered(true);
+      // Auto-play when fully buffered
+      video.play().catch(console.error);
+    };
+
+    const handlePlay = () => {
+      setVideoPlaying(true);
+    };
+
+    const handleLoadStart = () => {
+      setVideoBuffered(false);
+      setVideoPlaying(false);
+    };
+
+    video.addEventListener('canplaythrough', handleCanPlayThrough);
+    video.addEventListener('play', handlePlay);
+    video.addEventListener('loadstart', handleLoadStart);
+
+    return () => {
+      video.removeEventListener('canplaythrough', handleCanPlayThrough);
+      video.removeEventListener('play', handlePlay);
+      video.removeEventListener('loadstart', handleLoadStart);
+    };
+  }, []);
+
   return (
     <div className="services-page">
       <NavbarFR />
@@ -377,14 +411,14 @@ const ServicesPageClient = () => {
       
       {/* Services Grid */}
       <section className="what-we-offer-section">
-        <div className="container mx-auto px-6">
+        <div className="container mx-auto px-6 ">
           <div className="text-center mb-20">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <h2 className="what-we-offer-title">Ce Que Nous Offrons</h2>
+              <h2 className="what-we-offer-title py-6">Ce Que Nous Offrons</h2>
               <div className="what-we-offer-subtitle-wrapper">
                 <p className="what-we-offer-subtitle">
                   Du concept au déploiement, nous fournissons des solutions digitales complètes
@@ -758,11 +792,34 @@ const ServicesPageClient = () => {
             <div className="video-wrapper mb-2 md:mb-6">
               <div className="relative w-full max-w-2xl mx-auto">
                 <div className="aspect-video rounded-lg overflow-hidden shadow-2xl bg-gray-900">
+                  {/* Show poster image until video is fully buffered */}
+                  {!videoBuffered && (
+                    <div className="absolute inset-0 z-10">
+                      <img
+                        src="/frv.webp"
+                        alt="VeBuild Services Preview"
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          console.error('Thumbnail image failed to load');
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
+                      {/* Loading indicator positioned at bottom */}
+                      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2">
+                        <div className="bg-black bg-opacity-80 text-white px-4 py-2 rounded-lg text-lg font-medium shadow-lg">
+                          Chargement de la vidéo...
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  
                   <video
+                    ref={videoRef}
                     controls
-                    preload="metadata"
+                    preload="auto"
                     className="w-full h-full object-cover"
                     title="Présentation des services VeBuild"
+                    muted={false}
                   >
                     <source
                       src="https://d2pzsuejnkc91f.cloudfront.net/frve.mp4"
