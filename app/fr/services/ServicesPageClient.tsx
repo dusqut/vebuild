@@ -751,6 +751,32 @@ const ServicesPageClient = () => {
           </div>
         </div>
 
+      {/* Video Description */}
+      <section className="py-1 md:py-10 bg-black">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="max-w-4xl mx-auto text-center">
+            <div className="video-wrapper mb-2 md:mb-6">
+              <div className="relative w-full max-w-2xl mx-auto">
+                <div className="aspect-video rounded-lg overflow-hidden shadow-2xl bg-gray-900">
+                  <video
+                    controls
+                    preload="metadata"
+                    className="w-full h-full object-cover"
+                    title="Présentation des services VeBuild"
+                  >
+                    <source
+                      src="https://d2pzsuejnkc91f.cloudfront.net/frve.mp4"
+                      type="video/mp4"
+                    />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );
