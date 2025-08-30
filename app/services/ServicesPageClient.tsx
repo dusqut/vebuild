@@ -753,10 +753,10 @@ const ServicesPageClient = () => {
         </div>
 
       {/* Video Description */}
-      <section className="py-2 bg-black">
-        <div className="container mx-auto px-6">
+      <section className="py-1 md:py-10 bg-black">
+        <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="video-wrapper mb-6">
+            <div className="video-wrapper mb-2 md:mb-6">
               <div className="relative w-full max-w-2xl mx-auto">
                 <div className="aspect-video rounded-lg overflow-hidden shadow-2xl bg-gray-900">
                   <video
@@ -764,22 +764,12 @@ const ServicesPageClient = () => {
                     preload="metadata"
                     className="w-full h-full object-cover"
                     title="VeBuild Services Overview"
-                    poster="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQwIiBoZWlnaHQ9IjM2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMTExIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZmlsbD0iI2NjYyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkxvYWRpbmcgVmlkZW8uLi48L3RleHQ+PC9zdmc+"
                   >
                     <source
-                      src="https://vebuild-services.s3.eu-north-1.amazonaws.com/vebuild-services.mp4"
+                      src="https://d3byfzaoi38p5a.cloudfront.net/vebuild-services.mp4"
                       type="video/mp4"
                     />
-                    {/* Fallback message if video fails to load */}
-                    <div className="flex items-center justify-center h-full bg-gray-900 text-white">
-                      <div className="text-center">
-                        <div className="text-4xl mb-4">🎥</div>
-                        <p className="text-lg mb-2">Video Unavailable</p>
-                        <p className="text-sm text-gray-400">
-                          The video file could not be loaded. Please check your internet connection or try again later.
-                        </p>
-                      </div>
-                    </div>
+                    Your browser does not support the video tag.
                   </video>
                 </div>
               </div>
@@ -787,6 +777,39 @@ const ServicesPageClient = () => {
           </div>
         </div>
       </section>
+
+      <style jsx>{`
+        /* Mobile-specific video spacing optimizations */
+        @media (max-width: 768px) {
+          .video-wrapper {
+            margin-bottom: 0.5rem !important;
+          }
+
+          .video-wrapper + p {
+            margin-top: 0.75rem !important;
+            margin-bottom: 1rem !important;
+          }
+
+          /* Reduce container padding on mobile */
+          .video-section-container {
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
+          }
+        }
+
+        /* Further reduce spacing on very small screens */
+        @media (max-width: 480px) {
+          .video-wrapper {
+            margin-bottom: 0.25rem !important;
+          }
+
+          .video-wrapper + p {
+            font-size: 0.95rem !important;
+            margin-top: 0.5rem !important;
+            margin-bottom: 0.75rem !important;
+          }
+        }
+      `}</style>
 
       <Footer />
     </div>
