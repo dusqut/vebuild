@@ -380,8 +380,7 @@ const ServicesPageClient = () => {
 
     const handleCanPlayThrough = () => {
       setVideoBuffered(true);
-      // Auto-play when fully buffered
-      video.play().catch(console.error);
+      // Video is fully buffered and ready to play
     };
 
     const handlePlay = () => {

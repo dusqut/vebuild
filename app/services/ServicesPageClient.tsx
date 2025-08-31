@@ -38,9 +38,12 @@ const ServicesPageClient = () => {
   const [activeService, setActiveService] = useState<number | null>(null);
   const [buttonText, setButtonText] = useState('Tell Us What You Need');
   // Refs to track timers and current activeService to avoid stale closures
+    const [videoBuffered, setVideoBuffered] = useState(false);
+    const [videoPlaying, setVideoPlaying] = useState(false);
   const inactivityTimerRef = useRef<number | null>(null);
   const redirectTimerRef = useRef<number | null>(null);
   const activeServiceRef = useRef<number | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   // Helper to clear both timers
   const clearTimers = () => {
@@ -389,6 +392,36 @@ const ServicesPageClient = () => {
       };
     }
   }, [activeService]);
+
+    // Video buffering and playback logic
+    useEffect(() => {
+      const video = videoRef.current;
+      if (!video) return;
+  
+      const handleCanPlayThrough = () => {
+        setVideoBuffered(true);
+        // Video is fully buffered and ready to play
+      };
+  
+      const handlePlay = () => {
+        setVideoPlaying(true);
+      };
+  
+      const handleLoadStart = () => {
+        setVideoBuffered(false);
+        setVideoPlaying(false);
+      };
+  
+      video.addEventListener('canplaythrough', handleCanPlayThrough);
+      video.addEventListener('play', handlePlay);
+      video.addEventListener('loadstart', handleLoadStart);
+  
+      return () => {
+        video.removeEventListener('canplaythrough', handleCanPlayThrough);
+        video.removeEventListener('play', handlePlay);
+        video.removeEventListener('loadstart', handleLoadStart);
+      };
+    }, []);
 
   return (
     <div className="services-page">
@@ -759,11 +792,34 @@ const ServicesPageClient = () => {
             <div className="video-wrapper mb-2 md:mb-6">
               <div className="relative w-full max-w-2xl mx-auto">
                 <div className="aspect-video rounded-lg overflow-hidden shadow-2xl bg-gray-900">
+                  {/* Show poster image until video is fully buffered */}
+                  {!videoBuffered && (
+                    <div className="absolute inset-0 z-10">
+                      <img
+                        src="/ssb.webp"
+                        alt="VeBuild Services Preview"
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          console.error('Thumbnail image failed to load');
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
+                      {/* Loading indicator positioned at bottom */}
+                      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2">
+                        <div className="bg-black bg-opacity-80 text-white px-4 py-2 rounded-lg text-lg font-medium shadow-lg">
+                          Loading video...
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  
                   <video
+                    ref={videoRef}
                     controls
-                    preload="metadata"
+                    preload="auto"
                     className="w-full h-full object-cover"
-                    title="VeBuild Services Overview"
+                    title="Présentation des services VeBuild"
+                    muted={false}
                   >
                     <source
                       src="https://d3byfzaoi38p5a.cloudfront.net/vebuild-services.mp4"
