@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { FaSearch, FaTimes } from 'react-icons/fa';
 import { useRouter } from 'next/navigation';
-import SearchBar from './SearchBar';
+import SearchBarFR from './SearchBarFR';
 import LanguageSwitcher from './LanguageSwitcher';
 
 interface ServiceItem {
@@ -353,7 +353,7 @@ export default function NavbarFR() {
             >
               <FaTimes />
             </button>
-            <SearchBar forceVisible={true} onClose={toggleMobileSearch} />
+            <SearchBarFR forceVisible={true} onClose={toggleMobileSearch} />
           </div>
         )}
       </div>
