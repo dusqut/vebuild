@@ -22,6 +22,7 @@ export default function ContactPage() {
   const [emailError, setEmailError] = useState('');
   const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -59,6 +60,11 @@ export default function ContactPage() {
     } catch (e) {
       // ignore when not available
     }
+  }, []);
+
+  // Focus on the name input when the page loads
+  useEffect(() => {
+    nameRef.current?.focus();
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -188,6 +194,7 @@ export default function ContactPage() {
                         onChange={handleInputChange}
                         required
                         placeholder="John Musk"
+                        ref={nameRef}
                       />
                     </div>
                     <div className="form-group">
