@@ -16,7 +16,8 @@ import {
   FaBrain,
   FaHeart,
   FaUsers,
-  FaBalanceScale
+  FaBalanceScale,
+  FaStar
 } from 'react-icons/fa';
 
 const ConsultationPage = () => {
@@ -24,6 +25,18 @@ const ConsultationPage = () => {
   const [selectedPackage, setSelectedPackage] = useState<string | null>('standard');
   const bookNowRef = useRef<HTMLDivElement>(null);
   const [previousPackage, setPreviousPackage] = useState<string | null>(null);
+
+  // Review form state
+  const [reviewData, setReviewData] = useState({
+    name: '',
+    email: '',
+    orderId: '',
+    consultationDate: '',
+    rating: 0,
+    comment: ''
+  });
+  const [showPopup, setShowPopup] = useState(false);
+  const [isSubmittingReview, setIsSubmittingReview] = useState(false);
 
   const packages = [
     {
@@ -128,6 +141,47 @@ const ConsultationPage = () => {
       ]
     }
   ];
+
+  // Review form handlers
+  const handleReviewInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setReviewData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleStarClick = (rating: number) => {
+    setReviewData(prev => ({
+      ...prev,
+      rating
+    }));
+  };
+
+  const handleReviewSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmittingReview(true);
+    
+    // Show popup after 1 second delay
+    setTimeout(() => {
+      setIsSubmittingReview(false);
+      setShowPopup(true);
+    }, 1000);
+  };
+
+  const closePopup = () => {
+    setShowPopup(false);
+    setIsSubmittingReview(false);
+    // Reset form
+    setReviewData({
+      name: '',
+      email: '',
+      orderId: '',
+      consultationDate: '',
+      rating: 0,
+      comment: ''
+    });
+  };
 
   const handlePackageSelect = (packageId: string) => {
     setPreviousPackage(selectedPackage);
@@ -346,6 +400,151 @@ const ConsultationPage = () => {
           </div>
         </div>
       </section>
+
+      {/* Leave a Review Section */}
+      <section className="review-section">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-12">
+            <motion.h2
+              className="review-title"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              Leave a Review
+            </motion.h2>
+            <motion.p
+              className="review-subtitle"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              Share your consultation experience and help others make informed decisions
+            </motion.p>
+          </div>
+
+          <motion.div
+            className="review-form-container"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+          >
+            <form onSubmit={handleReviewSubmit} className="review-form">
+              <div className="form-row">
+                <div className="form-group">
+                  <label htmlFor="review-name">Displaying Name *</label>
+                  <input
+                    type="text"
+                    id="review-name"
+                    name="name"
+                    value={reviewData.name}
+                    onChange={handleReviewInputChange}
+                    required
+                    placeholder="Your displaying name"
+                  />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="review-email">Email Address *</label>
+                  <input
+                    type="email"
+                    id="review-email"
+                    name="email"
+                    value={reviewData.email}
+                    onChange={handleReviewInputChange}
+                    required
+                    placeholder="your.email@example.com"
+                  />
+                </div>
+              </div>
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label htmlFor="review-order-id">Order ID *</label>
+                  <input
+                    type="text"
+                    id="review-order-id"
+                    name="orderId"
+                    value={reviewData.orderId}
+                    onChange={handleReviewInputChange}
+                    required
+                    placeholder="Order ID from your consultation booking"
+                  />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="review-date">Date of Consultation *</label>
+                  <input
+                    type="date"
+                    id="review-date"
+                    name="consultationDate"
+                    value={reviewData.consultationDate}
+                    onChange={handleReviewInputChange}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label>Rating *</label>
+                <div className="star-rating">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      key={star}
+                      type="button"
+                      className={`star ${reviewData.rating >= star ? 'filled' : ''}`}
+                      onClick={() => handleStarClick(star)}
+                    >
+                      <FaStar />
+                    </button>
+                  ))}
+                  <span className="rating-text">
+                    {reviewData.rating > 0 ? `${reviewData.rating} out of 5 stars` : 'Click to rate'}
+                  </span>
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="review-comment">Your Review</label>
+                <textarea
+                  id="review-comment"
+                  name="comment"
+                  value={reviewData.comment}
+                  onChange={handleReviewInputChange}
+                  rows={4}
+                  placeholder="Share your experience with our consultation service..."
+                />
+              </div>
+
+              <div className="review-submit-container">
+                <button
+                  type="submit"
+                  className="review-submit-btn"
+                  disabled={!reviewData.name || !reviewData.email || !reviewData.orderId || !reviewData.consultationDate || reviewData.rating === 0 || isSubmittingReview}
+                >
+                  {isSubmittingReview ? 'Submitting...' : 'Submit Review'}
+                </button>
+              </div>
+            </form>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Popup Modal */}
+      {showPopup && (
+        <div className="popup-overlay" onClick={closePopup}>
+          <div className="popup-content" onClick={(e) => e.stopPropagation()}>
+            <div className="popup-header">
+              <h3>Review Submission</h3>
+              <button className="popup-close" onClick={closePopup}>×</button>
+            </div>
+            <div className="popup-body">
+              <p>You are more than welcome to leave a review after placing an order. Currently, we do NOT have any record of your email or order ID.</p>
+            </div>
+            <div className="popup-footer">
+              <button className="popup-btn" onClick={closePopup}>Close</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Additional Services Section */}
       <section className="additional-services-section">
