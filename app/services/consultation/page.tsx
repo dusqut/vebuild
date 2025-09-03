@@ -390,12 +390,22 @@ const ConsultationPage = () => {
           {/* Testimonials to build trust and encourage upgrade */}
           <div className="testimonials">
             <div className="testimonial-card">
-              <div className="testimonial-text">“The consultation helped me clarify priorities and gave actionable steps — worth every penny.”</div>
-              <div className="testimonial-author">— S. Patel, Founder</div>
+              <div className="testimonial-rating">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <FaStar key={star} className="testimonial-star filled" />
+                ))}
+              </div>
+              <div className="testimonial-text">"The consultation helped me clarify priorities and gave actionable steps — worth every penny."</div>
+              <div className="testimonial-author">— S. Patel • Consultation: May 15, 2025</div>
             </div>
             <div className="testimonial-card">
-              <div className="testimonial-text">“I chose the Standard package and got a clear plan that saved weeks of work.”</div>
-              <div className="testimonial-author">— J. Rivera, Product Manager</div>
+              <div className="testimonial-rating">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <FaStar key={star} className="testimonial-star filled" />
+                ))}
+              </div>
+              <div className="testimonial-text">"I chose the Standard package and got a clear plan that saved weeks of work."</div>
+              <div className="testimonial-author">— J. Rivera • Consultation: February 28, 2025</div>
             </div>
           </div>
         </div>
@@ -620,6 +630,7 @@ const ConsultationPage = () => {
                 View All Services
               </Link>
             </div>
+            <p className="booking-count pt-5">46 people booked so far.</p>
           </div>
         </div>
       </section>

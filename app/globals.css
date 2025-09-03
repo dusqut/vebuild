@@ -7564,6 +7564,18 @@ body {
   border-radius: 12px;
   border: 1px solid rgba(255,255,255,0.03);
 }
+
+.testimonial-rating {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.testimonial-star {
+  color: #fbbf24;
+  font-size: 1rem;
+}
+
 .testimonial-text {
   color: rgba(255,255,255,0.9);
 }
