@@ -4130,6 +4130,21 @@ body {
   margin-top: 4rem;
 }
 
+/* Mobile responsive: Force stats to stay in one row */
+@media (max-width: 768px) {
+  .about-hero-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-hero-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+}
+
 .stat {
   display: flex;
   flex-direction: column;
@@ -4141,6 +4156,19 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+/* Mobile responsive: Adjust stat padding for smaller screens */
+@media (max-width: 768px) {
+  .stat {
+    padding: 1.5rem 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat {
+    padding: 1rem 0.25rem;
+  }
+}
+
 .stat-number {
   font-family: "DM Serif Display", serif;
   font-size: 3rem;
@@ -4149,10 +4177,30 @@ body {
   margin-bottom: 0.5rem;
 }
 
+/* Mobile responsive: Adjust font sizes for smaller screens */
+@media (max-width: 768px) {
+  .stat-number {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-number {
+    font-size: 2rem;
+  }
+}
+
 .stat-label {
   font-size: 0.9rem;
   color: #aaa;
   text-align: center;
+}
+
+/* Mobile responsive: Adjust label font size */
+@media (max-width: 480px) {
+  .stat-label {
+    font-size: 0.75rem;
+  }
 }
 
 /* Section Styles */
@@ -4195,7 +4243,7 @@ body {
 
 /* Our Story Section */
 .our-story {
-  padding: 100px 0;
+  padding: 60px 0 100px 0;
   background: #111;
 }
 
@@ -5449,6 +5497,10 @@ body {
   }
 
   /* Our Story section mobile layout - image first, then text */
+  .our-story {
+    padding: 40px 0 60px 0;
+  }
+  
   .our-story .section-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
