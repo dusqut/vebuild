@@ -362,8 +362,10 @@ export default function AboutPageClient() {
                 whileHover={{ y: -5 }}
                 className="solution-card"
               >
-                <div className="solution-icon">{solution.icon}</div>
-                <h3 className="solution-title">{solution.title}</h3>
+                <div className="solution-header">
+                  <div className="solution-icon">{solution.icon}</div>
+                  <h3 className="solution-title">{solution.title}</h3>
+                </div>
                 <p className="solution-description">{solution.description}</p>
               </motion.div>
             ))}
