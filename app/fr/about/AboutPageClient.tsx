@@ -54,9 +54,9 @@ export default function AboutPageClient() {
       description: "Sites web et applications web personnalisés construits avec des frameworks modernes et les meilleures pratiques."
     },
     {
-      icon: "📱",
-      title: "Design Mobile-First",
-      description: "Designs responsives qui fonctionnent parfaitement sur tous les appareils et tailles d'écran."
+      icon: "🤖",
+      title: "Intégration IA",
+      description: "Solutions intelligentes qui tirent parti de l'IA pour améliorer l'expérience utilisateur et l'automatisation."
     },
     {
       icon: "🛒",
@@ -455,7 +455,7 @@ export default function AboutPageClient() {
             >
               <div className="process-number">01</div>
               <div className="process-content">
-                <h3 className="process-title">Découverte et Planification</h3>
+                <h3 className="process-title">Découverte&nbsp;et Planification</h3>
                 <p className="process-description">
                   Nous commençons par comprendre vos objectifs commerciaux, votre public cible et les exigences du projet
                   grâce à des consultations détaillées et des recherches.
@@ -471,7 +471,7 @@ export default function AboutPageClient() {
             >
               <div className="process-number">02</div>
               <div className="process-content">
-                <h3 className="process-title">Design et Prototypage</h3>
+                <h3 className="process-title">Design&nbsp;et Prototypage</h3>
                 <p className="process-description">
                   Notre équipe de design crée des wireframes, des maquettes et des prototypes interactifs pour visualiser
                   votre projet avant le début du développement.
@@ -487,7 +487,7 @@ export default function AboutPageClient() {
             >
               <div className="process-number">03</div>
               <div className="process-content">
-                <h3 className="process-title">Développement et Test</h3>
+                <h3 className="process-title">Développement et&nbsp;Test</h3>
                 <p className="process-description">
                   Nous construisons votre solution en utilisant les dernières technologies, avec des tests continus et
                   l'assurance qualité tout au long du cycle de développement.
@@ -503,7 +503,7 @@ export default function AboutPageClient() {
             >
               <div className="process-number">04</div>
               <div className="process-content">
-                <h3 className="process-title">Lancement et Support</h3>
+                <h3 className="process-title">Lancement et&nbsp;Support</h3>
                 <p className="process-description">
                   Après des tests approfondis et votre approbation, nous lançons votre projet et fournissons un support
                   et une maintenance continus pour assurer des performances optimales.
