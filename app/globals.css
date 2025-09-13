@@ -40,10 +40,10 @@ body {
 /* Canvas Container - FIXED positioning for first statue */
 #canvas-container {
   position: fixed;
-  top: 80px; /* Proper gap below navbar */
+  top: 70px; /* Reduced gap below navbar */
   left: 0;
   width: 100%;
-  height: calc(100vh - 80px); /* Subtract navbar height */
+  height: calc(100vh - 70px); /* Subtract navbar height */
   background: #000000; /* Ensure dark background */
   pointer-events: auto; /* Allow interaction with statue */
   /* Performance optimizations */
@@ -54,10 +54,10 @@ body {
 
 .webgl {
   position: fixed !important; /* Force fixed positioning */
-  top: 80px; /* Proper gap below navbar */
+  top: 70px; /* Reduced gap below navbar */
   left: 0;
   width: 100%;
-  height: calc(100vh - 80px); /* Subtract navbar height */
+  height: calc(100vh - 70px); /* Subtract navbar height */
   outline: none;
   background: #000000; /* Dark canvas background */
   /* Performance optimizations */
@@ -1367,7 +1367,7 @@ header.show {
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   color: white;
-  padding: 1rem 2rem;
+  padding: 0.5rem 2rem;
   position: fixed;
   top: 0;
   width: 100%;
@@ -1546,7 +1546,7 @@ header.show {
   color: rgba(255, 255, 255, 0.7);
   text-transform: uppercase;
   letter-spacing: 2px;
-  margin-top: -5px;
+  margin-top: -8px;
 }
 
 .nav-links {
@@ -2306,7 +2306,7 @@ body {
 /* Search Bar Styles */
 .search-bar-container {
   position: fixed;
-  top: 80px; /* Position below navbar */
+  top: 70px; /* Reduced gap below navbar (was 80px) */
   left: 0;
   right: 0;
   z-index: 1999; /* Just below navbar but above content */
@@ -2319,7 +2319,7 @@ body {
 .search-bar {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 1rem 0;
+  padding: 0.55rem 0; /* Reduced vertical padding */
 }
 
 .search-input-wrapper {
@@ -2331,7 +2331,7 @@ body {
 
 .search-input {
   width: 100%;
-  padding: 0.75rem 1rem 0.75rem 3rem;
+  padding: 0.55rem 1rem 0.55rem 2.75rem; /* Slightly shorter input height */
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50px;

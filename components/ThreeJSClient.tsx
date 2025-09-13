@@ -845,10 +845,6 @@ export default function ThreeJSClient() {
             <Scene selectedService={selectedService} onIntroComplete={() => setIntroComplete(true)} />
           </Canvas>
         </WebGLErrorBoundary>
-        {/* Header - updated for web development */}
-        <header className={introComplete ? 'show' : ''}>
-          <div className="subtitle">In Code, We Trust</div>
-        </header>
         
         {/* Navigation - updated for services */}
         <div className={`nav-container ${introComplete ? 'show' : ''}`}>
