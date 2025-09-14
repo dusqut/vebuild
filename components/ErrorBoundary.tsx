@@ -45,6 +45,25 @@ export default class ErrorBoundary extends React.Component<
       setTimeout(() => {
         this.setState({ hasError: false, error: undefined });
       }, 100);
+      return;
+    }
+
+    // Generic (non-WebGL) error handling: attempt a single automatic full page reload.
+    try {
+      if (typeof window !== 'undefined') {
+        const RELOAD_KEY = 'vebuild_errorboundary_auto_reload';
+        const attempted = sessionStorage.getItem(RELOAD_KEY);
+        if (!attempted) {
+          sessionStorage.setItem(RELOAD_KEY, '1');
+          console.warn('[ErrorBoundary] Auto reloading page after first client error');
+          // Small delay so logging can flush
+            setTimeout(() => {
+              window.location.reload();
+            }, 80);
+        }
+      }
+    } catch (e) {
+      // Swallow any storage errors
     }
   }
 
@@ -54,30 +73,22 @@ export default class ErrorBoundary extends React.Component<
 
   render() {
     if (this.state.hasError) {
+      // If a custom fallback is provided, still allow it (developer-controlled), but do not show harsh messaging by default.
       if (this.props.fallback) {
         const FallbackComponent = this.props.fallback
         return <FallbackComponent error={this.state.error} resetError={this.resetError} />
       }
 
+      // Soft, neutral placeholder (no alarming text). User either sees an automatic reload or this subtle loader if reload already attempted.
       return (
-        <div className="relative w-full h-screen overflow-hidden bg-gradient-to-b from-gray-900 to-black flex items-center justify-center">
-          <div className="text-center text-white p-8">
-            <h2 className="text-2xl font-serif mb-4">Something went wrong</h2>
-            <p className="text-lg mb-6">
-              {this.state.error?.message || 'An unexpected error occurred'}
-            </p>
-            <button 
+        <div className="w-full h-screen flex items-center justify-center bg-black text-white">
+          <div className="flex flex-col items-center gap-4 opacity-80">
+            <div className="animate-spin h-8 w-8 rounded-full border-2 border-white/20 border-t-white/70" aria-label="Loading" />
+            <div className="text-sm tracking-wide text-white/60">Restoring content…</div>
+            <button
               onClick={this.resetError}
-              className="px-6 py-3 bg-white/10 hover:bg-white/20 border border-white/20 rounded transition-colors mr-4"
-            >
-              Try Again
-            </button>
-            <button 
-              onClick={() => window.location.reload()}
-              className="px-6 py-3 bg-white/10 hover:bg-white/20 border border-white/20 rounded transition-colors"
-            >
-              Reload Page
-            </button>
+              className="text-xs px-3 py-1 rounded bg-white/10 hover:bg-white/20 transition-colors"
+            >Refresh Section</button>
           </div>
         </div>
       )

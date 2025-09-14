@@ -266,7 +266,13 @@ function CryptoPayment({ amount, description, customerName, customerEmail, onBac
 }
 
 // Payment form component
-function CheckoutForm() {
+function CheckoutForm({
+  elementsClientSecret,
+  setElementsClientSecret,
+}: {
+  elementsClientSecret: string | null;
+  setElementsClientSecret: (v: string | null) => void;
+}) {
   const stripe = useStripe();
   const elements = useElements();
   const [isLoading, setIsLoading] = useState(false);
@@ -280,8 +286,7 @@ function CheckoutForm() {
   const [showPaymentDetails, setShowPaymentDetails] = useState(false);
   const [hasLLCOrderData, setHasLLCOrderData] = useState(false);
   const [isLLCPayment, setIsLLCPayment] = useState(false);
-  // Wallet (Apple / Google Pay) specific state using PaymentElement
-  const [walletClientSecret, setWalletClientSecret] = useState<string | null>(null);
+  // Wallet (Apple / Google Pay) init state (client secret lifted to parent)
   const [initializingWalletPI, setInitializingWalletPI] = useState(false);
 
   // Detect if we're on the LLC payment page
@@ -380,7 +385,7 @@ function CheckoutForm() {
     setError(null);
     // Reset wallet intent state when moving forward
     if (selectedPaymentMethod === 'apple-pay' || selectedPaymentMethod === 'google-pay') {
-      setWalletClientSecret(null);
+      setElementsClientSecret(null);
     }
   };
 
@@ -389,7 +394,7 @@ function CheckoutForm() {
     (async () => {
       if (!showPaymentDetails) return;
       if (!(selectedPaymentMethod === 'apple-pay' || selectedPaymentMethod === 'google-pay')) return;
-      if (walletClientSecret || initializingWalletPI) return;
+      if (elementsClientSecret || initializingWalletPI) return;
       if (!customerEmail || !customerName || amount < 50) return;
       setInitializingWalletPI(true);
       try {
@@ -407,7 +412,7 @@ function CheckoutForm() {
         if (!response.ok || data.error || !data.clientSecret) {
           setError(data.error || 'Failed to initialize wallet payment.');
         } else {
-          setWalletClientSecret(data.clientSecret);
+          setElementsClientSecret(data.clientSecret);
         }
       } catch (e: any) {
         setError('Network error creating wallet payment.');
@@ -415,7 +420,7 @@ function CheckoutForm() {
         setInitializingWalletPI(false);
       }
     })();
-  }, [showPaymentDetails, selectedPaymentMethod, walletClientSecret, amount, description, customerEmail, customerName, initializingWalletPI]);
+  }, [showPaymentDetails, selectedPaymentMethod, elementsClientSecret, amount, description, customerEmail, customerName, initializingWalletPI, setElementsClientSecret]);
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -436,14 +441,14 @@ function CheckoutForm() {
     try {
       // Handle different payment methods
       if (selectedPaymentMethod === 'apple-pay' || selectedPaymentMethod === 'google-pay') {
-        if (!walletClientSecret) {
+        if (!elementsClientSecret) {
           setError('Payment is still initializing. Please wait a moment and try again.');
           setIsLoading(false);
           return;
         }
         const result = await stripe.confirmPayment({
           elements,
-          clientSecret: walletClientSecret,
+          clientSecret: elementsClientSecret,
           confirmParams: { return_url: `${window.location.origin}/payment/success` },
         });
         if (result.error) {
@@ -947,13 +952,13 @@ function CheckoutForm() {
           <div className={styles['wallet-icon']}>
             {selectedPaymentMethod === 'apple-pay' ? '🍎' : '🅶'}
           </div>
-          {!walletClientSecret && initializingWalletPI && (
+          {!elementsClientSecret && initializingWalletPI && (
             <p>Preparing {selectedPaymentMethod === 'apple-pay' ? 'Apple Pay' : 'Google Pay'}...</p>
           )}
-          {!initializingWalletPI && !walletClientSecret && (
+          {!initializingWalletPI && !elementsClientSecret && (
             <p>Unable to initialize wallet payment. {error ? '' : 'Please refresh and try again or use card.'}</p>
           )}
-          {walletClientSecret && (
+          {elementsClientSecret && (
             <>
               <p>Use the button below to pay with {selectedPaymentMethod === 'apple-pay' ? 'Apple Pay' : 'Google Pay'}.</p>
               {/* PaymentElement will render the appropriate wallet button if supported */}
@@ -994,6 +999,7 @@ function CheckoutForm() {
 // Main payment form wrapper with Stripe Elements provider
 export default function PaymentForm() {
   const [stripeError, setStripeError] = useState<string | null>(null);
+  const [elementsClientSecret, setElementsClientSecret] = useState<string | null>(null);
 
   useEffect(() => {
     if (!process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY) {
@@ -1011,9 +1017,18 @@ export default function PaymentForm() {
     );
   }
 
+  const elementsOptions = elementsClientSecret
+    ? { clientSecret: elementsClientSecret, appearance: { theme: 'night' as const, labels: 'floating' as const } }
+    : undefined;
+
   return (
-    <Elements stripe={stripePromise}>
-      <CheckoutForm />
-    </Elements>
+    <>
+      <Elements stripe={stripePromise} options={elementsOptions}>
+        <CheckoutForm
+          elementsClientSecret={elementsClientSecret}
+          setElementsClientSecret={setElementsClientSecret}
+        />
+      </Elements>
+    </>
   );
 }
