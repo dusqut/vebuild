@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { loadStripe } from '@stripe/stripe-js';
-import { Elements, CardElement, useStripe, useElements } from '@stripe/react-stripe-js';
+import { Elements, CardElement, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import styles from './payment.module.css';
 import QRPayment from './QRPayment';
 
@@ -280,6 +280,9 @@ function CheckoutForm() {
   const [showPaymentDetails, setShowPaymentDetails] = useState(false);
   const [hasLLCOrderData, setHasLLCOrderData] = useState(false);
   const [isLLCPayment, setIsLLCPayment] = useState(false);
+  // Wallet (Apple / Google Pay) specific state using PaymentElement
+  const [walletClientSecret, setWalletClientSecret] = useState<string | null>(null);
+  const [initializingWalletPI, setInitializingWalletPI] = useState(false);
 
   // Detect if we're on the LLC payment page
   useEffect(() => {
@@ -375,7 +378,44 @@ function CheckoutForm() {
     }
     setShowPaymentDetails(true);
     setError(null);
+    // Reset wallet intent state when moving forward
+    if (selectedPaymentMethod === 'apple-pay' || selectedPaymentMethod === 'google-pay') {
+      setWalletClientSecret(null);
+    }
   };
+
+  // When user proceeds to payment step for Apple/Google Pay create PaymentIntent early so PaymentElement can mount
+  useEffect(() => {
+    (async () => {
+      if (!showPaymentDetails) return;
+      if (!(selectedPaymentMethod === 'apple-pay' || selectedPaymentMethod === 'google-pay')) return;
+      if (walletClientSecret || initializingWalletPI) return;
+      if (!customerEmail || !customerName || amount < 50) return;
+      setInitializingWalletPI(true);
+      try {
+        const response = await fetch('/api/create-payment-intent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            amount,
+            description,
+            customer_email: customerEmail,
+            customer_name: customerName,
+          }),
+        });
+        const data = await response.json();
+        if (!response.ok || data.error || !data.clientSecret) {
+          setError(data.error || 'Failed to initialize wallet payment.');
+        } else {
+          setWalletClientSecret(data.clientSecret);
+        }
+      } catch (e: any) {
+        setError('Network error creating wallet payment.');
+      } finally {
+        setInitializingWalletPI(false);
+      }
+    })();
+  }, [showPaymentDetails, selectedPaymentMethod, walletClientSecret, amount, description, customerEmail, customerName, initializingWalletPI]);
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -396,46 +436,21 @@ function CheckoutForm() {
     try {
       // Handle different payment methods
       if (selectedPaymentMethod === 'apple-pay' || selectedPaymentMethod === 'google-pay') {
-        // Digital wallets rely on automatic_payment_methods (already enabled backend)
-        // Just create a standard intent and let Stripe handle wallet availability.
-        let response: Response;
-        try {
-          response = await fetch('/api/create-payment-intent', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            amount,
-            description,
-            customer_email: customerEmail,
-            customer_name: customerName,
-            }),
-          });
-        } catch (netErr) {
-          setError('Network error while preparing payment. Check your connection and try again.');
+        if (!walletClientSecret) {
+          setError('Payment is still initializing. Please wait a moment and try again.');
           setIsLoading(false);
           return;
         }
-
-        const { clientSecret, error: backendError } = await response.json();
-        if (backendError || !clientSecret) {
-          setError(backendError || 'Failed to initialize payment.');
-          setIsLoading(false);
-          return;
-        }
-
-        // Confirm payment. If wallet not available, Stripe will raise an error message.
         const result = await stripe.confirmPayment({
           elements,
-          clientSecret,
+          clientSecret: walletClientSecret,
           confirmParams: { return_url: `${window.location.origin}/payment/success` },
         });
-
         if (result.error) {
-          // Provide clearer guidance for Apple Pay domain / browser issues
           if (selectedPaymentMethod === 'apple-pay' && /apple pay/i.test(result.error.message || '')) {
-            setError('Apple Pay is not available on this device or domain is not verified. Try another method or use Safari on a supported device.');
+            setError('Apple Pay unavailable: ensure domain verified and use Safari on a supported device with an active card.');
           } else {
-            setError(result.error.message || 'An error occurred during payment.');
+            setError(result.error.message || 'Wallet payment failed.');
           }
         } else {
           setSuccess(true);
@@ -932,10 +947,21 @@ function CheckoutForm() {
           <div className={styles['wallet-icon']}>
             {selectedPaymentMethod === 'apple-pay' ? '🍎' : '🅶'}
           </div>
-          <p>
-            You'll be redirected to complete your payment with{' '}
-            {selectedPaymentMethod === 'apple-pay' ? 'Apple Pay' : 'Google Pay'}.
-          </p>
+          {!walletClientSecret && initializingWalletPI && (
+            <p>Preparing {selectedPaymentMethod === 'apple-pay' ? 'Apple Pay' : 'Google Pay'}...</p>
+          )}
+          {!initializingWalletPI && !walletClientSecret && (
+            <p>Unable to initialize wallet payment. {error ? '' : 'Please refresh and try again or use card.'}</p>
+          )}
+          {walletClientSecret && (
+            <>
+              <p>Use the button below to pay with {selectedPaymentMethod === 'apple-pay' ? 'Apple Pay' : 'Google Pay'}.</p>
+              {/* PaymentElement will render the appropriate wallet button if supported */}
+              <div className={styles['wallet-element-wrapper']}>
+                <PaymentElement options={{ layout: 'tabs' }} />
+              </div>
+            </>
+          )}
         </div>
       )}
 
