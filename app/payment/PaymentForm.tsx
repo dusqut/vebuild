@@ -396,42 +396,48 @@ function CheckoutForm() {
     try {
       // Handle different payment methods
       if (selectedPaymentMethod === 'apple-pay' || selectedPaymentMethod === 'google-pay') {
-        // Create payment intent for digital wallets
-        const response = await fetch('/api/create-payment-intent', {
+        // Digital wallets rely on automatic_payment_methods (already enabled backend)
+        // Just create a standard intent and let Stripe handle wallet availability.
+        let response: Response;
+        try {
+          response = await fetch('/api/create-payment-intent', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             amount,
             description,
             customer_email: customerEmail,
             customer_name: customerName,
-            payment_method_types: selectedPaymentMethod === 'apple-pay' ? ['card', 'apple_pay'] : ['card', 'google_pay'],
-          }),
-        });
-
-        const { clientSecret, error: backendError } = await response.json();
-
-        if (backendError) {
-          setError(backendError);
+            }),
+          });
+        } catch (netErr) {
+          setError('Network error while preparing payment. Check your connection and try again.');
           setIsLoading(false);
           return;
         }
 
-        // Confirm payment with digital wallet
+        const { clientSecret, error: backendError } = await response.json();
+        if (backendError || !clientSecret) {
+          setError(backendError || 'Failed to initialize payment.');
+          setIsLoading(false);
+          return;
+        }
+
+        // Confirm payment. If wallet not available, Stripe will raise an error message.
         const result = await stripe.confirmPayment({
           elements,
           clientSecret,
-          confirmParams: {
-            return_url: `${window.location.origin}/payment/success`,
-          },
+          confirmParams: { return_url: `${window.location.origin}/payment/success` },
         });
 
         if (result.error) {
-          setError(result.error.message || 'An error occurred during payment.');
+          // Provide clearer guidance for Apple Pay domain / browser issues
+          if (selectedPaymentMethod === 'apple-pay' && /apple pay/i.test(result.error.message || '')) {
+            setError('Apple Pay is not available on this device or domain is not verified. Try another method or use Safari on a supported device.');
+          } else {
+            setError(result.error.message || 'An error occurred during payment.');
+          }
         } else {
-          // Payment succeeded, will redirect to return_url
           setSuccess(true);
         }
       } else {
@@ -444,7 +450,9 @@ function CheckoutForm() {
         }
 
         // Create payment intent for card payment
-        const response = await fetch('/api/create-payment-intent', {
+        let response: Response;
+        try {
+          response = await fetch('/api/create-payment-intent', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -456,6 +464,11 @@ function CheckoutForm() {
             customer_name: customerName,
           }),
         });
+        } catch (netErr) {
+          setError('Network error while preparing payment. Please retry.');
+          setIsLoading(false);
+          return;
+        }
 
         const { clientSecret, error: backendError } = await response.json();
 
