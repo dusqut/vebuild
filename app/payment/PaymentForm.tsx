@@ -963,7 +963,10 @@ function CheckoutForm({
               <p>Use the button below to pay with {selectedPaymentMethod === 'apple-pay' ? 'Apple Pay' : 'Google Pay'}.</p>
               {/* PaymentElement will render the appropriate wallet button if supported */}
               <div className={styles['wallet-element-wrapper']}>
-                <PaymentElement options={{ layout: 'tabs' }} />
+                {/* Only render PaymentElement when Elements provider has clientSecret */}
+                {elementsClientSecret && (
+                  <PaymentElement options={{ layout: 'tabs' }} />
+                )}
               </div>
             </>
           )}
@@ -972,7 +975,11 @@ function CheckoutForm({
 
       <button
         type="submit"
-        disabled={!stripe || isLoading}
+        disabled={
+          !stripe || 
+          isLoading || 
+          ((selectedPaymentMethod === 'apple-pay' || selectedPaymentMethod === 'google-pay') && !elementsClientSecret)
+        }
         className={styles['pay-button']}
       >
         {isLoading ? (
@@ -1023,12 +1030,21 @@ export default function PaymentForm() {
 
   return (
     <>
-      <Elements stripe={stripePromise} options={elementsOptions}>
-        <CheckoutForm
-          elementsClientSecret={elementsClientSecret}
-          setElementsClientSecret={setElementsClientSecret}
-        />
-      </Elements>
+      {elementsClientSecret ? (
+        <Elements stripe={stripePromise} options={elementsOptions}>
+          <CheckoutForm
+            elementsClientSecret={elementsClientSecret}
+            setElementsClientSecret={setElementsClientSecret}
+          />
+        </Elements>
+      ) : (
+        <Elements stripe={stripePromise}>
+          <CheckoutForm
+            elementsClientSecret={elementsClientSecret}
+            setElementsClientSecret={setElementsClientSecret}
+          />
+        </Elements>
+      )}
     </>
   );
 }

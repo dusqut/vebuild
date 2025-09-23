@@ -164,6 +164,58 @@ Use these test card numbers in development:
 
 ## 🛟 Troubleshooting
 
+
+### Apple Pay Not Working? (Checklist & Fixes)
+
+Apple Pay will only show and work if ALL of the following are true:
+
+1. **Domain Verification**
+   - You must add and verify your domain in the Stripe Dashboard: Settings → Payment Methods → Apple Pay → Add new domain.
+   - Download the `apple-developer-merchantid-domain-association` file from Stripe and upload it to your site at:
+     - `public/.well-known/apple-developer-merchantid-domain-association`
+     - The file must be accessible at `https://yourdomain.com/.well-known/apple-developer-merchantid-domain-association`
+   - After uploading, click "Verify" in Stripe Dashboard.
+
+2. **HTTPS Required**
+   - Apple Pay only works on secure (https://) domains.
+
+3. **Supported Device & Browser**
+   - Apple Pay only appears in Safari on iOS/macOS with a valid card in Wallet.
+   - It will NOT show in Chrome, Firefox, or Edge—even on Mac/iPhone.
+
+4. **Stripe Configuration**
+   - Your PaymentIntent must use `automatic_payment_methods: { enabled: true }` (already set in your backend).
+   - No need to pass `payment_method_types: ['apple_pay']` (Stripe handles this automatically).
+
+5. **Test with a Real Card in Wallet**
+   - On iPhone/iPad: Add a test card to Apple Wallet (see Stripe docs for test cards).
+   - On Mac: Use Safari and ensure your iCloud account has a card in Wallet.
+
+6. **No Ad Blockers or Content Blockers**
+   - Some browser extensions can block Apple Pay JS APIs.
+
+#### Debugging Steps
+
+- If Apple Pay does not appear:
+  - Check the browser/device (must be Safari on Apple hardware).
+  - Visit `https://yourdomain.com/.well-known/apple-developer-merchantid-domain-association` in your browser. You should see the file contents (not a 404 or error).
+  - In Stripe Dashboard, confirm your domain is listed as "Verified" under Apple Pay settings.
+  - Open browser dev tools → Console. Look for errors related to Apple Pay or PaymentRequest.
+  - Try a different network (some corporate firewalls block Apple Pay APIs).
+
+- If you see a generic error or "Something went wrong":
+  - Double-check the above steps.
+  - Make sure your backend is not passing `payment_method_types: ['apple_pay']` (should use automatic payment methods).
+  - Ensure your Stripe keys are correct and not in test mode for production.
+
+- **"IntegrationError: In order to create a payment element, you must pass a clientSecret"**:
+  - This happens when PaymentElement renders before the PaymentIntent is created.
+  - Fix: Ensure the Elements provider receives the `clientSecret` before rendering PaymentElement.
+  - The payment flow should: Customer Details → Create PaymentIntent → Show PaymentElement.
+  - Check that the `useEffect` for wallet payments is properly creating the clientSecret before proceeding.
+
+---
+
 ### Common Issues
 
 1. **"Stripe has not loaded yet"**
