@@ -93,7 +93,7 @@ const testimonials = [
   },
   {
     name: "Elena Rodriguez",
-    company: "Jetsera",
+    company: "Comapany-Name-hidden-for-privacy",
     text: "The team at VeBuild consistently exceeds our expectations. Their innovative approach to web development and problem-solving has made them an invaluable partner in our digital growth.",
     position: "Product Manager"
   }

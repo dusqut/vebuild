@@ -60,7 +60,7 @@ function HomePageContent() {
     },
     {
       name: "Elena Rodriguez",
-      company: "Jetsera",
+      company: "Nom de l'entreprise masqué pour des raisons de confidentialité",
       text: "L'équipe de VeBuild dépasse constamment nos attentes. Leur approche innovante du développement web et de la résolution de problèmes en a fait un partenaire inestimable dans notre croissance numérique.",
       position: "Chef de Produit"
     }

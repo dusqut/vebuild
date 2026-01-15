@@ -108,9 +108,9 @@ const SearchBar = ({ forceVisible = false, onClose }: SearchBarProps) => {
     {
       id: 9,
       title: "Travel Itinerary Planning",
-      description: "Comprehensive travel planning services via Jetsera",
-      keywords: ["travel", "trip", "vacation", "itinerary", "planning", "destination", "holiday", "jetsera", "tourism"],
-      url: "https://jetsera.com",
+      description: "Comprehensive travel planning services via example",
+      keywords: ["travel", "trip", "vacation", "itinerary", "planning", "destination", "holiday", "example", "tourism"],
+      url: "https://example.com",
       category: "Travel"
     }
   ];

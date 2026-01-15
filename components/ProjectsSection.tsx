@@ -207,32 +207,11 @@ export default function ProjectsSection() {
                 </div>
               </div>
             </li>
-            <li data-url="https://jetsera.com/">
-              <a href="https://jetsera.com/" target="_blank">{isFrench ? 'Jetsera (En cours)' : 'Jetsera (Ongoing)'}</a>
-              <div className="website-preview-popup">
-                <button className="close-btn" title="Close preview">×</button>
-                <div className="preview-header">Jetsera</div>
+            <li>
+              <div className="website-removed">
+                <div className="preview-header">{isFrench ? 'Contenu supprimé' : 'Content removed'}</div>
                 <div className="preview-content">
-                  {loadedIframes.has('https://jetsera.com/') ? (
-                    <iframe 
-                      src="https://jetsera.com/" 
-                      title="Jetsera Preview"
-                      loading="lazy"
-                      sandbox="allow-same-origin allow-scripts allow-forms"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      onLoad={() => console.log('Jetsera loaded')}
-                      onError={() => console.error('Jetsera failed to load')}
-                    />
-                  ) : (
-                    <div className="iframe-placeholder">
-                      <div className="loading-message">{isFrench ? 'Chargement de l\'aperçu...' : 'Loading preview...'}</div>
-                    </div>
-                  )}
-                </div>
-                <div className="preview-footer">
-                  <a href="https://jetsera.com/" target="_blank" className="visit-site-btn">
-                    {isFrench ? 'Visiter jetsera.com →' : 'Visit jetsera.com →'}
-                  </a>
+                  <div className="removed-message">{isFrench ? 'Aperçu supprimé à la demande du client pour des raisons de confidentialité.' : 'Preview removed at the client\'s request for privacy reasons.'}</div>
                 </div>
               </div>
             </li>

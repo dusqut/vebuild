@@ -231,7 +231,7 @@ const ServicesPageClient = () => {
       pricing: "Gratuit",
       timeline: "Instantanément",
       isExternal: true,
-      externalUrl: "https://jetsera.com"
+      externalUrl: "https://example.com"
     },
     {
       id: 10,

@@ -181,10 +181,10 @@ const Chatbot: React.FC<ChatbotProps> = ({
                lowerCaseInput.includes('planning') ||
                lowerCaseInput.includes('destination') ||
                lowerCaseInput.includes('holiday') ||
-               lowerCaseInput.includes('jetsera')) {
-        botResponse = 'I\'ll redirect you to Jetsera, our travel planning platform where you can plan your perfect trip for free! Redirecting in 3 seconds...';
+               lowerCaseInput.includes('example')) {
+        botResponse = 'I\'ll redirect you to example, our travel planning platform where you can plan your perfect trip for free! Redirecting in 3 seconds...';
         shouldRedirect = true;
-        redirectPath = 'https://jetsera.com';
+        redirectPath = 'https://example.com';
       }
       // Check for services-related queries
       else if (lowerCaseInput.includes('services') || 
