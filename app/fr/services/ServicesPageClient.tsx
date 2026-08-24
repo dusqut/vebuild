@@ -23,7 +23,7 @@ import {
 
 interface Service {
   id: number;
-  icon: JSX.Element;
+  icon: React.ReactElement;
   title: string;
   description: string;
   features: string[];
