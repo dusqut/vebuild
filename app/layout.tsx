@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display } from "next/font/google";
 import "./globals.css";
-import dynamic from 'next/dynamic';
+import ChatbotWrapper from './ChatbotWrapper';
 import { Analytics } from "@vercel/analytics/react";
 
 const playfairDisplay = Playfair_Display({
@@ -10,12 +10,6 @@ const playfairDisplay = Playfair_Display({
   style: ['normal', 'italic'],
   weight: ['400', '700']
 });
-
-// Dynamically import the Chatbot component to avoid SSR issues
-const ChatbotWithNoSSR = dynamic(
-  () => import('../components/Chatbot'),
-  { ssr: false }
-);
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://vebuild.com'),
@@ -136,7 +130,7 @@ export default function RootLayout({
       <body className={playfairDisplay.variable}>
         {children}
         <Analytics />
-        <ChatbotWithNoSSR />
+        <ChatbotWrapper />
       </body>
     </html>
   );

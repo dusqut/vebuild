@@ -1,4 +1,4 @@
-import dynamic from 'next/dynamic';
+
 import ErrorBoundary from '../components/ErrorBoundary';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -7,6 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import SearchBar from '@/components/SearchBar';
+import { ResponsiveHeroBackground, ClientInteractions } from './HomeClientComponents';
 
 // Enhanced metadata for AI optimization
 export const metadata: Metadata = {
@@ -49,26 +50,6 @@ export const metadata: Metadata = {
   },
 }
 
-const ThreeJSClient = dynamic(() => import('../components/ThreeJSClient'), {
-  ssr: false,
-  loading: () => <div></div>
-});
-
-// Responsive hero background that conditionally loads Three.js
-const ResponsiveHeroBackground = dynamic(() => import('../components/ResponsiveHeroBackground'), {
-  ssr: false,
-  loading: () => <div></div>
-});
-
-const InteractiveStatue = dynamic(() => import('../components/InteractiveStatue'), {
-  ssr: false,
-  loading: () => <div></div>
-});
-
-// Import the client component for interactive functionality
-const ClientInteractions = dynamic(() => import('./ClientInteractions'), {
-  ssr: false,
-});
 
 // Web development pillars data for the second section
 const serviceData = {

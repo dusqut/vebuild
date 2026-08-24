@@ -1,4 +1,3 @@
-import dynamicImport from 'next/dynamic';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import Navbar from '@/components/NavbarFR';
 import Footer from '@/components/FooterFR';
@@ -6,30 +5,10 @@ import ProjectsSection from '@/components/ProjectsSection';
 import Image from 'next/image';
 import Link from 'next/link';
 import SearchBar from '@/components/SearchBarFR';
+import { ResponsiveHeroBackground, ClientInteractions } from './HomeClientComponentsFR';
 
 // Force dynamic rendering to avoid build issues
 export const dynamic = 'force-dynamic';
-
-const ThreeJSClient = dynamicImport(() => import('@/components/ThreeJSClient'), {
-  ssr: false,
-  loading: () => <div></div>
-});
-
-// Responsive hero background that conditionally loads Three.js
-const ResponsiveHeroBackground = dynamicImport(() => import('@/components/ResponsiveHeroBackground'), {
-  ssr: false,
-  loading: () => <div></div>
-});
-
-const InteractiveStatue = dynamicImport(() => import('@/components/InteractiveStatue'), {
-  ssr: false,
-  loading: () => <div></div>
-});
-
-// Import the client component for interactive functionality
-const ClientInteractions = dynamicImport(() => import('../ClientInteractions'), {
-  ssr: false,
-});
 
 
 export default function Home() {

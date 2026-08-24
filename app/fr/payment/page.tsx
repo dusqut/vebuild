@@ -1,20 +1,8 @@
-import dynamic from 'next/dynamic';
 import ErrorBoundary from '../../../components/ErrorBoundary';
 import NavbarFR from '../../../components/NavbarFR';
 import Footer from '../../../components/FooterFR';
 import styles from '../../payment/payment.module.css';
-
-// Dynamically import the payment components to avoid SSR issues
-const PaymentFormFR = dynamic(() => import('./PaymentFormFR'), {
-  ssr: false,
-  loading: () => <div className={styles.loadingSpinner}>Chargement du formulaire de paiement...</div>
-});
-
-// Dynamically import QR component (client-side only)
-const QRPaymentFR = dynamic(() => import('./QRPaymentFR'), {
-  ssr: false,
-  loading: () => <div className={styles.loadingSpinner}>Chargement du paiement QR...</div>
-});
+import { PaymentFormFR } from './PaymentClientComponentsFR';
 
 export default function PaymentPageFR() {
   return (
