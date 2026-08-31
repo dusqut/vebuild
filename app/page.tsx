@@ -221,10 +221,14 @@ export default function Home() {
         {/* Enhanced SEO H1 for AI Optimization */}
         <h1 style={{ 
           position: 'absolute', 
-          left: '-9999px', 
           width: '1px', 
           height: '1px', 
-          overflow: 'hidden' 
+          padding: 0,
+          margin: '-1px',
+          overflow: 'hidden',
+          clip: 'rect(0, 0, 0, 0)',
+          whiteSpace: 'nowrap',
+          border: 0
         }}>
           VeBuild - Professional Website Development, Mobile App Creation & LLC Formation Services | Expert React, Next.js & Three.js Developers for Custom Web Solutions
         </h1>
@@ -232,10 +236,14 @@ export default function Home() {
         {/* AI-Optimized Hidden Content for Search Engines */}
         <div style={{ 
           position: 'absolute', 
-          left: '-9999px', 
           width: '1px', 
           height: '1px', 
-          overflow: 'hidden' 
+          padding: 0,
+          margin: '-1px',
+          overflow: 'hidden',
+          clip: 'rect(0, 0, 0, 0)',
+          whiteSpace: 'nowrap',
+          border: 0
         }}>
           <h2>Best Website Development Company for Custom Web Applications</h2>
           <p>VeBuild specializes in creating professional websites, mobile applications, and providing LLC creation services. Our expert developers use React, Next.js, Three.js, and modern web technologies to build responsive, high-performance websites and web applications. We offer custom web development, e-commerce solutions, mobile app development, UI/UX design, and complete business formation services including LLC registration.</p>

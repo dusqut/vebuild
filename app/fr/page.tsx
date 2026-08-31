@@ -53,10 +53,14 @@ function HomePageContent() {
         {/* Enhanced SEO H1 for AI Optimization */}
         <h1 style={{ 
           position: 'absolute', 
-          left: '-9999px', 
           width: '1px', 
           height: '1px', 
-          overflow: 'hidden' 
+          padding: 0,
+          margin: '-1px',
+          overflow: 'hidden',
+          clip: 'rect(0, 0, 0, 0)',
+          whiteSpace: 'nowrap',
+          border: 0
         }}>
           VeBuild - Développement Web Professionnel, Création d'Applications Mobiles & Services de Formation LLC | Experts Développeurs React, Next.js & Three.js pour Solutions Web Personnalisées
         </h1>
@@ -64,10 +68,14 @@ function HomePageContent() {
         {/* AI-Optimized Hidden Content for Search Engines */}
         <div style={{ 
           position: 'absolute', 
-          left: '-9999px', 
           width: '1px', 
           height: '1px', 
-          overflow: 'hidden' 
+          padding: 0,
+          margin: '-1px',
+          overflow: 'hidden',
+          clip: 'rect(0, 0, 0, 0)',
+          whiteSpace: 'nowrap',
+          border: 0
         }}>
           <h2>Meilleure Entreprise de Développement Web pour Applications Web Personnalisées</h2>
           <p>VeBuild se spécialise dans la création de sites web professionnels, d'applications mobiles et de services de formation LLC. Nos développeurs experts utilisent React, Next.js, Three.js et les technologies web modernes pour créer des sites web responsives et des applications web haute performance. Nous proposons un développement web personnalisé, des solutions e-commerce, un développement d'applications mobiles, une conception UI/UX, et des services complets de formation d'entreprise incluant l'enregistrement LLC.</p>

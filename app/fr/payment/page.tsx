@@ -13,10 +13,14 @@ export default function PaymentPageFR() {
         {/* SEO H1 */}
         <h1 style={{
           position: 'absolute',
-          left: '-9999px',
           width: '1px',
           height: '1px',
-          overflow: 'hidden'
+          padding: 0,
+          margin: '-1px',
+          overflow: 'hidden',
+          clip: 'rect(0, 0, 0, 0)',
+          whiteSpace: 'nowrap',
+          border: 0
         }}>
           Portail de Paiement VeBuild - Paiements en Ligne Sécurisés
         </h1>

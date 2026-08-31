@@ -728,11 +728,12 @@ export default function ThreeJSClient() {
           </div>
           <div className="loading-text">Loading VeBuild</div>
         </div>
-      )}      {/* FIXED 3D CANVAS - positioned like a picture, never moves with scroll */}      <div id="canvas-container" style={{ 
+      )}      {/* FIXED 3D CANVAS - positioned like a picture, never moves with scroll */}
+      <div id="canvas-container" style={{ 
         position: 'fixed', 
-        zIndex: isVisible ? 5 : -1, // Negative z-index when hidden to ensure it's behind everything
+        zIndex: isVisible ? 1 : -1, // Behind interactive content
         opacity: isVisible ? 1 : 0,
-        pointerEvents: isVisible ? 'auto' : 'none',
+        pointerEvents: 'none', // Allow touch and scroll to pass through freely
         transition: 'opacity 0.5s ease'
       }}>
         <WebGLErrorBoundary

@@ -242,7 +242,7 @@ export default function InteractiveStatue({ selectedService }: { selectedService
             width: '100%', 
             height: '100%', 
             display: 'block',
-            pointerEvents: 'auto' // Allow interaction with the statue
+            pointerEvents: 'none' // Allow touch and scroll to pass through freely
           }}
           gl={{ 
             antialias: true, 

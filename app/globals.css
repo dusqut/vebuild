@@ -8,26 +8,22 @@
 
 html {
   scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch; /* Enable momentum scrolling on iOS */
   overflow-x: hidden;
-  /* Additional mobile optimizations */
+  max-width: 100%;
   -webkit-text-size-adjust: 100%;
-  -ms-text-size-adjust: 100%;
-  touch-action: pan-y; /* Allow vertical scrolling, prevent horizontal */
 }
 
 body {
   font-family: "Josefin Sans", sans-serif;
   background: #000;
+  color: #fff;
+  margin: 0;
+  padding: 0;
   overflow-x: hidden;
-  overflow-y: auto;
-  position: relative; /* Ensure body positioning is correct */
-  -webkit-overflow-scrolling: touch; /* Enable momentum scrolling on iOS */
-  overscroll-behavior: none; /* Prevent pull-to-refresh on mobile */
-  /* Additional mobile performance optimizations */
+  max-width: 100%;
+  position: relative;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  will-change: scroll-position; /* Hint for GPU acceleration */
 }
 
 /* Mobile font size reduction */
@@ -45,11 +41,10 @@ body {
   width: 100%;
   height: calc(100vh - 70px); /* Subtract navbar height */
   background: #000000; /* Ensure dark background */
-  pointer-events: auto; /* Allow interaction with statue */
-  /* Performance optimizations */
+  pointer-events: none !important; /* Allow scroll/touch to pass through */
+  touch-action: pan-y !important;
   transform: translateZ(0); /* Force hardware acceleration */
   -webkit-transform: translateZ(0);
-  will-change: transform; /* Hint for GPU acceleration */
 }
 
 .webgl {
@@ -60,10 +55,10 @@ body {
   height: calc(100vh - 70px); /* Subtract navbar height */
   outline: none;
   background: #000000; /* Dark canvas background */
-  /* Performance optimizations */
+  pointer-events: none !important; /* Allow scroll/touch to pass through */
+  touch-action: pan-y !important;
   transform: translateZ(0); /* Force hardware acceleration */
   -webkit-transform: translateZ(0);
-  will-change: transform; /* Hint for GPU acceleration */
 }
 
 /**
@@ -163,6 +158,9 @@ body {
 .page {
   position: relative;
   min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .page.intro-section {
@@ -292,7 +290,7 @@ body {
   align-items: center;
   justify-content: center;
   z-index: 10; /* Ensure content is above the fixed canvas */
-  overflow: visible; /* Ensure statue faces are not clipped */
+  overflow-x: clip;
 }
 
 .third-container {
@@ -303,7 +301,7 @@ body {
   gap: 60px;
   align-items: center;
   z-index: 10;
-  overflow: visible; /* Ensure no clipping */
+  overflow-x: clip;
 }
 
 .third-content {
@@ -728,25 +726,28 @@ body {
   }
 }
 
-/* Ensure canvas and interactive elements are NOT affected by mobile touch changes */
+/* Ensure canvas does NOT block page scrolling or touch interactions */
 #canvas-container,
 .webgl,
 #canvas-container-details,
 .interactive-statue-container,
 .interactive-canvas {
-  /* Preserve original touch behavior for canvas elements */
-  touch-action: auto !important;
+  pointer-events: none !important;
+  touch-action: pan-y !important;
   -webkit-tap-highlight-color: transparent !important;
-  user-select: auto !important;
-  -webkit-user-select: auto !important;
-  -moz-user-select: auto !important;
-  -ms-user-select: auto !important;
 }
 
-/* Ensure second section (graces section) is also unaffected */
+/* Ensure interactive UI elements always receive pointer and click events */
+.nav-container,
+.info-panel,
+.grace-btn,
+.search-bar-container,
+.navbar,
+.second-container,
+.second-container > ul,
 .second-container > ul > li {
-  /* Preserve original touch behavior for grace selection */
-  touch-action: auto !important;
+  pointer-events: auto !important;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: rgba(255, 255, 255, 0.1) !important;
 }
 
@@ -3938,82 +3939,63 @@ body {
 
 /* Mobile Optimization and Smooth Scrolling */
 @media (max-width: 768px) {
-  /* Enhanced mobile scrolling */
-  html {
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y; /* Allow vertical scrolling, prevent horizontal */
-    /* Prevent zoom on input focus */
-    -webkit-text-size-adjust: 100%;
-    -ms-text-size-adjust: 100%;
-  }
-  
-  body {
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-y: contain; /* Prevent bounce on iOS */
-    touch-action: pan-y;
-    /* Improve scroll performance */
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
   }
   
   /* Optimize fixed elements for mobile */
   #canvas-container {
     position: fixed;
-    top: 80px; /* Reduced for mobile */
-    height: calc(100vh - 80px);
-    -webkit-transform: translateZ(0); /* Hardware acceleration */
+    top: 70px;
+    height: calc(100vh - 70px);
+    pointer-events: none !important;
+    touch-action: pan-y !important;
+    -webkit-transform: translateZ(0);
     transform: translateZ(0);
   }
   
   .webgl {
     position: fixed !important;
-    top: 80px; /* Reduced for mobile */
-    height: calc(100vh - 80px);
+    top: 70px;
+    height: calc(100vh - 70px);
+    pointer-events: none !important;
+    touch-action: pan-y !important;
     -webkit-transform: translateZ(0);
     transform: translateZ(0);
   }
-    /* Mobile section optimization */
+
+  /* Mobile section optimization */
   .first {
     min-height: 100vh;
-    min-height: 100dvh; /* Dynamic viewport height for mobile */
-    margin-top: 80px;
-    -webkit-overflow-scrolling: touch;
-    /* Fix iOS Safari viewport issues */
-    height: -webkit-fill-available;
+    min-height: 100dvh;
+    margin-top: 70px;
   }
   
   .second {
     min-height: 100vh;
     min-height: 100dvh;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
-    /* Fix iOS Safari viewport issues */
-    height: -webkit-fill-available;
   }
   
   .second-container {
-    height: 100vh;
-    height: 100dvh;
-    padding: 0 5%; /* Reduced padding for mobile */
-    -webkit-overflow-scrolling: touch;
-    /* Improve touch responsiveness */
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    padding: 2rem 5%;
     -webkit-tap-highlight-color: transparent;
   }
   
   .third {
     min-height: 100vh;
     min-height: 100dvh;
-    -webkit-overflow-scrolling: touch;
-    /* Fix iOS Safari viewport issues */
-    height: -webkit-fill-available;
+    overflow: hidden; /* Prevent popup overflow on mobile */
   }
   
   /* Interactive statue mobile optimization */
   #canvas-container-details {
     -webkit-transform: translateZ(0);
     transform: translateZ(0);
-    -webkit-overflow-scrolling: touch;
+    pointer-events: none !important;
   }
   
   /* Text content mobile optimization */
