@@ -52,11 +52,11 @@ export default function FooterFR() {
           <div className="footer-section">
             <h3 className="footer-title">Services</h3>
             <ul className="footer-links">
-              <li><Link href="/fr/services#web-development">Développement Web</Link></li>
-              <li><Link href="/fr/services#ui-ux-design">Design UI/UX</Link></li>
-              <li><Link href="/fr/services#e-commerce">Solutions E-commerce</Link></li>
-              <li><Link href="/fr/services#maintenance">Maintenance de Site Web</Link></li>
-              <li><Link href="/fr/services#consulting">Conseil Technique</Link></li>
+              <li><Link href="/fr/services#custom-web-development">Développement Web</Link></li>
+              <li><Link href="/fr/services#uiux-design">Design UI/UX</Link></li>
+              <li><Link href="/fr/services#e-commerce-solutions">Solutions E-commerce</Link></li>
+              <li><Link href="/fr/services#cloud--devops">Cloud & DevOps</Link></li>
+              <li><Link href="/fr/services/consultation">Conseil Technique</Link></li>
             </ul>
           </div>
 

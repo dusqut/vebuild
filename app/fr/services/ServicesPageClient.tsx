@@ -429,11 +429,18 @@ const ServicesPageClient = () => {
 
           <div className="services-grid">
             {services.map((service, index) => {
-              // Create anchor ID based on service title
-              const anchorId = service.title.toLowerCase()
-                .replace(/&/g, '')
-                .replace(/\s+/g, '-')
-                .replace(/[^\w-]/g, '');
+              // Create reliable anchor ID
+              const anchorMap: Record<number, string> = {
+                1: 'custom-web-development',
+                2: 'e-commerce-solutions',
+                3: 'mobile-app-development',
+                4: 'uiux-design',
+                5: 'seo--digital-marketing',
+                6: 'cloud--devops',
+                7: 'llc-creation-services',
+                8: 'linkedin-profile-optimization',
+              };
+              const anchorId = anchorMap[service.id] || `service-${service.id}`;
 
               return (
                 <motion.div

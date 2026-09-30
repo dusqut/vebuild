@@ -54,11 +54,11 @@ export default function QRFooter() {
           <div className="footer-section">
             <h3 className="footer-title">Services</h3>
             <ul className="footer-links">
-              <li><Link href={`${mainSiteUrl}/services#web-development`}>Web Development</Link></li>
-              <li><Link href={`${mainSiteUrl}/services#ui-ux-design`}>UI/UX Design</Link></li>
-              <li><Link href={`${mainSiteUrl}/services#e-commerce`}>E-commerce Solutions</Link></li>
-              <li><Link href={`${mainSiteUrl}/services#maintenance`}>Website Maintenance</Link></li>
-              <li><Link href={`${mainSiteUrl}/services#consulting`}>Technical Consulting</Link></li>
+              <li><Link href={`${mainSiteUrl}/services#custom-web-development`}>Web Development</Link></li>
+              <li><Link href={`${mainSiteUrl}/services#uiux-design`}>UI/UX Design</Link></li>
+              <li><Link href={`${mainSiteUrl}/services#e-commerce-solutions`}>E-commerce Solutions</Link></li>
+              <li><Link href={`${mainSiteUrl}/services#cloud--devops`}>Cloud & DevOps</Link></li>
+              <li><Link href={`${mainSiteUrl}/services/consultation`}>Technical Consulting</Link></li>
             </ul>
           </div>          {/* Quick Links */}
           <div className="footer-section">

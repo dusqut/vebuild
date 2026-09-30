@@ -2864,13 +2864,14 @@ onmessage = function(e) {
 };
 
 type Props = {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = blogPosts[params.slug as keyof typeof blogPosts];
+  const { slug } = await params;
+  const post = blogPosts[slug as keyof typeof blogPosts];
   
   if (!post) {
     return {
@@ -2897,13 +2898,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.description,
     },
     alternates: {
-      canonical: `https://vebuild.com/blog/${params.slug}`
+      canonical: `https://vebuild.com/blog/${slug}`
     }
   };
 }
 
-export default function BlogPost({ params }: Props) {
-  const post = blogPosts[params.slug as keyof typeof blogPosts];
+export default async function BlogPost({ params }: Props) {
+  const { slug } = await params;
+  const post = blogPosts[slug as keyof typeof blogPosts];
 
   if (!post) {
     notFound();
@@ -3006,7 +3008,7 @@ export default function BlogPost({ params }: Props) {
             "dateModified": post.publishDate,
             "mainEntityOfPage": {
               "@type": "WebPage",
-              "@id": `https://vebuild.com/blog/${params.slug}`
+              "@id": `https://vebuild.com/blog/${slug}`
             },
             "keywords": post.tags.join(", "),
             "articleSection": post.category
@@ -3038,7 +3040,7 @@ export default function BlogPost({ params }: Props) {
                 "@type": "ListItem",
                 "position": 3,
                 "name": post.title,
-                "item": `https://vebuild.com/blog/${params.slug}`
+                "item": `https://vebuild.com/blog/${slug}`
               }
             ]
           })        }}

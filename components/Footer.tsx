@@ -50,11 +50,11 @@ export default function Footer() {
           <div className="footer-section">
             <h3 className="footer-title">Services</h3>
             <ul className="footer-links">
-              <li><Link href="/services#web-development">Web Development</Link></li>
-              <li><Link href="/services#ui-ux-design">UI/UX Design</Link></li>
-              <li><Link href="/services#e-commerce">E-commerce Solutions</Link></li>
-              <li><Link href="/services#maintenance">Website Maintenance</Link></li>
-              <li><Link href="/services#consulting">Technical Consulting</Link></li>
+              <li><Link href="/services#custom-web-development">Web Development</Link></li>
+              <li><Link href="/services#uiux-design">UI/UX Design</Link></li>
+              <li><Link href="/services#e-commerce-solutions">E-commerce Solutions</Link></li>
+              <li><Link href="/services#cloud--devops">Cloud & DevOps</Link></li>
+              <li><Link href="/services/consultation">Technical Consulting</Link></li>
             </ul>
           </div>          {/* Quick Links */}
           <div className="footer-section">

@@ -5,7 +5,28 @@ const nextConfig = {
   
   // Image optimization
   images: {
-    domains: ['vebuild.com', 'speed.vebuild.com', 'llc.vebuild.com', 'localhost'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'vebuild.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'speed.vebuild.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'llc.vebuild.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'qr.vebuild.com',
+      },
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+      },
+    ],
     formats: ['image/webp', 'image/avif'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],

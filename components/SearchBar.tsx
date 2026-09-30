@@ -107,11 +107,11 @@ const SearchBar = ({ forceVisible = false, onClose }: SearchBarProps) => {
     },
     {
       id: 9,
-      title: "Travel Itinerary Planning",
-      description: "Comprehensive travel planning services via example",
-      keywords: ["travel", "trip", "vacation", "itinerary", "planning", "destination", "holiday", "example", "tourism"],
-      url: "https://example.com",
-      category: "Travel"
+      title: "Technical Consultation",
+      description: "One-on-one expert technical consulting and project advisory",
+      keywords: ["consultation", "consulting", "advice", "advisory", "strategy", "architecture", "mentorship", "guidance"],
+      url: "/services/consultation",
+      category: "Consulting"
     }
   ];
 
