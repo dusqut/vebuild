@@ -1127,10 +1127,10 @@ const TermsOfServiceClient = () => {
                   <h3 className="text-xl font-bold text-white">Phone Support</h3>
                 </div>
                 <a 
-                  href="tel:+94702047140" 
+                  href="tel:+96871826515" 
                   className="text-green-400 hover:text-green-300 text-lg font-medium underline decoration-green-400/50 hover:decoration-green-300 transition-all duration-200 block"
                 >
-                  +94 (70) 204-7140
+                  +96871826515
                 </a>
                 <p className="text-gray-400 text-sm mt-2">
                   Direct line for urgent legal matters

@@ -107,7 +107,7 @@ export default function Home() {
         },
         "contactPoint": {
           "@type": "ContactPoint",
-          "telephone": "+94-70-20-47-140",
+          "telephone": "+96871826515",
           "contactType": "customer service",
           "email": "projects@vebuild.com",
           "availableLanguage": ["English"]

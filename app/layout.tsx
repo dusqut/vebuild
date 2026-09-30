@@ -107,6 +107,7 @@ export default function RootLayout({
         </noscript>
         {/* End Meta Pixel Code */}
         
+        <link rel="preload" href="/models/gltf/graces-draco2.glb" as="fetch" crossOrigin="anonymous" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify({
@@ -117,7 +118,7 @@ export default function RootLayout({
             "logo": "https://vebuild.com/logo.png",
             "contactPoint": {
               "@type": "ContactPoint",
-              "telephone": "+94-74-347-855",
+              "telephone": "+96871826515",
               "contactType": "customer service"
             },
             "sameAs": [

@@ -346,10 +346,10 @@ const PrivacyPolicyClient = () => {
               <div className="bg-gray-800 rounded-lg p-6">
                 <h3 className="font-bold mb-2 text-white">Call Us</h3>
                 <a 
-                  href="tel:+94702047140" 
+                  href="tel:+96871826515" 
                   className="text-green-400 hover:text-green-300 text-lg font-medium underline decoration-green-400/50 hover:decoration-green-300 transition-all duration-200 block"
                 >
-                  +94 (70) 204-7140
+                  +96871826515
                 </a>
               </div>
             </div>            

@@ -352,8 +352,8 @@ export default function ContactPage() {
                     <div className="contact-icon">📞</div>
                     <div>
                       <h4>Call Us</h4>
-                      <a href="tel:+94702047140" className="contact-link">
-                        <p>+94 (70) 204-7140</p>
+                      <a href="tel:+96871826515" className="contact-link">
+                        <p>+96871826515</p>
                       </a>
                       <p>Mon-Fri, 9AM-6PM EST</p>
                     </div>

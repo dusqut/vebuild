@@ -17,16 +17,15 @@ if (typeof window !== 'undefined') {
 useGLTF.preload('/models/gltf/graces-draco2.glb');
 
 // Fixed statue component - this never moves, matches original scene.add(gltf.scene)
-function GracesModel() {
+function GracesModel({ onLoaded }: { onLoaded?: () => void }) {
   const { scene } = useGLTF('/models/gltf/graces-draco2.glb');
-  const clonedSceneRef = useRef<any>(null);
+  const [clonedSceneState, setClonedSceneState] = useState<any>(null);
   const materialsRef = useRef<any[]>([]);
 
   useEffect(() => {
     // Clone the scene to avoid conflicts with InteractiveStatue component
     const clonedScene = scene.clone();
     clonedScene.name = 'MainStatueScene'; // Add unique name
-    clonedSceneRef.current = clonedScene;
     
     // Track materials for proper cleanup
     const newMaterials: any[] = [];
@@ -60,17 +59,19 @@ function GracesModel() {
     // Set the proper scale and position to match original - STATUE STAYS FIXED AT CENTER
     clonedScene.scale.set(1.3, 1.3, 1.3);
     clonedScene.position.set(0, -1.8, 0);
+    setClonedSceneState(clonedScene);
+    if (onLoaded) {
+      onLoaded();
+    }
     
     return () => {
       // Comprehensive cleanup to prevent memory leaks
-      if (clonedSceneRef.current) {
-        clonedSceneRef.current.traverse((obj: any) => {
-          if (obj.isMesh) {
-            if (obj.geometry.dispose) obj.geometry.dispose();
-            if (obj.material.dispose) obj.material.dispose();
-          }
-        });
-      }
+      clonedScene.traverse((obj: any) => {
+        if (obj.isMesh) {
+          if (obj.geometry.dispose) obj.geometry.dispose();
+          if (obj.material.dispose) obj.material.dispose();
+        }
+      });
       
       // Clean up tracked materials
       materialsRef.current.forEach(material => {
@@ -78,10 +79,10 @@ function GracesModel() {
       });
       materialsRef.current = [];
     };
-  }, [scene]);
+  }, [scene, onLoaded]);
 
   // Return the cloned model
-  return clonedSceneRef.current ? <primitive object={clonedSceneRef.current} /> : null;
+  return clonedSceneState ? <primitive object={clonedSceneState} /> : null;
 }
 
 // Camera controller that manages ONLY the camera group movement (matches original cameraGroup structure)
@@ -135,7 +136,7 @@ function CameraController({ selectedService, onIntroComplete }: { selectedServic
       
       // Original intro animation: camera.position.set(0,4,2.7) to { x: 0, y: 2.4, z: 8.8}
       new TWEEN.Tween(camera.position)
-        .to({ x: 0, y: 2.4, z: 12 }, 3500) // Using z:12 for better statue framing
+        .to({ x: 0, y: 2.4, z: 12 }, 1200) // Faster intro animation (1.2s instead of 3.5s)
         .easing(TWEEN.Easing.Quadratic.InOut)
         .start()
         .onComplete(() => {
@@ -248,7 +249,7 @@ function LoadingFallback() {
   );
 }
 
-function Scene({ selectedService, onIntroComplete }: { selectedService: string | null, onIntroComplete: () => void }) {
+function Scene({ selectedService, onIntroComplete, onModelLoaded }: { selectedService: string | null, onIntroComplete: () => void, onModelLoaded?: () => void }) {
   const { scene } = useThree();
   
   useEffect(() => {
@@ -262,7 +263,7 @@ function Scene({ selectedService, onIntroComplete }: { selectedService: string |
       <CameraController selectedService={selectedService} onIntroComplete={onIntroComplete} />
       <Suspense fallback={<LoadingFallback />}>
         {/* FIXED statue - added directly to scene, never moves (matches original scene.add(gltf.scene)) */}
-        <GracesModel />
+        <GracesModel onLoaded={onModelLoaded} />
         <ContactShadows 
           position={[0, -2, 0]} 
           opacity={0.2} // Reduced shadow opacity for darker appearance
@@ -325,17 +326,17 @@ export default function ThreeJSClient() {
     if (!loading && !webglError && !showFallbackImage) {
       const introTimer = setTimeout(() => {
         setIntroComplete(true);
-      }, 4000); // Auto-complete intro after 4 seconds
+      }, 1200); // Auto-complete intro quickly
 
       return () => clearTimeout(introTimer);
     }
   }, [loading, webglError, showFallbackImage]);
 
-  // Handle loading completion with error checking
+  // Handle loading completion with minimal delay
   useEffect(() => {
     const loadingTimer = setTimeout(() => {
       setLoading(false);
-    }, 2000);
+    }, 400);
 
     return () => clearTimeout(loadingTimer);
   }, []);
@@ -843,7 +844,7 @@ export default function ThreeJSClient() {
               }, 5000);
             }}
           >
-            <Scene selectedService={selectedService} onIntroComplete={() => setIntroComplete(true)} />
+            <Scene selectedService={selectedService} onIntroComplete={() => setIntroComplete(true)} onModelLoaded={() => setLoading(false)} />
           </Canvas>
         </WebGLErrorBoundary>
         

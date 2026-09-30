@@ -85,12 +85,12 @@ export default function QRFooter() {
               </p>
               <p>
                 <span className="contact-label">WhatsApp:</span>
-                <a href="https://wa.me/94702047140">+94 (70) 20-47-140</a>
+                <a href="https://wa.me/96871826515">+96871826515</a>
                 <a href="https://wa.me/31687269540">+31 (6) 872-69-540</a>
               </p>
               <p>
                 <span className="contact-label">Phone:</span>
-                <a href="tel:+94702047140">+94 (70) 20-47-140</a>
+                <a href="tel:+96871826515">+96871826515</a>
               </p>              
               <div className="social-links">
                 <Link href="https://www.linkedin.com/company/vebuild/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="social-link icon-link">
