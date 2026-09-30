@@ -118,7 +118,7 @@ export default function RootLayout({
             "logo": "https://vebuild.com/logo.png",
             "contactPoint": {
               "@type": "ContactPoint",
-              "telephone": "+96871826515",
+              "telephone": "+968 7182 6515",
               "contactType": "customer service"
             },
             "sameAs": [

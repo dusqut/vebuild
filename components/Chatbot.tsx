@@ -143,9 +143,9 @@ const Chatbot: React.FC<ChatbotProps> = ({
                           '<option value="other">Other</option>' +
                           '</select>' +
                           '<div>2. Email: <a href="mailto:projects@vebuild.com" style="color:#0066cc;text-decoration:underline;">projects@vebuild.com</a></div>' +
-                          '<div>3. Phone: <a href="tel:+96871826515" style="color:#0066cc;text-decoration:underline;">+96871826515</a></div>' +
-                          '<div>4. WhatsApp: <a href="https://wa.me/96871826515" target="_blank" style="color:#0066cc;text-decoration:underline;">+96871826515</a></div>' +
-                          '<div>5. Viber: <a href="viber://chat?number=%2B96871826515" style="color:#0066cc;text-decoration:underline;">+96871826515</a></div>' +
+                          '<div>3. Phone: <a href="tel:+96871826515" style="color:#0066cc;text-decoration:underline;">+968 7182 6515</a></div>' +
+                          '<div>4. WhatsApp: <a href="https://wa.me/96871826515" target="_blank" style="color:#0066cc;text-decoration:underline;">+968 7182 6515</a></div>' +
+                          '<div>5. Viber: <a href="viber://chat?number=%2B96871826515" style="color:#0066cc;text-decoration:underline;">+968 7182 6515</a></div>' +
                           '<div>6. WeChat: <a href="weixin://dl/chat?wxid_3nnmr8evqfd822" style="color:#0066cc;text-decoration:underline;">wxid_3nnmr8evqfd822</a></div>' +
                           '</div>';
           shouldRedirect = false;
@@ -243,9 +243,9 @@ const Chatbot: React.FC<ChatbotProps> = ({
                         '<p style="margin:0 0 10px 0;font-weight:500;">How would you like to contact us? Please choose one of the following options:</p>' +
                         '<div>1. Fill out our <a href="#contact-form" style="color:#0066cc;text-decoration:underline;font-weight:500;">Contact Form</a> on this page</div>' +
                         '<div>2. Email: <a href="mailto:projects@vebuild.com" style="color:#0066cc;text-decoration:underline;">projects@vebuild.com</a></div>' +
-                        '<div>3. Phone: <a href="tel:+96871826515" style="color:#0066cc;text-decoration:underline;">+96871826515</a></div>' +
-                        '<div>4. WhatsApp: <a href="https://wa.me/96871826515" target="_blank" style="color:#0066cc;text-decoration:underline;">+96871826515</a></div>' +
-                        '<div>5. Viber: <a href="viber://chat?number=%2B96871826515" style="color:#0066cc;text-decoration:underline;">+96871826515</a></div>' +
+                        '<div>3. Phone: <a href="tel:+96871826515" style="color:#0066cc;text-decoration:underline;">+968 7182 6515</a></div>' +
+                        '<div>4. WhatsApp: <a href="https://wa.me/96871826515" target="_blank" style="color:#0066cc;text-decoration:underline;">+968 7182 6515</a></div>' +
+                        '<div>5. Viber: <a href="viber://chat?number=%2B96871826515" style="color:#0066cc;text-decoration:underline;">+968 7182 6515</a></div>' +
                         '<div>6. WeChat: <a href="weixin://dl/chat?wxid_3nnmr8evqfd822" style="color:#0066cc;text-decoration:underline;">wxid_3nnmr8evqfd822</a></div>' +
                         '</div>';
           shouldRedirect = false;

@@ -1130,7 +1130,7 @@ const TermsOfServiceClient = () => {
                   href="tel:+96871826515" 
                   className="text-green-400 hover:text-green-300 text-lg font-medium underline decoration-green-400/50 hover:decoration-green-300 transition-all duration-200 block"
                 >
-                  +96871826515
+                  +968 7182 6515
                 </a>
                 <p className="text-gray-400 text-sm mt-2">
                   Direct line for urgent legal matters

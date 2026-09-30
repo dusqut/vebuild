@@ -351,7 +351,7 @@ export default function ContactPage() {
                     <div>
                       <h4>Appelez-nous</h4>
                       <a href="tel:+96871826515" className="contact-link">
-                        <p>+96871826515</p>
+                        <p>+968 7182 6515</p>
                       </a>
                       <p>Lundi-Vendredi, 9h-18h EST</p>
                     </div>
