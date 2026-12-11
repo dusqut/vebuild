@@ -1,16 +1,13 @@
-import QRNavbar from '../../components/QRNavbar';
-import QRFooter from '../../components/QRFooter';
+import SiteShell from '@/components/layout/SiteShell';
 
 export default function QrGeneratorLayout({
-    children,
+  children,
 }: {
-    children: React.ReactNode;
+  children: React.ReactNode;
 }) {
-    return (
-        <div className="page">
-            <QRNavbar />
-            {children}
-            <QRFooter />
-        </div>
-    );
+  return (
+    <SiteShell>
+      <div className="bg-slate-950 py-10 text-white">{children}</div>
+    </SiteShell>
+  );
 }

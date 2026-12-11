@@ -32,11 +32,15 @@ yarn-error.log*
 
 # env and credential files (can opt-in for committing if needed)
 .env*
+!.env.example
 service-account-key*.json
 *credentials*.json
 
 # vercel
 .vercel
+
+# local lead storage data (never commit customer enquiries)
+/data/
 
 # typescript
 *.tsbuildinfo

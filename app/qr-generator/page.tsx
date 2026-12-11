@@ -190,36 +190,36 @@ URL:${website}`;
     return vCard;
   };
 
+  const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY?.trim();
+
   const handleGenerate = async () => {
     try {
-      // Check if reCAPTCHA is completed
-      if (!recaptchaToken) {
-        alert('Please complete the reCAPTCHA verification.');
-        return;
+      if (recaptchaSiteKey) {
+        if (!recaptchaToken) {
+          alert('Please complete the reCAPTCHA verification.');
+          return;
+        }
+
+        const recaptchaResponse = await fetch('/api/validate-recaptcha-v2', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ token: recaptchaToken }),
+        });
+
+        const recaptchaData = await recaptchaResponse.json();
+        if (!recaptchaData.success) {
+          alert(`reCAPTCHA validation failed: ${recaptchaData.message || 'Unknown error'}`);
+          return;
+        }
       }
 
-      console.log('Validating reCAPTCHA token...');
-      const recaptchaResponse = await fetch('/api/validate-recaptcha-v2', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ token: recaptchaToken }),
-      });
-
-      const recaptchaData = await recaptchaResponse.json();
-      console.log('reCAPTCHA validation response:', recaptchaData);
-
-      if (recaptchaData.success) {
-        console.log('reCAPTCHA validation successful, generating QR code...');
-        const vCardData = generateVCard();
-        setQrCodeValue(vCardData);
-      } else {
-        alert(`reCAPTCHA validation failed: ${recaptchaData.message || 'Unknown error'}`);
-      }
+      const vCardData = generateVCard();
+      setQrCodeValue(vCardData);
     } catch (error) {
-      alert('An error occurred while validating reCAPTCHA.');
-      console.error('reCAPTCHA Error:', error);
+      alert('An error occurred while generating the QR code.');
+      console.error('QR generation error:', error);
     }
   };
 
@@ -1176,14 +1176,16 @@ URL:${website}`;
             </label>
           </div>
           
-          <div className="recaptcha-container">
-            <ReCAPTCHA
-              ref={recaptchaRef}
-              sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "6LfMB44rAAAAAGr1p1aQWTPGsXPudvivIKeYn4_w"}
-              onChange={handleRecaptchaChange}
-              theme="dark"
-            />
-          </div>
+          {recaptchaSiteKey && (
+            <div className="recaptcha-container" style={{ marginTop: '1rem' }}>
+              <ReCAPTCHA
+                ref={recaptchaRef}
+                sitekey={recaptchaSiteKey}
+                onChange={handleRecaptchaChange}
+                theme="dark"
+              />
+            </div>
+          )}
           <button onClick={handleGenerate} style={{...buttonStyle, marginTop: '1rem'}}>
             Generate QR Code
           </button>

@@ -1124,9 +1124,8 @@ Test your speed at: https://speed.vebuild.com`;
       alert('Results copied to clipboard!');
     }
   };  return (
-    <div className="min-h-screen bg-black text-white prevent-overflow mobile-extra-bottom-padding">
-      {/* Navigation */}
-      <SpeedNavbar />      {/* Main Hero Section */}<InternetSpeedSection
+    <div className="min-h-screen bg-slate-950 text-white prevent-overflow mobile-extra-bottom-padding">
+      {/* Main Hero Section */}<InternetSpeedSection
         onTestStart={runSpeedTest}
         onTestComplete={(result) => {
           setCurrentResult(result);
@@ -1246,8 +1245,6 @@ Test your speed at: https://speed.vebuild.com`;
           </div>
         </div>
       </div>
-
-      <QRFooter />
     </div>
   );
 }

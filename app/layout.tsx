@@ -1,40 +1,51 @@
-import type { Metadata } from "next";
-import { Playfair_Display } from "next/font/google";
-import "./globals.css";
-import ChatbotWrapper from './ChatbotWrapper';
-import { Analytics } from "@vercel/analytics/react";
+import type { Metadata, Viewport } from 'next';
+import { Inter, Manrope } from 'next/font/google';
+import './globals.css';
+import { siteConfig } from '@/lib/config/site';
+import { DEFAULT_LOCALE, getLocaleMeta } from '@/lib/i18n/config';
+import { getOrganizationJsonLd, getWebSiteJsonLd } from '@/lib/seo';
+import AnalyticsScripts from '@/components/analytics/AnalyticsScripts';
+import FloatingWhatsApp from '@/components/ui/FloatingWhatsApp';
 
-const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  style: ['normal', 'italic'],
-  weight: ['400', '700']
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
 });
 
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-manrope',
+  display: 'swap',
+});
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#0f172a',
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://vebuild.com'),
+  metadataBase: new URL(siteConfig.brand.url),
   title: {
-    default: "VeBuild | Modern Web Development Studio",
-    template: "%s | VeBuild"
+    default: 'VeBuild — Digital Solutions, E-Commerce & Business Automation in Oman',
+    template: '%s | VeBuild',
   },
   description:
-    "VeBuild: Premium web development for immersive, interactive sites with Three.js & React. We build stunning digital experiences to drive engagement.",
+    'We Make Businesses Work Smarter. VeBuild helps SMEs in Oman and beyond attract customers, sell online, automate workflows, and manage technology reliably.',
   keywords: [
-    "web development studio",
-    "Three.js development",
-    "React web development", 
-    "WebGL websites",
-    "interactive web design",
-    "3D web experiences",
-    "modern web development",
-    "responsive web design",
-    "custom web applications",
-    "frontend development agency"
+    'Website Development Oman',
+    'Web Design Muscat',
+    'E-commerce Development Oman',
+    'Business Automation Oman',
+    'Website Maintenance Oman',
+    'Custom Software Development Oman',
+    'Digital Solutions for SMEs Oman',
   ],
-  authors: [{ name: "VeBuild Team" }],
-  creator: "VeBuild Web Development Studio",
-  publisher: "VeBuild",
-  manifest: "/site.webmanifest",
+  authors: [{ name: 'VeBuild' }],
+  creator: 'VeBuild',
+  publisher: 'VeBuild',
+  manifest: '/site.webmanifest',
   robots: {
     index: true,
     follow: true,
@@ -47,27 +58,19 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "VeBuild | Modern Web Development Studio",
-    description: "VeBuild: Premium web development for immersive, interactive sites with Three.js & React. We build stunning digital experiences to drive engagement.",
-    url: "https://vebuild.com",
-    siteName: "VeBuild",
-    images: [
-      {
-        url: "https://vebuild.com/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "VeBuild Web Development Studio",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
+    title: 'VeBuild — We Make Businesses Work Smarter.',
+    description:
+      'Digital commerce, business automation, digital marketing, and technology solutions for SMEs in Oman and beyond.',
+    url: siteConfig.brand.url,
+    siteName: siteConfig.brand.name,
+    locale: 'en_US',
+    type: 'website',
   },
   twitter: {
-    card: "summary_large_image",
-    title: "VeBuild | Modern Web Development Studio",
-    description: "VeBuild: Premium web development for immersive, interactive sites with Three.js & React. Stunning digital experiences.",
-    creator: "@vebuild",
-    images: ["https://vebuild.com/twitter-image.jpg"],
+    card: 'summary_large_image',
+    title: 'VeBuild — We Make Businesses Work Smarter.',
+    description:
+      'Digital commerce, business automation, digital marketing, and technology solutions for SMEs in Oman and beyond.',
   },
 };
 
@@ -76,62 +79,30 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const localeMeta = getLocaleMeta(DEFAULT_LOCALE);
+  const orgJsonLd = getOrganizationJsonLd();
+  const siteJsonLd = getWebSiteJsonLd();
+
   return (
-    <html lang="en">
+    <html
+      lang={localeMeta.code}
+      dir={localeMeta.dir}
+      className={`${inter.variable} ${manrope.variable}`}
+    >
       <head>
-        {/* Meta Pixel Code */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              !function(f,b,e,v,n,t,s)
-              {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-              n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-              if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-              n.queue=[];t=b.createElement(e);t.async=!0;
-              t.src=v;s=b.getElementsByTagName(e)[0];
-              s.parentNode.insertBefore(t,s)}(window, document,'script',
-              'https://connect.facebook.net/en_US/fbevents.js');
-              fbq('init', '2075072799688741');
-              fbq('track', 'PageView');
-            `
-          }}
-        />
-        <noscript>
-          <img 
-            height="1" 
-            width="1" 
-            style={{display:'none'}}
-            src="https://www.facebook.com/tr?id=2075072799688741&ev=PageView&noscript=1"
-            alt=""
-          />
-        </noscript>
-        {/* End Meta Pixel Code */}
-        
-        <link rel="preload" href="/models/gltf/graces-draco2.glb" as="fetch" crossOrigin="anonymous" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": "VeBuild",
-            "url": "https://vebuild.com",
-            "logo": "https://vebuild.com/logo.png",
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "telephone": "+968 7182 6515",
-              "contactType": "customer service"
-            },
-            "sameAs": [
-              "https://www.facebook.com/vebuild",
-              "https://www.linkedin.com/company/vebuild"
-            ]
-          }) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
       </head>
-      <body className={playfairDisplay.variable}>
+      <body className="min-h-screen bg-white font-sans text-slate-900 antialiased">
         {children}
-        <Analytics />
-        <ChatbotWrapper />
+        <FloatingWhatsApp />
+        <AnalyticsScripts />
       </body>
     </html>
   );

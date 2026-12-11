@@ -8,19 +8,11 @@
   }
 }
 
-/* Ensure the app takes up at least the full viewport height */
-html, 
-body {
+/* Ensure the speed test app container fills viewport height without bleeding onto other pages */
+.speed-app-root {
   min-height: 100vh;
-  /* Use the stretch value to enable the address bar to be revealed on scroll */
-  min-height: -webkit-fill-available;
   overflow-x: hidden;
-  background-color: #000000;
-}
-
-/* Fix for Safari mobile height issues */
-html {
-  height: -webkit-fill-available;
+  background-color: #020617;
 }
 
 /* Fix iOS browser chrome overlapping content */

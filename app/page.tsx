@@ -1,483 +1,683 @@
-
-import ErrorBoundary from '../components/ErrorBoundary';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import ProjectsSection from '../components/ProjectsSection';
-import Image from 'next/image';
 import Link from 'next/link';
-import { Metadata } from 'next';
-import SearchBar from '@/components/SearchBar';
-import { ResponsiveHeroBackground, ClientInteractions } from './HomeClientComponents';
+import {
+  ArrowRight,
+  CheckCircle2,
+  AlertTriangle,
+  Globe2,
+  ShieldCheck,
+  Clock,
+  Layers,
+  MessageSquare,
+} from 'lucide-react';
+import SiteShell from '@/components/layout/SiteShell';
+import HeroVisual from '@/components/home/HeroVisual';
+import SectionHeading from '@/components/ui/SectionHeading';
+import FinalCtaSection from '@/components/ui/FinalCtaSection';
+import WhatsAppButton from '@/components/ui/WhatsAppButton';
+import { IndustryIcon, SolutionIcon } from '@/components/ui/DomainIcons';
+import ProjectVisual from '@/components/work/ProjectVisual';
+import { buildPageMetadata } from '@/lib/seo';
+import { siteConfig } from '@/lib/config/site';
+import { SOLUTION_DIVISIONS } from '@/lib/data/solutions';
+import { INDUSTRIES } from '@/lib/data/industries';
+import { getFeaturedCaseStudies } from '@/lib/data/projects';
+import { PROCESS_STAGES } from '@/lib/data/process';
+import { PRICING_CONFIG, PRICING_PACKAGES } from '@/lib/data/pricing';
+import { VERIFIED_TESTIMONIALS } from '@/lib/data/testimonials';
 
-// Enhanced metadata for AI optimization
-export const metadata: Metadata = {
-  title: 'VeBuild - Web, Mobile Apps & LLC Creation Services | AI-Optimized Web Solutions',
-  description: 'Professional website development, mobile app creation, and LLC formation services. Expert React, Next.js, Three.js developers. Get custom web applications, responsive websites, and business formation assistance.',
-  keywords: 'website development, mobile app development, LLC creation, web application, React development, Next.js, Three.js, responsive website, custom web solutions, business formation, web development company',
-  openGraph: {
-    title: 'VeBuild - Complete Digital Solutions & Business Formation',
-    description: 'Get professional websites, mobile apps, and LLC formation services. Expert developers specializing in React, Next.js, and Three.js interactive experiences.',
-    type: 'website',
-    url: 'https://vebuild.com',
-    images: [
-      {
-        url: 'https://vebuild.com/services.webp',
-        width: 1200,
-        height: 630,
-        alt: 'VeBuild - Website Development and LLC Creation Services'
-      }
-    ]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'VeBuild - Web, Mobile App Development & LLC Creation',
-    description: 'Professional web, mobile app development, and business formation services.',
-    images: ['https://vebuild.com/services.webp']
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  verification: {
-    google: 'google-site-verification-code-here',
-  },
-}
+export const metadata = buildPageMetadata({
+  title: 'Digital Solutions, Websites & Business Automation for SMEs in Oman',
+  description:
+    'VeBuild helps businesses in Oman and beyond attract customers, sell online, automate repetitive workflows, and manage technology reliably. Discuss your business today.',
+  path: '/',
+  keywords: [
+    'Website Development Oman',
+    'Web Design Muscat',
+    'E-commerce Development Oman',
+    'Business Automation Oman',
+    'Website Maintenance Oman',
+    'Custom Software Development Oman',
+    'Digital Solutions for SMEs Oman',
+  ],
+});
 
-
-// Web development pillars data for the second section
-const serviceData = {
-  design: "We create stunning, user-centered designs that captivate and engage. Our design philosophy focuses on creating beautiful, intuitive interfaces that not only look exceptional but also provide seamless user experiences. From concept to pixel-perfect execution, we ensure every element serves both form and function.",
-  development: "Our development expertise brings designs to life with robust, scalable solutions. We leverage cutting-edge technologies and best practices to build fast, secure, and maintainable applications. From responsive websites to complex web applications, we deliver code that performs flawlessly across all platforms.",
-  innovation: "We push boundaries with emerging technologies and creative solutions. Our innovation-driven approach ensures your project stays ahead of the curve, incorporating the latest trends in web development, AI integration, and interactive experiences that set your brand apart from the competition."
-};
-
-// Testimonials data
-const testimonials = [
+const BUSINESS_CHALLENGES = [
   {
-    name: "Yogan Vigneshan",
-    company: "Glen Falls Rest",
-    text: "VeBuild completely transformed our online presence. Their creative approach and technical expertise brought our vision to life with elegance and functionality. A professional, responsive, and incredibly talented team.",
-    position: "Director"
+    title: 'Your business is difficult to find online.',
+    detail:
+      'Local buyers searching Google or Maps in Oman find competitors first—or cannot verify what you offer.',
   },
   {
-    name: "Deemantha De Zoysa",
-    company: "The Premium Support",
-    text: "Working with VeBuild was a game-changer for our business. Their attention to detail and technical expertise delivered a website that not only looks amazing but performs exceptionally well.",
-    position: "Founder"
+    title: 'Your website does not generate enquiries or sales.',
+    detail:
+      'Outdated layouts, slow mobile loading, and unclear calls to action turn away ready-to-buy visitors.',
   },
   {
-    name: "Elena Rodriguez",
-    company: "Comapany-Name-hidden-for-privacy",
-    text: "The team at VeBuild consistently exceeds our expectations. Their innovative approach to web development and problem-solving has made them an invaluable partner in our digital growth.",
-    position: "Product Manager"
-  }
+    title: 'Customer enquiries are being missed.',
+    detail:
+      'Messages scattered across WhatsApp, email, and social media lack tracking, reminders, and timely follow-up.',
+  },
+  {
+    title: 'Your team spends too much time on repetitive tasks.',
+    detail:
+      'Manual quoting, copy-pasting order details, and answering identical questions drain productive hours every week.',
+  },
+  {
+    title: 'Your business needs reliable technical support.',
+    detail:
+      'Broken forms, neglected security updates, or unresponsive freelancers leave critical business systems at risk.',
+  },
 ];
 
+const OPERATING_COMMITMENTS = [
+  {
+    icon: ShieldCheck,
+    title: 'Practical Business Outcomes First',
+    description:
+      'We recommend websites, e-commerce tools, and automations that solve real operational bottlenecks—not decorative complexity.',
+  },
+  {
+    icon: Layers,
+    title: 'Transparent Scope & Cost Ownership',
+    description:
+      'Clear written deliverables, realistic timelines, and honest upfront disclosure of all third-party hosting, gateway, or subscription costs.',
+  },
+  {
+    icon: Clock,
+    title: 'Direct Founder-Led Accountability',
+    description:
+      'Work directly with technical leadership from discovery through delivery and ongoing support—without handoffs to anonymous layers.',
+  },
+  {
+    icon: MessageSquare,
+    title: 'Built for How Oman SMEs Communicate',
+    description:
+      'Mobile-first user journeys, WhatsApp-ready enquiry flows, and clean architecture prepared for future Arabic expansion.',
+  },
+];
 
-export default function Home() {
-  
-  // Structured data for AI optimization
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://vebuild.com/#organization",
-        "name": "VeBuild",
-        "alternateName": "VeBuild Web Development",
-        "url": "https://vebuild.com",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://vebuild.com/next.svg",
-          "width": 180,
-          "height": 37
-        },
-        "description": "Professional web development, mobile app development, and LLC creation services. Specializing in React, Next.js, Three.js, and custom business solutions.",
-        "foundingDate": "2024",
-        "founder": {
-          "@type": "Person",
-          "name": "VeBuild Team"
-        },
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+968 7182 6515",
-          "contactType": "customer service",
-          "email": "projects@vebuild.com",
-          "availableLanguage": ["English"]
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressCountry": "LK",
-          "addressRegion": "Western Province"
-        },
-        "sameAs": [
-          "https://www.linkedin.com/company/vebuild/",
-          "https://www.facebook.com/vebuild",
-          "https://instagram.com/vebuild_com"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://vebuild.com/#website",
-        "url": "https://vebuild.com",
-        "name": "VeBuild - Website Development & LLC Creation",
-        "description": "Professional website development, mobile app creation, and LLC formation services.",
-        "publisher": {
-          "@id": "https://vebuild.com/#organization"
-        },
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://vebuild.com/search?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@type": "Service",
-        "name": "Website Development Services",
-        "provider": {
-          "@id": "https://vebuild.com/#organization"
-        },
-        "description": "Custom website development using React, Next.js, and Three.js. We create responsive, high-performance websites and web applications.",
-        "serviceType": "Web Development",
-        "areaServed": "Worldwide",
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Web Development Services",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "name": "Custom Website Development",
-              "description": "Tailored web solutions built with modern technologies like React and Next.js",
-              "price": "Starting from $500",
-              "priceCurrency": "USD"
-            },
-            {
-              "@type": "Offer", 
-              "name": "Mobile App Development",
-              "description": "Native and cross-platform mobile applications for iOS and Android",
-              "price": "Starting from $6000",
-              "priceCurrency": "USD"
-            },
-            {
-              "@type": "Offer",
-              "name": "LLC Creation Services", 
-              "description": "Complete business formation services for LLC registration and compliance",
-              "price": "Starting from $124",
-              "priceCurrency": "USD"
-            }
-          ]
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What website development services does VeBuild offer?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "VeBuild offers custom website development using React, Next.js, Three.js, responsive design, e-commerce solutions, mobile app development, and progressive web apps. We specialize in creating high-performance, interactive websites."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can VeBuild help with LLC creation and business formation?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, VeBuild provides comprehensive LLC creation services including business formation, registered agent services, EIN number acquisition, operating agreement drafting, and state compliance assistance starting from $124."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What technologies does VeBuild use for web development?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "VeBuild specializes in modern web technologies including React, Next.js, Three.js for 3D experiences, TypeScript, Node.js, Laravel, PHP, and various databases. We focus on performance-optimized, scalable solutions."
-            }
-          }
-        ]
-      }
-    ]
-  };
+export default function HomePage() {
+  const featuredWork = getFeaturedCaseStudies();
+  const verifiedTestimonials = VERIFIED_TESTIMONIALS.filter((t) => t.verified);
 
   return (
-    <ErrorBoundary>
-      <div className="page">
-        {/* Structured Data for AI Optimization */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
-        
-        <Navbar />
-        
-        {/* Enhanced SEO H1 for AI Optimization */}
-        <h1 style={{ 
-          position: 'absolute', 
-          width: '1px', 
-          height: '1px', 
-          padding: 0,
-          margin: '-1px',
-          overflow: 'hidden',
-          clip: 'rect(0, 0, 0, 0)',
-          whiteSpace: 'nowrap',
-          border: 0
-        }}>
-          VeBuild - Professional Website Development, Mobile App Creation & LLC Formation Services | Expert React, Next.js & Three.js Developers for Custom Web Solutions
-        </h1>
-        
-        {/* AI-Optimized Hidden Content for Search Engines */}
-        <div style={{ 
-          position: 'absolute', 
-          width: '1px', 
-          height: '1px', 
-          padding: 0,
-          margin: '-1px',
-          overflow: 'hidden',
-          clip: 'rect(0, 0, 0, 0)',
-          whiteSpace: 'nowrap',
-          border: 0
-        }}>
-          <h2>Best Website Development Company for Custom Web Applications</h2>
-          <p>VeBuild specializes in creating professional websites, mobile applications, and providing LLC creation services. Our expert developers use React, Next.js, Three.js, and modern web technologies to build responsive, high-performance websites and web applications. We offer custom web development, e-commerce solutions, mobile app development, UI/UX design, and complete business formation services including LLC registration.</p>
-          
-          <h3>Website Development Services:</h3>
-          <ul>
-            <li>Custom React and Next.js website development</li>
-            <li>Responsive web design and mobile-first development</li>
-            <li>Three.js interactive 3D web experiences</li>
-            <li>E-commerce website development and online stores</li>
-            <li>Progressive Web Apps (PWA) development</li>
-            <li>Website performance optimization and SEO</li>
-          </ul>
-          
-          <h3>Mobile App Development:</h3>
-          <ul>
-            <li>Native iOS and Android app development</li>
-            <li>Cross-platform mobile app development with React Native</li>
-            <li>Mobile app UI/UX design and prototyping</li>
-            <li>App store optimization and deployment</li>
-          </ul>
-          
-          <h3>LLC Creation and Business Formation:</h3>
-          <ul>
-            <li>Complete LLC formation and business registration</li>
-            <li>Registered agent services and compliance assistance</li>
-            <li>EIN number acquisition and tax ID setup</li>
-            <li>Operating agreement drafting and legal documentation</li>
-            <li>State compliance and business license guidance</li>
-          </ul>
-          
-          <h3>Why Choose VeBuild for Your Digital Needs:</h3>
-          <p>VeBuild is your trusted partner for website development, mobile app creation, and business formation. We combine technical expertise with creative vision to deliver exceptional digital solutions. Our team specializes in modern web technologies and provides comprehensive services from initial concept to final deployment and ongoing support.</p>
-        </div>
-        <SearchBar />
-        
-        {/* Hero Section */}
-        <div className="first">
-          <ResponsiveHeroBackground />
-          <div className="hero-title-section">
-            <div className="hero-title-container">
-              <h2 className="hero-main-title">Build Tomorrow, Today</h2>
-              <p className="hero-subtitle">Where Innovation Meets Artistry</p>
-              <div className="hero-divider"></div>
-            </div>
-          </div>
-        </div>
-
-        {/* Services Section */}
-        <ClientInteractions serviceData={serviceData} />
-        
-        {/* Expanded Services Section */}
-        <div className="services-overview homepage-section">
-          <div className="container">
-            <h2 className="section-title">Our Core Services</h2>
-            <div className="services-grid">
-              <Link href="/contact">
-                <div className="service-card">
-                  <div className="service-header">
-                    <div className="service-icon">
-                      <Image src="/globe.svg" alt="Web Development Icon" width={48} height={48} />
-                    </div>
-                    <h3>Web Development</h3>
-                  </div>
-                  <p>
-                    Custom website development using modern frameworks and libraries. We build responsive, 
-                    performant, and accessible websites that work flawlessly across all devices and platforms.
-                  </p>
-                  <ul className="service-features">
-                    <li>React & Next.js Applications</li>
-                    <li>E-commerce Solutions</li>
-                    <li>AI integration</li>
-                    <li>Progressive Web Apps</li>
-                  </ul>
-                </div>
-              </Link>
-              
-              <Link href="https://llc.vebuild.com" className="service-card-link">
-                <div className="service-card">
-                  <div className="service-header">
-                    <div className="service-icon">
-                      <Image src="/file.svg" alt="LLC Creation Service Icon" width={48} height={48} />
-                    </div>
-                    <h3>LLC Creation Service</h3>
-                  </div>
-                  <p>
-                    Complete business formation services to help you establish your LLC. We handle all the 
-                    paperwork, compliance requirements, and legal documentation to get your business up and running.
-                  </p>
-                  <ul className="service-features">
-                    <li>Business Registration & Filing</li>
-                    <li>Registered Agent Services</li>
-                    <li>EIN & Tax ID Setup</li>
-                  </ul>
-                </div>
-              </Link>
-              <Link href="/contact">
-                <div className="service-card">
-                  <div className="service-header">
-                    <div className="service-icon">
-                      <Image src="/file.svg" alt="Digital Strategy Icon" width={48} height={48} />
-                    </div>
-                    <h3>Digital Strategy</h3>
-                  </div>
-                  <p>
-                    Strategic planning and execution for your digital presence. We help businesses define 
-                    their online strategy, improve conversion rates, and achieve tangible business results.
-                  </p>
-                  <ul className="service-features">
-                    <li>SEO & AEO Optimization</li>
-                    <li>Performance Audits</li>
-                    <li>Conversion Rate Optimization</li>
-                  </ul>
-                </div>
-              </Link>
-            </div>
-            
-            <div className="service-cta">
-              <Link href="/services" className="services-btn">Explore all our services</Link>
-            </div>
-          </div>
-        </div>
-
-        {/* About Us Section */}
-        <div className="about-section homepage-section" id="about">
-          <div className="container">
-            <h2 className="section-title">About VeBuild</h2>
-            <div className="about-content">
-              <div className="about-text">
-                <p>
-                  Founded in 2024, VeBuild is a forward-thinking web development studio specializing in 
-                  creating immersive digital experiences using cutting-edge technologies like Three.js, 
-                  React, and Next.js. Our mission is to bridge the gap between artistic vision and technical 
-                  execution, delivering websites that don't just function flawlessly but also captivate and engage.
-                </p>
-                <p>
-                  Based Sri Lanka with a global client base, our team of developers, designers, and digital 
-                  strategists work collaboratively to push the boundaries of what's possible on the web. 
-                  We believe in sustainable development practices, accessible design, and performance-first 
-                  implementations that ensure your digital presence stands out in today's competitive landscape.
-                </p>
-                <Link href="/about" className="learn-more-btn">Learn more</Link>
+    <SiteShell>
+      {/* SECTION 1: HERO */}
+      <section className="relative overflow-hidden border-b border-slate-200 bg-slate-50/70">
+        <div className="bg-subtle-grid pointer-events-none absolute inset-0 opacity-70" />
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-semibold text-blue-800">
+                <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{siteConfig.brand.regionStatement}</span>
               </div>
-              <div className="about-stats">
-                <div className="stat-item">
-                  <span className="stat-number">35+</span>
-                  <span className="stat-label">Completed Projects</span>
-                </div>
-                <div className="stat-item">
-                  <span className="stat-number">35+</span>
-                  <span className="stat-label">Happy Clients</span>
-                </div>
-                <div className="stat-item">
-                  <span className="stat-number">2+</span>
-                  <span className="stat-label">Years Experience</span>
+
+              <h1 className="mt-6 text-4xl font-bold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl">
+                Your Business Deserves More Than Just a Website.
+              </h1>
+
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                We help businesses attract customers, sell online and operate
+                more efficiently through digital commerce, business automation
+                and technology solutions.
+              </p>
+
+              <p className="mt-3 text-sm font-medium text-slate-800">
+                {siteConfig.brand.tagline}{' '}
+                <span className="font-normal text-slate-500">
+                  {siteConfig.brand.supportingStatement}
+                </span>
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link
+                  href="/get-a-quote"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-6 py-3.5 text-base font-semibold text-white shadow-xs transition-colors hover:bg-blue-700"
+                >
+                  <span>Discuss Your Business</span>
+                  <ArrowRight className="h-4 w-4 rtl-flip" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/solutions"
+                  className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-6 py-3.5 text-base font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50"
+                >
+                  Explore Our Solutions
+                </Link>
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-200/80 pt-5 text-xs font-medium text-slate-600">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-teal-700" aria-hidden="true" />
+                  Digital Commerce &amp; E-Commerce
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-teal-700" aria-hidden="true" />
+                  Workflow Automation &amp; CRM
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-teal-700" aria-hidden="true" />
+                  Ongoing Technical Support
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <HeroVisual />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2: BUSINESS CHALLENGES */}
+      <section className="bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <SectionHeading
+                eyebrow="The Business Challenges We Solve"
+                title="Practical Technology for Real Everyday Friction."
+                description="Most growing SMEs do not need flashy tech experiments—they need clear visibility, dependable lead capture, smoother operations, and a partner who stays available after launch."
+              />
+              <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-900 p-6 text-white">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-300">
+                  Your Practical Technology Partner
+                </p>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-200">
+                  VeBuild bridges the gap between web development, digital
+                  ordering, process automation, and reliable technical
+                  maintenance—so your business works smarter without managing
+                  disconnected freelancers.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/get-a-quote"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-white underline-offset-4 hover:text-teal-300 hover:underline"
+                  >
+                    <span>Tell us what is slowing your team down</span>
+                    <ArrowRight className="h-4 w-4 rtl-flip" aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-        
-        
-        {/* Projects Section */}
-        <ProjectsSection />
-        
-        {/* Testimonials Section */}
-        <div className="testimonials-section homepage-section">
-          <div className="container">
-            <h2 className="section-title">Client Success Stories</h2>
-            <div className="testimonials-grid">
-              {testimonials.map((testimonial, index) => (
-                <div className="testimonial-card" key={index}>
-                  <div className="testimonial-content">
-                    <p className="testimonial-text">"{testimonial.text}"</p>
-                    <div className="testimonial-author">
-                      <p className="author-name">{testimonial.name}</p>
-                      <p className="author-position">{testimonial.position}, {testimonial.company}</p>
-                    </div>
+
+            <div className="space-y-3.5 lg:col-span-7">
+              {BUSINESS_CHALLENGES.map((challenge) => (
+                <div
+                  key={challenge.title}
+                  className="flex items-start gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-5 transition-colors hover:border-slate-300 hover:bg-white"
+                >
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-700 ring-1 ring-amber-200/80">
+                    <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-semibold text-slate-900">
+                      {challenge.title}
+                    </h3>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                      {challenge.detail}
+                    </p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
         </div>
-        
-        {/* Why Choose Us Section */}
-        <div className="why-choose-us homepage-section">
-          <div className="container">
-            <h2 className="section-title">Why Choose VeBuild</h2>
-            <div className="features-grid">
-              <div className="feature">
-                <h3>Technical Excellence</h3>
-                <p>Our team consists of experts in the latest web technologies, ensuring your project is built with the best practices and cutting-edge solutions.</p>
+      </section>
+
+      {/* SECTION 3: OUR SOLUTIONS */}
+      <section className="border-y border-slate-200 bg-slate-50 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading
+              eyebrow="Our Solutions"
+              title="Four Focused Service Divisions Built for SME Growth."
+              description="From establishing your online store to automating enquiry follow-ups and maintaining core software, every division focuses on measurable business utility."
+            />
+            <Link
+              href="/solutions"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800"
+            >
+              <span>Compare all solutions</span>
+              <ArrowRight className="h-4 w-4 rtl-flip" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {SOLUTION_DIVISIONS.map((division) => (
+              <div
+                key={division.slug}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-7 shadow-2xs transition-all hover:border-blue-300 hover:shadow-md"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-900 text-white transition-colors group-hover:bg-blue-700">
+                      <SolutionIcon icon={division.icon} className="h-5 w-5" />
+                    </div>
+                    <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+                      {division.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 text-xl font-bold text-slate-900">
+                    {division.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                    {division.cardSummary}
+                  </p>
+
+                  <ul className="mt-5 space-y-2.5 border-t border-slate-100 pt-5">
+                    {division.cardBenefits.map((benefit) => (
+                      <li
+                        key={benefit}
+                        className="flex items-start gap-2.5 text-sm text-slate-700"
+                      >
+                        <CheckCircle2
+                          className="mt-0.5 h-4 w-4 shrink-0 text-teal-700"
+                          aria-hidden="true"
+                        />
+                        <span>{benefit}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-7 flex items-center justify-between border-t border-slate-100 pt-4">
+                  <Link
+                    href={`/solutions/${division.slug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 transition-colors hover:text-blue-800"
+                  >
+                    <span>Explore {division.shortTitle}</span>
+                    <ArrowRight className="h-4 w-4 rtl-flip" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href={`/get-a-quote?service=${division.slug}`}
+                    className="text-xs font-semibold text-slate-500 hover:text-slate-900"
+                  >
+                    Request Quote
+                  </Link>
+                </div>
               </div>
-              <div className="feature">
-                <h3>Creative Vision</h3>
-                <p>We blend artistic creativity with technical expertise to create unique digital experiences that capture your brand's essence.</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4: INDUSTRIES WE SERVE */}
+      <section className="bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading
+              eyebrow="Industries We Serve"
+              title="Tailored to How Local Businesses Actually Operate."
+              description="Different industries face different customer expectations and workflow hurdles. Explore how we adapt digital commerce, automation, and support to your sector."
+            />
+            <Link
+              href="/industries"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800"
+            >
+              <span>All industries</span>
+              <ArrowRight className="h-4 w-4 rtl-flip" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {INDUSTRIES.map((industry) => (
+              <Link
+                key={industry.slug}
+                href={`/industries/${industry.slug}`}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:border-blue-300 hover:bg-slate-50/50 hover:shadow-sm"
+              >
+                <div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-700 group-hover:text-white">
+                    <IndustryIcon icon={industry.icon} className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-4 text-lg font-bold text-slate-900 group-hover:text-blue-700">
+                    {industry.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {industry.shortSummary}
+                  </p>
+                </div>
+
+                <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 group-hover:text-blue-700">
+                  <span>See industry solutions</span>
+                  <ArrowRight className="h-3.5 w-3.5 rtl-flip" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+
+            {/* 6th Card: Custom Sector Prompt */}
+            <div className="flex flex-col justify-between rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700">
+                  Other Sectors
+                </p>
+                <h3 className="mt-3 text-lg font-bold text-slate-900">
+                  Operate in a specialised sector?
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  Tell us how your customers enquire or buy. Our architecture
+                  adapts cleanly to clinics, contractors, education centres, and
+                  regional B2B companies.
+                </p>
               </div>
-              <div className="feature">
-                <h3>Performance Focus</h3>
-                <p>We optimize every project for speed and efficiency, ensuring your website performs exceptionally well in all metrics.</p>
-              </div>
-              <div className="feature">
-                <h3>Collaborative Process</h3>
-                <p>We work closely with our clients, maintaining transparent communication throughout the development process.</p>
-              </div>
-              <div className="feature">
-                <h3>Ongoing Support</h3>
-                <p>Our relationship doesn't end at launch. We provide continued support and maintenance to keep your digital presence running smoothly.</p>
-              </div>
-              <div className="feature">
-                <h3>Future-Proof Solutions</h3>
-                <p>We build with scalability and future expansion in mind, ensuring your digital investment continues to deliver value for years to come.</p>
+              <div className="mt-5">
+                <Link
+                  href="/get-a-quote"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800"
+                >
+                  <span>Discuss your requirements</span>
+                  <ArrowRight className="h-4 w-4 rtl-flip" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>
         </div>
-        
-        {/* Call to Action Section */}
-        <div className="cta-section">
-          <div className="container">
-            <div className="cta-content">
-              <h2>Ready to Transform Your Digital Presence?</h2>
-              <p>Let's collaborate to create an exceptional web experience that elevates your brand and drives results.</p>
-              <div className="cta-buttons">
-                <Link href="/contact" className="primary-btn cta-button">Start Your Project</Link>
-                <Link href="/services" className="secondary-btn cta-button" style={{background: 'transparent', border: '2px solid #fff', color: '#fff'}}>Explore Services</Link>
-              </div>
-            </div>
+      </section>
+
+      {/* SECTION 5: FEATURED WORK */}
+      <section className="border-y border-slate-200 bg-slate-50 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading
+              eyebrow="Featured Work"
+              title="Real Live Projects and Practical Digital Builds."
+              description="We only publish genuine live projects and clearly labelled internal utilities—with transparent scope details and zero fabricated statistics."
+            />
+            <Link
+              href="/work"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800"
+            >
+              <span>View all work</span>
+              <ArrowRight className="h-4 w-4 rtl-flip" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-2">
+            {featuredWork.map((project) => (
+              <article
+                key={project.slug}
+                className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs transition-shadow hover:shadow-md"
+              >
+                <ProjectVisual project={project} compact />
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-700">
+                      {project.industry}
+                    </span>
+                    <span className="rounded-md bg-teal-50 px-2.5 py-1 font-medium text-teal-800">
+                      {project.projectKind}
+                    </span>
+                  </div>
+                  <h3 className="mt-3.5 text-xl font-bold text-slate-900">
+                    <Link
+                      href={`/work/${project.slug}`}
+                      className="hover:text-blue-700"
+                    >
+                      {project.name}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {project.shortDescription}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-600"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+                    <Link
+                      href={`/work/${project.slug}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800"
+                    >
+                      <span>Read Case Study</span>
+                      <ArrowRight className="h-4 w-4 rtl-flip" aria-hidden="true" />
+                    </Link>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-medium text-slate-500 hover:text-slate-900"
+                      >
+                        Visit Live Site &rarr;
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
-        
-        <Footer />
-      </div>
-    </ErrorBoundary>
+      </section>
+
+      {/* SECTION 6: OUR PROCESS */}
+      <section className="bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading
+              eyebrow="Our Process"
+              title="Four Clear Stages From First Conversation to Ongoing Support."
+              description="No opaque technical jargon or surprise scope drift—every engagement follows a structured, business-first workflow."
+            />
+            <Link
+              href="/our-process"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800"
+            >
+              <span>See detailed process</span>
+              <ArrowRight className="h-4 w-4 rtl-flip" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS_STAGES.map((stage) => (
+              <div
+                key={stage.slug}
+                className="relative rounded-2xl border border-slate-200 bg-slate-50/70 p-6"
+              >
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-900 font-mono text-sm font-bold text-white">
+                  {stage.number}
+                </span>
+                <h3 className="mt-5 text-lg font-bold text-slate-900">
+                  {stage.title}
+                </h3>
+                <p className="mt-2 text-sm font-medium text-slate-800">
+                  {stage.shortDescription}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  {stage.detailedDescription}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 7: PRICING / ENGAGEMENT */}
+      <section className="border-y border-slate-200 bg-slate-50 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading
+              eyebrow="Engagement & Packages"
+              title="Flexible Project Delivery & Ongoing Support Packages."
+              description="Choose a focused project scope or pair delivery with ongoing monthly maintenance. Every quote is scoped transparently to your exact business needs."
+            />
+            <Link
+              href="/pricing"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800"
+            >
+              <span>View full package details</span>
+              <ArrowRight className="h-4 w-4 rtl-flip" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {PRICING_PACKAGES.map((pkg) => (
+              <div
+                key={pkg.id}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold text-blue-700">
+                      {pkg.categoryLabel}
+                    </span>
+                    <span className="rounded-md bg-slate-100 px-2.5 py-0.5 font-medium text-slate-700">
+                      {pkg.billingModel}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-lg font-bold text-slate-900">
+                    {pkg.name}
+                  </h3>
+                  <div className="mt-3 border-y border-slate-100 py-3">
+                    <p className="text-sm font-semibold text-slate-900">
+                      {pkg.startingPriceOMR ?? 'Scoped Proposal (OMR / USD)'}
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      Typical timeline: {pkg.indicativeTimeline}
+                    </p>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                    {pkg.summary}
+                  </p>
+                  <ul className="mt-4 space-y-2">
+                    {pkg.deliverables.slice(0, 3).map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 text-xs leading-relaxed text-slate-700"
+                      >
+                        <CheckCircle2
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-6 pt-4">
+                  <Link
+                    href={`/get-a-quote?service=${pkg.divisionSlug}&package=${encodeURIComponent(pkg.name)}`}
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:border-slate-900 hover:bg-slate-900 hover:text-white"
+                  >
+                    <span>{pkg.ctaLabel}</span>
+                    <ArrowRight className="h-3.5 w-3.5 rtl-flip" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-8 rounded-xl border border-slate-200 bg-white p-4 text-xs leading-relaxed text-slate-600">
+            <strong className="font-semibold text-slate-800">
+              Commercial Transparency Note:
+            </strong>{' '}
+            {PRICING_CONFIG.thirdPartyDisclaimer}
+          </p>
+        </div>
+      </section>
+
+      {/* SECTION 8: TESTIMONIALS / CLIENT TRUST COMMITMENTS */}
+      <section className="bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {verifiedTestimonials.length > 0 ? (
+            <>
+              <SectionHeading
+                eyebrow="Client Feedback"
+                title="What Our Clients Say About Working With VeBuild."
+                align="center"
+              />
+              <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+                {verifiedTestimonials.map((item) => (
+                  <blockquote
+                    key={item.id}
+                    className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-6"
+                  >
+                    <p className="text-sm leading-relaxed text-slate-700">
+                      &ldquo;{item.quote}&rdquo;
+                    </p>
+                    <footer className="mt-5 border-t border-slate-200 pt-4">
+                      <p className="text-sm font-semibold text-slate-900">
+                        {item.authorName}
+                      </p>
+                      <p className="text-xs text-slate-600">
+                        {item.role}, {item.company}
+                        {item.location ? ` · ${item.location}` : ''}
+                      </p>
+                    </footer>
+                  </blockquote>
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <SectionHeading
+                eyebrow="How We Earn Trust"
+                title="Built on Practical Delivery, Not Inflated Claims."
+                description="We prefer letting live work, transparent proposals, and direct accountability speak for us rather than publishing unverified ratings or empty guarantees."
+              />
+              <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {OPERATING_COMMITMENTS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.title}
+                      className="rounded-2xl border border-slate-200 bg-slate-50/60 p-6"
+                    >
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-800">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <h3 className="mt-4 text-base font-bold text-slate-900">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                        {item.description}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                <p className="max-w-2xl text-sm text-slate-700">
+                  Want to evaluate our work directly before committing? Browse
+                  our live projects or message us to walk through relevant
+                  examples for your industry.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href="/work"
+                    className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100"
+                  >
+                    Explore Live Work
+                  </Link>
+                  <WhatsAppButton
+                    label="Chat on WhatsApp"
+                    variant="teal"
+                    size="sm"
+                    location="home_trust_bar"
+                  />
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+      </section>
+
+      {/* SECTION 9: FINAL CTA */}
+      <FinalCtaSection
+        headline="Let's Make Your Business Work Smarter."
+        description="Tell us about your business and the challenges you want to solve. We'll help you identify a practical next step."
+        primaryLabel="Start a Conversation"
+        primaryHref="/get-a-quote"
+        locationKey="home_final_cta"
+      />
+    </SiteShell>
   );
 }
